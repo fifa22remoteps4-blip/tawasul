@@ -44,6 +44,27 @@ h1,h2,h3{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;mar
 #prompt{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:1.15rem;white-space:nowrap}
 #backBtn{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);background:var(--yellow);cursor:pointer;font-family:inherit;font-size:1.08rem;white-space:nowrap;animation:rise .35s ease-out}
 #prompt kbd,#backBtn kbd{background:var(--yellow);border:2px solid var(--navy);border-radius:8px;padding:0 .5em;font-family:inherit;font-weight:700;margin:0 .15em}
+/* ---------- أزرار اللمس للهاتف ---------- */
+#touch{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none}
+#touch .tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:3px solid var(--navy);background:rgba(255,251,248,.82);box-shadow:0 4px 0 var(--navy);font-size:1.9rem;color:var(--navy);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:inherit;font-weight:700}
+#touch .tb.on{background:var(--yellow);transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+#tL{left:14px;bottom:18px}#tR{left:100px;bottom:18px}
+#tU{right:14px;bottom:86px}#tD{right:14px;bottom:8px;width:64px;height:64px;font-size:1.5rem}
+#tE{right:100px;bottom:18px;background:var(--yellow)!important;font-size:1.05rem!important;width:84px;height:84px}
+body.touch #help{display:none}
+body.touch #prompt{bottom:auto;top:44%;font-size:1rem}
+body.touch #backBtn{bottom:auto;top:56%}
+canvas#c{touch-action:none}
+@media (max-height:520px),(max-width:720px){
+  .line{font-size:1.2rem!important;line-height:1.75!important}.q-prompt{font-size:1.15rem!important;line-height:1.7!important}
+  #dialog{bottom:6px}#dialog .card{max-height:92vh;padding:8px 12px 10px}.card-head h2{font-size:1.1rem}.card-head{margin-bottom:2px}
+  .chip{font-size:.78rem;padding:.15em .7em;box-shadow:0 3px 0 var(--navy)}#objective{max-width:58vw}#hudTop{top:6px;right:8px;left:8px;gap:6px}
+  #hudBtns .btn.small{font-size:.72rem;padding:.15em .6em}.btn.icon{width:36px;height:36px;font-size:1rem}
+  .btn{font-size:.92rem;padding:.35em 1em}#raceBanner{font-size:1.5rem}#toast{top:96px;font-size:.85rem}
+  #start .card{padding:12px 16px;gap:6px;max-height:96vh;overflow:auto}#start h1{font-size:1.6rem}#start p{font-size:.95rem}
+  .code{font-size:1.05rem;width:6.5em}.gate{padding:6px 10px;gap:8px}#gloss{font-size:.95rem}
+  .overlay .card{padding:10px 14px}#power .ptrack{width:60px}
+}
 #help{position:absolute;bottom:14px;right:14px;background:rgba(4,38,47,.62);color:var(--cream);border-radius:999px;padding:.3em 1em;font-size:.85rem}
 
 /* ---------- البطاقة ---------- */
@@ -148,6 +169,13 @@ textarea#qInput{min-height:92px;resize:vertical}
   <div id="raceBanner" class="hidden"></div>
   <div id="toast" class="chip hidden"></div>
   <button id="prompt" class="chip hidden"></button>
+  <div id="touch" class="hidden">
+    <button class="tb" id="tL" data-key="ArrowLeft" aria-label="يسار">◀</button>
+    <button class="tb" id="tR" data-key="ArrowRight" aria-label="يمين">▶</button>
+    <button class="tb" id="tU" data-key="ArrowUp" aria-label="إلى الأمام">▲</button>
+    <button class="tb" id="tD" data-key="ArrowDown" aria-label="توقّف أو رجوع">▼</button>
+    <button class="tb" id="tE" aria-label="تفاعل">تفاعل</button>
+  </div>
   <button id="backBtn" class="chip hidden">↩ عُد إلى الطريق <kbd>R</kbd></button>
   <div id="help">الأسهم أو WASD: الحركة · E أو Enter: التفاعل · R: العودة إلى الطريق · Esc: الإغلاق</div>
 </div>
@@ -589,8 +617,9 @@ const THREE=window.THREE;
 const TEAL=0x07839A, YEL=0xFFC529, NAVY=0x04262F, CREAM=0xFFFBF8, TERRA=0xC8553D;
 const canvas=$('c'), fx=$('fx'), fctx=fx.getContext('2d');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const TOUCH=('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||/[?&]touch=1/.test(location.search);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,TOUCH?1.25:1.5));
+renderer.shadowMap.enabled=!TOUCH;   // بلا ظلال على الهاتف ليكون أخفّ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const camera=new THREE.PerspectiveCamera(60,1,0.1,950);
 const camLook=new THREE.Vector3(), camWant=new THREE.Vector3(), lookWant=new THREE.Vector3(), tmpV=new THREE.Vector3();
 let pScale=600;
@@ -1126,6 +1155,12 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{keys[e.code]=false});
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+/* أزرار اللمس: تعمل كمفاتيح الأسهم، و«تفاعل» كمفتاح E */
+if(TOUCH){ document.body.classList.add('touch');
+  document.querySelectorAll('#touch .tb[data-key]').forEach(b=>{ const k=b.dataset.key, on=e=>{e.preventDefault();keys[k]=true;b.classList.add('on')}, off=e=>{e.preventDefault();keys[k]=false;b.classList.remove('on')};
+    b.addEventListener('pointerdown',on); ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,off)); b.addEventListener('contextmenu',e=>e.preventDefault()) });
+  $('tE').addEventListener('pointerdown',e=>{ e.preventDefault(); if(G.dialog)dialogAdvance(); else interact() });
+  $('backBtn').innerHTML='↩ عُد إلى الطريق'; }
 
 /* ---------- التفاعل ---------- */
 let nearest=null;
@@ -1356,6 +1391,7 @@ function updateFrameHud(dt,t){
   const show=o.x!=null&&o.y>-50&&!G.transition&&G.phase!=='start';
   mk.visible=show; if(show){ const gy=G.scene==='desert'?heightAt(o.x,o.z):0; mk.position.set(o.x,gy+o.y+Math.sin(t*3.5)*.22,o.z); mk.rotation.y=t*2 }
   hudT+=dt; if(hudT<.1)return; hudT=0;
+  if(TOUCH)$('touch').classList.toggle('hidden',!!G.dialog||G.reportOpen||!!G.transition||G.phase==='start');
   const pr=$('prompt'); nearest=(G.dialog||G.transition||G.reportOpen||G.phase==='start')?null:findNearest();
   if(nearest){ pr.innerHTML=nearest.locked?'':'اضغط <kbd>E</kbd> — '; pr.appendChild(document.createTextNode(nearest.text)); pr.classList.remove('hidden') } else pr.classList.add('hidden');
   const cp=$('compass'), ds=$('dist');

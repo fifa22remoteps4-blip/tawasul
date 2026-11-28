@@ -232,7 +232,7 @@ textarea#qInput{min-height:92px;resize:vertical}
    ===================================================================== */
 // الرموز نفسها غير مكتوبة هنا: المكتوب بصمة كل رمز فقط، حتى لا يقرأها من يفتح مصدر الصفحة.
 // لتغيير رمز: افتح اللعبة، واكتب في Console المتصفح  __codeHash("الرمز الجديد")  ثم ضع الناتج مكان البصمة.
-function codeHash(s){ const str='tawasul|'+String(s); let h1=0xdeadbeef^str.length, h2=0x41c6ce57; for(let r=0;r<300;r++){ for(let i=0;i<str.length;i++){ const ch=str.charCodeAt(i)+r; h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677) } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909) } return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0') }
+function codeHash(s){ const str='tawasul|'+String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[^0-9A-Za-z]/g,''); let h1=0xdeadbeef^str.length, h2=0x41c6ce57; for(let r=0;r<300;r++){ for(let i=0;i<str.length;i++){ const ch=str.charCodeAt(i)+r; h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677) } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909) } return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0') }
 window.__codeHash=codeHash;
 const TEACHER_CONFIG={
   READ_HASHES:["5e2aaf8833307c16","9a5863ee201b14a9","28c12e06de2eba66","97f4b3f3af3d6eb3"],   // القراءة: ١ المدخل، ٢ الطفل الكريم، ٣ ليلة الجوع، ٤ أولاده والنبي ﷺ

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اكتب وافتح اللعبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#fdf2f8;--card:#ffffff;--card2:#fff7fb;--line:rgba(219,39,119,.2);--ink:#3b0a24;--mute:#9d4f74;--acc:#db2777;--acc-ink:#ffffff;--acc-soft:rgba(219,39,119,.10);--acc2:#f472b6;--edge:#5b1238;--good:#16a34a;--warn:#ea580c;--pause:#2563eb;--me:#b45309;--me-bg:rgba(245,158,11,.16);--tpl:#047857;--tpl-bg:rgba(16,185,129,.14)}
+body.theme-boy{--bg:#070810;--card:#181b32;--card2:#1f2340;--line:rgba(158,255,31,.18);--ink:#eef2ff;--mute:#9aa3c7;--acc:#9EFF1F;--acc-ink:#0b1200;--acc-soft:rgba(158,255,31,.10);--acc2:#FF66C4;--edge:#000000;--me:#fbbf24;--me-bg:rgba(251,191,36,.14);--tpl:#4ade80;--tpl-bg:rgba(74,222,128,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body.theme-girl{background:radial-gradient(1200px 600px at 90% -10%,#fbcfe8 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#fce7f3 0,transparent 60%),var(--bg)}
+body.theme-boy{background:radial-gradient(1000px 600px at 85% -10%,rgba(158,255,31,.08) 0,transparent 60%),var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:'Noto Naskh Arabic',serif}
+.naskh,.tt{font-family:'Noto Naskh Arabic',serif}
+.tt{line-height:2.1}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrapf{flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center;align-items:center;text-align:center}.grow{flex:1}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);padding:16px}
+body.theme-girl .card{background:rgba(255,255,255,.86)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line)}
+body.theme-girl .pill{color:#be185d}
+.h1{font-size:34px;font-weight:800;line-height:1.25}.h2{font-size:24px;font-weight:800;line-height:1.3}.h3{font-size:19px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:8px;font-weight:800;font-size:17px;background:var(--acc);color:var(--acc-ink);border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn.lg{padding:12px 26px;font-size:20px}
+.chip{padding:7px 13px;border-radius:8px;border:2px solid var(--line);background:var(--card2);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+body.theme-girl .chip.on{color:#be185d}
+.grid{display:grid;gap:12px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s ease both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.slot{color:var(--me);background:var(--me-bg);border-radius:8px;padding:0 4px;font-weight:700}
+.tpl{color:var(--tpl);background:var(--tpl-bg);border-radius:6px;padding:0 3px;font-weight:700}
+.px{image-rendering:pixelated;display:inline-block;vertical-align:middle}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;background:linear-gradient(135deg,#FF66C4,#9EFF1F);color:#14001a}
+.harvest{position:fixed;bottom:0;left:0;right:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1.5px solid var(--line);padding:8px 12px}
+.hv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hslot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:1.5px dashed var(--line);opacity:.45;font-size:14px;font-weight:700;white-space:nowrap}
+.hslot.on{opacity:1;border-style:solid;border-color:var(--acc);background:var(--acc-soft)}
+.game{position:fixed;left:0;right:0;top:56px;bottom:52px;background:#1d2b1a;overflow:hidden}
+.game canvas{position:absolute;inset:0;image-rendering:pixelated}
+.qlog{background:rgba(255,253,245,.95);color:#2a1d24;border:3px solid #2a1d24;border-radius:8px;box-shadow:3px 3px 0 #2a1d24;padding:8px 12px;font-size:14px;max-width:270px}
+.qlog .qi{display:flex;gap:6px;line-height:1.5}.qlog .qi.done{opacity:.45;text-decoration:line-through}.qlog .qi.next{font-weight:800;color:#b5179e}
+.placebar{position:absolute;top:10px;left:10px;background:#2a1d24;color:#fff;border-radius:8px;padding:6px 12px;font-weight:800}
+.dpad{position:absolute;bottom:14px;left:14px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;direction:ltr}
+.dpad button{background:rgba(255,253,245,.9);border:3px solid #2a1d24;border-radius:10px;font-size:20px;font-weight:900;color:#2a1d24;touch-action:none;user-select:none}
+.talk{position:absolute;bottom:20px;left:0;right:0;margin:0 auto;width:max-content;animation:floaty 1.4s infinite}
+.rpg{position:fixed;left:0;right:0;bottom:52px;z-index:41;padding:10px;display:flex;justify-content:center}
+.rpg .box{width:min(900px,100%);background:#fffdf5;color:#2a1d24;border:4px solid #2a1d24;border-radius:10px;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;max-height:70vh;overflow:auto}
+body.theme-boy .rpg .box{background:#181b32;color:#eef2ff;border-color:#9EFF1F}
+.rpg .portrait{flex:0 0 auto;background:#cfe8ff;border:3px solid #2a1d24;border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;align-items:center}
+body.theme-boy .rpg .portrait{background:#0d1020}
+.panel-bg{position:fixed;inset:0;z-index:60;background:rgba(8,6,20,.62);display:flex;align-items:flex-start;justify-content:center;padding:66px 12px 70px;overflow:auto}
+.panel{width:min(1040px,100%);background:var(--card);border:4px solid var(--edge);border-radius:12px;box-shadow:6px 6px 0 var(--edge);padding:16px}
+body.theme-girl .panel{background:#fffafd}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lobby-av{background:linear-gradient(#bfe3ff,#d8f5c9);border:4px solid var(--edge);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;height:190px}
+.bub{max-width:88%;padding:10px 16px;border-radius:20px;font-size:22px;border:1.5px solid var(--line)}
+.bub.them{background:var(--card2);align-self:flex-start}
+.bub.me{background:var(--acc-soft);align-self:flex-end;border-color:var(--acc)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
+.tbar .lbl{font-size:13px;font-weight:800;color:var(--mute)}
+.tb{padding:7px 12px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;border:2px solid rgba(0,0,0,.45);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.tb.g{background:var(--good)}.tb.w{background:var(--warn)}.tb.p{background:var(--pause)}
+.story p{font-size:23px;line-height:2.2;margin:6px 0}
+.story .dia{display:block;background:var(--card2);border-right:5px solid var(--acc);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:23px;line-height:2.1}
+.story .who{font-family:'Baloo Bhaijaan 2';font-size:14px;font-weight:800;color:var(--mute)}
+.story .dia.dl{border-right-color:#c2410c}
+.gl{display:block;font-size:17px;color:var(--mute);border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.opt{display:block;width:100%;text-align:right;padding:10px 14px;border-radius:10px;border:2.5px solid var(--line);background:var(--card2);font-size:20px;font-family:'Noto Naskh Arabic',serif}
+.opt.right{border-color:var(--good);background:rgba(22,163,74,.12)}.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.note{border-radius:10px;padding:8px 12px;font-size:15px;border:2px dashed var(--line);background:var(--acc-soft)}
+.note.ok{border-color:var(--good);background:rgba(22,163,74,.1)}.note.warn{border-color:var(--warn);background:rgba(234,88,12,.08)}
+.vfield{position:relative;height:300px;border-radius:16px;overflow:hidden;background:var(--card2);border:1.5px solid var(--line)}
+.virus{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;animation:drift 6s ease-in-out infinite}
+.virus .vl{font-weight:800;background:#ef4444;color:#fff;border-radius:10px;padding:0 8px;font-size:15px}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-14px)}66%{transform:translate(-14px,10px)}}
+.wheel{transition:transform 3.2s cubic-bezier(.17,.89,.23,1)}
+.ladder-step{border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--card2)}
+.ladder-step.on{border-color:var(--acc);background:var(--acc-soft)}.ladder-step.lock{opacity:.35}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:80;background:var(--acc);color:var(--acc-ink);padding:10px 20px;border-radius:16px;font-weight:800;animation:pop .35s both}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(420px,92vw);z-index:70;background:var(--card);border-left:2px solid var(--line);overflow:auto;padding:18px}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(5,6,15,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.citycard{border-radius:18px;padding:18px;border:4px solid var(--edge);background:linear-gradient(135deg,var(--card),var(--card2));box-shadow:5px 5px 0 var(--edge)}
+#err{position:fixed;inset:auto 10px 10px 10px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 monospace;white-space:pre-wrap;display:none;max-height:40vh;overflow:auto;direction:ltr;text-align:left}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0d1020;color:#fff;z-index:9998}
+#boot .sp{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#FF66C4;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:720px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.qlog{max-width:170px;font-size:12px}.rpg .portrait{display:none}.h1{font-size:26px}.h2{font-size:20px}.bub,.story p,.story .dia{font-size:19px}.wrap{padding:12px}.hide-sm{display:none}}
+</style>
+</head>
+<body class="theme-girl">
+<div id="boot"><div class="sp"></div><div>جَارٍ تَحْمِيلُ الْمَدِينَةِ…</div></div>
+<div id="err"></div>
+<div id="root"></div>
+<script>
+(function(){
+  function show(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=(e.textContent?'\n':'')+m;var b=document.getElementById('boot');if(b)b.style.display='none';}
+  window.__showErr=show;
+  window.addEventListener('error',function(ev){show('Error: '+(ev.message||ev));});
+  setTimeout(function(){ if(!window.React||!window.ReactDOM||!window.Babel){ show('تعذّر تحميل المكتبات. تحقّق من الاتصال ثم أعد التحميل.'); } },9000);
+})();
+</script>
+<script>
+/* رسوم البكسل — منقولة من مدينة المستوى الأول */
+const PX = {};
+(function () {
+  const KID_D = ["...oooooo...","..ohhhhhho..",".ohhhhhhhho.",".ohhhhhhhho.",".ohssssssho.",".ossessesso.",".osssmmssso.","..osssssso..","..oTttttTo..",".oTttttttTo.","osTttttttTso","osTttttttTso",".oppppppppo.","..oppooppo..","..offooffo..","...oo..oo..."];
+  const KID_D_B = KID_D.slice(0, 13).concat(["..oppooppo..", "..oppooffo..", "..offo.oo..."]);
+  const KID_U = KID_D.slice(0, 4).concat([".ohhhhhhhho.", ".ohhhhhhhho.", ".ohhhhhhhho.", "..ohhhhhho.."], KID_D.slice(8));
+  const KID_U_B = KID_U.slice(0, 13).concat(KID_D_B.slice(13));
+  const KID_S = ["...ooooo....","..ohhhhho...",".ohhhhhhho..",".ohhhhhhho..",".ohhhsssso..",".ohhssseso..",".ohssssssso.","..ossssmso..","...oTttTo...","..oTttttTo..","..oTttttTo..","..oTtttsso..","..oppppppo..","...oppppo...","...offfffo..","...oooooo..."];
+  const KID_S_B = KID_S.slice(0, 12).concat(["..oppppppo..", "..oppo.oppo.", ".offo...offo", "..oo.....oo."]);
+  const setC = (rows, r, c, ch) => { if (!rows[r]) return; const a = rows[r].split(''); if (c >= 0 && c < a.length) a[c] = ch; rows[r] = a.join(''); };
+  function styleRows(base, dir, style, adult) {
+    let rows = base.slice();
+    if (style === 'long') {
+      for (let r = 4; r <= 9; r++) {
+        if (dir === 's') { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); if (r >= 8) setC(rows, r, 2, 'h'); }
+        else { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir !== 'u') { setC(rows, 1, dir === 's' ? 3 : 8, 'b'); setC(rows, 1, dir === 's' ? 4 : 9, 'b'); setC(rows, 0, dir === 's' ? 3 : 9, 'b'); }
+    }
+    if (style === 'hijab') {
+      for (let r = 4; r <= 7; r++) {
+        if (dir === 's') { setC(rows, r, 1, 'h'); setC(rows, r, 0, 'o'); }
+        else { setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 0, 'o'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir === 'd') { rows[7] = ".ohsssssshho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 'u') { rows[7] = ".ohhhhhhhhho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 's') { rows[7] = ".ohhssssmso."; rows[8] = ".ohhhhhhhho."; }
+    }
+    if (style === 'cap') {
+      for (let r = 0; r <= 2; r++) rows[r] = rows[r].replace(/h/g, 'c');
+      if (dir === 'd') rows[3] = "occcccccccco";
+      if (dir === 's') rows[3] = ".occcccccccc";
+      if (dir === 'u') rows[3] = ".occcccccco.";
+    }
+    if (adult) {
+      if (adult === 'm' && dir === 'd') { setC(rows, 6, 4, 'h'); setC(rows, 6, 5, 'h'); setC(rows, 6, 6, 'h'); setC(rows, 6, 7, 'h'); }
+      if (adult === 'm' && dir === 's') { setC(rows, 7, 6, 'h'); setC(rows, 7, 7, 'h'); }
+      rows = rows.slice(0, 10).concat([rows[9], rows[9]], rows.slice(10, 14), [rows[13], rows[13]], rows.slice(14));
+    }
+    return rows;
+  }
+  PX.charRows = function (def, dir, frame) {
+    const base = dir === 'u' ? (frame ? KID_U_B : KID_U) : dir === 's' ? (frame ? KID_S_B : KID_S) : (frame ? KID_D_B : KID_D);
+    return styleRows(base, dir, def.style, def.adult);
+  };
+  PX.charPal = function (def) {
+    return Object.assign({ o: '#2a1d24', e: '#1b1420', w: '#ffffff', m: '#b4434f', s: '#f1c39b', h: '#3b2416', t: '#4f9ad8', T: '#3576b0', p: '#3b4466', f: '#2b2b33', b: '#ff5fa2', c: '#2e3b8f' }, def.pal || {});
+  };
+  const I = {};
+  const P = (pal, rows) => ({ pal: Object.assign({ o: '#2a1d24', w: '#ffffff', k: '#1b1b1b' }, pal), rows });
+  I.book = P({ r: '#d64545', R: '#a83232', y: '#f6d365' }, ["............",".ooooooooo..",".oRrrrrrrro.",".oRrrrrrrro.",".oRryyyyyro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRwwwwwwwo.","..ooooooooo.","............"]);
+  I.house = P({ r: '#d9534f', R: '#a83a37', y: '#f6e2b3', d: '#8a5a2e', b: '#8fd0ff' }, [".....oo.....","....oRRo....","...oRrrRo...","..oRrrrrRo..",".oRrrrrrrRo.","oooooooooooo",".oyyyyyyyyo.",".oybboyyyyo.",".oybboyoddo.",".oyyyyyoddo.",".oyyyyyoddo.",".oooooooooo."]);
+  I.ball = P({ k: '#222222', g: '#cfd6de' }, ["...oooooo...","..owwwkwwo..",".owwwkkkwwo.","owkwwkkwwkwo","okkwwwwwwkko","owkwwwwwwkwo","owwwkwwkwwwo","owwkkkkkkwgo",".owwkkkkwgo.","..owwwwwgo..","...oooooo...","............"]);
+  I.palette = P({ b: '#e0b07a', r: '#e2483d', y: '#f2b632', g: '#2f9e44', u: '#3a7bd5', B: '#b0844f' }, ["...ooooo....","..obbbbboo..",".obrrbbbbbo.","obbrrbyybbbo","obbbbbyybbBo","obuubbbbbBo.","obuubbbbo...","obbbbbbbbo..",".obggbbbbbo.","..obggbbBBo.","...ooBBBoo..",".....ooo...."]);
+  I.cat = P({ c: '#f0a04b', C: '#c47a2c', p: '#ff9db0', e: '#2f9e44' }, [".o......o...",".oo....oo...",".ocooooco...",".occccccco..","occecccecco.","occccpccccoo",".occcccccco.","..oCcccccCo.",".occcccccccoo",".occcccccco.",".oCCooooCCo.","..oo....oo.."]);
+  I.stories = P({ r: '#d64545', b: '#3a7bd5', g: '#2f9e44', y: '#f6d365' }, ["............","..oooooooo..","..orrrrrro..","..oyyyyyyo..",".ooooooooo..",".obbbbbbbo..",".oyyyyyyyo..","oooooooooo..","ogggggggggo.","oyyyyyyyyyo.","oooooooooooo","............"]);
+  I.swim = P({ b: '#3a8fd9', l: '#9fd8ff', s: '#f1c39b', h: '#3b2416', r: '#e2483d' }, ["............","....ooo.....","...ohhho....","...osssoo...","..osssso....","oosrrrsoo...","lllllllllll.","bbbbbbbbbbbb","blllbbblllbb","bbbbbbbbbbbb","bbllbbbbllbb","bbbbbbbbbbbb"]);
+  I.car = P({ r: '#e2483d', R: '#a83232', b: '#9fd8ff', k: '#2b2b33', g: '#bfc6cf', y: '#f6d365' }, ["............","............","...oooooo...","..orbbbbro..",".orrbbbbrro.","orrrrrrrrrro","oyrrrrrrrrgo","oRRRRRRRRRRo","oookkooookko","...okko.okko","....oo...oo.","............"]);
+  I.pan = P({ g: '#4b4f5c', G: '#2f323b', y: '#f6d365', w: '#ffffff', b: '#8a5a2e' }, ["............","...oooooo...","..oGggggGo..",".oGgwwwwgGo.",".oGwwyywgGo.",".oGwwyywgGo.",".oGgwwwwgGo.","..oGggggGoooo","...oooooobbbo","..........ooo","............","............"]);
+  I.camera = P({ g: '#4b4f5c', G: '#2f323b', b: '#5fb8ff', r: '#e2483d' }, ["............","....oooo....","...oggggo...","oooooooooooo","ogggggggggro","oggooooogggo","oggobbbogggo","oggobwbogggo","oggobbbogggo","oggooooogggo","oGGGGGGGGGGo","oooooooooooo"]);
+  I.openbook = P({ l: '#b9d7f2', b: '#3a7bd5' }, ["............","............",".oooo..oooo.","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","obbbbbbbbbbo",".oooooooooo.","............"]);
+  I.laptop = P({ g: '#9aa3b5', G: '#6b7487', s: '#5fb8ff', S: '#3d8fd6' }, ["............","..oooooooo..","..oggggggo..","..ogssSSgo..","..ogsssSgo..","..ogSsssgo..","..oggggggo..","..oooooooo..",".oGGGGGGGGo.","oGgGgGgGgGGo","oooooooooooo","............"]);
+  I.globe = P({ b: '#4aa3ff', B: '#2f7ccf', g: '#3fae4f' }, ["...oooooo...","..obbggbbo..",".obgggbbbbo.","obbgggbbggbo","obbbggbbggbo","obbbbbbbgbbo","obggbbbbbbbo","obgggbbbbbBo",".obgggbbbBo.","..obbbbbBo..","...oooooo...","............"]);
+  I.mic = P({ g: '#9aa3b5', G: '#5b6378', k: '#2f323b' }, ["....oooo....","...ogGgGo...","...oGgGgo...","...ogGgGo...","...oGgGgo...","..oooooooo..","..o.oooo.o..","...o.oo.o...","....oooo....",".....oo.....","...oooooo...","............"]);
+  I.heart = P({ r: '#ff4d6d', R: '#c9184a', l: '#ffb3c1' }, ["............",".ooo...ooo..","orllo.orrRo.","orlrrorrrRo.","orrrrrrrrRo.",".orrrrrrRo..","..orrrrRo...","...orrRo....","....oRo.....",".....o......","............","............"]);
+  I.cake = P({ p: '#ff9db0', w: '#fff4e6', b: '#b07a45', y: '#f6d365', r: '#e2483d' }, ["...y..y..y..","...r..r..r..","...o..o..o..",".oooooooooo.",".opppppppppo",".owpwpwpwpwo",".obbbbbbbbbo",".owwwwwwwwwo",".obbbbbbbbbo",".oooooooooo.","............","............"]);
+  I.tag = P({ y: '#f6d365', Y: '#d9ad2a' }, ["............","....oooooooo","...oyyyyyyyo","..oyyyyyyyyo",".oyowyyyyyyo",".oyooyyyyyyo","..oyyyyyyyyo","...oyyyyyyYo","....oooooooo","............","............","............"]);
+  I.hand = P({ s: '#f1c39b', S: '#d39a6e' }, ["...o.o.o....","..osososo...","..osososo.o.","..osososooso","..ososososo.","..ossssssso.","..osssssSo..","..osssssSo..","...osssSo...","...osssSo...","...ooooo....","............"]);
+  I.question = P({ b: '#7a5cff', B: '#5338d6' }, ["...oooooo...","..obbbbbbo..",".obbooobbbo.",".oboo.obbbo.","..o...obbbo.",".....obbbo..","....obbbo...","....obbo....","....oooo....","....obbo....","....obbo....","....oooo...."]);
+  I.star = P({ y: '#f6d365', Y: '#d9ad2a' }, [".....oo.....",".....oyo....","....oyyo....","ooooyyyyoooo","oyyyyyyyyyYo",".oyyyyyyyYo.","..oyyyyyYo..","..oyyooyYo..",".oyyo..oYYo.",".oyo....oYo.",".oo......oo.","............"]);
+  I.stethoscope = P({ r: '#e2483d', w: '#ffffff' }, ["............","....oooo....","...owwwwo...","..owwrrwwo..","..owrrrrwo..","..owwrrwwo..","...owwwwo...","....oooo....","............","............","............","............"]);
+  I.speaker = P({ g: '#5b6378', y: '#f6d365' }, ["............","......oo....",".....ogo..y.","....oggo.y..","oooogggo..y.","ogggggggo.y.","ogggggggo.y.","oooogggo..y.","....oggo.y..",".....ogo..y.","......oo....","............"]);
+  I.virus = P({ g: '#6bd36b', G: '#3e9e3e', r: '#ff4d6d', k: '#1b1b1b' }, [".o...o...o..","..o..o..o...","...oooooo...","o.oggggggo.o",".oggkggkggo.","ooggggggggoo",".oggrrrrggo.","o.oggggggo.o","...oooooo...","..o..o..o...",".o...o...o..","............"]);
+  I.paper = P({ l: '#b9d7f2', g: '#e6e6e6' }, ["..oooooooo..","..owwwwwwgo.","..owllllwwo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owlllllwo.","..owwwwwwwo.","..ooooooooo.","............"]);
+  PX.icons = I;
+  PX.draw = function (ctx, rows, pal, x, y, flip) {
+    for (let r = 0; r < rows.length; r++) { const row = rows[r];
+      for (let c = 0; c < row.length; c++) { const ch = row[c]; if (ch === '.' || ch === ' ') continue; const col = pal[ch]; if (!col) continue;
+        ctx.fillStyle = col; ctx.fillRect(flip ? x + (row.length - 1 - c) : x + c, y + r, 1, 1); } }
+  };
+  PX.drawChar = function (ctx, def, dir, frame, x, y) {
+    const d = dir === 'l' || dir === 'r' ? 's' : dir;
+    PX.draw(ctx, PX.charRows(def, d, frame), PX.charPal(def), x, y, dir === 'l');
+  };
+  const cache = {};
+  PX.url = function (name) {
+    if (cache[name]) return cache[name];
+    const ic = I[name]; if (!ic) return '';
+    const w = Math.max(...ic.rows.map(r => r.length)), h = ic.rows.length;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    PX.draw(c.getContext('2d'), ic.rows, ic.pal, 0, 0, false);
+    return (cache[name] = c.toDataURL());
+  };
+  PX.charUrl = function (def, key) {
+    if (cache['ch:' + key]) return cache['ch:' + key];
+    const rows = PX.charRows(def, 'd', 0);
+    const c = document.createElement('canvas'); c.width = 12; c.height = rows.length;
+    PX.draw(c.getContext('2d'), rows, PX.charPal(def), 0, 0, false);
+    return (cache['ch:' + key] = c.toDataURL());
+  };
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+/* «اكْتُبْ… وَافْتَحِ اللُّعْبَةَ» — جملة بسيطة لكل غرض سابق ← شيفرة ← لعبة */
+const mkG = f => s => String(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, a, b) => f ? a : b);
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const norm = t => String(t).replace(/[ً-ْٰـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const store = { get(k, d) { try { const v = localStorage.getItem('twKT:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('twKT:' + k, JSON.stringify(v)); } catch (e) { } } };
+function Icon({ n, s = 2 }) { const u = PX.url(n); return u ? <img className="px" src={u} alt="" style={{ width: 12 * s, height: 12 * s }} /> : null; }
+const fc = {}; function Char({ def, s = 4, anim }) { const [f, setF] = useState(0); useEffect(() => { if (!anim) return; const iv = setInterval(() => setF(x => 1 - x), 260); return () => clearInterval(iv); }, [anim]); const k = JSON.stringify(def) + f; if (!fc[k]) { const c = document.createElement('canvas'); c.width = 12; c.height = 16; PX.drawChar(c.getContext('2d'), def, 'd', f, 0, 0); fc[k] = c.toDataURL(); } return <img className="px" src={fc[k]} alt="" style={{ width: 12 * s, height: 16 * s }} />; }
+const ME = { boy: { style: 'short', pal: { t: '#4f9ad8', T: '#3576b0', h: '#2b1a0e' } }, girl: { style: 'long', pal: { t: '#ff7aa8', T: '#d9538a', h: '#5a2e14' } } };
+
+/* ===== المهام: غرض واحد = جملة بسيطة واحدة ===== */
+const M = [
+  { id: 'me', ic: 'tag', game: 'memory', code: '2741', t: 'أُعَرِّفُ بِنَفْسِي', ask: '{اكْتُبِي|اكْتُبْ} جُمْلَةً وَاحِدَةً {تُعَرِّفِينَ|تُعَرِّفُ} فِيهَا بِ{نَفْسِكِ|نَفْسِكَ} وَبِمَا {تُحِبِّينَهُ|تُحِبُّهُ}.', tpl: 'اسْمِي …، وَأُحِبُّ … لِأَنَّ …', ex: 'اسْمِي {رِيمُ|عُمَرُ}، وَأُحِبُّ الرَّسْمَ لِأَنَّهُ مُمْتِعٌ.',
+    words: ['اسْمِي', 'وَأُحِبُّ', 'الْقِرَاءَةَ', 'الرَّسْمَ', 'كُرَةَ الْقَدَمِ', 'السِّبَاحَةَ', 'لِأَنَّهُ مُمْتِعٌ', 'لِأَنَّهَا مُمْتِعَةٌ', 'لِأَنَّنِي أَتَعَلَّمُ مِنْهُ'], checks: [['اسْمِي', /اسمي/], ['الشَّغَفُ', /شغوف|احب|اعشق/], ['مُنْذُ / لِأَنَّ', /منذ|لان|لانني|السبب/]] },
+  { id: 'day', ic: 'star', game: 'xo', code: '5830', t: 'يَوْمِي', ask: '{اكْتُبِي|اكْتُبْ} جُمْلَةً عَنْ صَبَاحِ{كِ|كَ}: مَتَى {تَسْتَيْقِظِينَ|تَسْتَيْقِظُ}؟ وَمَاذَا {تَفْعَلِينَ|تَفْعَلُ} قَبْلَ أَنْ {تَخْرُجِي|تَخْرُجَ}؟', tpl: 'أَسْتَيْقِظُ فِي السَّاعَةِ …، وَقَبْلَ أَنْ أَخْرُجَ …', ex: 'أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ، وَقَبْلَ أَنْ أَخْرُجَ أَتَنَاوَلُ فُطُورِي.',
+    words: ['أَسْتَيْقِظُ', 'فِي السَّاعَةِ', 'السَّادِسَةِ', 'السَّابِعَةِ', 'وَقَبْلَ أَنْ أَخْرُجَ', 'وَبَعْدَ أَنْ أَرْجِعَ', 'أَتَنَاوَلُ فُطُورِي', 'أُرَتِّبُ سَرِيرِي', 'غَالِبًا'], checks: [['الْوَقْتُ', /الساعه|صباحا|مساء|الفجر/], ['قَبْلَ أَنْ / بَعْدَ أَنْ', /قبل ان|بعد ان/]] },
+  { id: 'event', ic: 'camera', game: 'simon', code: '1964', t: 'يَوْمٌ لَا يُنْسَى', ask: '{اكْتُبِي|اكْتُبْ} جُمْلَةً عَنْ يَوْمٍ لَا {تَنْسَيْنَهُ|تَنْسَاهُ}: أَيْنَ كُنْتُمْ؟ وَمَاذَا حَدَثَ فَجْأَةً؟', tpl: 'لَنْ أَنْسَى يَوْمَ …؛ كُنَّا …، وَفَجْأَةً …', ex: 'لَنْ أَنْسَى يَوْمَ الرِّحْلَةِ؛ كُنَّا نَسْبَحُ، وَفَجْأَةً رَأَيْنَا دُلْفِينًا.',
+    words: ['لَنْ أَنْسَى يَوْمَ', 'الرِّحْلَةِ', 'الْمُبَارَاةِ', 'الْعِيدِ', 'كُنَّا', 'وَفَجْأَةً', 'رَأَيْنَا', 'شَعَرْتُ بِـ'], checks: [['لَنْ أَنْسَى', /لن انسي|لا انسي/], ['كُنَّا / كُنْتُ', /كنا|كنت/], ['وَفَجْأَةً', /فجاه|عندما|حين/]] },
+  { id: 'person', ic: 'heart', game: 'whack', code: '3072', t: 'أَصِفُ شَخْصًا', ask: '{اكْتُبِي|اكْتُبْ} جُمْلَةً {تَصِفِينَ|تَصِفُ} فِيهَا شَخْصًا {تُحِبِّينَهُ|تُحِبُّهُ}: صِفَةٌ فِي شَكْلِهِ، وَصِفَةٌ فِي أَخْلَاقِهِ.', tpl: '… طَوِيلٌ، وَشَعْرُهُ …، وَهُوَ كَرِيمٌ؛ …', ex: 'جَدِّي طَوِيلٌ، وَشَعْرُهُ أَبْيَضُ، وَهُوَ كَرِيمٌ؛ يُعْطِي الْجِيرَانَ مِنْ زَيْتُونِهِ.',
+    words: ['طَوِيلٌ', 'قَصِيرَةٌ', 'شَعْرُهُ أَسْوَدُ', 'عَيْنَاهَا بُنِّيَّتَانِ', 'وَهُوَ كَرِيمٌ', 'وَهِيَ صَبُورَةٌ', 'شُجَاعٌ', 'لَطِيفَةٌ', 'فَقَدْ'], checks: [['صِفَةٌ خَلْقِيَّةٌ', /شعر|عين|طويل|قصير|وجه|نحيف|قوي|ابيض|اسود/], ['صِفَةٌ خُلُقِيَّةٌ', /كريم|صبور|لطيف|طيب|شجاع|متواضع|مرح|هادئ|هادي|امين|حنون/]] },
+  { id: 'place', ic: 'house', game: 'stars', code: '8415', t: 'مَكَانٌ أُحِبُّهُ', ask: '{اكْتُبِي|اكْتُبْ} جُمْلَةً عَنْ مَكَانٍ {تُحِبِّينَهُ|تُحِبُّهُ}: أَيْنَ يَقَعُ؟ وَمَاذَا فِي وَسَطِهِ؟', tpl: 'تَقَعُ غُرْفَتِي فِي …، وَفِي وَسَطِهَا …', ex: 'تَقَعُ غُرْفَتِي فِي الطَّابِقِ الثَّانِي، وَفِي وَسَطِهَا سَجَّادَةٌ مُلَوَّنَةٌ.',
+    words: ['تَقَعُ غُرْفَتِي', 'يَقَعُ بَيْتُنَا', 'وَتُطِلُّ عَلَى', 'وَفِي وَسَطِهَا', 'وَعَلَى الْيَمِينِ', 'سَرِيرٌ', 'مَكْتَبٌ', 'سَجَّادَةٌ'], checks: [['أَيْنَ يَقَعُ؟', /يقع|تقع|يطل|تطل/], ['جُمْلَةُ الْمَكَانِ', /في وسط|علي اليمين|علي اليسار|عند المدخل|بجانب|امام|فوق|تحت/]] },
+];
+const GAMES = { memory: 'ذَاكِرَةُ الْهِوَايَاتِ', xo: 'إِكْس-أُو ضِدَّ الْحَاسُوبِ', simon: 'ذَاكِرَةُ الْأَلْوَانِ', whack: 'اصْطَدِ الصِّفَةَ الْخُلُقِيَّةَ', stars: 'صَيْدُ النُّجُومِ' };
+const KB = [['ض', 'ص', 'ث', 'ق', 'ف', 'غ', 'ع', 'ه', 'خ', 'ح', 'ج', 'د'], ['ش', 'س', 'ي', 'ب', 'ل', 'ا', 'ت', 'ن', 'م', 'ك', 'ط'], ['ئ', 'ء', 'ؤ', 'ر', 'ى', 'ة', 'و', 'ز', 'ظ', 'ذ'], ['أ', 'إ', 'آ', '،', '.', '؛']];
+function Keyboard({ add, back }) {
+  return <div className="col" style={{ gap: 4, background: 'var(--card2)', borderRadius: 10, padding: 6 }}>{KB.map((r, i) => <div key={i} className="row center" style={{ gap: 4, flexWrap: 'wrap' }}>{r.map(k => <button key={k} className="chip naskh" style={{ minWidth: 38, justifyContent: 'center', fontSize: 20, padding: '4px 6px' }} onClick={() => add(k)}>{k}</button>)}</div>)}
+    <div className="row center" style={{ gap: 6 }}><button className="chip" style={{ minWidth: 200, justifyContent: 'center' }} onClick={() => add(' ')}>مَسَافَةٌ</button><button className="chip" onClick={back}>⌫ احْذِفْ</button></div></div>;
+}
+
+/* ===== الدفتر: مساحة كتابة كبيرة بقلم الأيباد (Pointer Events + ضغط القلم + رفض راحة اليد) ===== */
+function Notebook({ id, S }) {
+  const wrap = useRef(null), cv = useRef(null), st = useRef({ strokes: [], cur: null, penSeen: false, w: 0, h: 0 });
+  const [tool, setTool] = useState('pen'), [color, setColor] = useState('#1e3a8a'), [penOnly, setPenOnly] = useState(false), [n, setN] = useState(0), [hint, setHint] = useState('');
+  const toolR = useRef(tool), colR = useRef(color), poR = useRef(penOnly); toolR.current = tool; colR.current = color; poR.current = penOnly;
+  const LINE = 64;
+  const paint = () => { const c = cv.current; if (!c) return; const s = st.current, x = c.getContext('2d'), dpr = c.width / s.w;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, s.w, s.h);
+    s.strokes.forEach(k => drawStroke(x, k)); if (s.cur) drawStroke(x, s.cur); x.globalCompositeOperation = 'source-over'; };
+  const drawStroke = (x, k) => { x.lineCap = 'round'; x.lineJoin = 'round'; x.globalCompositeOperation = k.er ? 'destination-out' : 'source-over'; x.strokeStyle = k.er ? '#000' : k.c;
+    const p = k.p; if (p.length === 1) { x.fillStyle = x.strokeStyle; x.beginPath(); x.arc(p[0][0], p[0][1], k.w * (p[0][2] || .5), 0, 7); x.fill(); return; }
+    for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i]; x.lineWidth = k.er ? 28 : Math.max(1.4, k.w * 2 * (b[2] || .5)); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } };
+  const save = () => { try { localStorage.setItem('twKT:nb:' + id, JSON.stringify(st.current.strokes)); } catch (e) { } };
+  useEffect(() => {
+    const c = cv.current, s = st.current; try { s.strokes = JSON.parse(localStorage.getItem('twKT:nb:' + id)) || []; } catch (e) { s.strokes = []; } setN(s.strokes.length);
+    const size = () => { const w = wrap.current.clientWidth; const h = Math.max(520, Math.round(w * .8)); const dpr = Math.min(3, window.devicePixelRatio || 1); s.w = w; s.h = h; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.width = w + 'px'; c.style.height = h + 'px'; paint(); };
+    size(); const ro = new ResizeObserver(size); ro.observe(wrap.current);
+    const pt = e => { const r = c.getBoundingClientRect(); const pr = e.pointerType === 'mouse' ? .5 : (e.pressure > 0 ? e.pressure : .5); return [(e.clientX - r.left) * s.w / r.width, (e.clientY - r.top) * s.h / r.height, pr]; };
+    const ok = e => { if (e.pointerType === 'pen') s.penSeen = true; if (e.pointerType === 'touch' && (poR.current || s.penSeen)) return false; return true; };
+    const down = e => { if (!ok(e)) return; e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (_) { } s.cur = { id: e.pointerId, c: colR.current, w: e.pointerType === 'pen' ? 2.6 : 3, er: toolR.current === 'eraser', p: [pt(e)] }; paint(); };
+    const move = e => { const k = s.cur; if (!k || k.id !== e.pointerId) return; e.preventDefault(); const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (evs.length ? evs : [e]).forEach(v => k.p.push(pt(v))); paint(); };
+    const up = e => { const k = s.cur; if (!k || k.id !== e.pointerId) return; s.strokes.push(k); s.cur = null; setN(s.strokes.length); save(); paint(); };
+    const stopTouch = e => { e.preventDefault(); };
+    c.addEventListener('pointerdown', down); c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('pointerleave', up);
+    c.addEventListener('touchstart', stopTouch, { passive: false }); c.addEventListener('touchmove', stopTouch, { passive: false });
+    return () => { ro.disconnect(); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach((t, i) => c.removeEventListener(t, [down, move, up, up, up][i])); c.removeEventListener('touchstart', stopTouch); c.removeEventListener('touchmove', stopTouch); };
+  }, [id]);
+  const undo = () => { st.current.strokes.pop(); setN(st.current.strokes.length); save(); paint(); };
+  const clear = () => { if (!st.current.strokes.length) return; st.current.strokes = []; setN(0); save(); paint(); };
+  const COLS = ['#1e3a8a', '#111827', '#b91c1c', '#15803d'];
+  return <div className="card col" style={{ gap: 8, padding: 10 }}>
+    <div className="row between wrapf" style={{ gap: 6 }}><b className="row" style={{ gap: 6 }}><Icon n="paper" s={2.4} /> {S('دَفْتَرُ{كِ|كَ}: {اكْتُبِي|اكْتُبْ} هُنَا بِالْقَلَمِ')}</b>
+      <div className="row wrapf" style={{ gap: 6 }}>
+        <button data-nbtool="pen" className={'chip' + (tool === 'pen' ? ' on' : '')} onClick={() => setTool('pen')}>قَلَمٌ</button>
+        {COLS.map(c => <button key={c} aria-label={c} onClick={() => { setColor(c); setTool('pen'); }} style={{ width: 30, height: 30, borderRadius: '50%', background: c, border: color === c && tool === 'pen' ? '3px solid var(--acc)' : '2px solid #fff', boxShadow: '0 0 0 1px #0004' }} />)}
+        <button data-nbtool="eraser" className={'chip' + (tool === 'eraser' ? ' on' : '')} onClick={() => setTool('eraser')}>مِمْحَاةٌ</button>
+        <button data-nbundo className="chip" onClick={undo} disabled={!n}>↶ تَرَاجُعٌ</button>
+        <button data-nbclear className="chip" onClick={() => { if (hint === 'c') { clear(); setHint(''); } else { setHint('c'); setTimeout(() => setHint(''), 2500); } }}>{hint === 'c' ? 'اضْغَطْ مَرَّةً أُخْرَى لِلْمَسْحِ' : 'مَسْحُ الصَّفْحَةِ'}</button>
+        <button className={'chip' + (penOnly ? ' on' : '')} onClick={() => setPenOnly(!penOnly)} title="عِنْدَ التَّفْعِيلِ لَا يَكْتُبُ الْإِصْبَعُ وَلَا رَاحَةُ الْيَدِ">{penOnly ? '✓ ' : ''}الْقَلَمُ فَقَطْ</button>
+      </div></div>
+    <div ref={wrap} style={{ width: '100%', borderRadius: 10, overflow: 'hidden', border: '3px solid var(--edge)', backgroundColor: '#fffdf5', backgroundImage: 'linear-gradient(to left, transparent 34px, #f4a6a6 34px, #f4a6a6 36px, transparent 36px), repeating-linear-gradient(to bottom, transparent 0, transparent 63px, #c7d7f0 63px, #c7d7f0 64px)' }}>
+      <canvas ref={cv} data-notebook style={{ display: 'block', touchAction: 'none', WebkitUserSelect: 'none', userSelect: 'none', WebkitTouchCallout: 'none', cursor: tool === 'eraser' ? 'cell' : 'crosshair' }} />
+    </div>
+    <span className="small mute">{'يُحْفَظُ مَا تَكْتُبُهُ تِلْقَائِيًّا. إِذَا لَمَسَ قَلَمُ الْأَيْبَادِ الصَّفْحَةَ مَرَّةً، تُتَجَاهَلُ رَاحَةُ الْيَدِ وَالْأَصَابِعُ وَحْدَهَا.'}</span>
+  </div>;
+}
+
+/* ===== مهمة كتابية: الطالب يكتب في دفتره، والمعلم يعطيه الشيفرة ===== */
+function Mission({ m, S, open, back, goArc }) {
+  const [ex, setEx] = useState(false);
+  return <div className="col fade" style={{ gap: 10 }}>
+    <div className="row between wrapf"><b className="h2 row" style={{ gap: 8 }}><Icon n={m.ic} s={3} /> {m.t}</b><button className="btn ghost sm" onClick={back}>← الْمَهَامُّ</button></div>
+    <div className="card col" style={{ gap: 10 }}>
+      <div className="row" style={{ gap: 10 }}><Icon n="paper" s={4} /><b className="naskh" style={{ fontSize: 24 }}>{S(m.ask)}</b></div>
+      <div className="note naskh" style={{ fontSize: 22 }}>الْقَالَبُ: <b style={{ color: 'var(--acc)' }}>{S(m.tpl)}</b></div>
+      <div className="row wrapf" style={{ gap: 6 }}><span className="small mute">كَلِمَاتٌ تُسَاعِدُ{S('{كِ|كَ}')}:</span>{m.words.map(w => <span key={w} className="chip naskh" style={{ fontSize: 19 }}>{S(w)}</span>)}</div>
+      <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => setEx(!ex)}>{ex ? 'أَخْفِ الْمِثَالَ' : 'مِثَالٌ (لِلْمُسَاعَدَةِ فَقَطْ)'}</button>
+      {ex && <div className="note naskh" style={{ fontSize: 21 }}>{S(m.ex)} <span className="small mute">— {S('{اكْتُبِي|اكْتُبْ} جُمْلَتَ{كِ|كَ} أَنْتَ، لَا الْمِثَالَ.')}</span></div>}
+      <Notebook id={m.id} S={S} />
+      <div className="card col center" style={{ gap: 8, background: 'var(--acc-soft)' }}>
+        <div className="col" style={{ gap: 2, fontSize: 19, fontWeight: 700 }}><span>{S('١. {اكْتُبِي|اكْتُبْ} الْجُمْلَةَ فِي دَفْتَرِ{كِ|كَ}.')}</span><span>{S('٢. {اقْرَئِيهَا|اقْرَأْهَا} بِصَوْتٍ عَالٍ.')}</span><span>{S('٣. إِذَا كَانَتْ صَحِيحَةً فَصِيحَةً، يُعْطِي{كِ|كَ} الْمُعَلِّمُ الشِّيفْرَةَ.')}</span></div>
+        {open ? <b style={{ color: 'var(--good)' }}>✓ {S('{فَتَحْتِ|فَتَحْتَ}')} لُعْبَةَ «{GAMES[m.game]}»</b> : <button data-goarc className="btn" onClick={goArc}>مَعِي الشِّيفْرَةُ ← صَالَةُ الْأَلْعَابِ</button>}
+      </div>
+    </div></div>;
+}
+
+/* ===== ألعاب المكافأة (نسخة أمتع: أصوات، مستويات تتسارع، نقاط طائرة، احتفال، أفضل نتيجة) ===== */
+let AC = null;
+function tone(f, d = .12, type = 'sine', v = .18, when = 0) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch (e) { } }
+const SFX = { good: () => { tone(660, .1, 'square', .08); tone(990, .14, 'square', .08, .08); }, bad: () => tone(160, .25, 'sawtooth', .1), flip: () => tone(420, .05, 'triangle', .1), win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .18, 'square', .09, i * .12)), pop: () => tone(880, .06, 'triangle', .12) };
+const GCSS = `@keyframes popUp{0%{transform:translate(-50%,0) scale(.6);opacity:1}100%{transform:translate(-50%,-60px) scale(1.2);opacity:0}}
+@keyframes conf{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+@keyframes rise{0%{transform:translateY(100%)}100%{transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.0)}50%{box-shadow:0 0 22px 6px rgba(250,204,21,.8)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.flip{transition:transform .35s;transform-style:preserve-3d;position:relative}.flip.up{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;border-radius:10px;border:3px solid var(--edge)}
+.face.b{transform:rotateY(180deg)}`;
+function Confetti({ on }) { const bits = useMemo(() => Array.from({ length: 60 }, (_, i) => ({ l: Math.random() * 100, d: Math.random() * .8, t: 1.6 + Math.random() * 1.4, c: ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#ec4899', '#a855f7'][i % 6] })), [on]); if (!on) return null; return <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 50, overflow: 'hidden' }}>{bits.map((b, i) => <span key={i} style={{ position: 'absolute', top: -20, left: b.l + '%', width: 10, height: 14, background: b.c, borderRadius: 2, animation: `conf ${b.t}s ${b.d}s linear forwards` }} />)}</div>; }
+function usePops() { const [p, setP] = useState([]); const add = (x, y, t, c) => { const k = Math.random(); setP(a => [...a, { k, x, y, t, c }]); setTimeout(() => setP(a => a.filter(z => z.k !== k)), 800); }; const el = p.map(z => <span key={z.k} style={{ position: 'absolute', left: z.x, top: z.y, fontWeight: 900, fontSize: 26, color: z.c, textShadow: '0 0 4px #000', pointerEvents: 'none', animation: 'popUp .8s ease-out forwards', zIndex: 9 }}>{z.t}</span>); return [add, el]; }
+const best = (k, v) => { const o = store.get('best:' + k, null); if (v !== undefined && (o === null || v > o)) { store.set('best:' + k, v); return v; } return o; };
+function Hud({ items }) { return <div className="row wrapf center" style={{ gap: 8 }}>{items.filter(Boolean).map(([l, v, hot], i) => <span key={i} className="pill" style={{ fontSize: 17, background: hot ? '#facc15' : undefined, color: hot ? '#1b1b1b' : undefined }}>{l}: <b key={v} style={{ display: 'inline-block', animation: 'bump .3s' }}>{v}</b></span>)}</div>; }
+
+/* ١) ذاكرة الهوايات: بطاقات تنقلب، سلسلة تطابقات، تقييم بالنجوم */
+function Memory({ S }) {
+  const P = [['ball', 'كُرَةُ الْقَدَمِ'], ['palette', 'الرَّسْمُ'], ['book', 'الْقِرَاءَةُ'], ['swim', 'السِّبَاحَةُ'], ['camera', 'التَّصْوِيرُ'], ['pan', 'الطَّبْخُ'], ['laptop', 'الْبَرْمَجَةُ'], ['mic', 'الْإِنْشَادُ']];
+  const deal = () => shuffle(P.flatMap(([ic, w], i) => [{ i, ic }, { i, w }]));
+  const [cards, setCards] = useState(deal), [open, setOpen] = useState([]), [ok, setOk] = useState([]), [moves, setMoves] = useState(0), [streak, setStreak] = useState(0), [bad, setBad] = useState([]);
+  const win = ok.length === P.length; const stars = moves <= 10 ? 3 : moves <= 14 ? 2 : 1; const [bm, setBm] = useState(() => store.get('best:memory', null));
+  useEffect(() => { if (win) { SFX.win(); const o = store.get('best:memory', null); if (o === null || moves < o) { store.set('best:memory', moves); setBm(moves); } } }, [win]);
+  const tap = k => { if (open.length === 2 || open.includes(k) || ok.includes(cards[k].i)) return; SFX.flip(); const o = [...open, k]; setOpen(o); if (o.length === 2) { setMoves(m => m + 1); if (cards[o[0]].i === cards[o[1]].i) { setTimeout(() => { SFX.good(); setOk(x => [...x, cards[k].i]); setOpen([]); setStreak(s => s + 1); }, 380); } else { setTimeout(() => { SFX.bad(); setBad(o); setStreak(0); }, 450); setTimeout(() => { setOpen([]); setBad([]); }, 1000); } } };
+  return <div className="col center" style={{ gap: 10 }}><Confetti on={win} />
+    <div className="note">{S('{طَابِقِي|طَابِقْ}')} صُورَةَ الْهِوَايَةِ بِاسْمِهَا، وَ{S('{اقْرَئِي|اقْرَأِ}')} الِاسْمَ بِصَوْتٍ عَالٍ كُلَّمَا ظَهَرَ.</div>
+    <Hud items={[['الْمُحَاوَلَاتُ', moves], ['الْأَزْوَاجُ', ok.length + ' / 8'], streak >= 2 && ['سِلْسِلَةٌ', '×' + streak, true], bm !== null && ['أَفْضَلُ رَقْمٍ', bm]]} />
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(72px,130px))', gap: 10, perspective: 800 }}>{cards.map((c, k) => { const up = open.includes(k) || ok.includes(c.i), done = ok.includes(c.i); return <div key={k} style={{ animation: bad.includes(k) ? 'shake .3s' : 'none', borderRadius: 10, boxShadow: bad.includes(k) ? '0 0 0 4px #ef4444' : 'none' }}><div data-mc={k} data-pair={c.i} onClick={() => tap(k)} className={'flip' + (up ? ' up' : '')} style={{ height: 92, cursor: 'pointer' }}>
+      <div className="face" style={{ background: 'linear-gradient(135deg,var(--acc),#7c3aed)', color: '#fff', fontSize: 34, fontWeight: 900 }}>؟</div>
+      <div className="face b naskh" style={{ background: done ? '#bbf7d0' : '#fff', color: '#1b1b1b', fontSize: 18, fontWeight: 800, padding: 4, textAlign: 'center' }}>{c.ic ? <Icon n={c.ic} s={4.5} /> : c.w}</div></div></div>; })}</div>
+    {win && <div className="card col center" style={{ gap: 4 }}><span style={{ fontSize: 34, color: '#f5b301' }}>{'★'.repeat(stars) + '☆'.repeat(3 - stars)}</span><b>{S('{أَنْهَيْتِهَا|أَنْهَيْتَهَا}')} فِي {moves} مُحَاوَلَةً</b></div>}
+    <button className="btn ghost sm" onClick={() => { setCards(deal()); setOk([]); setOpen([]); setMoves(0); setStreak(0); }}>↺ مَرَّةً أُخْرَى</button></div>;
+}
+
+/* ٢) إكس-أو: مباراة إلى ٣ انتصارات، الحاسوب يتعلّم (يصعب بعد كل فوز لك)، خط الفوز يضيء */
+const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const winLine = b => LINES.find(([a, c, d]) => b[a] && b[a] === b[c] && b[a] === b[d]);
+const winner = b => { const l = winLine(b); return l ? b[l[0]] : b.every(Boolean) ? 'T' : null; };
+function XO({ S }) {
+  const [b, setB] = useState(Array(9).fill(null)), [sc, setSc] = useState([0, 0]), [think, setThink] = useState(false), [last, setLast] = useState(null);
+  const w = winner(b), line = winLine(b) || [], match = sc[0] >= 3 || sc[1] >= 3, lvl = Math.min(3, 1 + sc[0]);
+  const ai = bb => { const free = bb.map((v, i) => v ? null : i).filter(i => i !== null); const tryW = m => free.find(i => { const t = [...bb]; t[i] = m; return winner(t) === m; }); const r = Math.random(); let k = tryW('O'); if (k === undefined && r < .55 + lvl * .15) k = tryW('X'); if (k === undefined && !bb[4] && r < .4 + lvl * .2) k = 4; if (k === undefined) { const cs = [0, 2, 6, 8].filter(i => !bb[i]); k = cs.length && lvl > 1 ? cs[Math.floor(Math.random() * cs.length)] : free[Math.floor(Math.random() * free.length)]; } return k; };
+  const end = r => { if (r === 'X') { SFX.win(); setSc(s => [s[0] + 1, s[1]]); } else if (r === 'O') { SFX.bad(); setSc(s => [s[0], s[1] + 1]); } };
+  const play = i => { if (b[i] || w || think || match) return; SFX.pop(); const n = [...b]; n[i] = 'X'; setB(n); setLast(i); const r = winner(n); if (r) return end(r); setThink(true); setTimeout(() => { const k = ai(n); const m = [...n]; if (k !== undefined) m[k] = 'O'; tone(300, .08, 'triangle', .1); setB(m); setLast(k); setThink(false); const r2 = winner(m); if (r2) end(r2); }, 550); };
+  return <div className="col center" style={{ gap: 10 }}><Confetti on={sc[0] >= 3} />
+    <div className="note">مُبَارَاةٌ إِلَى ٣ انْتِصَارَاتٍ · {S('{أَنْتِ|أَنْتَ}')} <b style={{ color: 'var(--acc)' }}>X</b> · الْحَاسُوبُ <b style={{ color: '#3b82f6' }}>O</b> · {S('كُلَّمَا {فُزْتِ|فُزْتَ} صَارَ أَذْكَى!')}</div>
+    <Hud items={[[S('{أَنْتِ|أَنْتَ}'), sc[0]], ['الْحَاسُوبُ', sc[1]], ['ذَكَاءُ الْحَاسُوبِ', '★'.repeat(lvl), true]]} />
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,96px)', gap: 8 }}>{b.map((v, i) => <button key={i} data-xo={i} className="card" onClick={() => play(i)} style={{ height: 96, fontSize: 54, fontWeight: 900, color: v === 'X' ? 'var(--acc)' : '#3b82f6', padding: 0, background: line.includes(i) ? '#fde047' : undefined, animation: last === i ? 'bump .3s' : line.includes(i) ? 'glow 1s infinite' : 'none' }}>{v || ''}</button>)}</div>
+    {think && <span className="small mute">الْحَاسُوبُ يُفَكِّرُ…</span>}
+    {w && !match && <div className="row center" style={{ gap: 8 }}><b style={{ fontSize: 20 }}>{w === 'X' ? S('{فُزْتِ|فُزْتَ} بِالْجَوْلَةِ!') : w === 'O' ? 'الْحَاسُوبُ فَازَ بِالْجَوْلَةِ' : 'تَعَادُلٌ!'}</b><button data-xonext className="btn sm" onClick={() => { setB(Array(9).fill(null)); setLast(null); }}>الْجَوْلَةُ التَّالِيَةُ</button></div>}
+    {match && <div className="card col center" style={{ gap: 6 }}><b style={{ fontSize: 22 }}>{sc[0] >= 3 ? S('{رَبِحْتِ|رَبِحْتَ} الْمُبَارَاةَ!') : 'رَبِحَ الْحَاسُوبُ الْمُبَارَاةَ… حَاوِلْ مَرَّةً أُخْرَى'}</b><button className="btn" onClick={() => { setSc([0, 0]); setB(Array(9).fill(null)); }}>مُبَارَاةٌ جَدِيدَةٌ</button></div>}</div>;
+}
+
+/* ٣) ذاكرة الألوان: لكل لون نغمة، تتسارع مع المستوى، يقول اسم اللون */
+function Simon({ S }) {
+  const C = ['#ef4444', '#22c55e', '#3b82f6', '#facc15'], N = ['أَحْمَرُ', 'أَخْضَرُ', 'أَزْرَقُ', 'أَصْفَرُ'], F = [330, 392, 494, 587];
+  const [seq, setSeq] = useState([]), [pos, setPos] = useState(0), [lit, setLit] = useState(null), [busy, setBusy] = useState(false), [lost, setLost] = useState(false), [bs, setBs] = useState(() => store.get('best:simon', 0)), [ok, setOk] = useState(false);
+  const sp = Math.max(260, 620 - seq.length * 35);
+  const flash = c => { setLit(c); tone(F[c], .25, 'triangle', .2); setTimeout(() => setLit(null), sp * .6); };
+  const show = s => { setBusy(true); s.forEach((c, k) => setTimeout(() => flash(c), sp * k + 400)); setTimeout(() => setBusy(false), sp * s.length + 400); };
+  const grow = s => { const n = [...s, Math.floor(Math.random() * 4)]; setSeq(n); setPos(0); show(n); };
+  const tap = c => { if (busy || !seq.length) return; flash(c); if (c !== seq[pos]) { SFX.bad(); setLost(true); const sc = seq.length - 1; if (sc > bs) { setBs(sc); store.set('best:simon', sc); } setSeq([]); return; } if (pos + 1 === seq.length) { setOk(true); setTimeout(() => setOk(false), 500); setTimeout(() => { SFX.good(); grow(seq); }, 650); } else setPos(pos + 1); };
+  return <div className="col center" style={{ gap: 10 }}>
+    <div className="note">{S('{رَاقِبِي|رَاقِبْ}')} الْأَلْوَانَ {S('{وَاسْمَعِي|وَاسْمَعْ}')} نَغَمَاتِهَا، ثُمَّ {S('{أَعِيدِيهَا|أَعِدْهَا}')} بِالتَّرْتِيبِ… {S('{وَقُولِي|وَقُلْ}')} اسْمَ كُلِّ لَوْنٍ!</div>
+    <Hud items={[['الْمُسْتَوَى', seq.length], ['السُّرْعَةُ', Math.round(620 / sp * 10) / 10 + '×', seq.length > 5], ['أَفْضَلُ مُسْتَوًى', bs]]} />
+    <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(2,140px)', gap: 12, padding: 12, borderRadius: '50%', background: '#1f2937', boxShadow: ok ? '0 0 30px 8px #22c55e' : '0 0 0 0 transparent', transition: 'box-shadow .3s' }}>{C.map((c, k) => <button key={k} data-simon={k} onClick={() => tap(k)} className="naskh" style={{ height: 140, borderRadius: [ '100% 10px 10px 10px', '10px 100% 10px 10px', '10px 10px 10px 100%', '10px 10px 100% 10px'][k], border: '4px solid #111', background: c, opacity: lit === k ? 1 : .4, transform: lit === k ? 'scale(1.07)' : 'none', boxShadow: lit === k ? `0 0 28px ${c}` : 'none', transition: 'all .12s', fontSize: 21, fontWeight: 800, color: '#111' }}>{N[k]}</button>)}
+      <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 70, height: 70, borderRadius: '50%', background: '#111', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 900, border: '3px solid #374151' }}>{busy ? '…' : seq.length || '▶'}</div></div>
+    <span className="small mute">{busy ? S('{رَاقِبِي|رَاقِبْ}…') : seq.length ? S('دَوْرُ{كِ|كَ}!') : ''}</span>
+    {lost && !seq.length && <div className="note warn">انْتَهَتِ الْجَوْلَةُ · وَصَلْتَ إِلَى الْمُسْتَوَى {bs}</div>}
+    {!seq.length && <button data-simonstart className="btn" onClick={() => { setLost(false); grow([]); }}>ابْدَأْ</button>}</div>;
+}
+
+/* ٤) اصطد الصفة الخُلُقية: الحيوانات تطلّ من الحفر، تتسارع، سلسلة تضاعف النقاط */
+function Whack({ S }) {
+  const GOOD = ['كَرِيمٌ', 'صَبُورٌ', 'شُجَاعٌ', 'أَمِينٌ', 'لَطِيفٌ', 'مُتَوَاضِعٌ', 'حَنُونٌ', 'مَرِحٌ', 'صَادِقٌ', 'نَشِيطٌ'], BAD = ['طَوِيلٌ', 'قَصِيرٌ', 'نَحِيفٌ', 'أَشْقَرُ', 'شَعْرُهُ أَسْوَدُ', 'عَيْنَاهُ وَاسِعَتَانِ', 'وَجْهُهُ مُسْتَدِيرٌ'];
+  const DUR = 35; const [on, setOn] = useState(false), [left, setLeft] = useState(DUR), [holes, setHoles] = useState(Array(9).fill(null)), [pts, setPts] = useState(0), [combo, setCombo] = useState(0), [fb, setFb] = useState({}), [bw, setBw] = useState(() => store.get('best:whack', 0)), [missG, setMissG] = useState(0);
+  const box = useRef(null); const [pop, pops] = usePops(); const tRef = useRef(DUR); tRef.current = left;
+  useEffect(() => { if (!on) return; let alive = true; const spawn = () => { if (!alive) return; const el = DUR - tRef.current, life = Math.max(650, 1500 - el * 28); setHoles(h => { const free = h.map((x, i) => x ? null : i).filter(i => i !== null); if (!free.length) return h; const k = free[Math.floor(Math.random() * free.length)]; const id = Math.random(); const n = [...h]; n[k] = Math.random() < .58 ? { w: GOOD[Math.floor(Math.random() * GOOD.length)], g: 1, id } : { w: BAD[Math.floor(Math.random() * BAD.length)], g: 0, id }; setTimeout(() => setHoles(hh => { if (hh[k] && hh[k].id === id) { if (hh[k].g) { setMissG(m => m + 1); setCombo(0); } const q = [...hh]; q[k] = null; return q; } return hh; }), life); return n; }); setTimeout(spawn, Math.max(330, 800 - el * 16)); }; spawn();
+    const t = setInterval(() => setLeft(l => { if (l <= 1) { setOn(false); setHoles(Array(9).fill(null)); return 0; } return l - 1; }), 1000); return () => { alive = false; clearInterval(t); }; }, [on]);
+  useEffect(() => { if (!on && left === 0) { SFX.win(); if (pts > bw) { setBw(pts); store.set('best:whack', pts); } } }, [on]);
+  const hit = (k, e) => { const x = holes[k]; if (!x) return; const r = box.current.getBoundingClientRect(), bx = e.currentTarget.getBoundingClientRect(); const X = bx.left - r.left + bx.width / 2, Y = bx.top - r.top; if (x.g) { const m = combo >= 4 ? 2 : 1; setPts(p => p + m); setCombo(c => c + 1); SFX.good(); pop(X, Y, '+' + m, '#22c55e'); } else { setPts(p => p - 1); setCombo(0); SFX.bad(); pop(X, Y, '−1', '#ef4444'); } setFb(f => ({ ...f, [k]: x.g ? 'g' : 'b' })); setTimeout(() => setFb(f => ({ ...f, [k]: null })), 300); setHoles(h => { const n = [...h]; n[k] = null; return n; }); };
+  return <div className="col center" style={{ gap: 10 }}><Confetti on={!on && left === 0 && pts >= 15} />
+    <div className="note">{S('{اضْرِبِي|اضْرِبْ}')} صِفَاتِ <b>الْأَخْلَاقِ</b> (خُلُقِيَّةٌ) {S('{وَاتْرُكِي|وَاتْرُكْ}')} صِفَاتِ <b>الشَّكْلِ</b> (خَلْقِيَّةٌ) · ٥ إِصَابَاتٍ مُتَتَالِيَةٍ = نِقَاطٌ مُضَاعَفَةٌ!</div>
+    <Hud items={[['النِّقَاطُ', pts], ['الْوَقْتُ', left + ' ث', left <= 10 && on], combo >= 2 && ['سِلْسِلَةٌ', '×' + combo + (combo >= 4 ? ' (نِقَاطٌ ×٢)' : ''), true], ['أَفْضَلُ نَتِيجَةٍ', bw]]} />
+    <div ref={box} style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3,140px)', gap: 12, padding: 14, borderRadius: 18, background: 'linear-gradient(#86efac,#4ade80)', border: '3px solid var(--edge)' }}>{pops}
+      {holes.map((x, k) => <div key={k} style={{ position: 'relative', height: 104, borderRadius: '0 0 60px 60px', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', bottom: 0, left: 6, right: 6, height: 36, borderRadius: '50%', background: '#3f2a14' }} />
+        {x && <button key={x.id} data-whack={x.g ? 'g' : 'b'} onClick={e => hit(k, e)} className="naskh" style={{ position: 'absolute', bottom: 10, left: 10, right: 10, height: 86, borderRadius: '50% 50% 12px 12px', border: '3px solid #2a1d24', background: fb[k] === 'g' ? '#22c55e' : fb[k] === 'b' ? '#ef4444' : '#a16207', color: '#fff', fontSize: 18, fontWeight: 800, animation: 'rise .18s ease-out', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 8, gap: 4 }}><span style={{ display: 'flex', gap: 10 }}><i style={{ width: 9, height: 9, borderRadius: '50%', background: '#111' }} /><i style={{ width: 9, height: 9, borderRadius: '50%', background: '#111' }} /></span><span style={{ background: '#1e293b', borderRadius: 8, padding: '1px 8px', whiteSpace: 'nowrap' }}>{x.w}</span></button>}
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 14, background: '#65a30d' }} /></div>)}</div>
+    {!on && <button data-whackstart className="btn lg" onClick={() => { setPts(0); setCombo(0); setMissG(0); setLeft(DUR); setOn(true); }}>{left === 0 ? 'مَرَّةً أُخْرَى' : 'ابْدَأْ'}</button>}
+    {!on && left === 0 && <div className="card col center"><b style={{ fontSize: 22 }}>النَّتِيجَةُ: {pts}</b><span className="small">صِفَاتٌ خُلُقِيَّةٌ فَاتَتْكَ: {missG}</span></div>}</div>;
+}
+
+/* ٥) صيد النجوم: سلّة تتحرك بالفأرة/اللمس/الأسهم، نجمة ذهبية +٣، قنبلة −قلب، السرعة تزيد */
+function Stars({ S }) {
+  const W = 560, H = 380, BW = 90; const area = useRef(null), st = useRef(null), raf = useRef(0);
+  const [ui, setUi] = useState({ items: [], bx: W / 2, pts: 0, lives: 3, run: false, over: false, lvl: 1 }), [bs, setBs] = useState(() => store.get('best:stars', 0)); const [pop, pops] = usePops();
+  const start = () => { st.current = { items: [], bx: W / 2, pts: 0, lives: 3, t0: performance.now(), last: performance.now(), next: 0, keys: {} }; setUi(u => ({ ...u, run: true, over: false })); cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(loop); };
+  const loop = now => { const s = st.current; if (!s) return; const dt = Math.min(50, now - s.last) / 1000; s.last = now; const el = (now - s.t0) / 1000, lvl = 1 + Math.floor(el / 12), sp = 120 + el * 7;
+    if (s.keys.l) s.bx = Math.max(BW / 2, s.bx - 420 * dt); if (s.keys.r) s.bx = Math.min(W - BW / 2, s.bx + 420 * dt);
+    if (now > s.next) { const r = Math.random(), kind = r < .12 ? 'gold' : r < .12 + Math.min(.3, .1 + el * .006) ? 'bomb' : 'star'; s.items.push({ id: Math.random(), x: 20 + Math.random() * (W - 40), y: -20, v: sp * (0.8 + Math.random() * .5), kind }); s.next = now + Math.max(280, 900 - el * 14); }
+    const keep = []; for (const o of s.items) { o.y += o.v * dt; if (o.y > H - 46 && o.y < H - 10 && Math.abs(o.x - s.bx) < BW / 2 + 10) { if (o.kind === 'bomb') { s.lives--; SFX.bad(); pop((o.x / W * 100) + '%', '72%', '−♥', '#ef4444'); } else { const g = o.kind === 'gold' ? 3 : 1; s.pts += g; SFX.good(); pop((o.x / W * 100) + '%', '72%', '+' + g, o.kind === 'gold' ? '#facc15' : '#22c55e'); } continue; } if (o.y < H + 20) keep.push(o); else if (o.kind !== 'bomb') { } }
+    s.items = keep; if (s.lives <= 0) { setUi({ items: [], bx: s.bx, pts: s.pts, lives: 0, run: false, over: true, lvl }); if (s.pts > store.get('best:stars', 0)) { store.set('best:stars', s.pts); setBs(s.pts); } SFX.win(); st.current = null; return; }
+    setUi({ items: s.items.map(o => ({ ...o })), bx: s.bx, pts: s.pts, lives: s.lives, run: true, over: false, lvl }); raf.current = requestAnimationFrame(loop); };
+  useEffect(() => { const kd = e => { if (!st.current) return; if (e.key === 'ArrowLeft') { st.current.keys.l = 1; e.preventDefault(); } if (e.key === 'ArrowRight') { st.current.keys.r = 1; e.preventDefault(); } }, ku = e => { if (!st.current) return; if (e.key === 'ArrowLeft') st.current.keys.l = 0; if (e.key === 'ArrowRight') st.current.keys.r = 0; }; window.addEventListener('keydown', kd); window.addEventListener('keyup', ku); return () => { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); cancelAnimationFrame(raf.current); st.current = null; }; }, []);
+  const move = e => { if (!st.current) return; const r = area.current.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX); st.current.bx = Math.max(BW / 2, Math.min(W - BW / 2, (cx - r.left) * W / r.width)); };
+  return <div className="col center" style={{ gap: 10 }}><Confetti on={ui.over && ui.pts >= 20} />
+    <div className="note">{S('{حَرِّكِي|حَرِّكِ}')} السَّلَّةَ بِالْفَأْرَةِ أَوِ الْأَسْهُمِ · النَّجْمَةُ +١ · الذَّهَبِيَّةُ +٣ · {S('{ابْتَعِدِي|ابْتَعِدْ}')} عَنِ الْقُنْبُلَةِ!</div>
+    <Hud items={[['النِّقَاطُ', ui.pts], ['الْقُلُوبُ', '♥'.repeat(Math.max(0, ui.lives)) || '—', ui.lives === 1 && ui.run], ['الْمُسْتَوَى', ui.lvl], ['أَفْضَلُ نَتِيجَةٍ', bs]]} />
+    <div ref={area} data-stars onMouseMove={move} onTouchMove={move} style={{ position: 'relative', width: 'min(560px,100%)', aspectRatio: W + '/' + H, borderRadius: 14, border: '3px solid var(--edge)', overflow: 'hidden', background: 'radial-gradient(circle at 70% 20%,#4338ca,#0f172a 70%)', cursor: 'none', touchAction: 'none' }}>
+      {[...Array(24)].map((_, i) => <i key={i} style={{ position: 'absolute', left: (i * 37) % 100 + '%', top: (i * 53) % 90 + '%', width: 2, height: 2, background: '#fff', opacity: .5 }} />)}
+      <div style={{ position: 'absolute', inset: 0 }}>{pops}</div>
+      {ui.items.map(o => <div key={o.id} data-it={o.kind} style={{ position: 'absolute', left: (o.x / W * 100) + '%', top: (o.y / H * 100) + '%', transform: 'translate(-50%,-50%)', fontSize: o.kind === 'gold' ? 36 : 28, color: o.kind === 'gold' ? '#facc15' : '#fde68a', textShadow: o.kind === 'gold' ? '0 0 12px #facc15' : 'none' }}>{o.kind === 'bomb' ? <span style={{ display: 'inline-block', width: 26, height: 26, borderRadius: '50%', background: '#111', border: '2px solid #ef4444', boxShadow: '0 0 8px #ef4444' }} /> : '★'}</div>)}
+      <div data-basket style={{ position: 'absolute', left: (ui.bx / W * 100) + '%', bottom: 6, transform: 'translateX(-50%)', width: (BW / W * 100) + '%', height: 34, background: 'linear-gradient(#f59e0b,#b45309)', borderRadius: '6px 6px 22px 22px', border: '3px solid #2a1d24' }} />
+      {!ui.run && <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,.35)' }}>{ui.over && <b style={{ color: '#fff', fontSize: 24 }}>النَّتِيجَةُ: {ui.pts} · الْمُسْتَوَى {ui.lvl}</b>}<button data-starsstart className="btn lg" onClick={start}>{ui.over ? 'مَرَّةً أُخْرَى' : 'ابْدَأْ'}</button></div>}
+    </div></div>;
+}
+
+const GCOMP = { memory: Memory, xo: XO, simon: Simon, whack: Whack, stars: Stars };
+
+/* ===== صالة الألعاب ===== */
+function Arcade({ S, open, setOpen, play }) {
+  const [inp, setInp] = useState({}), [bad, setBad] = useState(null);
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="note">{S('كُلُّ لُعْبَةٍ مُقْفَلَةٌ بِشِيفْرَةٍ. {اكْتُبِي|اكْتُبْ} جُمْلَةَ الْمَهَمَّةِ {لِتَأْخُذِي|لِتَأْخُذَ} شِيفْرَتَهَا.')}</div>
+    <div className="grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 10 }}>{M.map(m => { const u = open.includes(m.id); return <div key={m.id} className="card col center" style={{ gap: 8, opacity: u ? 1 : .95 }}>
+      <Icon n={u ? m.ic : 'question'} s={4} /><b className="h2 naskh" style={{ fontSize: 20 }}>{GAMES[m.game]}</b><span className="small mute">شِيفْرَتُهَا مِنْ مَهَمَّةِ «{m.t}»</span>
+      {u ? <button data-play={m.id} className="btn" onClick={() => play(m.game)}>الْعَبْ ←</button>
+        : <div className="row center" style={{ gap: 6 }}><input data-lock={m.id} inputMode="numeric" maxLength={4} value={inp[m.id] || ''} onChange={e => setInp(x => ({ ...x, [m.id]: e.target.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)) }))} placeholder="____" className={bad === m.id ? 'shake' : ''} style={{ width: 110, fontSize: 24, textAlign: 'center', letterSpacing: 6, fontFamily: 'monospace', borderRadius: 8, border: '3px solid var(--edge)' }} />
+          <button data-unlock={m.id} className="btn sm" onClick={() => { if ((inp[m.id] || '').trim() === m.code) setOpen([...open, m.id]); else { setBad(m.id); setTimeout(() => setBad(null), 400); } }}>افْتَحْ</button></div>}
+    </div>; })}</div></div>;
+}
+function App() {
+  const [g, setG] = useState(() => store.get('g', 'girl')), [name, setName] = useState(() => store.get('name', '')), [open, setOpen] = useState(() => store.get('open', [])), [tch, setTch] = useState(false);
+  const [view, setView] = useState('home'), [cur, setCur] = useState(null), [game, setGame] = useState(null);
+  useEffect(() => { document.body.className = g === 'boy' ? 'theme-boy' : 'theme-girl'; store.set('g', g); }, [g]); useEffect(() => store.set('name', name), [name]); useEffect(() => store.set('open', open), [open]);
+  useEffect(() => { const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
+  const S = useMemo(() => mkG(g === 'girl'), [g]); const nd = M.filter(m => open.includes(m.id)).length; const G = game && GCOMP[game];
+  return <div className="wrap" style={{ maxWidth: 1100, paddingBottom: 40 }}><style>{GCSS}</style>
+    <div className="row between wrapf" style={{ marginTop: 8 }}>
+      <div className="row" style={{ gap: 10 }}><Char def={ME[g]} s={4} anim /><div><b className="h1" style={{ fontSize: 30 }}>{'اكْتُبْ… وَافْتَحِ اللُّعْبَةَ'}</b><div className="small mute">{'جُمْلَةٌ بَسِيطَةٌ لِكُلِّ غَرَضٍ دَرَسْنَاهُ ← شِيفْرَةٌ ← لُعْبَةٌ'} · <b data-ver>نُسْخَةُ الدَّفْتَرِ ٥</b></div></div></div>
+      <div className="row wrapf" style={{ gap: 6 }}>{[['boy', 'وَلَدٌ'], ['girl', 'بِنْتٌ']].map(([k, t]) => <button key={k} data-gender={k} className={'chip' + (g === k ? ' on' : '')} onClick={() => setG(k)}><Char def={ME[k]} s={1.8} /> {t}</button>)}
+        <input value={name} onChange={e => setName(e.target.value)} placeholder="اسْمِي" style={{ width: 120, fontSize: 18, padding: '6px 10px', borderRadius: 8, border: '2px solid var(--edge)', fontFamily: 'Noto Naskh Arabic' }} /><span className="pill">{nd} / {M.length} ★</span></div></div>
+    <div className="row" style={{ gap: 6, margin: '10px 0' }}><button className={'chip' + (view === 'home' || view === 'm' ? ' on' : '')} onClick={() => { setView('home'); setGame(null); }}>الْمَهَامُّ</button><button data-arcade className={'chip' + (view === 'arcade' ? ' on' : '')} onClick={() => { setView('arcade'); setGame(null); }}>صَالَةُ الْأَلْعَابِ ({open.length})</button>{nd === M.length && <button data-card className={'chip' + (view === 'card' ? ' on' : '')} onClick={() => setView('card')}>الْخِتَامُ: هَذَا أَنَا</button>}<span style={{ flex: 1 }} /><button data-tch className="chip" onClick={() => setTch(!tch)}>الْمُعَلِّمُ</button></div>
+    {tch && <div className="card row wrapf" style={{ gap: 10 }}><b>الشِّيفْرَاتُ (لِلْمُعَلِّمِ):</b>{M.map(m => <span key={m.id} className="chip naskh">{m.t}: <b style={{ fontFamily: 'monospace', fontSize: 18 }}>{m.code}</b></span>)}<button className="btn ghost sm" onClick={() => { setOpen([]); setView('home'); }}>↺ أَقْفِلِ الْأَلْعَابَ مِنْ جَدِيدٍ</button></div>}
+    {view === 'home' && <div className="col" style={{ gap: 10 }}>
+      <div className="note">{S('كُلُّ مَهَمَّةٍ = جُمْلَةٌ بَسِيطَةٌ وَاحِدَةٌ {تَكْتُبِينَهَا|تَكْتُبُهَا} فِي الدَّفْتَرِ. إِذَا كَانَتْ صَحِيحَةً فَصِيحَةً أَعْطَا{كِ|كَ} الْمُعَلِّمُ شِيفْرَةَ لُعْبَةٍ.')}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 10 }}>{M.map((m, k) => <button key={m.id} data-m={m.id} className="card col" style={{ gap: 6, alignItems: 'flex-start', textAlign: 'right', background: open.includes(m.id) ? 'rgba(22,163,74,.12)' : undefined }} onClick={() => { setCur(m); setView('m'); }}>
+        <div className="row between" style={{ width: '100%' }}><Icon n={m.ic} s={3} /><span className="pill">{k + 1}</span></div><b className="h2 naskh" style={{ fontSize: 21 }}>{m.t}</b><span className="small naskh mute">{S(m.tpl)}</span><span className="small">{open.includes(m.id) ? '✓ اللُّعْبَةُ مَفْتُوحَةٌ' : 'الْجَائِزَةُ: ' + GAMES[m.game]}</span></button>)}</div></div>}
+    {view === 'm' && cur && <Mission key={cur.id} m={cur} S={S} open={open.includes(cur.id)} back={() => setView('home')} goArc={() => setView('arcade')} />}
+    {view === 'arcade' && !G && <Arcade S={S} open={open} setOpen={setOpen} play={setGame} />}
+    {view === 'arcade' && G && <div className="card col" style={{ gap: 10 }}><div className="row between"><b className="h2">{GAMES[game]}</b><button className="btn ghost sm" onClick={() => setGame(null)}>← الصَّالَةُ</button></div><G S={S} /></div>}
+    {view === 'card' && <div className="card col center" style={{ gap: 12 }}><Char def={ME[g]} s={6} anim /><b className="h1" style={{ fontSize: 28 }}>هَذَا أَنَا{name.trim() ? ': ' + name.trim() : ''}</b>
+      <div className="naskh" style={{ fontSize: 22, lineHeight: 2.1 }}>{S('{فَتَحْتِ|فَتَحْتَ} الْأَلْعَابَ الْخَمْسَ! فِي دَفْتَرِ{كِ|كَ} الْآنَ خَمْسُ جُمَلٍ: مَنْ أَنَا ← يَوْمِي ← يَوْمٌ لَا أَنْسَاهُ ← شَخْصٌ أُحِبُّهُ ← مَكَانٌ أُحِبُّهُ.')}</div>
+      <div className="note" style={{ fontSize: 18 }}>{S('{اقْرَئِيهَا|اقْرَأْهَا} مِنَ الدَّفْتَرِ فِقْرَةً وَاحِدَةً بِلَا تَوَقُّفٍ، ثُمَّ {أَغْلِقِي|أَغْلِقِ} الدَّفْتَرَ وَ{قُولِيهَا|قُلْهَا} مِنْ ذَاكِرَتِ{كِ|كَ}.')}</div></div>}
+  </div>;
+}
+class Boundary extends React.Component { constructor(p) { super(p); this.state = { e: null }; } static getDerivedStateFromError(e) { return { e }; } componentDidCatch(e) { window.__showErr && window.__showErr('React: ' + e.message); } render() { return this.state.e ? <div className="wrap card">حدث خطأ — أعد التحميل</div> : this.props.children; } }
+ReactDOM.createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>);
+</script>
+</body>
+</html>

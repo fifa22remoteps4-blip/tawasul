@@ -187,14 +187,26 @@ header p{margin:0;color:var(--mut);font-size:15px}
 .w17{transform:translateX(780px)}
 .on .w17{animation:w17 6s 2s linear both}
 @keyframes w17{from{transform:translateX(0)}to{transform:translateX(780px)}}
+.on .drip{animation:drip 2s var(--d,0s) infinite ease-in}
+@keyframes drip{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+/* batch 4 */
+.up{transform:none}
+.on .up{animation:up 1.4s var(--d,0s) ease-out both}
+@keyframes up{from{transform:scaleY(0)}to{transform:none}}
+.cdl{transform:scaleY(.35)}
+.on .cdl{animation:cdl 9s 1s linear both}
+@keyframes cdl{from{transform:none}to{transform:scaleY(.35)}}
+.w22{transform:translate(900px,-230px)}
+.on .w22{animation:w22 8s 1.5s linear both}
+@keyframes w22{from{transform:none}to{transform:translate(900px,-230px)}}
 @media(prefers-reduced-motion:reduce){.scene *,.sub *{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>لاميّة ابن الوردي في ثمانية عشر مشهدًا</h1>
-<p>الأبيات ١ إلى ١٩ دون البيت الخامس · لكل بيت مشهد ومعنى وسؤال للحوار</p>
+<h1>لاميّة ابن الوردي في أربعة وعشرين مشهدًا</h1>
+<p>الأبيات ١ إلى ٢٥ دون البيت الخامس · لكل بيت مشهد ومعنى وسؤال للحوار</p>
 </header>
 
 <div class="screen" id="screen">
@@ -304,7 +316,8 @@ v:[['أرباب','أصحاب'],['الحِجى والنُّهى','العقل'],['
 q:'إذا كان العلماءُ أيضًا يموتون، فما الذي يبقى بعدهم؟'},
 {b:'البيت ١٧',c:'وسيَجزي',h1:'سيُعيدُ اللهُ كلًّا منهمُ',h2:'وسيَجزي فاعلًا ما قد فعَلْ',
 m:'سيبعثُ اللهُ الجميعَ بعد موتهم، ويجازي كلَّ إنسانٍ بعمله.',
-v:[['يُعيد','يبعثُ بعد الموت'],['يَجزي','يكافئ أو يعاقب'],['السين في سيُعيد','للمستقبل القريب']],
+v:[['يُعيد','يبعثُ بعد الموت'],['يَجزي','يكافئ أو يعاقب'],['السين في سيُعيد','للاستقبال']],
+s:'الصورة من تشبيه القرآن: إحياءُ الأرض بالمطر بعد موتها، ﴿كَذَلِكَ النُّشُورُ﴾ [فاطر: 9].',
 q:'لماذا ختم الشاعر حديثه عن الموت بالبعث والجزاء؟'},
 {b:'البيت ١٨',c:'يا بُنيَّ اسمعْ',h1:'يا بُنيَّ اسمعْ وصايا جُمِعَتْ',h2:'حِكَمًا خُصَّتْ بها خيرُ المِلَلْ',
 m:'يا بُنيَّ، اسمعْ وصايا جُمعت فيها حِكَمٌ اختصّت بها أمّة الإسلام.',
@@ -313,7 +326,32 @@ q:'لماذا قال «بُنيَّ» بالتصغير لا «ابني»؟ وم�
 {b:'البيت ١٩',c:'اطلُبِ العلم',h1:'اطلُبِ العلمَ ولا تكسَلْ فما',h2:'أبعدَ الخيرَ على أهلِ الكسَلْ',
 m:'اطلبِ العلمَ بجدّ، فما أبعدَ الخيرَ عن الكسالى!',
 v:[['ما أبعدَ!','أسلوبُ تعجّب'],['لا تكسَلْ','نهيٌ مجزوم'],['الكسَل','التثاقلُ عن العمل']],
-q:'اذكرْ شيئًا تعلّمتَه بالجدّ. كيف كان سيكون لو كسلتَ عنه؟'}
+q:'اذكرْ شيئًا تعلّمتَه بالجدّ. كيف كان سيكون لو كسلتَ عنه؟'},
+{b:'البيت ٢٠',c:'احتفِلْ للفقه',h1:'واحتفِلْ للفقهِ في الدينِ ولا',h2:'تشتغِلْ عنه بمالٍ وخَوَلْ',
+m:'اعتنِ بفهم الدين واجعله همَّك، ولا يشغلْك عنه المالُ والخدم.',
+v:[['احتفِلْ لـ','اعتنِ به واهتمّ'],['الفقه في الدين','فهمُ أحكامه'],['خَوَل','الخدمُ والأتباع']],
+q:'ما الذي يشغلك أحيانًا عن التعلّم؟ وكيف تتغلّب عليه؟'},
+{b:'البيت ٢١',c:'واهجُرِ النوم',h1:'واهجُرِ النومَ وحصِّلْهُ فمَن',h2:'يعرفِ المطلوبَ يحقِرْ ما بذَلْ',
+m:'اسهرْ في تحصيل العلم، فمَن عرفَ قيمةَ ما يطلب هان عليه ما يبذل.',
+v:[['اهجُرِ النوم','قلِّلْ منه'],['حصِّلْهُ','اجمعْه واكتسبْه'],['يحقِرْ','يستصغرْ، مجزومٌ في جواب الشرط'],['بذَلَ','أعطى وقدّم']],
+q:'ما الشيء الذي تعبتَ لأجله ثم شعرتَ أن التعب كان صغيرًا أمامه؟'},
+{b:'البيت ٢٢',c:'مَن سار على الدرب',h1:'لا تقُلْ قد ذهبَتْ أربابُهُ',h2:'كلُّ مَن سارَ على الدربِ وصَلْ',
+m:'لا تقلْ إن أهل العلم ذهبوا فلا سبيل إليه، فكلُّ مَن سار على الطريق وصل.',
+v:[['أربابُه','أهلُه وأصحابُه'],['الدرب','الطريق'],['لا تقُلْ','نهيٌ مجزوم']],
+q:'الشطر الثاني صار مَثلًا: «مَن سار على الدرب وصل». في أيّ موقفٍ تستعمله؟'},
+{b:'البيت ٢٣',c:'جمالُ العلم',h1:'في ازديادِ العلمِ إرغامُ العِدا',h2:'وجمالُ العلمِ إصلاحُ العمَلْ',
+m:'كلّما ازداد علمُك غاظ أعداءك، وأجملُ ما في العلم أن يُصلح عملك.',
+v:[['إرغام','إذلالٌ وإغاظة، من الرَّغام: التراب'],['العِدا','الأعداء'],['إصلاحُ العمل','أن يظهر العلمُ في السلوك']],
+q:'اذكرْ معلومةً تعلّمتَها فغيّرت تصرّفك.'},
+{b:'البيت ٢٤',c:'جمِّلِ المنطق',h1:'جمِّلِ المنطقَ بالنحوِ فمَن',h2:'يُحرَمِ الإعرابَ بالنطقِ اختبَلْ',
+m:'زيِّنْ كلامك بالنحو، فمَن حُرِم معرفةَ الإعراب اضطرب كلامُه وفسد.',
+v:[['جمِّلْ','زيِّنْ'],['المنطق','الكلام'],['الإعراب','تغيُّر أواخر الكلمات بحسب موقعها'],['اختبَلَ','فسدَ واضطرب']],
+s:'المثال في المشهد من القصة المرويّة عن أبي الأسود الدؤلي وابنته: «ما أحسنُ السماءِ؟» سؤال، و«ما أحسنَ السماءَ!» تعجّب.',
+q:'اذكرْ جملةً يتغيّر معناها إذا أخطأنا في حركة آخرها.'},
+{b:'البيت ٢٥',c:'انظِمِ الشعر',h1:'انظِمِ الشعرَ ولازِمْ مذهبي',h2:'في اطّراحِ الرِّفدِ لا تبغِ النِّحَلْ',
+m:'قُلِ الشعر، والزمْ طريقتي في ترك التكسّب به، فلا تطلبْ عليه عطايا الناس.',
+v:[['انظِمْ','قُلْ شعرًا موزونًا'],['مذهبي','طريقتي'],['اطّراح','ترك'],['الرِّفد والنِّحَل','العطايا']],
+q:'لماذا يرى الشاعر أن الشعر الذي يُقال طمعًا في المال يفقد قيمته؟'}
 ];
 const D=13500;
 const $=id=>document.getElementById(id);
@@ -447,16 +485,18 @@ sc[14]=`<rect width="1600" height="900" fill="#3a2a1f"/>${[200,360,520].map(y=>`
 ${[500,800,1100].map((x,k)=>`<g class="fout" style="--d:${4+k}s"><circle cx="${x}" cy="540" r="90" fill="#ffd36e" opacity=".18"/><g transform="translate(${x},690)">${man('#f1ece4')}<rect x="10" y="-86" width="34" height="26" fill="#efe3c8"/></g></g>`).join('')}
 ${chip(800,120,'الحِجى والنُّهى: العقل','#efe3c8','#3a2a1f','fin','--d:1s')}${chip(800,300,'أين أهلُ العلم؟','#e3b04b','#3a2a1f','fin','--d:7.5s')}`;
 sc[15]=`<rect width="1600" height="900" fill="url(#g15)"/>
-${[300,450,600,1000,1150,1300].map((x,k)=>`<g class="rise" style="--d:${1.5+k*.4}s;--ry:240px"><g transform="translate(${x},690)">${man('#f4f1ff')}</g></g>`).join('')}
-<path d="M0 690 H1600 V900 H0Z" fill="#3e4a3a"/>
-<g class="fin" style="--d:5.5s"><line x1="800" y1="640" x2="800" y2="330" stroke="#e3b04b" stroke-width="10"/><path d="M740 690 h120 l-20 -50 h-80z" fill="#c58f2a"/><g transform="translate(800,330)"><g class="rock" style="--d:6.5s"><line x1="-200" y1="0" x2="200" y2="0" stroke="#e3b04b" stroke-width="10" stroke-linecap="round"/><path d="M-200 0 L-250 90 H-150Z M200 0 L150 90 H250Z" fill="none" stroke="#e3b04b" stroke-width="4"/><path d="M-260 90 q60 40 120 0z M140 90 q60 40 120 0z" fill="#e3b04b"/></g></g></g>
-${chip(450,250,'يُعيد: يبعث','#efe3c8','#2b2f5a','fin','--d:2s')}${chip(800,130,'يَجزي: يكافئ أو يعاقب','#e3b04b','#2b2f5a','fin','--d:7.2s')}`;
+<g class="slide" style="--dx:-700px;--d:1s;--l:3s"><g transform="translate(1500,200)"><ellipse rx="200" ry="70" fill="#6d7484"/><ellipse cx="-110" cy="-30" rx="110" ry="70" fill="#6d7484"/><ellipse cx="80" cy="-50" rx="120" ry="80" fill="#7a8292"/></g></g>
+<g class="fio" style="--d:3.5s;--l:4.5s">${Array.from({length:30},(_,k)=>`<line x1="${560+(k*31)%440}" y1="${280+(k*47)%300}" x2="${552+(k*31)%440}" y2="${312+(k*47)%300}" stroke="#bcd7f0" stroke-width="4"/>`).join('')}</g>
+<path d="M0 690 H1600 V900 H0Z" fill="#8a6a46"/>${[300,620,980,1300].map(x=>`<path d="M${x} 700 l20 30 l-14 30 l24 40" stroke="#5e4428" stroke-width="4" fill="none"/>`).join('')}
+<path class="fin" style="--d:6s" d="M0 690 H1600 V900 H0Z" fill="#4f8a4f"/>
+${[200,330,470,600,1000,1130,1270,1400].map((x,k)=>`<g transform="translate(${x},690)"><g class="up" style="--d:${6.4+k*.2}s"><path d="M0 0 Q-4 -50 0 -90" stroke="#2f6b3a" stroke-width="7" fill="none"/><path d="M0 -60 q-34 -14 -46 -40 q34 2 46 40z M0 -76 q30 -18 44 -44 q-34 6 -44 44z" fill="#4fae5a"/></g></g>`).join('')}
+${chip(800,120,'يُعيد: يبعثُ بعد الموت','#efe3c8','#2b2f5a','fin','--d:1.5s')}${chip(800,520,'﴿كَذَلِكَ النُّشُورُ﴾','#e3b04b','#2b2f5a','fin','--d:7.5s')}`;
 sc[16]=`<rect width="1600" height="900" fill="url(#g16)"/><path d="M0 690 H1600 V900 H0Z" fill="#c9a66b"/>
 <g transform="translate(560,690) scale(1.15)">${man('#1b1a19')}<path d="M-14 -150 q14 26 28 0" stroke="#1b1a19" stroke-width="6" fill="none"/></g>
 <g transform="translate(860,690) scale(.72)">${man('#1b1a19')}</g>
 ${bubble(560,330,'يا بُنيَّ اسمعْ','fin','--d:1s')}
 <g transform="translate(1180,330)"><g class="grow" style="--d:3.5s"><rect x="-170" y="-110" width="340" height="250" rx="10" fill="#fffaf0" stroke="#8a6116" stroke-width="4"/>${['وصايا','اطلُبِ العلم','اتّقِ الله','لا تكسَلْ'].map((t,k)=>`<text class="lbl" x="0" y="${-60+k*56}" fill="${k?'#3a2a1a':'#8a6116'}" text-anchor="middle" style="font-size:${k?34:40}px">${t}</text>`).join('')}</g></g>
-${chip(880,180,'بُنيَّ: للتحبّب','#fff','#5a3a1a','fin','--d:5.5s')}${chip(1180,130,'المِلَل: الأديان','#8a6116','#fff','fin','--d:8.5s')}`;
+${chip(870,440,'بُنيَّ: للتحبّب','#fff','#5a3a1a','fin','--d:5.5s')}${chip(1180,130,'المِلَل: الأديان','#8a6116','#fff','fin','--d:8.5s')}`;
 sc[17]=`<rect width="1600" height="900" fill="url(#g17)"/><path d="M0 690 H1600 V900 H0Z" fill="#8fbf72"/>
 <g transform="translate(1390,220)"><circle r="110" fill="#ffd36e" opacity=".25"/><path class="tw" d="M0 -60 L16 -18 L60 -16 L26 12 L38 56 L0 30 L-38 56 L-26 12 L-60 -16 L-16 -18Z" fill="#ffc83d"/></g>
 ${chip(1390,370,'الخير','#ffc83d','#3a2a00','fin','--d:1s')}
@@ -465,13 +505,52 @@ ${chip(1390,370,'الخير','#ffc83d','#3a2a00','fin','--d:1s')}
 <text class="lbl tw" x="200" y="520" fill="#2a3a2a" style="font-size:56px">z z</text>
 <g class="walker w17" style="--ws:2s;--wn:12"><g transform="translate(520,690)">${man('#1b1a19')}<rect x="14" y="-80" width="30" height="24" fill="#3a4a7a"/></g></g>
 ${chip(240,420,'أهلُ الكسل','#fff','#2a3a2a','fin','--d:1.2s')}${chip(780,240,'ما أبعدَ الخيرَ عنهم!','#2a6f4e','#fff','fin','--d:5s')}`;
-const defs=`<defs>${grad('g0','#bfe3f2','#f2f8ef')}${grad('g1','#10153a','#30356f')}${grad('g2','#fbd7a3','#f08a62')}${grad('g3','#fde2e4','#fff3dc')}${grad('g4','#d6eff6','#f5fbf1')}${grad('g5','#cfdfe6','#f0f3ec')}${grad('g6','#16202e','#3a5065')}${grad('g7','#f3d9b1','#fbf0dc')}${grad('g8','#0f1430','#2a3264')}${grad('g9','#141a3e','#3a2f66')}${grad('g10','#3b2a4a','#c97b5a')}${grad('g11','#2a1f3d','#5a3f6b')}${grad('g12','#9fc4d8','#efe6d2')}${grad('g13','#f0c27b','#f8e6c4')}${grad('g15','#2b2f5a','#f2b48a')}${grad('g16','#f7d9a8','#fdf0dc')}${grad('g17','#cfe8f5','#f3f8ee')}<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc8ee"/><stop offset="1" stop-color="#b9a7ff"/></linearGradient></defs>`;
-const lab=['ابتعدَ عن أهل الهزل ومشى إلى ظلّ شجرة','نجمٌ يغيب، وذكرى طفولة تتلاشى، وفجرٌ جديد','بالونُ اللذّة يطير، وكيسُ الإثم يبقى على الظهر','ترك ما يشغله وصعد الدرج إلى العزّ','زهرةٌ جميلة تذبل مع الأيام، فيراها هيّنة','يرفض ما يُطفئ مصباح عقله، فيعود المصباح يضيء','قلبٌ تسكنه التقوى يضيء الطريق حتى الغاية','قاطع الطريق ليس بطلًا، والبطل من يُعين الضعيف','يترك المنجّم ونجومه ويحمل كتاب الشرع','أسئلة كثيرة فوق رأسه، ثم تُضيء أمامه الطرق','جنودٌ يختفون واحدًا بعد آخر، وراية الدولة تهبط','ملكٌ يولّي ويعزل ثم يختفي، ويبقى سؤال: أين؟','قلاعٌ عالية فوق تلّ تغوص وتختفي','أهرامٌ تبهت، ورجلٌ يسمع أخبارها ويتخيّل','علماء في مكتبة يختفون وتبقى الكتب','الناس يقومون من الأرض، وميزانٌ يظهر فوقهم','أبٌ ينادي ابنه، وتنفتح ورقة الوصايا','كسولٌ نائم والخير بعيد عنه، ونشيطٌ يحمل كتابه إليه'];
+sc[18]=`<rect width="1600" height="900" fill="url(#g18)"/><path d="M0 690 H1600 V900 H0Z" fill="#6b5446"/>
+<rect x="430" y="600" width="300" height="20" fill="#6b4a2b"/><rect x="450" y="620" width="16" height="70" fill="#6b4a2b"/><rect x="694" y="620" width="16" height="70" fill="#6b4a2b"/>
+<path d="M520 600 l60 -14 l60 14 l-60 10z" fill="#fffaf0" stroke="#8a6116" stroke-width="3"/><circle cx="460" cy="540" r="60" fill="#ffd36e" opacity=".3"/><rect x="452" y="560" width="16" height="40" fill="#efe3c8"/>
+<g transform="translate(800,690)">${man('#1b1a19')}</g>
+<g class="fout" style="--d:6.5s">${Array.from({length:26},(_,k)=>`<ellipse cx="${1100+(k%7)*26+(k>13?13:0)}" cy="${686-Math.floor(k/7)*12}" rx="16" ry="7" fill="${k%2?'#e3b04b':'#c58f2a'}" stroke="#8a6116" stroke-width="2"/>`).join('')}${[1050,1320].map(x=>`<g transform="translate(${x},690) scale(.75)">${man('#5a3d52')}</g>`).join('')}${chip(1180,430,'مالٌ وخَوَل','#e3b04b','#3a2414','','')}</g>
+${chip(600,380,'احتفِلْ للفقه','#efe3c8','#3a2414','fin','--d:1.5s')}${chip(1000,200,'ولا تشتغِلْ عنه','#fff','#3a2414','fin','--d:7s')}`;
+sc[19]=`<rect width="1600" height="900" fill="url(#g19)"/>${stars2}
+<g class="slide" style="--dx:-900px;--dy:-60px;--l:11s;--d:0s"><g transform="translate(1350,240)"><circle r="54" fill="#f4ecd2"/><circle cx="-14" cy="-10" r="9" fill="#ddd2b4"/></g></g>
+<path d="M0 690 H1600 V900 H0Z" fill="#1f1a2c"/>
+<rect x="1080" y="610" width="320" height="80" rx="12" fill="#3a3550"/><rect x="1080" y="590" width="70" height="40" rx="10" fill="#d9d4e0" opacity=".6"/>${chip(1240,520,'اهجُرِ النوم','#e8e6ff','#1f1a2c','fin','--d:1.5s')}
+<rect x="360" y="600" width="360" height="20" fill="#5a3d22"/><rect x="380" y="620" width="16" height="70" fill="#5a3d22"/><rect x="684" y="620" width="16" height="70" fill="#5a3d22"/>
+<g transform="translate(430,600)"><circle cy="-120" r="80" fill="#ffd36e" opacity=".25"/><g class="cdl"><rect x="-10" y="-80" width="20" height="80" fill="#efe3c8"/></g><path class="tw" d="M0 -100 q-10 -18 0 -34 q10 16 0 34z" fill="#ffb347"/></g>
+${[0,1,2,3,4].map(k=>`<rect class="fin" style="--d:${2+k*1.6}s" x="540" y="${578-k*22}" width="140" height="20" rx="3" fill="${['#7a2030','#2f6b4f','#8a6116','#3a4a7a','#6b4a2b'][k]}"/>`).join('')}
+<g transform="translate(800,690)">${man('#f4f1ff')}</g>
+${chip(600,240,'يحقِرُ ما بذَل','#e3b04b','#1f1a2c','fin','--d:9.4s')}`;
+sc[20]=`<rect width="1600" height="900" fill="url(#g20)"/><path d="M0 690 H1600 V900 H0Z" fill="#8fbf72"/>
+<path d="M200 700 L1300 460 L1360 470 L330 720Z" fill="#d9c39a"/><path d="M1240 470 Q1300 380 1360 470Z" fill="#c9a26b"/>
+<g transform="translate(1320,350)"><circle r="90" fill="#ffd36e" opacity=".3"/><rect x="-36" y="-26" width="72" height="52" rx="6" fill="#fffaf0" stroke="#8a6116" stroke-width="4"/><path d="M0 -26 V26" stroke="#8a6116" stroke-width="4"/></g>
+${[0,1,2,3].map(k=>`<circle class="fin" style="--d:${2.5+k*1.8}s" cx="${480+k*210}" cy="${640-k*46}" r="12" fill="#e3b04b"/>`).join('')}
+<g class="walker w22" style="--ws:1.5s;--wn:16"><g transform="translate(300,690)">${man('#1b1a19')}</g></g>
+${chip(420,200,'لا تقُلْ: ذهبَ أهلُه','#fff','#2a3a2a','fin','--d:1s')}${chip(1200,180,'كلُّ مَن سار على الدرب وصَل','#2a6f4e','#fff','fin','--d:9s')}`;
+sc[21]=`<rect width="1600" height="900" fill="url(#g21)"/><path d="M0 690 H1600 V900 H0Z" fill="#9cc97f"/>
+<g transform="translate(420,690)">${man('#1b1a19')}<rect x="14" y="-80" width="30" height="24" fill="#3a4a7a"/></g><g class="fin" style="--d:1s"><circle cx="450" cy="560" r="90" fill="#ffd36e" opacity=".3"/></g>
+<g class="fout" style="--d:4.5s"><g transform="translate(150,690)">${man('#6b5a6b')}</g>${chip(150,440,'العِدا','#6b5a6b','#fff','','')}</g>
+<g transform="translate(980,690)">${man('#1b1a19')}</g><g transform="translate(1100,690)"><g class="up" style="--d:5s"><path d="M0 0 V-170" stroke="#6b4a2b" stroke-width="14"/><circle cy="-210" r="80" fill="#4fae5a"/><circle cx="-50" cy="-170" r="50" fill="#5bbb66"/><circle cx="50" cy="-170" r="50" fill="#5bbb66"/></g></g>
+<g transform="translate(1040,620)"><path class="drip" style="--d:5s" d="M0 -10 q8 12 0 20 q-8 -8 0 -20z" fill="#7cc4f0"/></g>
+${chip(420,320,'إرغامُ العِدا','#efe3c8','#2a3a2a','fin','--d:2.5s')}${chip(1080,240,'جمالُ العلم: إصلاحُ العمل','#2a6f4e','#fff','fin','--d:7s')}`;
+sc[22]=`<rect width="1600" height="900" fill="url(#g22)"/><path d="M0 690 H1600 V900 H0Z" fill="#c9a66b"/>
+<g transform="translate(800,130)"><circle r="60" fill="#f4ecd2"/></g>
+<g transform="translate(400,690)">${man('#1b1a19')}</g><g transform="translate(1200,690) scale(.75)">${man('#7a2030')}</g>
+<g class="fio" style="--d:1s;--l:5s">${bubble(1080,380,'ما أحسنُ السماءِ؟','','')}${chip(1080,500,'سؤال','#fff','#7a2030','','')}</g>
+<g class="fin" style="--d:6s">${bubble(560,380,'ما أحسنَ السماءَ!','','')}${chip(560,500,'تعجّب','#2a6f4e','#fff','','')}</g>
+${chip(800,250,'حركةٌ واحدة تُغيّر المعنى','#e3b04b','#3a2414','fin','--d:8.5s')}`;
+sc[23]=`<rect width="1600" height="900" fill="url(#g23)"/><path d="M0 690 H1600 V900 H0Z" fill="#7a5a3a"/>
+<g transform="translate(560,690)">${man('#1b1a19')}<path d="M20 -74 L60 -130" stroke="#efe3c8" stroke-width="5"/></g>
+<g transform="translate(900,400)"><rect x="-130" y="-120" width="260" height="300" rx="10" fill="#fffaf0" stroke="#8a6116" stroke-width="4"/>${[0,1,2,3].map(k=>`<rect class="fin" style="--d:${1.5+k*1.5}s" x="-110" y="${-80+k*60}" width="220" height="10" rx="5" fill="#5a3d22"/>`).join('')}</g>
+<g class="slide" style="--dx:-120px;--d:3.5s;--l:1.5s"><g transform="translate(1250,690) scale(1.1)">${man('#3a2050')}<path d="M10 -70 q-30 -6 -40 20 q20 24 40 10z" fill="#e3b04b"/></g></g>
+${bubble(470,300,'لا، شِعري لا يُباع','fin','--d:5.5s')}
+${chip(1330,230,'الرِّفد: العطاء','#e3b04b','#3a2414','fin','--d:3.5s')}${chip(900,110,'انظِمِ الشعر','#efe3c8','#3a2414','fin','--d:1s')}`;
+const defs=`<defs>${grad('g0','#bfe3f2','#f2f8ef')}${grad('g1','#10153a','#30356f')}${grad('g2','#fbd7a3','#f08a62')}${grad('g3','#fde2e4','#fff3dc')}${grad('g4','#d6eff6','#f5fbf1')}${grad('g5','#cfdfe6','#f0f3ec')}${grad('g6','#16202e','#3a5065')}${grad('g7','#f3d9b1','#fbf0dc')}${grad('g8','#0f1430','#2a3264')}${grad('g9','#141a3e','#3a2f66')}${grad('g10','#3b2a4a','#c97b5a')}${grad('g11','#2a1f3d','#5a3f6b')}${grad('g12','#9fc4d8','#efe6d2')}${grad('g13','#f0c27b','#f8e6c4')}${grad('g15','#2b2f5a','#f2b48a')}${grad('g16','#f7d9a8','#fdf0dc')}${grad('g17','#cfe8f5','#f3f8ee')}${grad('g18','#f3dcb5','#fbf1dd')}${grad('g19','#0f1430','#2e3466')}${grad('g20','#cfe8f5','#f6f0dc')}${grad('g21','#d6f0f8','#f4fbef')}${grad('g22','#1d2244','#4a4f86')}${grad('g23','#f7d9a8','#fdf0dc')}<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc8ee"/><stop offset="1" stop-color="#b9a7ff"/></linearGradient></defs>`;
+const lab=['ابتعدَ عن أهل الهزل ومشى إلى ظلّ شجرة','نجمٌ يغيب، وذكرى طفولة تتلاشى، وفجرٌ جديد','بالونُ اللذّة يطير، وكيسُ الإثم يبقى على الظهر','ترك ما يشغله وصعد الدرج إلى العزّ','زهرةٌ جميلة تذبل مع الأيام، فيراها هيّنة','يرفض ما يُطفئ مصباح عقله، فيعود المصباح يضيء','قلبٌ تسكنه التقوى يضيء الطريق حتى الغاية','قاطع الطريق ليس بطلًا، والبطل من يُعين الضعيف','يترك المنجّم ونجومه ويحمل كتاب الشرع','أسئلة كثيرة فوق رأسه، ثم تُضيء أمامه الطرق','جنودٌ يختفون واحدًا بعد آخر، وراية الدولة تهبط','ملكٌ يولّي ويعزل ثم يختفي، ويبقى سؤال: أين؟','قلاعٌ عالية فوق تلّ تغوص وتختفي','أهرامٌ تبهت، ورجلٌ يسمع أخبارها ويتخيّل','علماء في مكتبة يختفون وتبقى الكتب','أرضٌ يابسة يُحييها المطر فينبت الزرع: كذلك النشور','أبٌ ينادي ابنه، وتنفتح ورقة الوصايا','كسولٌ نائم والخير بعيد عنه، ونشيطٌ يحمل كتابه إليه','طالبٌ مع كتابه يدير ظهره للمال والخدم','شمعةٌ تذوب والكتب تتراكم، والفراش فارغ','طالبٌ يمشي على الدرب حتى يصل إلى الكتاب المضيء','العلم يغيظ الأعداء، ويُثمر شجرةً من العمل الصالح','حركةٌ واحدة تقلب السؤال تعجّبًا','شاعرٌ يكتب ويرفض صُرّة المال'];
 $('stage').innerHTML=defs+sc.map((s,k)=>`<g class="scene" id="sc${k}" aria-label="${lab[k]}">${s}</g>`).join('');
 $('subs').innerHTML=S.map((s,k)=>`<div class="sub" id="sub${k}"><span class="h h1">${s.h1}</span><span class="sep">…</span><span class="h h2">${s.h2}</span></div>`).join('');
 $('bar').innerHTML=S.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${s.b}"><i><b></b></i></button>`).join('');
 const cb=(s,k)=>`<button type="button" data-k="${k}">${s.b.replace('البيت ','')} · ${s.c}</button>`;
-$('chap').innerHTML='<span class="grp">الدفعة الأولى</span>'+S.slice(0,5).map(cb).join('')+'<span class="grp">الدفعة الثانية</span>'+S.slice(5,10).map((s,k)=>cb(s,k+5)).join('')+'<span class="grp">الدفعة الثالثة</span>'+S.slice(10).map((s,k)=>cb(s,k+10)).join('');
+$('chap').innerHTML='<span class="grp">الدفعة الأولى</span>'+S.slice(0,5).map(cb).join('')+'<span class="grp">الدفعة الثانية</span>'+S.slice(5,10).map((s,k)=>cb(s,k+5)).join('')+'<span class="grp">الدفعة الثالثة</span>'+S.slice(10,18).map((s,k)=>cb(s,k+10)).join('')+'<span class="grp">الدفعة الرابعة</span>'+S.slice(18).map((s,k)=>cb(s,k+18)).join('');
 
 const scr=$('screen'),bars=[...document.querySelectorAll('#bar b')],chs=[...document.querySelectorAll('#chap button')];
 let i=0,t=0,playing=false,last=performance.now(),ended=false;

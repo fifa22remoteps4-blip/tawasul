@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>حلقة وصل · أماويّ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#04262F;--teal:#07839A;--paper:#FFFBF8;--cream:#FDECE5;--slate:#4c757f;--yellow:#FFC529}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--navy);font-family:Tajawal,system-ui,sans-serif;color:var(--navy);touch-action:manipulation}
+h1,h2,h3,.ttl{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:800;line-height:1.25}
+#c3d{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1}
+#vid{position:fixed;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;z-index:0;visibility:hidden;background:#000;object-fit:fill;pointer-events:none}
+.btn{font-family:Tajawal,sans-serif;font-weight:700;font-size:clamp(15px,1.5vw,19px);padding:10px 24px;border-radius:999px;border:2.5px solid var(--navy);background:var(--paper);color:var(--navy);box-shadow:0 4px 0 var(--navy);cursor:pointer;transition:transform .08s,box-shadow .08s;user-select:none}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.btn.teal{background:var(--teal);color:var(--paper)}
+.btn.yellow{background:var(--yellow)}
+.btn.mic-on{background:#e5484d;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 4px 0 var(--navy),0 0 0 10px rgba(229,72,77,.25)}}
+.card{background:var(--paper);border-top:12px solid var(--teal);border-radius:22px;box-shadow:0 18px 44px rgba(4,38,47,.28);padding:22px 28px}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:30;padding:12px}
+.overlay.on{display:flex}
+#start{background:linear-gradient(160deg,#07839A,#04262F);z-index:60}
+#start .card,#raceIntro .card,#raceEnd .card{max-width:660px;text-align:center}
+#start h1{font-size:clamp(34px,5vw,52px);color:var(--teal)}
+#start p,#raceIntro p{font-size:clamp(17px,1.8vw,21px);line-height:1.75;color:var(--slate);margin:12px 0 22px}
+#hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(4,38,47,.86);color:var(--paper);padding:10px 26px;border-radius:999px;font-size:clamp(15px,1.7vw,20px);font-weight:700;z-index:20;display:none;white-space:nowrap}
+#hud{position:fixed;top:14px;right:16px;z-index:20}
+#hud .tag{background:var(--paper);border:2px solid var(--navy);border-radius:999px;padding:5px 18px;font-weight:800;font-size:17px}
+#btnPause{position:fixed;top:14px;left:16px;z-index:45;display:none;font-size:17px;padding:7px 20px}
+#btnPad{position:fixed;top:14px;left:16px;z-index:44;display:none;font-size:16px;padding:6px 16px}
+#panel{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(940px,94vw);z-index:35;display:none;max-height:62vh;overflow:auto}
+#panel.side{left:22px;bottom:auto;top:50%;transform:translateY(-50%);width:min(440px,42vw);max-height:86vh}
+#panel.wide{left:22px;bottom:auto;top:50%;transform:translateY(-50%);width:min(780px,57vw);max-height:90vh}
+#panel.mini{width:auto;padding:12px 22px;border-top-width:8px}
+#panel .stage{display:inline-block;background:var(--cream);border-radius:999px;padding:3px 16px;font-weight:800;font-size:16px;color:var(--teal);margin-bottom:6px}
+.verse{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:700;font-size:clamp(22px,3.3vw,42px);line-height:1.7;text-align:center;margin:2px 0 4px}
+.verse .hw{color:var(--teal);cursor:pointer;border-bottom:3px dotted var(--teal)}
+#gloss{min-height:30px;text-align:center;font-size:clamp(16px,1.6vw,20px);font-weight:700;color:var(--slate);margin-bottom:6px}
+#gloss b{color:var(--navy)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px;align-items:center}
+.teacher{margin-top:12px;padding-top:10px;border-top:2px dashed rgba(4,38,47,.18)}
+.teacher .who{font-size:15px;font-weight:800;color:var(--slate);text-align:center;margin-bottom:2px}
+.big{font-size:clamp(22px,2.6vw,30px);text-align:center;margin:6px 0}
+.code{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:800;font-size:30px;letter-spacing:.3em;text-align:center;direction:ltr;width:130px;padding:6px 10px;border:2.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy)}
+.code.bad{background:#ffd1d1;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{font-size:clamp(16px,1.7vw,21px);font-weight:800;text-align:center;margin-top:10px;min-height:26px}
+#bubble{position:fixed;z-index:34;display:none;width:max-content;max-width:min(520px,80vw);background:var(--paper);border:3px solid var(--navy);border-radius:22px;padding:10px 20px 12px;box-shadow:0 6px 0 var(--navy);transform:translate(-50%,-100%)}
+#bubble:after{content:"";position:absolute;bottom:-17px;left:50%;margin-left:-12px;border:12px solid transparent;border-top-color:var(--navy);border-bottom:0}
+#bubble .who{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:800;color:var(--teal);font-size:20px}
+#bubble .lvl{float:left;background:var(--cream);border-radius:999px;padding:1px 12px;font-size:15px;font-weight:800;margin-right:14px}
+#bubble .q{font-size:clamp(17px,1.9vw,23px);font-weight:700;line-height:1.55;margin-top:2px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.opt{font-size:clamp(17px,1.8vw,21px);text-align:right;padding:11px 22px}
+.opt.ok{background:#c9f2d3}.opt.bad{background:#ffd1d1}
+textarea{width:100%;min-height:92px;font-family:Tajawal,sans-serif;font-size:20px;border:2.5px solid var(--navy);border-radius:18px;padding:12px 16px;background:#fff;resize:vertical;direction:rtl}
+#msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:70;display:none;max-width:620px;text-align:center;font-size:24px;font-weight:800;line-height:1.7;border-top-color:#e5484d}
+#cert,#raceIntro,#raceEnd{background:rgba(4,38,47,.72)}
+#cert .card{text-align:center;max-width:720px;border:6px double var(--yellow);border-top:12px solid var(--teal)}
+#cert h1,#raceEnd h1,#raceIntro h1{font-size:clamp(30px,4vw,46px);color:var(--teal);margin:10px 0 14px}
+.tier{display:inline-block;background:var(--yellow);border:2.5px solid var(--navy);border-radius:999px;padding:4px 22px;font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:800;font-size:26px}
+#raceHud{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:36;display:none;width:min(680px,92vw);background:rgba(255,251,248,.94);border:2.5px solid var(--navy);border-radius:18px;padding:8px 16px;font-weight:800;font-size:17px}
+#raceBar{position:relative;height:16px;background:var(--cream);border-radius:999px;margin-top:6px;direction:ltr;border:2px solid var(--navy)}
+#raceBar i{position:absolute;top:-9px;font-style:normal;font-size:22px;transform:translateX(-50%)}
+#touch{position:fixed;inset:auto 0 0 0;z-index:38;display:none;pointer-events:none;padding:14px}
+#touch .pad{position:absolute;bottom:16px;display:grid;gap:8px;pointer-events:auto;direction:ltr}
+#touch .tb{width:66px;height:66px;border-radius:50%;border:3px solid var(--navy);background:rgba(255,251,248,.9);box-shadow:0 4px 0 var(--navy);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;user-select:none;touch-action:none}
+#touch .tb:active,#touch .tb.on{background:var(--yellow);transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+#padMove{left:16px;grid-template-columns:repeat(3,66px)}
+#padAct{right:16px}
+#report,#codes{background:var(--cream);align-items:flex-start;overflow:auto;z-index:50}
+#codes{z-index:90}
+#report .card{width:min(1100px,96vw);margin:24px auto}
+#report h1{font-size:clamp(26px,3.4vw,38px);color:var(--teal)}
+#report h2{font-size:24px;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{border:1px solid rgba(4,38,47,.16);padding:7px 10px;text-align:right;vertical-align:top}
+th{background:var(--cream);font-weight:800}
+#codes td{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:800;font-size:24px;letter-spacing:.15em;direction:ltr;text-align:center}
+.sum{display:flex;gap:14px;flex-wrap:wrap}
+.sum div{flex:1;min-width:150px;background:var(--cream);border-radius:18px;padding:12px 16px;text-align:center}
+.sum b{display:block;font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-size:36px;color:var(--teal)}
+#testbar{position:fixed;bottom:8px;right:8px;z-index:80;display:none;gap:6px;background:rgba(255,251,248,.92);padding:6px 10px;border-radius:14px;font-size:14px;align-items:center}
+#testbar button{font:700 14px Tajawal,sans-serif;border:2px solid var(--navy);border-radius:999px;background:var(--yellow);padding:2px 10px;cursor:pointer}
+@media (max-width:820px){#panel.side,#panel.wide{left:50%;top:auto;bottom:12px;transform:translateX(-50%);width:94vw;max-height:52vh}.card{padding:16px 16px}#hud{display:none}}
+@media print{html,body{overflow:visible;height:auto;background:#fff}#c3d,#hud,#hint,#btnPause,#panel,#bubble,#testbar,#touch,#raceHud,.noprint{display:none!important}#report.on,#codes.on{position:static;display:block!important;background:#fff}#report .card{box-shadow:none;width:100%;margin:0}}
+</style>
+</head>
+<body>
+<canvas id="c3d"></canvas>
+<video id="vid" playsinline webkit-playsinline preload="auto" src="hatim-amawiyya-publish-16x9.mp4"></video>
+<div id="hud"><span class="tag">حلقة وصل · أماويّ</span></div>
+<button class="btn" id="btnPause">⏸ إيقاف مؤقت</button>
+<button class="btn" id="btnPad" title="أزرار التحكم">🎮 أزرار</button>
+<div id="hint"></div>
+<div id="bubble"><span class="lvl" id="bLvl"></span><div class="who" id="bWho"></div><div class="q" id="bQ"></div></div>
+<div id="panel" class="card"></div>
+<div id="msg" class="card"></div>
+<div id="raceHud"><div style="display:flex;justify-content:space-between"><span id="racePos"></span><span id="raceTime"></span></div><div id="raceBar"><i id="mk1">🐴</i><i id="mk2">🐴</i><i id="mk0">🏇</i></div></div>
+<div id="touch"><div class="pad" id="padMove"><span></span><div class="tb" data-k="ArrowUp">▲</div><span></span><div class="tb" data-k="ArrowLeft">◀</div><div class="tb" data-k="ArrowDown">▼</div><div class="tb" data-k="ArrowRight">▶</div></div><div class="pad" id="padAct"><div class="tb" data-k="Space" id="tbAct" style="width:88px;height:88px;font-size:22px">E</div></div></div>
+<div id="start" class="overlay on"><div class="card"><h1>حلقة وصل · أماويّ</h1><p>امشِ في الممرّ بالأسهم أو WASD (أو أزرار الشاشة على الهاتف) حتى باب الصفّ، ثم اضغط E أو Enter لتدخل وتشرح القصيدة لزملائك.</p><button class="btn teal" id="btnStart" style="font-size:26px;padding:12px 46px">ابدأ</button></div></div>
+<div id="cert" class="overlay"><div class="card"><div style="font-size:60px">🏆</div><h1>شرحتَ قصيدة أماويّ لزملائك!</h1><button class="btn teal" id="btnToRace" style="font-size:22px">🐎 إلى سباق الخيل</button></div></div>
+<div id="raceIntro" class="overlay"><div class="card"><div style="font-size:54px">🐎</div><h1>سباق الخيل</h1><div class="tier" id="tierTag"></div><p id="raceInfo"></p><button class="btn teal" id="btnRaceGo" style="font-size:24px;padding:12px 40px">انطلق!</button></div></div>
+<div id="raceEnd" class="overlay"><div class="card"><div style="font-size:60px" id="raceMedal"></div><h1 id="raceTitle"></h1><div class="row"><button class="btn" id="btnRaceAgain">🔁 سباق آخر</button><button class="btn teal" id="btnToReport">تقرير المعلّم</button></div></div></div>
+<div id="report" class="overlay"><div class="card" id="reportBody"></div></div>
+<div id="codes" class="overlay"><div class="card" style="max-width:760px;width:94vw;margin:20px auto"><h1 style="font-size:32px;color:var(--teal)">أكواد المعلّم · حلقة وصل · أماويّ</h1><p style="font-size:17px;color:var(--slate);margin:8px 0 14px;line-height:1.7">اسمع قراءة الطالب وشرحه، ثم أعطِه كود البيت المناسب لأدائه، فيكتبه ليكمل. إن احتاج أن يعيد القراءة فلا كود، واضغط «⏳ يعيد القراءة».</p><table id="codesT"></table><div class="row noprint" style="margin-top:16px"><button class="btn teal" onclick="print()">🖨️ طباعة / PDF</button></div></div></div>
+<div id="testbar"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+"use strict";
+/* ───────── البيانات (حرفيًّا) ───────── */
+const VIDEO_OFFSET=4.5;       // مدة مقدّمة بديع في أول فيديو النشر
+const VIDEO_VERSE9_CAP=165.0; // قبل بداية الخاتمة
+const QUESTION_VERSES=[1,5,9]; // الأبيات التي تُطرح بعدها أسئلة الزملاء (غيّرها من هنا)
+const TIMES=[["0:55.25","1:06.70"],["1:06.70","1:18.20"],["1:18.20","1:29.65"],["1:29.65","1:41.20"],["1:41.20","1:52.75"],["1:52.75","2:04.28"],["2:04.28","2:15.82"],["2:15.82","2:27.41"],["2:27.41","2:42.19"]];
+const VERSES=[
+["أَمَاوِيَّ إِنَّ الْمَالَ غَادٍ وَرَائِحٌ","وَيَبْقَى مِنَ الْمَالِ الْأَحَادِيثُ وَالذِّكْرُ"],
+["أَمَاوِيَّ إِنِّي لَا أَقُولُ لِسَائِلٍ","إِذَا جَاءَ يَوْمًا: حَلَّ فِي مَالِنَا نَزْرُ"],
+["أَمَاوِيَّ مَا يُغْنِي الثَّرَاءُ عَنِ الْفَتَى","إِذَا حَشْرَجَتْ نَفْسٌ وَضَاقَ بِهَا الصَّدْرُ"],
+["إِذَا أَنَا دَلَّانِي الَّذِينَ أُحِبُّهُمْ","لِمَلْحُودَةٍ زُلْجٍ جَوَانِبُهَا غُبْرُ"],
+["وَرَاحُوا عِجَالًا يَنْفُضُونَ أَكُفَّهُمْ","يَقُولُونَ: قَدْ دَمَّى أَنَامِلَنَا الْحَفْرُ"],
+["تَرَيْ أَنَّ مَا أَنْفَقْتُ لَمْ يَكُ ضَرَّنِي","وَأَنَّ يَدِي مِمَّا بَخِلْتُ بِهِ صِفْرُ"],
+["وَقَدْ عَلِمَ الْأَقْوَامُ لَوْ أَنَّ حَاتِمًا","أَرَادَ ثَرَاءَ الْمَالِ كَانَ لَهُ وَفْرُ"],
+["غَنِينَا زَمَانًا بِالتَّصَعْلُكِ وَالْغِنَى","كَمَا الدَّهْرُ فِي أَيَّامِهِ الْعُسْرُ وَالْيُسْرُ"],
+["فَمَا زَادَنَا بَأْوًا عَلَى ذِي قَرَابَةٍ","غِنَانَا، وَلَا أَزْرَى بِأَحْسَابِنَا الْفَقْرُ"]];
+const GLOSS=[
+[1,"غَادٍ وَرَائِحٌ","غادٍ ورائح","يذهب ويجيء"],[1,"وَالذِّكْرُ","الذِّكْر","ما يتذكّره الناس عنك"],
+[2,"لِسَائِلٍ","السائل","الذي يطلب المساعدة"],[2,"نَزْرُ","نَزْر","قليل"],
+[3,"الثَّرَاءُ","الثَّراء","الغنى"],[3,"حَشْرَجَتْ","حَشْرَجَت","تردّد النَّفَس في الصدر بصعوبة عند الموت"],
+[4,"دَلَّانِي","دَلّاني","أنزلوني"],[4,"لِمَلْحُودَةٍ","مَلْحُودة","القبر"],[4,"زُلْجٍ","زُلْج","ملساء"],[4,"غُبْرُ","غُبْر","مغبرّة"],
+[5,"عِجَالًا","عِجالًا","مسرعين"],
+[6,"أَنْفَقْتُ","أنفقتُ","أعطيتُ"],[6,"صِفْرُ","صِفْر","فارغة"],
+[7,"الْأَقْوَامُ","الأقوام","الناس والقبائل"],[7,"وَفْرُ","وَفْر","مال كثير"],
+[8,"غَنِينَا","غَنِينا","عِشنا"],[8,"بِالتَّصَعْلُكِ","التَّصَعْلُك","الفقر"],[8,"الْعُسْرُ","العُسْر","الشدّة"],[8,"وَالْيُسْرُ","اليُسْر","السهولة"],
+[9,"بَأْوًا","بَأْو","الكِبْر"],[9,"أَزْرَى","أزرى","أنقص من القَدْر"],[9,"بِأَحْسَابِنَا","أحسابنا","شرفنا"]];
+const LV={"حرفي":"👂","استنتاجي":"🔍","نقدي":"💭"};
+const QUESTIONS=[
+[1,"سارة","حرفي","ما معنى «غادٍ ورائح»؟",["يذهب ويجيء","يبقى دائمًا","يضيع ولا يعود"]],
+[1,"يوسف","استنتاجي","ماذا يبقى من الإنسان بعد أن يذهب ماله؟",["ما يحكيه الناس عنه","بيته","إبله"]],
+[1,"ليلى","نقدي","لو قال لك صديقك: «لماذا أعطي من مالي وهو سيذهب؟» بماذا تجيبه من البيت؟",null],
+[2,"عمر","حرفي","ما معنى «نَزْر»؟",["قليل","كثير","جميل"]],
+[2,"سارة","استنتاجي","ماذا يفعل حاتم إذا جاءه سائل وماله قليل؟",["يعطيه","يعتذر بقلّة ماله","يطلب منه أن يعود غدًا"]],
+[2,"يوسف","نقدي","هل نعطي حتى لو كان ما عندنا قليلًا؟ لماذا؟",null],
+[5,"ليلى","حرفي","ما معنى «مَلْحُودة»؟",["القبر","الخيمة","البئر"]],
+[5,"عمر","حرفي","ماذا فعل الناس بعد الدفن؟",["رجعوا مسرعين","بقوا عنده أيامًا","أخذوا ماله"]],
+[5,"سارة","استنتاجي","لماذا قال حاتم: «ما يُغني الثراءُ عن الفتى»؟",["لأن المال لا ينفع صاحبه عند الموت","لأن ماله كان قليلًا","لأن الفتى لا يحب المال"]],
+[5,"يوسف","نقدي","إذا لم ينفع المالُ الإنسانَ بعد موته، فما الذي ينفعه؟",null],
+[6,"ليلى","حرفي","ما معنى «صِفْر» في البيت؟",["فارغة","ممتلئة","صفراء"]],
+[6,"عمر","استنتاجي","لماذا لم يضرّ العطاءُ حاتمًا؟",["لأن ما أعطاه بقي له ذكرًا حسنًا ومحبّة","لأنه كان أغنى الناس","لأنه استرجع ما أعطاه"]],
+[6,"سارة","نقدي","قارن بين يد الكريم ويد البخيل كما رأيتهما في الفيديو.",null],
+[7,"يوسف","حرفي","ما معنى «وَفْر»؟",["مال كثير","مال قليل","سفر"]],
+[7,"ليلى","استنتاجي","هل كان حاتم فقيرًا لأنه لا يستطيع جمع المال؟",["لا، كان يستطيع لكنه اختار الكرم","نعم، لم يكن يعرف كيف يجمعه"]],
+[7,"عمر","نقدي","لو كنت مكان حاتم، أيّ الطريقين تختار: الغنى أم الكرم؟ لماذا؟",null],
+[8,"سارة","حرفي","ما معنى «غَنِينا زمانًا»؟",["عِشنا زمانًا","صِرنا أغنياء","غنّينا أغنية"]],
+[8,"يوسف","حرفي","ما ضدّ «العُسْر» في البيت؟",["اليُسْر","الغِنى","الدهر"]],
+[8,"ليلى","استنتاجي","ماذا يقصد حاتم بأن في الدهر عسرًا ويسرًا؟",["الأيام تتقلّب بين الصعب والسهل","الأيام كلها صعبة","الأيام كلها سهلة"]],
+[8,"عمر","نقدي","حدّثنا عن يوم صعب ويوم سهل مرّا بك، وكيف تصرّفت في كلٍّ منهما.",null],
+[9,"سارة","حرفي","ما معنى «بَأْو»؟",["الكِبْر","الكرم","الفقر"]],
+[9,"يوسف","استنتاجي","كيف كان حاتم مع أقاربه حين كان غنيًّا؟",["متواضعًا لا يتكبّر عليهم","يتكبّر عليهم","يبتعد عنهم"]],
+[9,"ليلى","نقدي","هل يُنقص الفقرُ من قيمة الإنسان؟ لماذا؟",null]];
+const RATE3=["فهم","فهم جزئي","لم يفهم"];
+const STUDENTS=["سارة","يوسف","ليلى","عمر"]; // أسماء الزملاء كما في بنك الأسئلة
+/* الصف غير مختلط: صف بنين افتراضيًّا، وصف بنات بإضافة ?class=girls إلى الرابط. غيّر الأسماء من هنا. */
+const CLASS_KIND=new URLSearchParams(location.search).get("class")==="girls"?"girls":"boys";
+const CLASS_NAMES={boys:{"سارة":"سامي","يوسف":"يوسف","ليلى":"خالد","عمر":"عمر"},girls:{"سارة":"سارة","يوسف":"مريم","ليلى":"ليلى","عمر":"هدى"}}[CLASS_KIND];
+/* أكواد المعلّم: لكل بيت كود بحسب مستوى القراءة وكود بحسب مستوى الفهم. غيّرها من هنا. */
+/* الأكواد محفوظة هنا بصماتٍ لا أرقامًا؛ الجدول عند المعلّم. */
+const HC=(str,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const CODES={"read":{"levels":["جيد","متوسط"],"points":{"جيد":2,"متوسط":1},"جيد":["vrp8dzstd1","1evy6w6xj5i","mmp6g8pxpx","e2xgr3g02r","svpgzh9lpu","oy4x5pwq6h","1zwdub2tgy4","213mwz2t1sb","2enf2o2ie0o"],"متوسط":["u9rzv8etrq","1cwpgglwkfm","1xlmcdqfjul","yc5hxxllbp","273v2kbtgfy","4gmrky44fm","13jnlum0qvn","qnqaoiq3ud","1f755ffdvry"]},"explain":{"levels":["فهم","فهم جزئي","لم يفهم"],"points":{"فهم":2,"فهم جزئي":1,"لم يفهم":0},"فهم":["1oucrsmzm74","3vvpq8r6kb","yhre10s0n9","1eo3z2n639a","seq1e67ph7","11q92ogsa5b","1pbwuh4t0qx","10kyc17mejr","njhsnozmsk"],"فهم جزئي":["1vo3ulbktbr","1xcea4x120p","2ans97v2bcg","1s0j0izrkcx","1vtngz56vfn","11qjma9fkic","iyyh554nor","2e3ni6ioq99","1cz8tie4p6v"],"لم يفهم":["1p2ov1yk1tj","zojlehufws","1858rs7ovef","1986re22ni9","2dwwau21pio","2f2619gjtvf","25obdxu9ymp","2fe0rr64bu9","23pe33da0j9"]}};
+/* مستويات السباق بحسب النسبة الكلية */
+const TIERS=[{name:"ذهبي",min:80,seconds:90,boost:1.06,medal:"🥇"},{name:"فضّي",min:55,seconds:65,boost:1.03,medal:"🥈"},{name:"برونزي",min:0,seconds:45,boost:1.0,medal:"🥉"}];
+
+/* ───────── الحالة ───────── */
+const PARAMS=new URLSearchParams(location.search);
+const TEST=PARAMS.get("test")==="1";
+let TOUCH=("ontouchstart" in window)||navigator.maxTouchPoints>0||PARAMS.get("touch")==="1"||Math.min(innerWidth,innerHeight)<=600||matchMedia("(pointer:coarse)").matches;
+const mmss=s=>{const [m,r]=s.split(":");return +m*60+ +r};
+const G=window.__game={
+  test:TEST,touch:TOUCH,phase:"start",stage:null,verse:0,stopIndex:-1,offset:VIDEO_OFFSET,questionVerses:QUESTION_VERSES,
+  stops:TIMES.map((t,i)=>({verse:i+1,start:mmss(t[0])+VIDEO_OFFSET,stop:Math.min(mmss(t[1])+VIDEO_OFFSET,i===8?VIDEO_VERSE9_CAP:1e9),tableStart:t[0],tableStop:t[1]})),
+  verses:VERSES.map((v,i)=>({n:i+1,text:v,read:{status:null,level:null,retries:0,codeErrors:0},explain:{rating:null,codeErrors:0}})),
+  classKind:CLASS_KIND,classNames:CLASS_NAMES,
+  questions:QUESTIONS.map((q,i)=>({id:i+1,after:q[0],by:CLASS_NAMES[q[1]],level:q[2],type:q[4]?"closed":"open",text:q[3],options:q[4],correct:q[4]?q[4][0]:null,active:QUESTION_VERSES.includes(q[0]),attempts:[],answer:null,rating:null,requeued:false})),
+  codes:CODES,tiers:TIERS,queue:[],qPos:0,events:[],replaying:false,userPaused:false,videoError:false,
+  player:{x:0,z:0.8,yaw:Math.PI},doorOpen:false,speed:+(PARAMS.get("speed")||16),race:null,raceResults:[]
+};
+const $=id=>document.getElementById(id);
+const log=(type,o)=>G.events.push(Object.assign({type,t:+now().toFixed(2)},o||{}));
+
+/* ───────── الفيديو (أو مؤقّت وهمي في وضع الاختبار) ───────── */
+const realVid=$("vid");
+const fake={currentTime:0,paused:true,ended:false,duration:172.1,play(){this.paused=false;this.ended=false;return Promise.resolve()},pause(){this.paused=true}};
+const V=TEST?fake:realVid;
+function now(){return V.currentTime||0}
+function videoMissing(){if(G.videoError)return;G.videoError=true;showMsg("ضع ملف الفيديو في output/ بجانب هذا الملف")}
+if(!TEST){realVid.addEventListener("error",videoMissing);if(realVid.error||realVid.networkState===3)videoMissing();realVid.addEventListener("ended",onVideoEnded)}
+function showMsg(t){const m=$("msg");m.textContent=t;m.style.display="block"}
+
+/* ───────── المشهد ثلاثي الأبعاد ───────── */
+const renderer=new THREE.WebGLRenderer({canvas:$("c3d"),antialias:true,alpha:true,powerPreference:"low-power"});renderer.setClearColor(0x000000,0);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3e3cf);scene.fog=new THREE.Fog(0xf3e3cf,26,60);
+const cam=new THREE.PerspectiveCamera(62,1,0.1,400);
+function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();applyViewOffset()}
+addEventListener("resize",resize);
+scene.add(new THREE.HemisphereLight(0xfff8ea,0xb89a7c,1.25));scene.add(new THREE.AmbientLight(0xffffff,0.55));
+const sun=new THREE.DirectionalLight(0xffe2b0,1.15);sun.position.set(-9,9,-16);scene.add(sun);
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+function box(w,h,d,c,x,y,z,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==="number"?M(c):c);m.position.set(x,y,z);(parent||scene).add(m);return m}
+function textTex(lines,o){o=Object.assign({w:1024,h:256,bg:"#FFFBF8",fg:"#04262F",size:110,font:"'Baloo Bhaijaan 2',Tajawal,sans-serif",weight:800,border:"#07839A"},o||{});
+  const c=document.createElement("canvas");c.width=o.w;c.height=o.h;const x=c.getContext("2d");
+  const draw=()=>{x.clearRect(0,0,o.w,o.h);if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,o.w,o.h)}if(o.border){x.fillStyle=o.border;x.fillRect(0,0,o.w,o.h*0.09)}
+    x.fillStyle=o.fg;x.font=`${o.weight} ${o.size}px ${o.font}`;x.textAlign="center";x.textBaseline="middle";x.direction="rtl";
+    lines.forEach((l,i)=>x.fillText(l,o.w/2,o.h*(0.54+(i-(lines.length-1)/2)*0.42)));t.needsUpdate=true};
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);return t}
+const WOOD=0xb98455,WOOD2=0x9a6a3f,WALL=0xfbeedd,TRIM=0x07839A,CEIL=4.7;
+/* الممرّ */
+box(4,0.1,16.4,WOOD,0,-0.05,-6);box(4,0.1,16.4,0xfffaf2,0,3.4,-6);
+box(0.2,3.5,16.4,WALL,-2.1,1.7,-6);box(0.2,3.5,16.4,WALL,2.1,1.7,-6);box(4.4,3.5,0.2,WALL,0,1.7,2.2);
+box(0.06,0.5,16.4,TRIM,-1.98,0.25,-6);box(0.06,0.5,16.4,TRIM,1.98,0.25,-6);
+for(let i=0;i<4;i++){const z=-1.2-i*3.3;const w=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.5),new THREE.MeshBasicMaterial({color:0xfff3c4}));w.position.set(-1.99,2.0,z);w.rotation.y=Math.PI/2;scene.add(w);
+  box(0.08,1.7,0.1,WOOD2,-1.97,2.0,z-0.85);box(0.08,1.7,0.1,WOOD2,-1.97,2.0,z+0.85);box(0.08,0.1,1.8,WOOD2,-1.97,2.8,z);box(0.08,0.1,1.8,WOOD2,-1.97,1.2,z);
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.6),new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:0.33}));g.rotation.x=-Math.PI/2;g.position.set(-0.7,0.011,z);scene.add(g);
+  box(0.5,1.9,1.0,[0x07839A,0xFFC529,0x04262F,0xf59f4d][i],1.72,0.95,z-0.3)}
+box(1.3,3.5,0.2,WALL,-1.35,1.7,-14);box(1.3,3.5,0.2,WALL,1.35,1.7,-14);box(1.4,1.0,0.2,WALL,0,2.95,-14);
+box(0.1,2.5,0.26,WOOD2,-0.73,1.25,-14);box(0.1,2.5,0.26,WOOD2,0.73,1.25,-14);box(1.56,0.1,0.26,WOOD2,0,2.5,-14);
+const doorPivot=new THREE.Group();doorPivot.position.set(-0.68,0,-13.92);scene.add(doorPivot);
+box(1.36,2.42,0.08,0x07839A,0.68,1.21,0,doorPivot);box(0.5,0.6,0.02,0xa4d5d9,0.68,1.75,0.05,doorPivot);box(0.08,0.08,0.12,0xFFC529,1.2,1.15,0.07,doorPivot);
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.9,0.5),new THREE.MeshBasicMaterial({map:textTex(["حلقة وصل · أماويّ"],{size:120})}));sign.position.set(0,2.98,-13.88);scene.add(sign);
+/* الصفّ */
+box(14,0.1,14,WOOD,0,-0.05,-21);box(14,0.1,14,0xfffaf2,0,CEIL+0.05,-21);
+box(0.2,CEIL,14,WALL,-7.1,CEIL/2,-21);box(0.2,CEIL,14,WALL,7.1,CEIL/2,-21);box(14.4,CEIL,0.2,WALL,0,CEIL/2,-28.1);
+box(4.9,CEIL,0.2,WALL,-4.55,CEIL/2,-14.12);box(4.9,CEIL,0.2,WALL,4.55,CEIL/2,-14.12);box(4.2,CEIL-3.45,0.2,WALL,0,(CEIL+3.45)/2,-14.12);
+for(let i=0;i<3;i++){const z=-17.2-i*3.8;const w=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.2),new THREE.MeshBasicMaterial({color:0xfff3c4}));w.position.set(-6.98,2.5,z);w.rotation.y=Math.PI/2;scene.add(w);
+  box(0.1,0.1,2.6,WOOD2,-6.95,3.63,z);box(0.1,0.1,2.6,WOOD2,-6.95,1.37,z);box(0.1,2.3,0.1,WOOD2,-6.95,2.5,z);
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.3),new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:0.3}));g.rotation.x=-Math.PI/2;g.position.set(-4.2,0.012,z);scene.add(g)}
+/* السبّورة الكبيرة: يُعرض عليها الفيديو */
+const BX=-1.1;
+box(8.5,4.62,0.12,WOOD2,BX,2.36,-27.96);box(8.2,4.4,0.06,0x1f4a3c,BX,2.36,-27.88);box(8.5,0.12,0.3,WOOD2,BX,0.1,-27.85);
+/* المتصفح يمنع رسم فيديو محلي داخل WebGL، فاللوح «فتحة» شفافة في اللوحة، والفيديو نفسه يُعرض خلفها مطابقًا لها بالمنظور */
+let boardTex=null,boardCanvas=null;const SW=7.6,SH=4.275,SY=2.36,SZ=-27.84;
+if(TEST){boardCanvas=document.createElement("canvas");boardCanvas.width=640;boardCanvas.height=360;boardTex=new THREE.CanvasTexture(boardCanvas);boardTex.colorSpace=THREE.SRGBColorSpace}
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),TEST?new THREE.MeshBasicMaterial({map:boardTex}):new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,blending:THREE.NoBlending}));screen.position.set(BX,SY,SZ);scene.add(screen);
+const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
+const mmul=(a,b)=>{const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let v=0;for(let k=0;k<3;k++)v+=a[3*i+k]*b[3*k+j];c[3*i+j]=v}return c};
+const basis=p=>{const m=[p[0],p[2],p[4],p[1],p[3],p[5],1,1,1],a=adj(m),v=[a[0]*p[6]+a[1]*p[7]+a[2],a[3]*p[6]+a[4]*p[7]+a[5],a[6]*p[6]+a[7]*p[7]+a[8]];return mmul(m,[v[0],0,0,0,v[1],0,0,0,v[2]])};
+const VW=1280,VH=720,SRCB=adj(basis([0,0,VW,0,0,VH,VW,VH]));const cv=new THREE.Vector3();
+function placeVideo(show){if(TEST)return;if(!show){realVid.style.visibility="hidden";G.videoQuad=null;return}
+  const pts=[];for(const [dx,dy] of [[-1,1],[1,1],[-1,-1],[1,-1]]){cv.set(BX+dx*SW/2,SY+dy*SH/2,SZ);const d=cv.clone().applyMatrix4(cam.matrixWorldInverse);if(d.z>-0.3){realVid.style.visibility="hidden";G.videoQuad=null;return}cv.project(cam);pts.push((cv.x*0.5+0.5)*innerWidth,(-cv.y*0.5+0.5)*innerHeight)}
+  const t=mmul(basis(pts),SRCB).map((v,i,a)=>v/a[8]);realVid.style.transform=`matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;realVid.style.visibility="visible";G.videoQuad=pts}
+box(1.6,0.08,0.8,WOOD2,6.0,0.95,-24.6);box(1.5,0.9,0.06,WOOD,6.0,0.48,-24.25);
+function person(color,hair,opts){const g=new THREE.Group();opts=opts||{};
+  const body=box(0.46,0.62,0.3,color,0,0.86,0,g);const legs=box(0.42,0.5,0.28,opts.legs||0x34495e,0,0.3,0,g);
+  const head=new THREE.Mesh(new THREE.IcosahedronGeometry(0.21,1),M(0xf2c9a0));head.position.set(0,1.38,0);g.add(head);
+  const hr=new THREE.Mesh(new THREE.IcosahedronGeometry(0.225,1),M(hair));hr.position.set(0,opts.hijab?0:0.06,opts.hijab?-0.02:-0.05);hr.scale.set(1,opts.hijab?1.02:0.86,opts.hijab?1:0.95);head.add(hr);
+  if(opts.hijab){const face=new THREE.Mesh(new THREE.CircleGeometry(0.15,12),M(0xf2c9a0));face.position.set(0,-0.01,0.215);head.add(face)}
+  if(opts.beard){const bd=new THREE.Mesh(new THREE.IcosahedronGeometry(0.15,0),M(hair));bd.position.set(0,-0.13,0.1);bd.scale.set(1,0.7,0.7);head.add(bd)}
+  const eyeM=new THREE.MeshBasicMaterial({color:0x04262F});[-0.07,0.07].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.022,6,6),eyeM);e.position.set(x,0.03,opts.hijab?0.225:0.195);head.add(e)});
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(0.05,0.012,4,10,Math.PI),new THREE.MeshBasicMaterial({color:0x8a2b2b}));mouth.rotation.z=Math.PI;mouth.position.set(0,-0.07,opts.hijab?0.222:0.19);mouth.scale.set(0.6,0.35,1);head.add(mouth);
+  const arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*0.29,1.1,0);g.add(p);box(0.12,0.46,0.12,color,0,-0.2,0,p);const hand=new THREE.Mesh(new THREE.SphereGeometry(0.07,6,6),M(0xf2c9a0));hand.position.set(0,-0.46,0);p.add(hand);return p});
+  g.userData={head,mouth,arms,body,legs};return g}
+function nameTag(name,parent,y){const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:textTex([name],{w:512,h:160,size:92,border:null,bg:null,fg:"#04262F"}),transparent:true}));lab.scale.set(1.3,0.41,1);lab.position.set(0,y,0);parent.add(lab);return lab}
+const students=[];G.students=students;
+const SEATS=[[-2.7,-23.2],[0.6,-23.2],[-2.7,-20.0],[0.6,-20.0]];
+const SCOL=[0xf1545a,0x07839A,0xFFC529,0xf59f4d],SHAIR=CLASS_KIND==="girls"?[0x7b4ea3,0xffffff,0x0a6b7d,0xf1c6d3]:[0x4a2c17,0x2b1b12,0x111111,0x3a2416];
+STUDENTS.forEach((orig,i)=>{const name=CLASS_NAMES[orig];const [x,z]=SEATS[i];
+  box(1.3,0.07,0.7,WOOD2,x,0.78,z-0.55);[[-0.58,-0.85],[0.58,-0.85],[-0.58,-0.25],[0.58,-0.25]].forEach(o=>box(0.07,0.78,0.07,0x4c757f,x+o[0],0.39,z+o[1]));
+  box(0.5,0.06,0.5,WOOD,x,0.46,z+0.05);box(0.5,0.6,0.06,WOOD,x,0.78,z+0.3);
+  const p=person(SCOL[i],SHAIR[i],{hijab:CLASS_KIND==="girls"});p.position.set(x,-0.18,z);p.rotation.y=Math.PI;scene.add(p);const tag=nameTag(name,p,1.95);
+  students.push({name,g:p,tag,seat:[x,z],stand:0,standT:0,clap:0,smile:0,ph:i*1.7,look:"board"})});
+/* الأستاذ، والطالب (اللاعب) واقف بجانبه أمام الصف */
+const teacher=person(0x04262F,0x1b120c,{beard:true,legs:0x1c2b33});teacher.scale.setScalar(1.22);teacher.position.set(4.25,0,-26.75);teacher.rotation.y=-0.35;scene.add(teacher);nameTag("الأستاذ علي",teacher,1.95);
+const kid=person(0x07839A,CLASS_KIND==="girls"?0xFFFBF8:0x2b1b12,{legs:0xFFC529,hijab:CLASS_KIND==="girls"});kid.scale.setScalar(0.98);kid.position.set(5.45,0,-26.35);kid.rotation.y=-0.55;kid.visible=false;scene.add(kid);
+G.kid=kid;G.teacher=teacher;
+/* زوايا الكاميرا */
+const CAMS={watch:{p:[-1.1,1.95,-20.6],l:[-0.2,2.35,-27.8],fov:62},front:{p:[2.3,1.7,-22.6],l:[4.85,1.12,-26.55],fov:40,shift:0.27}};
+let camTween=null;const lookNow=new THREE.Vector3(0,1.6,-10);let viewOff=0;G.camMode="";
+function applyViewOffset(){if(viewOff&&innerWidth>820)cam.setViewOffset(innerWidth,innerHeight,-innerWidth*viewOff,0,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+function setCam(mode,o){o=o||CAMS[mode];G.camMode=mode;const p=new THREE.Vector3(...o.p),l=new THREE.Vector3(...o.l);
+  camTween={p0:cam.position.clone(),l0:lookNow.clone(),f0:cam.fov,p1:p,l1:l,f1:o.fov||62,t:0,dur:o.dur||(TEST?0.25:1.3),done:o.done,v0:viewOff,v1:o.shift||0}}
+function askCam(st){const hx=st.seat[0],hz=st.seat[1];const narrow=innerWidth<=820,back=hz>-22;
+  G.askPos=[hx+(back?1.7:2.4),back?2.25:1.8,-26.2];
+  setCam("ask",{p:G.askPos,l:[hx,narrow?0.75:(back?1.5:1.62),hz],fov:narrow?46:(back?30:34),shift:0.17,dur:TEST?0.2:1.0})}
+
+/* ───────── التحكم: لوحة المفاتيح واللمس ───────── */
+const keys={};
+function keyDown(code){keys[code]=true;
+  if((code==="KeyE"||code==="Enter"||code==="Space")&&G.phase==="corridor")tryDoor();
+  if(G.phase==="race")raceKey(code)}
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();if(!e.repeat)keyDown(e.code);
+  if(e.code==="Escape"&&$("gloss"))$("gloss").innerHTML=""});
+addEventListener("keyup",e=>{keys[e.code]=false});
+document.querySelectorAll("#touch .tb").forEach(b=>{const k=b.dataset.k;
+  const dn=e=>{e.preventDefault();b.classList.add("on");keyDown(k)},up=e=>{e.preventDefault();b.classList.remove("on");keys[k]=false};
+  b.addEventListener("pointerdown",dn);b.addEventListener("pointerup",up);b.addEventListener("pointerleave",up);b.addEventListener("pointercancel",up)});
+function touchUI(mode){const t=$("touch");G.ctrlMode=mode;G.touch=TOUCH;G.touchMode=TOUCH?mode:null;$("btnPad").style.display=mode?"block":"none";$("btnPad").classList.toggle("yellow",TOUCH);if(!TOUCH||!mode){t.style.display="none";return}t.style.display="block";$("tbAct").textContent=mode==="race"?"⤒ قفز":"E";
+  ["ArrowDown","ArrowUp"].forEach(k=>document.querySelector(`#touch [data-k="${k}"]`).style.visibility=mode==="race"?"hidden":"visible")}
+$("btnPad").onclick=()=>{TOUCH=!TOUCH;touchUI(G.ctrlMode)};
+addEventListener("touchstart",()=>{if(!TOUCH){TOUCH=true;touchUI(G.ctrlMode)}},{passive:true});
+function nearDoor(){return Math.hypot(G.player.x,G.player.z+13.9)<2.6}
+function tryDoor(){if(!nearDoor()||G.doorOpen)return;G.doorOpen=true;G.doorT=0;log("door");hint("")}
+function hint(t){const h=$("hint");h.textContent=t;h.style.display=t?"block":"none"}
+function movePlayer(dt){const P=G.player;const turn=(keys.ArrowLeft||keys.KeyA?1:0)-(keys.ArrowRight||keys.KeyD?1:0);const fwd=(keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0);
+  P.yaw+=turn*2.2*dt;const sp=4.2*dt*fwd;let nx=P.x+Math.sin(P.yaw)*sp,nz=P.z+Math.cos(P.yaw)*sp;const open=G.doorOpen&&G.doorT>=1;
+  if(nz>-13.5){nx=Math.max(-1.6,Math.min(1.6,nx));nz=Math.min(1.7,nz)}
+  else if(!open){nz=-13.5;nx=Math.max(-1.6,Math.min(1.6,nx))}
+  else if(nz>-14.6){nx=Math.max(-0.42,Math.min(0.42,nx))}
+  else{nx=Math.max(-6.4,Math.min(6.4,nx));nz=Math.max(-27,nz)}
+  P.x=nx;P.z=nz;cam.position.set(P.x,1.62,P.z);lookNow.set(P.x+Math.sin(P.yaw),1.58,P.z+Math.cos(P.yaw));
+  if(!G.doorOpen)hint(nearDoor()?(TOUCH?"اضغط زر E لفتح الباب":"اضغط E أو Enter لفتح الباب"):"امشِ بالأسهم أو WASD حتى باب الصفّ");
+  if(nz<-15.3)enterClass()}
+function enterClass(){if(G.phase!=="corridor")return;G.phase="entering";log("enter");hint("");touchUI(null);kid.visible=true;
+  setCam("watch",Object.assign({},CAMS.watch,{dur:TEST?0.5:2.4,done:()=>{G.phase="playing";log("class");startShow(0)}}))}
+
+/* ───────── تشغيل العرض على اللوح ───────── */
+function startShow(t){G.stopIndex=-1;V.currentTime=t;play()}
+function play(){G.userPaused=false;const p=V.play();if(p&&p.catch)p.catch(()=>{});syncPause()}
+function syncPause(){const b=$("btnPause");const show=(G.phase==="playing"||G.replaying)&&!G.videoError;b.style.display=show?"block":"none";b.textContent=G.userPaused?"▶ تشغيل":"⏸ إيقاف مؤقت"}
+$("btnPause").onclick=()=>{if(G.userPaused){log("userPlay");play()}else{G.userPaused=true;V.pause();log("userPause");syncPause()}};
+function nextStop(){return G.stops[G.stopIndex+1]}
+function watch(dt){
+  if(TEST&&!fake.paused){fake.currentTime+=dt*G.speed;if(fake.currentTime>=fake.duration){fake.currentTime=fake.duration;fake.paused=true;fake.ended=true;onVideoEnded()}}
+  if(V.paused)return;
+  if(G.replaying){const s=G.stops[G.verse-1];if(now()>=s.stop){V.pause();if(TEST)fake.currentTime=s.stop;G.replaying=false;log("replayEnd",{verse:G.verse});$("panel").style.display="block";setCam("front");syncPause()}return}
+  if(G.phase!=="playing")return;const s=nextStop();
+  if(s&&now()>=s.stop-0.02){V.pause();if(TEST)fake.currentTime=s.stop;G.stopIndex++;onStop(s)}}
+function onStop(s){G.phase="stop";G.verse=s.verse;syncPause();log("stop",{verse:s.verse,time:+now().toFixed(2),target:s.stop});stageRead()}
+function onVideoEnded(){if(["end","raceIntro","race","raceEnd","report"].includes(G.phase))return;G.phase="end";syncPause();log("ended");students.forEach(s=>{s.clap=6;s.smile=1;s.look="kid"});setCam("front");setTimeout(()=>$("cert").classList.add("on"),TEST?140:1500)}
+
+/* ───────── ميكروفون شكلي فقط: لا تسجيل ولا أذونات من المتصفح ───────── */
+let micBtn=null;
+function micToggle(btn){if(micBtn===btn){micOff();return}micOff();micBtn=btn;btn.classList.add("mic-on");log("mic",{verse:G.verse,on:true})}
+function micOff(){if(micBtn){micBtn.classList.remove("mic-on");micBtn=null}}
+
+/* ───────── المراحل ───────── */
+function panel(html,cls){const p=$("panel");p.className="card"+(cls?" "+cls:"");p.innerHTML=html;p.style.display="block"}
+function hidePanel(){$("panel").style.display="none";$("bubble").style.display="none";G.bubbleOf=null}
+function verseHTML(n){return VERSES[n-1].map(line=>{let h=line;GLOSS.filter(g=>g[0]===n).forEach(g=>{h=h.replace(g[1],`<span class="hw" data-w="${g[2]}" data-m="${g[3]}">${g[1]}</span>`)});return `<div>${h}</div>`}).join("")}
+const normDigits=t=>t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s/g,"");
+function codeRow(){return `<span style="font-weight:800;font-size:19px">كود المعلّم:</span><input class="code" id="codeInput" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="··"><button class="btn teal" id="btnCode">أكمل</button>`}
+function codeGate(kind,rec,onOk){const C=G.codes[kind];
+  const submit=()=>{const inp=$("codeInput"),val=normDigits(inp.value);const hv=HC(`amawi|${kind}|${G.verse}|${val}`);const lvl=C.levels.find(l=>C[l][G.verse-1]===hv);
+    if(lvl){micOff();log("code",{verse:G.verse,kind,ok:true,level:lvl});onOk(lvl)}
+    else{rec.codeErrors++;log("code",{verse:G.verse,kind,ok:false});inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");inp.value="";$("codeFb").textContent="الكود غير صحيح. اطلب الكود من المعلّم.";if(!TOUCH)inp.focus()}};
+  $("btnCode").onclick=submit;$("codeInput").onkeydown=e=>{if(e.key==="Enter")submit()}}
+function stageRead(){G.stage="read";log("stage",{verse:G.verse,stage:"read"});const v=G.verses[G.verse-1];
+  students.forEach(s=>{s.stand=0;s.look="kid"});setCam("front");
+  panel(`<span class="stage">أ) اقرأ · البيت ${G.verse}</span>
+  <div class="verse" id="verseBox">${verseHTML(G.verse)}</div><div id="gloss"></div>
+  <div class="row"><button class="btn" id="btnReplay">🔁 اسمع البيت مرة أخرى</button><button class="btn" id="btnRecRead">🎙️ سجّل قراءتي</button></div>
+  <div class="teacher"><div class="who">المعلّم${v.read.retries?(" · مرّات الإعادة: "+v.read.retries):""}</div><div class="row">${codeRow()}<button class="btn yellow" id="btnReadRetry">⏳ يعيد القراءة</button></div><div class="fb" id="codeFb" style="font-size:17px;min-height:22px"></div></div>`,"wide");
+  $("verseBox").querySelectorAll(".hw").forEach(e=>e.onclick=()=>{$("gloss").innerHTML=`<b>${e.dataset.w}:</b> ${e.dataset.m}`;log("gloss",{word:e.dataset.w})});
+  $("btnReplay").onclick=replay;$("btnRecRead").onclick=e=>micToggle(e.currentTarget);
+  codeGate("read",v.read,lvl=>{v.read.level=lvl;v.read.status=v.read.retries?"أعاد":"قرأ";stageExplain()});
+  $("btnReadRetry").onclick=()=>{micOff();v.read.retries++;log("retry",{verse:G.verse});stageRead()}}
+function replay(){const s=G.stops[G.verse-1];G.replaying=true;log("replay",{verse:G.verse});$("panel").style.display="none";setCam("watch");V.currentTime=s.start;play()}
+function stageExplain(){G.stage="explain";log("stage",{verse:G.verse,stage:"explain"});const v=G.verses[G.verse-1];
+  panel(`<span class="stage">ب) اشرح · البيت ${G.verse}</span><div class="big ttl">اشرح البيت بكلماتك لزملائك</div>
+  <div class="verse" style="font-size:clamp(18px,2.3vw,28px);color:var(--slate)">${VERSES[G.verse-1].join(" / ")}</div>
+  <div class="row"><button class="btn" id="btnRecExplain">🎙️ سجّل شرحي</button></div>
+  <div class="teacher"><div class="who">المعلّم</div><div class="row">${codeRow()}</div><div class="fb" id="codeFb" style="font-size:17px;min-height:22px"></div></div>`,"wide");
+  $("btnRecExplain").onclick=e=>micToggle(e.currentTarget);
+  codeGate("explain",v.explain,lvl=>{v.explain.rating=lvl;stageQuestions()})}
+function stageQuestions(){G.queue=G.questions.filter(q=>q.active&&q.after===G.verse).map(q=>q.id);G.qPos=0;
+  if(!G.queue.length){stageContinue();return}
+  G.stage="questions";log("stage",{verse:G.verse,stage:"questions"});askNext()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function askNext(){students.forEach(s=>{s.stand=0});
+  if(G.qPos>=G.queue.length){stageContinue();return}
+  const q=G.questions.find(x=>x.id===G.queue[G.qPos]);G.currentQ=q.id;const st=students.find(s=>s.name===q.by);st.stand=1;students.forEach(s=>s.look=st);askCam(st);
+  log("ask",{qid:q.id,by:q.by,retry:q.attempts.length>0});
+  $("bLvl").textContent=`${LV[q.level]} ${q.level}`;$("bWho").textContent=q.by;$("bQ").textContent=q.text;$("bubble").style.display="block";G.bubbleOf=st;
+  const goNext=()=>{G.locked=false;G.qPos++;askNext()};
+  if(q.type==="closed"){
+    panel(`<div class="opts">${shuffle(q.options).map(o=>`<button class="btn opt">${o}</button>`).join("")}</div><div class="fb" id="fb"></div><div id="nx"></div>`,"side");
+    $("panel").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.locked)return;G.locked=true;const ans=b.textContent,ok=ans===q.correct;q.attempts.push({answer:ans,correct:ok});log("answer",{qid:q.id,answer:ans,correct:ok});
+      if(ok){b.classList.add("ok");st.smile=1;st.clap=2.4;$("fb").textContent="👏 أحسنت!"}
+      else{b.classList.add("bad");$("panel").querySelectorAll(".opt").forEach(x=>{if(x.textContent===q.correct)x.classList.add("ok")});
+        if(!q.requeued){q.requeued=true;G.queue.push(q.id)}$("fb").textContent=`الصحيح: ${q.correct}`}
+      $("nx").innerHTML=`<div class="row"><button class="btn teal" id="btnNextQ">التالي</button></div>`;$("btnNextQ").onclick=goNext})}
+  else{
+    panel(`<textarea id="openAnswer" placeholder="اكتب إجابتك هنا"></textarea>
+    <div class="row"><button class="btn" id="btnRecAnswer">🎙️ أجب بصوتي</button></div>
+    <div class="teacher"><div class="who">المعلّم</div><div class="row">${RATE3.map((r,i)=>`<button class="btn ${i===0?"teal":i===1?"yellow":""}" id="btnT${i}">${r}</button>`).join("")}</div></div>`,"side");
+    $("btnRecAnswer").onclick=e=>micToggle(e.currentTarget);
+    RATE3.forEach((r,i)=>$("btnT"+i).onclick=()=>{micOff();q.answer=$("openAnswer").value;q.rating=r;log("open",{qid:q.id,rating:r});if(i===0){st.smile=1;st.clap=1.6}goNext()})}}
+/* لا يستأنف الفيديو تلقائيًّا: زر «تابع» */
+function stageContinue(){G.stage="continue";log("stage",{verse:G.verse,stage:"continue"});$("bubble").style.display="none";G.bubbleOf=null;students.forEach(s=>{s.stand=0;s.look="kid"});setCam("front");
+  panel(`<div class="row" style="margin:0"><span class="ttl" style="font-size:22px">${G.verse<9?"أحسنت! نتابع القصيدة؟":"أحسنت! نختم القصيدة؟"}</span><button class="btn teal" id="btnContinue" style="font-size:21px">▶ تابع الفيديو</button></div>`,"mini");
+  $("btnContinue").onclick=resume}
+function resume(){hidePanel();G.stage=null;students.forEach(s=>{s.stand=0;s.look="board"});log("resume",{verse:G.verse});G.phase="playing";setCam("watch");
+  if(TEST&&G.stopIndex>=8)fake.currentTime=Math.max(fake.currentTime,G.stops[8].stop);play()}
+
+/* ───────── العلامة ───────── */
+const SCORE3={"فهم":1,"فهم جزئي":0.5,"لم يفهم":0};
+function score(){let r=0,e=0,q=0,nq=0;G.verses.forEach(v=>{r+=v.read.level?CODES.read.points[v.read.level]:0;e+=v.explain.rating?CODES.explain.points[v.explain.rating]:0});
+  G.questions.filter(x=>x.active).forEach(x=>{nq++;if(x.type==="closed")q+=x.attempts[0]&&x.attempts[0].correct?1:0;else q+=x.rating?SCORE3[x.rating]:0});
+  const max=18+18+nq,total=r+e+q,percent=Math.round(100*total/max);const tier=TIERS.find(t=>percent>=t.min);
+  return {reading:r,readingMax:18,explain:e,explainMax:18,questions:q,questionsMax:nq,total,max,percent,tier:tier.name,seconds:tier.seconds}}
+G.score=score;
+
+/* ───────── سباق الخيل ───────── */
+const raceScene=new THREE.Scene();raceScene.background=new THREE.Color(0xbfe3f2);raceScene.fog=new THREE.Fog(0xf2dfb8,60,210);
+raceScene.add(new THREE.HemisphereLight(0xffffff,0xd9b77a,1.3));const rsun=new THREE.DirectionalLight(0xfff0cf,1.2);rsun.position.set(-8,14,6);raceScene.add(rsun);
+const LANES=[-2.6,0,2.6],RSPEED=15;
+function horse(coat,mane,rider){const g=new THREE.Group(),L=new THREE.MeshLambertMaterial({color:coat}),D=new THREE.MeshLambertMaterial({color:mane}),H=new THREE.MeshLambertMaterial({color:0x2a1c12});
+  const body=new THREE.Group();g.add(body);
+  const barrel=new THREE.Mesh(new THREE.CapsuleGeometry(0.42,1.15,4,10),L);barrel.rotation.x=Math.PI/2;barrel.position.set(0,1.45,0);body.add(barrel);
+  const chest=new THREE.Mesh(new THREE.SphereGeometry(0.46,10,8),L);chest.position.set(0,1.5,0.62);chest.scale.set(1,1.08,0.9);body.add(chest);
+  const rump=new THREE.Mesh(new THREE.SphereGeometry(0.47,10,8),L);rump.position.set(0,1.5,-0.62);body.add(rump);
+  const neck=new THREE.Group();neck.position.set(0,1.72,0.82);neck.rotation.x=0.72;body.add(neck);
+  const nk=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.33,0.95,8),L);nk.position.y=0.42;neck.add(nk);
+  const mn=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.95,0.2),D);mn.position.set(0,0.45,-0.22);neck.add(mn);
+  const head=new THREE.Group();head.position.set(0,0.92,0.02);head.rotation.x=0.62;neck.add(head);
+  const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.13,0.62,8),L);sk.rotation.x=Math.PI/2;sk.position.set(0,0,0.24);head.add(sk);
+  const muz=new THREE.Mesh(new THREE.SphereGeometry(0.135,8,6),H);muz.position.set(0,-0.01,0.56);head.add(muz);
+  [-1,1].forEach(s=>{const ear=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.2,5),L);ear.position.set(s*0.11,0.2,0.0);head.add(ear);const eye=new THREE.Mesh(new THREE.SphereGeometry(0.035,6,6),new THREE.MeshBasicMaterial({color:0x111111}));eye.position.set(s*0.17,0.05,0.2);head.add(eye)});
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.3),D);fl.position.set(0,0.2,0.1);head.add(fl);
+  const tail=new THREE.Group();tail.position.set(0,1.72,-1.02);body.add(tail);const tl=new THREE.Mesh(new THREE.ConeGeometry(0.16,1.05,6),D);tl.position.y=-0.5;tl.rotation.x=Math.PI;tail.add(tl);
+  const legs=[[0.24,0.62],[-0.24,0.62],[0.24,-0.6],[-0.24,-0.6]].map(([x,z],i)=>{const up=new THREE.Group();up.position.set(x,1.25,z);g.add(up);
+    const a=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.09,0.62,7),L);a.position.y=-0.3;up.add(a);const lo=new THREE.Group();lo.position.y=-0.6;up.add(lo);
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.06,0.56,7),L);b.position.y=-0.27;lo.add(b);const hoof=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.1,0.12,7),H);hoof.position.y=-0.58;lo.add(hoof);return {up,lo,front:i<2,off:[0,0.12,0.5,0.62][i]}});
+  if(rider){const sad=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.1,0.7),new THREE.MeshLambertMaterial({color:rider.saddle||0x7a2e2e}));sad.position.set(0,1.92,0);body.add(sad);
+    const p=person(rider.shirt,rider.hair,{legs:rider.legs});p.scale.setScalar(0.8);p.position.set(0,1.62,-0.05);p.userData.legs.scale.set(1.5,0.6,1);body.add(p)}
+  g.userData.legs=legs;g.userData.body=body;g.userData.neck=neck;g.userData.tail=tail;return g}
+function gallop(h,t,amp){const u=h.userData;u.legs.forEach(l=>{const ph=(t+l.off)*Math.PI*2,s=Math.sin(ph),c=Math.cos(ph);l.up.rotation.x=(l.front?0.15:-0.1)+s*0.85*amp;l.lo.rotation.x=(l.front?-1:1)*Math.max(0,c)*1.15*amp});
+  u.body.position.y=Math.abs(Math.sin(t*Math.PI*2))*0.09*amp;u.body.rotation.x=Math.sin(t*Math.PI*2+0.6)*0.045*amp;u.neck.rotation.x=0.72+Math.sin(t*Math.PI*2)*0.1*amp;u.tail.rotation.x=0.5+Math.sin(t*Math.PI*2+1)*0.25*amp}
+let RC=null;
+function buildRace(sc){while(raceScene.children.length>2)raceScene.remove(raceScene.children[2]);
+  const tier=TIERS.find(t=>t.name===sc.tier),len=RSPEED*tier.seconds;const R=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(1234+tier.seconds);
+  const add=m=>{raceScene.add(m);return m};
+  const ground=add(new THREE.Mesh(new THREE.PlaneGeometry(400,len+500),M(0xe9cf96)));ground.rotation.x=-Math.PI/2;ground.position.set(0,-0.02,len/2);
+  const track=add(new THREE.Mesh(new THREE.PlaneGeometry(13.6,len+80),M(0xcfa66a)));track.rotation.x=-Math.PI/2;track.position.set(0,0,len/2);
+  [-6.6,-3.9,-1.3,1.3,3.9,6.6].forEach((x,i)=>{const l=add(new THREE.Mesh(new THREE.PlaneGeometry(i===0||i===5?0.22:0.08,len+80),new THREE.MeshBasicMaterial({color:0xfffbf8,transparent:true,opacity:i===0||i===5?0.9:0.45})));l.rotation.x=-Math.PI/2;l.position.set(x,0.01,len/2)});
+  for(let z=10;z<len+60;z+=9+R()*10){[-1,1].forEach(s=>{const x=s*(9.5+R()*16);const k=R();
+    if(k<0.5){const tr=add(new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.24,3.2,6),M(0x8a5a2b)));tr.position.set(x,1.6,z);for(let a=0;a<6;a++){const lf=new THREE.Mesh(new THREE.ConeGeometry(0.28,2.2,4),M(0x2f8f4e));lf.position.set(Math.cos(a)*0.9,1.7,Math.sin(a)*0.9);lf.rotation.set(Math.sin(a)*1.25,0,-Math.cos(a)*1.25);tr.add(lf)}}
+    else if(k<0.8){const d=add(new THREE.Mesh(new THREE.SphereGeometry(5+R()*6,8,6),M(0xe2c283)));d.scale.y=0.3;d.position.set(x+s*8,-0.4,z)}
+    else{const t=add(new THREE.Mesh(new THREE.ConeGeometry(2.4,2.6,4),M(0x3a2a1c)));t.position.set(x+s*3,1.3,z);t.rotation.y=Math.PI/4}})}
+  const fin=add(new THREE.Mesh(new THREE.BoxGeometry(14,0.5,0.3),M(0x07839A)));fin.position.set(0,5.2,len);[-7,7].forEach(x=>{const p=add(new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,5.4,8),M(0x04262F)));p.position.set(x,2.7,len)});
+  const fl=add(new THREE.Mesh(new THREE.PlaneGeometry(13.6,1.6),new THREE.MeshBasicMaterial({color:0xFFC529})));fl.rotation.x=-Math.PI/2;fl.position.set(0,0.015,len);
+  const obs=[];let z=55;while(z<len-45){const r=R();
+    if(r<0.34){const lane=Math.floor(R()*3);const m=add(new THREE.Group());m.position.set(LANES[lane],0,z);box(2.2,0.14,0.14,0xfffbf8,0,0.95,0,m);box(2.2,0.14,0.14,0x07839A,0,0.55,0,m);box(0.14,1.1,0.14,0x04262F,-1.05,0.55,0,m);box(0.14,1.1,0.14,0x04262F,1.05,0.55,0,m);obs.push({type:"hurdle",lane,z,m})}
+    else if(r<0.5){const m=add(new THREE.Group());m.position.set(0,0,z);box(7.6,0.14,0.14,0xfffbf8,0,0.9,0,m);box(7.6,0.14,0.14,0xFFC529,0,0.5,0,m);[-3.8,-1.3,1.3,3.8].forEach(x=>box(0.14,1.05,0.14,0x04262F,x,0.52,0,m));obs.push({type:"hurdle",lane:-1,z,m})}
+    else if(r<0.78){const lane=Math.floor(R()*3);const m=add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.85,0),M(0x8c8273)));m.position.set(LANES[lane],0.55,z);m.scale.y=1.25;obs.push({type:"rock",lane,z,m})}
+    else{const lane=Math.floor(R()*3);const m=add(new THREE.Mesh(new THREE.OctahedronGeometry(0.42,0),new THREE.MeshLambertMaterial({color:0xFFC529,emissive:0x7a5a00})));m.position.set(LANES[lane],1.3,z);obs.push({type:"star",lane,z,m})}
+    z+=24+R()*14}
+  const me=horse(0x8b4a1f,0x1d120a,{shirt:0x07839A,hair:0x2b1b12,legs:0xFFC529,saddle:tier.name==="ذهبي"?0xFFC529:0x7a2e2e});add(me);
+  const ai=[horse(0x3a2a22,0x0d0907,{shirt:0xf1545a,hair:0x3a2416,legs:0x34495e}),horse(0xd8cfc0,0x8a8377,{shirt:0x622FCE,hair:0x1b120c,legs:0x34495e})];ai[0].position.x=-5.25;ai[1].position.x=5.25;ai.forEach(add);
+  RC={tier,len,obs,me,ai,lane:1,x:0,z:0,y:0,vy:0,speed:0,stun:0,boost:0,t:0,done:false,aiZ:[0,0],aiPh:[R()*6,R()*6],aiDone:[0,0],hits:0,stars:0,jumps:0,auto:false,count:3.2};
+  G.race={tier:tier.name,seconds:tier.seconds,length:len,obstacles:obs.length,state:RC}}
+function raceKey(code){if(!RC||RC.done||RC.count>0)return;
+  if(code==="ArrowLeft"||code==="KeyA")RC.lane=Math.min(2,RC.lane+1);
+  if(code==="ArrowRight"||code==="KeyD")RC.lane=Math.max(0,RC.lane-1);
+  if((code==="Space"||code==="ArrowUp"||code==="KeyW")&&RC.y<=0.01){RC.vy=7.4;RC.jumps++}}
+function raceStep(dt){const r=RC;if(!r)return;const k=TEST?G.speed/2:1;dt*=k;
+  if(r.count>0){r.count-=dt;$("racePos").textContent=r.count>0.4?`استعد… ${Math.ceil(r.count-0.4)}`:"انطلق!";r.speed=0}
+  else if(!r.done){r.t+=dt;const target=RSPEED*r.tier.boost*(r.stun>0?0.5:1)*(r.boost>0?1.3:1);r.speed+=(target-r.speed)*Math.min(1,dt*2.2);r.stun=Math.max(0,r.stun-dt);r.boost=Math.max(0,r.boost-dt);
+    if(r.auto){const nx=r.obs.find(o=>o.z>r.z+1&&o.z<r.z+13&&!o.hit&&o.type!=="star");if(nx){if(nx.type==="rock"&&nx.lane===r.lane)r.lane=nx.lane===1?0:1;else if(nx.type==="hurdle"&&(nx.lane===-1||nx.lane===r.lane)&&nx.z-r.z<5.2&&r.y<=0.01){r.vy=7.4;r.jumps++}}}
+    r.z+=r.speed*dt;r.x+=(LANES[r.lane]-r.x)*Math.min(1,dt*9);r.vy-=19*dt;r.y=Math.max(0,r.y+r.vy*dt);if(r.y===0)r.vy=0;
+    r.obs.forEach(o=>{if(o.hit||Math.abs(o.z-r.z)>1.0)return;const same=o.lane===-1||Math.abs(LANES[o.lane]-r.x)<1.15;if(!same)return;
+      if(o.type==="star"){o.hit=true;o.m.visible=false;r.boost=2.6;r.stars++}
+      else if(o.type==="hurdle"?r.y<0.62:r.y<1.35){o.hit=true;r.stun=1.1;r.hits++;o.m.rotation.x=-1.2}});
+    /* خصمان أبطأ قليلًا من الطالب، ويقتربان منه إن تأخّر أو تقدّم كثيرًا */
+    r.ai.forEach((h,i)=>{if(r.aiDone[i])return;const gap=r.z-r.aiZ[i];let v=RSPEED*(0.9+0.035*i+0.03*Math.sin(r.t*0.5+r.aiPh[i]));if(gap<-18)v*=0.86;else if(gap>30)v*=1.07;r.aiZ[i]+=v*dt;if(r.aiZ[i]>=r.len){r.aiZ[i]=r.len;r.aiDone[i]=r.t}});
+    if(r.z>=r.len){r.done=true;r.place=1+r.aiDone.filter(Boolean).length;raceFinish()}}
+  r.me.position.set(r.x,r.y,r.z);const run=r.speed/RSPEED;gallop(r.me,r.t*2.3,r.y>0?0.5:Math.max(0.12,run));r.me.rotation.x=-r.vy*0.02;
+  r.ai.forEach((h,i)=>{h.position.z=r.aiZ[i];gallop(h,r.t*2.2+i*0.37,r.aiDone[i]?0.1:1)});
+  r.obs.forEach(o=>{if(o.type==="star"&&!o.hit)o.m.rotation.y+=dt*3});
+  cam.position.set(r.x*0.55,3.4,r.z-7.8);lookNow.set(r.x*0.7,1.6,r.z+7);cam.fov=62+(r.boost>0?7:0);cam.updateProjectionMatrix();
+  if(r.count<=0){const ahead=r.aiZ.filter(z=>z>r.z).length;$("racePos").textContent=`المركز ${["الأول","الثاني","الثالث"][ahead]}${r.boost>0?" ⚡":""}`;$("raceTime").textContent=`${Math.max(0,Math.ceil((r.len-r.z)/RSPEED))} ث`}
+  $("mk0").style.left=(100*r.z/r.len)+"%";$("mk1").style.left=(100*r.aiZ[0]/r.len)+"%";$("mk2").style.left=(100*r.aiZ[1]/r.len)+"%"}
+function raceIntro(){const s=score();G.phase="raceIntro";$("cert").classList.remove("on");hidePanel();buildRace(s);log("raceIntro",{percent:s.percent,tier:s.tier});
+  $("tierTag").textContent=`${RC.tier.medal} المستوى ال${s.tier} · ${s.percent}٪`;
+  $("raceInfo").innerHTML=`علامتك في القراءة والشرح والأسئلة منحتك سباقًا مدّته <b>${RC.tier.seconds} ثانية</b>.<br>تنقّل يمينًا ويسارًا لتتفادى الصخور، واقفز فوق الحواجز، واجمع النجوم لتسرع.<br>${TOUCH?"استعمل أزرار الشاشة: ◀ ▶ والقفز.":"الأسهم ← → للتنقّل، والمسافة أو ↑ للقفز."}`;
+  $("raceIntro").classList.add("on")}
+function raceStart(){$("raceIntro").classList.remove("on");$("raceEnd").classList.remove("on");G.phase="race";camTween=null;viewOff=0;applyViewOffset();$("raceHud").style.display="block";touchUI("race");log("raceStart",{tier:RC.tier.name,length:RC.len})}
+function raceFinish(){const r=RC;const res={tier:r.tier.name,seconds:r.tier.seconds,place:r.place,time:+r.t.toFixed(1),hits:r.hits,stars:r.stars,jumps:r.jumps};G.raceResults.push(res);log("raceEnd",res);G.phase="raceEnd";touchUI(null);
+  $("raceMedal").textContent=["🥇","🥈","🥉"][r.place-1];$("raceTitle").textContent=["فزتَ بالسباق!","وصلتَ في المركز الثاني!","وصلتَ في المركز الثالث!"][r.place-1];
+  setTimeout(()=>{$("raceHud").style.display="none";$("raceEnd").classList.add("on")},TEST?100:1100)}
+$("btnToRace").onclick=raceIntro;$("btnRaceGo").onclick=raceStart;
+$("btnRaceAgain").onclick=()=>{buildRace(score());raceStart()};
+
+/* ───────── التقرير ───────── */
+function summary(){const out={};["حرفي","استنتاجي","نقدي"].forEach(l=>{const qs=G.questions.filter(q=>q.level===l&&(q.attempts.length||q.rating!==null));
+    const got=qs.reduce((a,q)=>a+(q.type==="closed"?(q.attempts[0].correct?1:0):SCORE3[q.rating]),0);out[l]={count:qs.length,score:got,percent:qs.length?Math.round(100*got/qs.length):null}});
+  const miss={};G.questions.forEach(q=>q.attempts.forEach(a=>{if(!a.correct){const m=q.text.match(/«([^»]+)»/);const w=m?m[1]:q.text;miss[w]=(miss[w]||0)+1}}));
+  return {levels:out,missed:Object.entries(miss).sort((a,b)=>b[1]-a[1]).map(([word,n])=>({word,n})),score:score(),race:G.raceResults}}
+function exportData(){return {title:"حلقة وصل · أماويّ",date:new Date().toISOString(),
+  verses:G.verses.map(v=>({n:v.n,text:v.text.join(" / "),reading:v.read.status,level:v.read.level,retries:v.read.retries,codeErrors:v.read.codeErrors,explain:v.explain.rating})),
+  questions:G.questions.filter(q=>q.active).map(q=>({id:q.id,after:q.after,by:q.by,level:q.level,type:q.type,question:q.text,correct:q.correct,attempts:q.attempts,answer:q.type==="closed"?(q.attempts[0]?q.attempts[0].answer:null):q.answer,result:q.type==="closed"?(q.attempts[0]?(q.attempts[0].correct?"صح":"خطأ"):null):null,rating:q.rating})),
+  summary:summary()}}
+G.exportData=exportData;
+function showReport(){G.phase="report";["cert","raceIntro","raceEnd"].forEach(i=>$(i).classList.remove("on"));$("raceHud").style.display="none";touchUI(null);const s=summary(),sc=s.score;const esc=t=>String(t==null?"":t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const pct=l=>s.levels[l].percent===null?"—":s.levels[l].percent+"٪";const rr=G.raceResults[G.raceResults.length-1];
+  $("reportBody").innerHTML=`<h1>تقرير المعلّم · حلقة وصل · أماويّ</h1>
+  <h2>العلامة</h2><div class="sum"><div>القراءة<b id="scRead">${sc.reading}/${sc.readingMax}</b></div><div>الشرح<b id="scExp">${sc.explain}/${sc.explainMax}</b></div><div>الأسئلة<b id="scQ">${sc.questions}/${sc.questionsMax}</b></div><div>المجموع<b id="scTotal">${sc.percent}٪</b></div><div>السباق<b id="scRace">${rr?`${["🥇","🥈","🥉"][rr.place-1]} ${rr.tier}`:"—"}</b></div></div>
+  <h2>مستويات الأسئلة</h2><div class="sum"><div>👂 حرفي<b id="pctLit">${pct("حرفي")}</b></div><div>🔍 استنتاجي<b id="pctInf">${pct("استنتاجي")}</b></div><div>💭 نقدي<b id="pctCrit">${pct("نقدي")}</b></div></div>
+  <p style="margin-top:10px;font-size:18px"><b>أكثر الكلمات التي أخطأ فيها:</b> <span id="missed">${s.missed.length?s.missed.map(m=>`${esc(m.word)} (${m.n})`).join("، "):"لا يوجد"}</span></p>
+  <h2>الأبيات</h2><table><tr><th>البيت</th><th>القراءة</th><th>مستوى القراءة</th><th>الشرح</th></tr>
+  ${G.verses.map(v=>`<tr><td>${v.n}. ${v.text.join(" / ")}</td><td>${v.read.status||"—"}${v.read.retries?` (مرّات الإعادة: ${v.read.retries})`:""}</td><td>${v.read.level||"—"}</td><td>${v.explain.rating||"—"}</td></tr>`).join("")}</table>
+  <h2>الأسئلة</h2><table><tr><th>البيت</th><th>المستوى</th><th>الزميل</th><th>السؤال</th><th>إجابة الطالب</th><th>النتيجة</th></tr>
+  ${G.questions.filter(q=>q.active).map(q=>`<tr data-qid="${q.id}"><td>${q.after}</td><td>${LV[q.level]} ${q.level}</td><td>${q.by}</td><td>${esc(q.text)}</td>
+   <td class="ans">${q.type==="closed"?q.attempts.map(a=>esc(a.answer)).join(" ← ")||"—":esc(q.answer)||"—"}</td>
+   <td>${q.type==="closed"?(q.attempts[0]?(q.attempts[0].correct?"صح":"خطأ")+(q.attempts[1]?(q.attempts[1].correct?" ← صح في الإعادة":" ← خطأ في الإعادة"):""):"—"):(q.rating||"—")}</td></tr>`).join("")}</table>
+  <div class="row noprint" style="margin-top:20px"><button class="btn teal" id="btnPrint">🖨️ طباعة / PDF</button><button class="btn" id="btnJson">⬇️ تنزيل البيانات (JSON)</button></div>`;
+  $("report").classList.add("on");hidePanel();
+  $("btnPrint").onclick=()=>window.print();
+  $("btnJson").onclick=()=>{const b=new Blob([JSON.stringify(exportData(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hatim-amawiyya-report.json";a.click()}}
+$("btnToReport").onclick=showReport;
+
+/* ───────── البداية، جدول الأكواد، وضع الاختبار ───────── */
+$("btnStart").onclick=()=>{$("start").classList.remove("on");G.phase="corridor";log("start");touchUI("walk");
+  if(!TEST){const p=realVid.play();if(p&&p.then)p.then(()=>{realVid.pause();realVid.currentTime=0}).catch(()=>{})}};
+G.jumpTo=n=>{["start","cert","report","raceIntro","raceEnd"].forEach(i=>$(i).classList.remove("on"));hidePanel();touchUI(null);G.doorOpen=true;G.doorT=1;kid.visible=true;camTween=null;viewOff=0;applyViewOffset();cam.fov=62;cam.position.set(...CAMS.watch.p);lookNow.set(...CAMS.watch.l);
+  G.replaying=false;G.locked=false;G.stage=null;G.phase="playing";G.stopIndex=n-2;V.currentTime=G.stops[n-1].start;log("jump",{verse:n});play()};
+if(false){$("start").classList.remove("on");const R=CODES.read,E=CODES.explain;
+  $("codesT").innerHTML=`<tr><th rowspan="2">البيت</th><th colspan="${R.levels.length}">القراءة</th><th colspan="${E.levels.length}">الفهم (الشرح)</th></tr><tr>${R.levels.concat(E.levels).map(l=>`<th>${l}</th>`).join("")}</tr>`+VERSES.map((v,i)=>`<tr><th>${i+1}</th>`+R.levels.map(l=>`<td>${R[l][i]}</td>`).join("")+E.levels.map(l=>`<td>${E[l][i]}</td>`).join("")+"</tr>").join("");$("codes").classList.add("on")}
+if(TEST){const tb=$("testbar");tb.style.display="flex";tb.innerHTML="وضع الاختبار · اقفز إلى البيت: "+[1,2,3,4,5,6,7,8,9].map(n=>`<button data-j="${n}">${n}</button>`).join("");tb.querySelectorAll("button").forEach(b=>b.onclick=()=>G.jumpTo(+b.dataset.j))}
+
+/* ───────── الحلقة الرئيسية ───────── */
+const clock=new THREE.Clock();const tmp=new THREE.Vector3();let lastBoard=-1;
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),0.1),T=clock.elapsedTime;
+  if(G.phase==="race"||G.phase==="raceEnd"||G.phase==="raceIntro"){placeVideo(false);if(G.phase!=="raceIntro")raceStep(G.phase==="race"?dt:0);else{cam.fov=62;cam.updateProjectionMatrix();cam.position.set(4,2.6,-6);lookNow.set(0,1.5,2);gallop(RC.me,T*0.6,0.08)}cam.lookAt(lookNow);renderer.render(raceScene,cam);return}
+  if(G.phase==="corridor")movePlayer(dt);
+  if(G.doorOpen&&G.doorT<1){G.doorT=Math.min(1,G.doorT+dt/(TEST?0.25:0.9));const e=G.doorT<.5?2*G.doorT*G.doorT:1-Math.pow(-2*G.doorT+2,2)/2;doorPivot.rotation.y=-e*1.75;if(G.doorT>=1)hint("ادخل الصفّ")}
+  if(camTween){const c=camTween;c.t=Math.min(1,c.t+dt/c.dur);const k=c.t,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(c.p0,c.p1,e);lookNow.lerpVectors(c.l0,c.l1,e);cam.fov=c.f0+(c.f1-c.f0)*e;viewOff=c.v0+(c.v1-c.v0)*e;applyViewOffset();if(k>=1){const d=c.done;camTween=null;d&&d()}}
+  cam.lookAt(lookNow);watch(dt);
+  students.forEach(s=>{const u=s.g.userData;s.standT+=((s.stand?1:0)-s.standT)*Math.min(1,dt*5);
+    s.g.position.y=-0.18+s.standT*0.2;u.legs.scale.y=1+s.standT*0.35;u.body.scale.y=1+Math.sin(T*1.6+s.ph)*0.025;s.tag.visible=!G.bubbleOf;
+    let target=Math.PI;const to=(x,z)=>Math.atan2(x-s.seat[0],z-s.seat[1]);
+    if(s.stand)target=to(G.askPos[0],G.askPos[2]);else if(s.look==="kid")target=to(kid.position.x,kid.position.z);else if(s.look&&s.look.seat&&s.look!==s){const a=to(s.look.seat[0],s.look.seat[1]);let d=a-Math.PI;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;target=Math.PI+d*0.55}
+    let d=target-s.g.rotation.y;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;s.g.rotation.y+=d*Math.min(1,dt*4);
+    u.head.rotation.x=Math.sin(T*0.9+s.ph)*0.04;
+    if(s.clap>0){s.clap-=dt;const c=Math.sin(T*18);u.arms[0].rotation.set(-1.15,0,-0.55-c*0.22);u.arms[1].rotation.set(-1.15,0,0.55+c*0.22)}else{u.arms[0].rotation.set(0,0,0);u.arms[1].rotation.set(0,0,0)}
+    s.smile=Math.max(0,s.smile-dt*0.25);u.mouth.scale.set(0.6+s.smile*0.6,0.35+s.smile*0.9,1)});
+  /* الطالب والأستاذ: ينظران إلى اللوح أثناء العرض وإلى الصف أثناء المراحل */
+  const face=G.phase==="playing"||G.replaying?[-2.6,-2.9]:[-0.55,-0.35];[kid,teacher].forEach((p,i)=>{const d=face[i]-p.rotation.y;p.rotation.y+=d*Math.min(1,dt*3);p.userData.body.scale.y=1+Math.sin(T*1.5+i)*0.02});
+  kid.userData.arms[1].rotation.set(micBtn?-1.9:0,0,micBtn?0.25:0);
+  if(TEST&&boardCanvas){const t=Math.floor(now()*2);if(t!==lastBoard){lastBoard=t;const x=boardCanvas.getContext("2d");x.fillStyle="#04262F";x.fillRect(0,0,640,360);x.fillStyle="#FFC529";x.font="800 64px Tajawal,sans-serif";x.textAlign="center";x.fillText("مؤقّت وهمي",320,150);x.fillStyle="#FFFBF8";x.fillText(now().toFixed(1)+" ث",320,240);boardTex.needsUpdate=true}}
+  /* الفقاعة فوق رأس السائل، لا على وجهه */
+  if(G.bubbleOf){const b=$("bubble");tmp.set(0,1.38+0.21+0.34,0);G.bubbleOf.g.localToWorld(tmp);tmp.project(cam);const bx=(tmp.x*0.5+0.5)*innerWidth,by=(-tmp.y*0.5+0.5)*innerHeight;
+    const w=b.offsetWidth,h=b.offsetHeight,top=Math.max(h+24,by);b.style.left=Math.max(w/2+8,Math.min(innerWidth-w/2-8,bx))+"px";b.style.top=top+"px";
+    tmp.set(0,1.38+0.21,0);G.bubbleOf.g.localToWorld(tmp);tmp.project(cam);G.bubbleGeom={bubbleBottom:top+17,headTop:(-tmp.y*0.5+0.5)*innerHeight,headX:(tmp.x*0.5+0.5)*innerWidth,panelRight:$("panel").getBoundingClientRect().right}}
+  cam.updateMatrixWorld();placeVideo(G.phase!=="start"&&G.phase!=="report");
+  renderer.render(scene,cam)}
+resize();cam.position.set(G.player.x,1.62,G.player.z);animate();
+</script>
+</body>
+</html>

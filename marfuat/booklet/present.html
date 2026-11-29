@@ -123,6 +123,7 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
 .legend{display:flex;gap:4mm;flex-wrap:wrap;font-size:9pt;font-weight:700}
 .legend i{display:inline-block;width:3.5mm;height:3.5mm;border-radius:1mm;margin-inline-end:1.5mm;vertical-align:-.5mm}
 .note{font-size:9pt;color:var(--soft)}
+
 /* ===== full-booklet additions ===== */
 /* cover v2 */
 .cv{background:var(--ind);color:#fff;padding:0;display:flex;flex-direction:column}
@@ -264,6 +265,30 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
 #t1 .lines{height:5mm}
 #muanShurut p{font-size:11.5pt!important}
 #t2 li,#t3 li,#t4 li{padding:.15mm 0}#t2 .q2,#t3 .q2,#t4 .q2{font-size:12pt}#t3 .lines,#t4 .lines{height:4.5mm!important}
+/* ===== diacritic-safe line heights ===== */
+.ar{line-height:1.85!important}
+.drv{line-height:1.85!important}.drvs{row-gap:1.2mm!important}
+.wg>div>p,.chips span,.exr .q,.exr .q2,.ex .ar,.plc .ar{line-height:1.85!important}
+.mx td,.mx th{line-height:1.5!important}.mx .ar,.mx td.ar,.mx th.ar{line-height:1.75!important}
+.mm .ar{line-height:1.85!important}
+.plc li{line-height:1.7!important}
+.dv h1{line-height:1.75!important;margin:10mm 0 2mm!important}.dv .k{margin-bottom:2mm!important}
+.cv .med .t{line-height:1.45!important}.cv .med .t .b{line-height:1.35!important}
+.tp h1{line-height:1.6!important}
+.exr .ar[style*="grid"]{row-gap:1.6mm}
+.exr>h3+p.ar,.exr>h3+div{padding-top:5mm!important}
+.plc li{padding:1.5mm 0!important}
+.mm .br li{padding:.35mm 0}
+.ex .ar{margin-bottom:.8mm}
+.cd h3{margin-bottom:2.2mm!important}
+.exr.inl li{padding:.05mm 0!important}.exr.inl .opts{margin:0!important}
+#adadEx{gap:1.6mm!important}#adadEx .ex{padding:1.2mm 2.4mm!important}
+#m1 .q2{font-size:12pt!important;line-height:2!important}#m1 li{padding:.2mm 0!important}
+#hurufB .ex .ar{font-size:13pt!important}
+.plc li>div>.ar{margin-top:1mm}
+.mx td .ar,.mx td.ar{padding-top:.6mm}
+#ex7 .q2{line-height:2!important}
+#t1 .lines{height:4.6mm!important}#t2 li{padding:0!important}
 </style>
 </head>
 <body>
@@ -698,8 +723,8 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
 <section class="pg" data-toc="الهمزة في أوّل الكلمة" data-part="n" data-u="١٢">
  <div class="ph"><span class="unit">النحو · ١٢</span><h2>الهمزة في أوّل الكلمة</h2></div>
  <div class="split" style="grid-template-columns:1fr 1fr;margin:0 0 4mm">
-  <div style="background:var(--ind3);text-align:center"><div class="ar" style="font-size:30pt;color:var(--ind);line-height:1.4">ا</div><b style="color:var(--ind)">همزة الوصل</b><br>لا تُكتَب، ولا تُلفَظ إذا سُبقت بحرف أو كلمة.</div>
-  <div style="background:var(--sun2);text-align:center"><div class="ar" style="font-size:30pt;color:var(--nsb);line-height:1.4">أ · إ</div><b style="color:var(--nsb)">همزة القطع</b><br>تُكتَب وتُلفَظ أينما وقعت.</div>
+  <div style="background:var(--ind3);text-align:center"><div class="ar" style="font-size:30pt;color:var(--ind);">ا</div><b style="color:var(--ind)">همزة الوصل</b><br>لا تُكتَب، ولا تُلفَظ إذا سُبقت بحرف أو كلمة.</div>
+  <div style="background:var(--sun2);text-align:center"><div class="ar" style="font-size:30pt;color:var(--nsb);">أ · إ</div><b style="color:var(--nsb)">همزة القطع</b><br>تُكتَب وتُلفَظ أينما وقعت.</div>
  </div>
  <div class="g2">
   <div class="cd" style="border-color:var(--ind2)"><h3>أماكن همزة الوصل</h3><ol class="plc" id="wasl"></ol></div>
@@ -798,7 +823,11 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
    <div class="ex"><b>أ. العلَم المذكّر العاقل</b> الخالي من تاء التأنيث، ومن التركيب المزجيّ.<div class="drvs" style="grid-template-columns:1fr 1fr;margin-top:1mm"><div class="drv">أَحْمَد <i>←</i> <b>أَحْمَدُون</b></div><div class="drv">سَالِم <i>←</i> <b>سَالِمُون</b></div></div><span class="small">فلا يجوز جمع (حمزة، طلحة) لأنّه مؤنّث تأنيثًا لفظيًّا، ولا (معد يكرب) لأنّه مركّب مزجيّ.</span></div>
    <div class="ex"><b>ب. صفة المذكّر العاقل</b> بشرط ألّا تكون (أفعل) مؤنّثه (فعلاء) مثل: أبيض/بيضاء، ولا (فعلان) مؤنّثه (فعلى) مثل: عطشان/عطشى.<div class="drvs" style="grid-template-columns:1fr 1fr;margin-top:1mm"><div class="drv">أَقْرَب <i>←</i> <b>أَقْرَبُون</b></div><div class="drv">فَرِح <i>←</i> <b>فَرِحُون</b></div></div></div></div>
   <div class="cd"><h3><span class="num">٢</span>طريقة صياغته</h3><ol class="plc" id="mudhSiyagha"></ol></div>
-  <div class="cd"><h3><span class="num">٣</span>الملحق بجمع المذكّر السالم</h3><p class="small">ما عومل معاملة جمع المذكّر السالم، ولم يستوفِ شروطه كاملة. وأقسامه:</p><ol class="plc" id="mudhMulhaq"></ol></div>
+  <div class="pf"><span>جمع المذكّر السالم</span><b></b></div>
+</section>
+<section class="pg dense">
+ <div class="ph"><span class="unit">النحو · ١٤</span><h2>أحكام جمع المذكّر السالم (تابع)</h2></div>
+ <div class="cd"><h3><span class="num">٣</span>الملحق بجمع المذكّر السالم</h3><p class="small">ما عومل معاملة جمع المذكّر السالم، ولم يستوفِ شروطه كاملة. وأقسامه:</p><ol class="plc" id="mudhMulhaq"></ol></div>
   <div class="cd"><h3><span class="num">٤</span>نماذج إعرابيّة</h3><ol class="plc" id="mudhIrab"></ol></div>
  </div>
  <div class="pf"><span>جمع المذكّر السالم</span><b></b></div>
@@ -807,6 +836,10 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
 <section class="pg dense" data-toc="أحكام جمع المؤنّث السالم" data-part="n" data-sub="1">
  <div class="ph"><span class="unit">النحو · ١٤</span><h2>أحكام جمع المؤنّث السالم</h2></div>
  <div class="cd full"><h3><span class="num">١</span>ما يُجمع جمع مؤنّث سالمًا</h3><div class="wg" id="muanShurut" style="grid-template-columns:repeat(5,1fr)"></div></div>
+ <div class="pf"><span>جمع المؤنّث السالم</span><b></b></div>
+</section>
+<section class="pg dense">
+ <div class="ph"><span class="unit">النحو · ١٤</span><h2>أحكام جمع المؤنّث السالم (تابع)</h2></div>
  <div class="g2" style="margin-top:3mm">
   <div class="cd"><h3><span class="num">٢</span>طريقة جمعه</h3><ol class="plc" id="muanTariqa"></ol></div>
   <div><div class="cd"><h3><span class="num">٣</span>الملحق بجمع المؤنّث السالم</h3><ol class="plc"><li><div>كلمة (أولات) بمعنى: صاحبات.</div></li><li><div>ما سُمّي به من هذا الجمع، وصار علَمًا لمذكّر أو مؤنّث بسبب التسمية:<div class="ar">عَرَفَات، عَطِيَّات، أَذْرِعَات (قرية في سوريا)</div></div></li></ol></div>
@@ -876,6 +909,10 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
   <div class="cd"><h3 style="font-size:12.5pt">ب. من فوق الثلاثيّ</h3><div class="steps"><div><b>١</b>نأتي بالمضارع</div><div><b>٢</b>نُبدل الحرف الأوّل ميمًا مضمومة</div><div><b>٣</b>نكسر ما قبل الآخر</div></div>
    <div class="chips" style="margin-top:2mm"><span>مُكْرِم</span><span>مُصَلٍّ</span><span>مُنْتَهٍ</span><span>مُقِيم</span><span>مُخْتَار</span><span>مُسْتَعْمِل</span></div></div>
  </div>
+ <div class="pf"><span>اسم الفاعل واسم المفعول</span><b></b></div>
+</section>
+<section class="pg dense">
+ <div class="ph"><span class="unit">المشتقّات · ١–٢</span><h2>اسم المفعول</h2></div>
  <div class="df" style="margin-top:4mm"><b>اسم المفعول</b>اسم مشتقّ من الفعل للدلالة على مَن وقع عليه فعل الفاعل.</div>
  <div class="cd full" style="margin-top:2.5mm"><h3 style="font-size:12.5pt">أ. من الثلاثيّ: على وزن <span class="ar" style="color:#9a7424">مَفْعُول</span></h3>
   <div class="chips"><span>مَكْتُوب</span><span>مَقْرُوء</span><span>مَوْجُود</span><span>مَعْلُوم</span></div>
@@ -896,7 +933,7 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
 <section class="pg dense" data-toc="أمثلة شاملة: الثلاثيّ" data-part="s" data-sub="1">
  <div class="ph"><span class="unit">المشتقّات · ١–٢</span><h2>أمثلة شاملة للفعل الثلاثيّ</h2></div>
  <p style="margin-bottom:1mm">اسم الفاعل واسم المفعول من الفعل الثلاثيّ بحسب نوعه:</p>
- <table class="mx sm" id="tri"><thead><tr><th style="background:var(--ind)">الفعل</th><th style="background:var(--ind)">نوعه</th><th style="background:var(--ind2)">اسم الفاعل</th><th style="background:var(--sun);color:var(--ind)">اسم المفعول</th></tr></thead><tbody></tbody></table>
+ <div class="g2" style="gap:3mm"><table class="mx sm" id="tri"><thead><tr><th style="background:var(--ind)">الفعل</th><th style="background:var(--ind)">نوعه</th><th style="background:var(--ind2)">اسم الفاعل</th><th style="background:var(--sun);color:var(--ind)">اسم المفعول</th></tr></thead><tbody></tbody></table><table class="mx sm" id="tri2"><thead><tr><th style="background:var(--ind)">الفعل</th><th style="background:var(--ind)">نوعه</th><th style="background:var(--ind2)">اسم الفاعل</th><th style="background:var(--sun);color:var(--ind)">اسم المفعول</th></tr></thead><tbody></tbody></table></div>
  <div class="pf"><span>اسم الفاعل واسم المفعول</span><b></b></div>
 </section>
 
@@ -995,6 +1032,10 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
  <div class="df"><b>المصدر الصريح</b>هو الحدث مجرّدًا عن الزمن، ونعرفه من خلال السؤال عن العمليّة أو الحدث الذي تمّ.</div>
  <div class="sec">أ. مصادر الفعل الثلاثيّ: الوزن يتبع الدلالة</div>
  <div class="g2" id="tri_mas"></div>
+ <div class="pf"><span>المصدر الصريح</span><b></b></div>
+</section>
+<section class="pg dense">
+ <div class="ph"><span class="unit">المصادر</span><h2>مصادر الفعل الرباعيّ</h2></div>
  <div class="sec">ب. مصادر الفعل الرباعيّ</div>
  <div class="g2" id="rub_mas"></div>
  <div class="pf"><span>المصدر الصريح</span><b></b></div>
@@ -1025,6 +1066,10 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
    <div class="ex"><div class="drvs"><div class="drv">ارْتَقَى <i>←</i> يَرْتَقِي <i>←</i> <b>مُرْتَقًى</b></div><div class="drv">اسْتَخْفَى <i>←</i> يَسْتَخْفِي <i>←</i> <b>مُسْتَخْفًى</b></div></div></div>
    <div class="tip"><b>الاختبار:</b> ضع مكانه مصدرًا صريحًا؛ فإن بقي المعنى فهو مصدر ميميّ، وإن دلّ على مكان أو زمان فهو اسم مكان أو زمان.</div></div>
  </div>
+ <div class="pf"><span>المصدر الميميّ</span><b></b></div>
+</section>
+<section class="pg dense">
+ <div class="ph"><span class="unit">المصادر</span><h2>المصدر الميميّ (تابع)</h2></div>
  <div class="sec">أمثلة للتفريق بين المصدر الميميّ واسم المكان واسم المفعول</div>
  <table class="mx sm" id="mimi"><thead><tr><th style="background:var(--ind)">الجملة</th><th style="background:var(--ind);width:20%">النوع</th><th style="background:var(--ind);width:30%">الدليل</th></tr></thead><tbody></tbody></table>
  <div class="pf"><span>المصدر الميميّ</span><b></b></div>
@@ -1033,17 +1078,21 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
 <section class="pg dense" data-toc="مصدر المرّة ومصدر الهيئة" data-part="s" data-u="٣">
  <div class="ph"><span class="unit">المصادر</span><h2>مصدر المرّة ومصدر الهيئة</h2></div>
  <div class="split" style="margin:0 0 3mm">
-  <div style="background:var(--ind);color:#fff"><b style="color:var(--sun)">مصدر المرّة</b><br>هو المصدر الدالّ على حدوث الفعل مرّة واحدة.<div class="ar" style="font-size:19pt;text-align:center;line-height:1.3">فَعْلَة</div></div>
+  <div style="background:var(--ind);color:#fff"><b style="color:var(--sun)">مصدر المرّة</b><br>هو المصدر الدالّ على حدوث الفعل مرّة واحدة.<div class="ar" style="font-size:19pt;text-align:center;">فَعْلَة</div></div>
   <span class="vs">≠</span>
-  <div style="background:var(--sun2)"><b style="color:var(--nsb)">مصدر الهيئة</b><br>هو المصدر الدالّ على هيئة (شكل) حدوث الفعل.<div class="ar" style="font-size:19pt;text-align:center;color:var(--nsb);line-height:1.3">فِعْلَة</div></div>
+  <div style="background:var(--sun2)"><b style="color:var(--nsb)">مصدر الهيئة</b><br>هو المصدر الدالّ على هيئة (شكل) حدوث الفعل.<div class="ar" style="font-size:19pt;text-align:center;color:var(--nsb);">فِعْلَة</div></div>
  </div>
  <div class="sec">أ. من الثلاثيّ: فتحة الفاء للمرّة، وكسرتها للهيئة</div>
  <table class="mx sm" id="marra"><thead><tr><th style="background:var(--ind)">الفعل</th><th style="background:var(--ind)">مصدر المرّة (فَعْلَة)</th><th style="background:var(--nsb)">مصدر الهيئة (فِعْلَة)</th><th style="background:var(--ind)">ملاحظة</th></tr></thead><tbody></tbody></table>
+ <div class="pf"><span>المرّة والهيئة</span><b></b></div>
+</section>
+<section class="pg dense">
+ <div class="ph"><span class="unit">المصادر</span><h2>مصدر المرّة ومصدر الهيئة (تابع)</h2></div>
  <div class="sec">ب. من فوق الثلاثيّ</div>
  <div class="g2">
   <div class="cd"><h3 style="font-size:12.5pt">مصدر المرّة</h3><p class="small">نأتي بالمصدر الصريح، ونضيف له (ة) في آخره. إذا كان المصدر الصريح فيه (ة)، فنضيف كلمة (واحدة).</p>
    <table class="mx sm" id="marra2"><thead><tr><th style="background:var(--ind)">الفعل</th><th style="background:var(--ind2)">المصدر الصريح</th><th style="background:var(--ind)">مصدر المرّة</th></tr></thead><tbody></tbody></table></div>
-  <div class="cd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--sun2);border-color:var(--sun)"><h3 style="font-size:12.5pt;color:var(--nsb)">مصدر الهيئة</h3><div class="ar" style="font-size:40pt;color:var(--nsb);line-height:1.2">×</div><p style="font-family:'El Messiri';font-weight:700;font-size:13pt">لا يوجد مصدر هيئة<br>للفعل فوق الثلاثيّ</p></div>
+  <div class="cd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--sun2);border-color:var(--sun)"><h3 style="font-size:12.5pt;color:var(--nsb)">مصدر الهيئة</h3><div class="ar" style="font-size:40pt;color:var(--nsb);">×</div><p style="font-family:'El Messiri';font-weight:700;font-size:13pt">لا يوجد مصدر هيئة<br>للفعل فوق الثلاثيّ</p></div>
  </div>
  <div class="pf"><span>المرّة والهيئة</span><b></b></div>
 </section>
@@ -1059,9 +1108,13 @@ table{border-collapse:separate;border-spacing:1.2mm;width:100%}
  <div class="pf"><span>المصدر المؤوّل</span><b></b></div>
 </section>
 
-<section class="pg dense" data-toc="المصدر الصناعيّ وتدريبات المصادر" data-part="s" data-u="٥">
- <div class="ph"><span class="unit">المصادر</span><h2>المصدر الصناعيّ</h2></div>
+<section class="pg dense" data-toc="تدريب على المصدر المؤوّل" data-part="s" data-ex="1">
+ <div class="ph"><span class="unit">تدريبات</span><h2>تدريب على المصدر المؤوّل</h2></div>
  <div class="exr"><h3><svg class="ic"><use href="#i-pen"/></svg>تدريب: بيّن موقع المصدر المؤوّل من الإعراب في كلّ آية من الآيات الآتية</h3><ol id="ex6"></ol></div>
+ <div class="pf"><span>المصدر الصناعيّ</span><b></b></div>
+</section>
+<section class="pg dense" data-toc="المصدر الصناعيّ" data-part="s" data-u="٥">
+ <div class="ph"><span class="unit">المصادر</span><h2>المصدر الصناعيّ</h2></div>
  <div class="df"><b>المصدر الصناعيّ</b>هو المصدر الذي يحتوي (يّة) في آخره، ويُشترط فيه ألّا يكون نعتًا؛ فإن كان نعتًا كان اسمًا منسوبًا.</div>
  <table class="mx sm" style="margin-top:2mm"><thead><tr><th style="background:var(--ind)">الاسم</th><th style="background:var(--sun);color:var(--ind)">مصدر صناعيّ</th><th style="background:var(--ind2)">اسم منسوب</th></tr></thead><tbody>
   <tr><td class="t ar">مِصْر</td><td class="y ar">مِصْرِيَّة</td><td class="ar">مِصْرِيّ</td></tr><tr><td class="t ar">قَوْم</td><td class="y ar">قَوْمِيَّة</td><td class="ar">قَوْمِيّ</td></tr><tr><td class="t ar">وَطَن</td><td class="y ar">وَطَنِيَّة</td><td class="ar">وَطَنِيّ</td></tr></tbody></table>
@@ -1306,7 +1359,7 @@ const TRI=[['عَلِمَ','صحيح سالم','عَالِم','مَعْلُوم'
  ['وَجَدَ','معتلّ مثال','وَاجِد','مَوْجُود'],['قَالَ','معتلّ أجوف','قَائِل','مَقُول'],['بَاعَ','معتلّ أجوف','بَائِع','مَبِيع'],['دَعَا','معتلّ ناقص','دَاعٍ','مَدْعُوّ'],['رَمَى','معتلّ ناقص','رَامٍ','مَرْمِيّ'],['نَهَى','معتلّ ناقص','نَاهٍ','مَنْهِيّ'],
  ['وَعَى','لفيف مفروق','وَاعٍ','مَوْعِيّ'],['وَفَى','لفيف مفروق','وَافٍ','مَوْفِيّ'],['طَوَى','لفيف مقرون','طَاوٍ','مَطْوِيّ'],['عَوَى','لفيف مقرون','عَاوٍ','مَعْوِيّ'],['رَأَى','معتلّ ناقص','رَاءٍ','مَرْئِيّ'],['نَأَى','معتلّ ناقص','نَاءٍ','مَنْئِيّ'],
  ['جَاءَ','معتلّ أجوف','جَاءٍ','مَجِيء'],['شَاءَ','معتلّ أجوف','شَاءٍ','مَشِيء'],['أَنَّ','صحيح مضعّف','آنّ','مَأْنُون'],['آبَ','معتلّ أجوف','آئِب','مَؤُوب'],['آنَ','معتلّ أجوف','آئِن','مَئِين'],['آلَ','معتلّ أجوف','آئِل','مَؤُول']];
-document.querySelector('#tri tbody').innerHTML=TRI.map(r=>`<tr><th class="ar" style="text-align:center;font-size:13.5pt">${r[0]}</th><td class="${r[1].startsWith('صحيح')?'t':'g'}">${r[1]}</td><td class="ar" style="background:var(--ind3);font-size:13.5pt">${r[2]}</td><td class="y ar" style="font-size:13.5pt">${r[3]}</td></tr>`).join('');
+const triRow=r=>`<tr><th class="ar" style="text-align:center;font-size:13.5pt">${r[0]}</th><td class="${r[1].startsWith('صحيح')?'t':'g'}">${r[1]}</td><td class="ar" style="background:var(--ind3);font-size:13.5pt">${r[2]}</td><td class="y ar" style="font-size:13.5pt">${r[3]}</td></tr>`;document.querySelector('#tri2 tbody').innerHTML=TRI.slice(12).map(triRow).join('');document.querySelector('#tri tbody').innerHTML=TRI.slice(0,12).map(r=>`<tr><th class="ar" style="text-align:center;font-size:13.5pt">${r[0]}</th><td class="${r[1].startsWith('صحيح')?'t':'g'}">${r[1]}</td><td class="ar" style="background:var(--ind3);font-size:13.5pt">${r[2]}</td><td class="y ar" style="font-size:13.5pt">${r[3]}</td></tr>`).join('');
 const QD=[['رباعيّ',[['أَفْعَلَ',[['أَكْرَمَ','مُكْرِم','مُكْرَم'],['أَعْطَى','مُعْطٍ','مُعْطًى'],['أَقَامَ','مُقِيم','مُقَام']]],['فَعَّلَ',[['عَلَّمَ','مُعَلِّم','مُعَلَّم'],['وَضَّحَ','مُوَضِّح','مُوَضَّح'],['غَطَّى','مُغَطٍّ','مُغَطًّى']]],['فَاعَلَ',[['قَاتَلَ','مُقَاتِل','مُقَاتَل'],['نَادَى','مُنَادٍ','مُنَادًى'],['سَاوَى','مُسَاوٍ','مُسَاوًى']]],['فَعْلَلَ',[['دَحْرَجَ','مُدَحْرِج','مُدَحْرَج']]]]],
  ['خماسيّ',[['افْتَعَلَ',[['اقْتَرَبَ','مُقْتَرِب','مُقْتَرَب'],['اقْتَدَى','مُقْتَدٍ','مُقْتَدًى'],['اخْتَارَ','مُخْتَار','مُخْتَار',1]]],['انْفَعَلَ',[['انْكَسَرَ','مُنْكَسِر','مُنْكَسَر'],['انْحَازَ','مُنْحَاز','مُنْحَاز',1]]],['افْعَلَّ',[['اخْضَرَّ','مُخْضَرّ','مُخْضَرّ',1],['احْتَلَّ','مُحْتَلّ','مُحْتَلّ',1]]],['تَفَعَّلَ',[['تَحَضَّرَ','مُتَحَضِّر','مُتَحَضَّر'],['تَغَطَّى','مُتَغَطٍّ','مُتَغَطًّى']]],['تَفَاعَلَ',[['تَآكَلَ','مُتَآكِل','مُتَآكَل'],['تَسَاوَى','مُتَسَاوٍ','مُتَسَاوًى']]]]],
  ['سداسيّ',[['اسْتَفْعَلَ',[['اسْتَخْدَمَ','مُسْتَخْدِم','مُسْتَخْدَم'],['اسْتَخْفَى','مُسْتَخْفٍ','مُسْتَخْفًى'],['اسْتَقَامَ','مُسْتَقِيم','مُسْتَقَام']]],['افْعَوْعَلَ',[['اعْشَوْشَبَ','مُعْشَوْشِب','مُعْشَوْشَب']]]]]];
@@ -1329,7 +1382,7 @@ const TOOL={
 const tool=(k)=>`<svg viewBox="0 0 48 48" style="width:13mm;height:13mm;flex:none" fill="none" stroke="#12394a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${TOOL[k]}</svg>`;
 const ALA=[['فَعَّالَة','غَسَّالَة، ثَلَّاجَة، طَيَّارَة، سَيَّارَة، نَقَّالَة','truck'],['فَاعِلَة','نَاقِلَة، رَاجِمَة، طَائِرَة، بَاخِرَة، رَافِعَة','truck'],['مِفْعَل','مِكْسَر، مِسَنّ، مِشَدّ، مِصْعَد، مِثْقَب، مِقَصّ، مِشْرَط، مِعْوَل، مِنْجَل','sci'],['فَاعُول','صَارُوخ، نَاسُوخ، كَانُون، تَابُوت',''],['مِفْعَال','مِنْشَار، مِجْذَاف، مِغْرَاف، مِفْتَاح، مِيزَان، مِزْمَار، مِحْمَاس','key'],['مِفْعَلَة','مِطْرَقَة، مِدْخَنَة، مِرْوَحَة، مِكْنَسَة','ham'],['فَعَّال','جَرَّار، قَلَّاب',''],['أوزان غير قياسيّة','كَأْس، سَيْف، رُمْح، سِكِّين','']];
 fill('alaW',ALA.map((x,i)=>`<div><b><span class="ar" style="font-size:16pt">${x[0]}</span><small>${AR(i+1)}</small></b><p>${x[1]}</p></div>`).join(''));
-document.getElementById('alaW')?.insertAdjacentHTML('afterend',`<div class="sec" style="margin-top:6mm">من الأمثلة: الوزن في الكلمة</div><div class="g3" style="grid-template-columns:repeat(4,1fr);gap:3mm">${[['key','مِفْتَاح','مِفْعَال'],['saw','مِنْشَار','مِفْعَال'],['bal','مِيزَان','مِفْعَال'],['sci','مِقَصّ','مِفْعَل'],['elev','مِصْعَد','مِفْعَل'],['ham','مِطْرَقَة','مِفْعَلَة'],['fan','مِرْوَحَة','مِفْعَلَة'],['truck','رَافِعَة','فَاعِلَة']].map(t=>`<div class="ex" style="margin:0;display:flex;align-items:center;gap:2.5mm">${tool(t[0])}<div><div class="ar" style="font-size:16pt;line-height:1.3">${t[1]}</div><span class="tag i">${t[2]}</span></div></div>`).join('')}</div>`);
+document.getElementById('alaW')?.insertAdjacentHTML('afterend',`<div class="sec" style="margin-top:6mm">من الأمثلة: الوزن في الكلمة</div><div class="g3" style="grid-template-columns:repeat(4,1fr);gap:3mm">${[['key','مِفْتَاح','مِفْعَال'],['saw','مِنْشَار','مِفْعَال'],['bal','مِيزَان','مِفْعَال'],['sci','مِقَصّ','مِفْعَل'],['elev','مِصْعَد','مِفْعَل'],['ham','مِطْرَقَة','مِفْعَلَة'],['fan','مِرْوَحَة','مِفْعَلَة'],['truck','رَافِعَة','فَاعِلَة']].map(t=>`<div class="ex" style="margin:0;display:flex;align-items:center;gap:2.5mm">${tool(t[0])}<div><div class="ar" style="font-size:16pt;">${t[1]}</div><span class="tag i">${t[2]}</span></div></div>`).join('')}</div>`);
 /* mushtaq exercise */
 {const H=['الفعل','اسم الفاعل','اسم المفعول','صفة مشبّهة','صيغة مبالغة','اسم مكان أو زمان','اسم تفضيل','اسم آلة'];
  const V=['قَوِيَ','آبَ','سَرَّ','أَوْفَى','نَسِيَ','سَاقَ','سَمَا','اشْتَكَى','احْتَاجَ','ابْتَلَّ','سَارَ','رَجَا'];

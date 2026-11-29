@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أماويّ — حوارٌ ورسالة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Noto+Naskh+Arabic:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#04262F;--teal:#07839A;--paper:#FFFBF8;--cream:#FDECE5;--grey:#4c757f;--yellow:#FFC529}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b100a;font-family:'Tajawal',system-ui,sans-serif;color:var(--navy)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin:0;line-height:1.35}
+.hidden{display:none!important}
+.btn{font-family:'Tajawal',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);background:var(--paper);border:2.5px solid var(--navy);border-radius:999px;padding:.5em 1.35em;box-shadow:0 4px 0 var(--navy);cursor:pointer;transition:transform .08s,box-shadow .08s,background .15s;line-height:1.5}
+.btn:hover{background:#fff3cf}.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--navy)}
+.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.btn.primary{background:var(--yellow)}.btn.primary:hover{background:#ffd45c}
+.btn.small{font-size:.9rem;padding:.25em .9em}
+.btn.icon{width:46px;height:46px;padding:0;font-size:1.2rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:var(--paper);border-top:8px solid var(--teal);border-radius:22px;box-shadow:0 16px 44px rgba(4,38,47,.45);color:var(--navy)}
+.chip{background:var(--paper);border:2.5px solid var(--navy);border-radius:999px;box-shadow:0 4px 0 var(--navy);padding:.3em 1.1em;font-weight:700;display:inline-flex;align-items:center;gap:.5em}
+.read{font-family:'Noto Naskh Arabic','Amiri',serif}
+
+/* أشرطة السينما */
+.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:8;transition:height .6s ease}
+#barT{top:0}#barB{bottom:0}
+body.cine .bar{height:9vh}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hud>*{pointer-events:auto}
+#hudTop{position:absolute;top:12px;right:14px;left:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#objective{font-size:1rem;max-width:36vw}
+#meter{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--paper);border:2.5px solid var(--navy);border-radius:22px;box-shadow:0 4px 0 var(--navy);padding:6px 14px 8px;display:flex;align-items:center;gap:12px;min-width:min(430px,60vw);z-index:11}
+#meter .lbl{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;white-space:nowrap}
+#meter .track{flex:1;height:18px;border:2.5px solid var(--navy);border-radius:999px;background:var(--cream);position:relative;overflow:hidden;direction:ltr}
+#meterFill{position:absolute;inset:0 auto 0 0;width:30%;background:#C8553D;transition:width .6s ease,background .6s}
+#meter .tick{position:absolute;top:0;bottom:0;width:2.5px;background:var(--navy);opacity:.55}
+#meterVal{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:1.3rem;min-width:2.2em;text-align:center;color:var(--teal)}
+#meterDelta{position:absolute;top:-6px;left:50%;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:1.5rem;opacity:0;pointer-events:none}
+#meterDelta.show{animation:delta 1.4s ease-out}
+@keyframes delta{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+#malikFace{width:46px;height:46px;flex:none}
+#prompt{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:1.12rem;white-space:nowrap;cursor:pointer;font-family:inherit}
+#prompt kbd{background:var(--yellow);border:2px solid var(--navy);border-radius:8px;padding:0 .5em;font-family:inherit;font-weight:700;margin:0 .15em}
+#touch{position:absolute;inset:auto 0 0 0;height:0;pointer-events:none}
+#touch .tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:3px solid var(--navy);background:rgba(255,251,248,.82);box-shadow:0 4px 0 var(--navy);font-size:1.9rem;color:var(--navy);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:inherit;font-weight:700}
+#touch .tb.on{background:var(--yellow);transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+#tL{left:14px;bottom:18px}#tR{left:100px;bottom:18px}#tU{right:14px;bottom:86px}#tD{right:14px;bottom:8px;width:64px;height:64px;font-size:1.5rem}
+#tE{right:100px;bottom:18px;background:var(--yellow)!important;font-size:1.05rem!important;width:84px;height:84px}
+body.touch #help{display:none}body.touch #prompt{bottom:auto;top:44%;font-size:1rem}
+canvas#c{touch-action:none}
+#help{position:absolute;bottom:12px;right:14px;background:rgba(4,38,47,.62);color:var(--paper);border-radius:999px;padding:.3em 1em;font-size:.85rem}
+#timerChip{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-family:'Baloo Bhaijaan 2',sans-serif;font-size:1.3rem;z-index:12}
+#testPanel{position:absolute;bottom:60px;left:12px;background:rgba(4,38,47,.8);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:330px;direction:rtl}
+#testPanel .btn{font-size:.75rem;padding:.1em .6em;box-shadow:0 2px 0 var(--navy)}
+
+/* فقاعة الكلام */
+#bubble{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);width:min(900px,92vw);z-index:20;padding:16px 24px 16px;animation:rise .35s}
+@keyframes rise{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+#bubble.card{animation:rise .35s}
+#bubSpeaker{display:inline-block;background:var(--teal);color:var(--paper);border-radius:999px;padding:.1em 1.1em;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:6px}
+#bubSpeaker.narr{background:var(--grey)}
+#bubText{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.95rem;line-height:1.9;font-weight:700;margin:0}
+#bubText.narr{font-family:'Tajawal',sans-serif;font-size:1.3rem;font-weight:500}
+#bubList{font-family:'Noto Naskh Arabic',serif;font-size:1.45rem;line-height:1.9;margin:.3em 0 0;padding-inline-start:1.2em}
+.bubFoot{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* بطاقات الأبيات — اختيار على طريقة القصة التفاعلية */
+#choices{position:fixed;inset:9vh 0 9vh 0;z-index:21;pointer-events:none}
+#choices .q{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(4,38,47,.82);color:var(--paper);border-radius:999px;padding:.2em 1.2em;font-weight:700;white-space:nowrap}
+.vcard{position:absolute;width:min(390px,31vw);padding:12px 16px 14px;pointer-events:auto;transition:transform .28s cubic-bezier(.2,.9,.3,1.2),box-shadow .28s,opacity .3s;border-top-color:var(--grey);will-change:transform}
+.vcard:hover,.vcard.hot{border-top-color:var(--yellow);box-shadow:0 22px 50px rgba(4,38,47,.6);z-index:3}
+.vcard .no{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;color:var(--teal);font-size:1rem}
+.verse{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.5rem;line-height:2.05;font-weight:700;margin:2px 0 8px}
+.verse .hem{display:block}.verse .hem:last-child{text-align:left;padding-inline-start:1.2em}
+.hw{color:var(--teal);border-bottom:3px dotted var(--teal);cursor:pointer;border-radius:4px}
+.hw:hover,.hw.on{background:var(--yellow);color:var(--navy)}
+#gloss{position:fixed;z-index:60;background:#e7f5f7;border:2.5px solid var(--teal);border-radius:14px;padding:.3em .9em;font-size:1.15rem;box-shadow:0 6px 18px rgba(4,38,47,.35);max-width:300px;pointer-events:none}
+#gloss b{font-family:'Baloo Bhaijaan 2',sans-serif;color:var(--teal)}
+
+/* بطاقة التبرير */
+#justify{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:84vh;overflow:auto;z-index:22;padding:16px 24px 18px}
+#justify h2{color:var(--teal);font-size:1.6rem}
+#justify ul{font-size:1.25rem;line-height:1.9;margin:.2em 0 .4em;padding-inline-start:1.3em}
+.teacher{background:#fff6d6;border:2.5px dashed var(--navy);border-radius:18px;padding:8px 14px;margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.teacher .tl{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;flex:1;min-width:140px}
+#recState{font-weight:700;color:var(--grey)}
+.jmin{margin:.2em 0 0;font-weight:700;background:#fff1c2;border-radius:10px;padding:.15em .8em;display:inline-block}
+.strack{flex:1;min-width:140px;height:16px;border:2.5px solid var(--navy);border-radius:999px;overflow:hidden;background:var(--cream);direction:ltr}
+#speakFill{height:100%;width:0;background:var(--teal);transition:width .2s linear}
+#speakVal{font-weight:700;min-width:5.5em}
+.rate[disabled]{filter:grayscale(1)}
+#raceBanner{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:3rem;color:var(--paper);text-shadow:0 4px 0 var(--navy),0 0 18px rgba(4,38,47,.8);white-space:nowrap;pointer-events:none}
+#power{position:absolute;top:64px;right:14px;font-size:.95rem}
+.recdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#C8553D;margin-inline-end:.4em;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* بطاقة المهمة */
+.overlay{position:fixed;inset:0;background:rgba(4,38,47,.6);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+#task{background:rgba(4,38,47,.35)}
+#task .card{width:min(1000px,96vw);max-height:94vh;overflow:auto;padding:20px 30px}
+#task h1{font-size:2.3rem;color:var(--teal);text-align:center}
+#task p,#task li{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.5rem;line-height:1.95;margin:.15em 0}
+#task ol{margin:.1em 0;padding-inline-start:1.5em;list-style-type:arabic-indic}
+#task li.must{background:var(--yellow);border-radius:10px;padding:0 .5em;font-weight:700}
+#task li.must::after{content:' ← إلزامية';font-family:'Tajawal',sans-serif;font-size:1rem}
+#task li.miss{outline:2.5px dashed var(--teal);border-radius:10px;padding:0 .5em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.row .grow{flex:1}
+#mins{width:4.2em;font-family:inherit;font-size:1.05rem;border:2.5px solid var(--navy);border-radius:999px;padding:.25em .6em;text-align:center}
+#taskMini{position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);z-index:30}
+
+/* نافذة المعلّم */
+#teacherWin .card{width:min(640px,96vw);max-height:92vh;overflow:auto;padding:18px 24px}
+#teacherWin label{display:flex;gap:.6em;align-items:flex-start;font-size:1.08rem;line-height:1.7;margin:.15em 0;cursor:pointer}
+#teacherWin input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal);flex:none;margin-top:.25em}
+#codeIn{font-family:inherit;font-size:1.3rem;letter-spacing:.3em;text-align:center;width:9em;border:2.5px solid var(--navy);border-radius:999px;padding:.3em .6em;direction:ltr}
+#codeMsg{color:#b3402a;font-weight:700;min-height:1.6em}
+
+/* المخطّط والتقرير */
+#diagram .card,#report .card{width:min(1060px,97vw);max-height:94vh;display:flex;flex-direction:column;padding:16px 22px}
+#diagram .card{background:#06202A;color:var(--paper);border-top-color:var(--yellow)}
+#diagram h2{color:var(--yellow)}
+#diaBody,#repBody{overflow:auto;flex:1}
+#diaBody svg{display:block;margin:0 auto;max-width:100%;height:auto}
+#repBody h3{color:var(--teal);margin:14px 0 6px;font-size:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{border-bottom:1.5px solid #d9e6e8;padding:.4em .45em;text-align:right;vertical-align:top}
+th{color:var(--grey)}
+.tag{display:inline-block;border-radius:999px;border:2px solid var(--navy);padding:0 .7em;font-weight:700;font-size:.9rem}
+.tag.ok{background:#bff0c8}.tag.no{background:#ffc9c0}.tag.mid{background:#fff1c2}
+#start .card{width:min(640px,94vw);text-align:center;padding:26px 30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#start h1{font-size:2.5rem;color:var(--teal)}#start p{margin:0;font-size:1.15rem;line-height:1.8}
+#nameInput{font-family:inherit;font-size:1.1rem;border:2.5px solid var(--navy);border-radius:999px;padding:.4em 1.1em;text-align:center;width:260px}
+@media print{canvas,#hud,.bar,#bubble,#choices,#justify,#task,#teacherWin,#diagram,#start{display:none!important}.overlay{position:static;background:none;padding:0}#report .card{max-height:none;box-shadow:none;width:100%}#repBody{overflow:visible}.noprint{display:none!important}html,body{overflow:visible;height:auto;background:#fff}}
+@media (max-height:520px),(max-width:760px){
+  #bubble{bottom:8vh;padding:8px 14px 10px}#bubText{font-size:1.2rem;line-height:1.7}#bubText.narr{font-size:1rem}#bubList{font-size:1.05rem}#bubSpeaker{font-size:.9rem;margin-bottom:2px}
+  body.cine .bar{height:6vh}#choices{inset:6vh 0 6vh 0}#choices .q{top:44px;font-size:.8rem}
+  .vcard{width:32vw;padding:6px 10px 8px}.verse{font-size:.98rem;line-height:1.75;margin:0 0 4px}.vcard .no{font-size:.8rem}.verse .hem:last-child{padding-inline-start:.4em}
+  #justify{max-height:94vh;padding:8px 14px 10px}#justify h2{font-size:1.1rem}#justify ul{font-size:.95rem;line-height:1.6}.teacher{padding:4px 10px;margin-top:6px}
+  #task .card{padding:10px 16px}#task h1{font-size:1.4rem}#task p,#task li{font-size:1.05rem;line-height:1.7}
+  .btn{font-size:.9rem;padding:.3em 1em}.btn.icon{width:36px;height:36px;font-size:1rem}.chip{font-size:.78rem;padding:.15em .7em}
+  #meter{min-width:0;padding:3px 8px 4px;gap:6px;top:6px}#meter .lbl{font-size:.8rem}#malikFace{width:30px;height:30px}#meterVal{font-size:1rem}#meter .track{min-width:90px;height:12px}
+  #hudTop{top:6px;right:8px;left:8px}#objective{max-width:30vw}#power{top:44px;right:8px}#raceBanner{font-size:1.5rem}
+  #start .card{padding:12px 16px;gap:6px;max-height:96vh;overflow:auto}#start h1{font-size:1.6rem}#start p{font-size:.95rem}
+  #teacherWin .card,#diagram .card,#report .card{padding:10px 14px}#teacherWin label{font-size:.92rem}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar" id="barT"></div><div class="bar" id="barB"></div>
+
+<div id="hud" class="hidden">
+  <div id="hudTop">
+    <div id="objective" class="chip"><span id="objText"></span></div>
+    <div style="display:flex;gap:10px">
+      <button id="muteBtn" class="btn icon" title="كتم الصوت" aria-label="كتم الصوت">🔊</button>
+      <button id="reportBtn" class="btn small">📋 تقرير المعلّم</button>
+    </div>
+  </div>
+  <div id="meter" class="hidden" aria-label="اقتناع مالك">
+    <svg id="malikFace" viewBox="0 0 48 48" data-face="frown"></svg>
+    <span class="lbl">اقتناع مالك</span>
+    <div class="track"><div id="meterFill"></div><span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span></div>
+    <span id="meterVal">٣٠</span><span id="meterDelta"></span>
+  </div>
+  <div id="power" class="chip hidden"></div>
+  <div id="raceBanner" class="hidden"></div>
+  <div id="timerChip" class="chip hidden">⏱️ <span id="timerVal"></span></div>
+  <button id="prompt" class="chip hidden"></button>
+  <div id="touch" class="hidden">
+    <button class="tb" id="tL" data-key="ArrowLeft" aria-label="يسار">◀</button>
+    <button class="tb" id="tR" data-key="ArrowRight" aria-label="يمين">▶</button>
+    <button class="tb" id="tU" data-key="ArrowUp" aria-label="إلى الأمام">▲</button>
+    <button class="tb" id="tD" data-key="ArrowDown" aria-label="توقّف أو رجوع">▼</button>
+    <button class="tb" id="tE" aria-label="تفاعل">تفاعل</button>
+  </div>
+  <div id="help">الأسهم أو WASD: الحركة · E: التفاعل</div>
+  <div id="testPanel" class="hidden"></div>
+</div>
+
+<div id="bubble" class="card hidden"><span id="bubSpeaker"></span><p id="bubText"></p><ul id="bubList" class="hidden"></ul><div class="bubFoot"><button id="bubNext" class="btn primary"></button></div></div>
+<div id="choices" class="hidden"><div class="q">اختر البيت الذي يردّ على مالك</div></div>
+<div id="gloss" class="hidden"></div>
+
+<div id="justify" class="card hidden">
+  <h2 id="jTitle"></h2>
+  <div class="verse" id="jVerse"></div>
+  <ul id="jTips"></ul>
+  <p id="jMin" class="jmin"></p>
+  <div class="row"><button id="speakBtn" class="btn primary">▶️ ابدأ الكلام</button><div class="strack"><div id="speakFill"></div></div><span id="speakVal"></span></div>
+  <div class="row"><button id="recBtn" class="btn">🎙️ سجّل تبريري</button><span id="recState"></span></div>
+  <div class="teacher"><span class="tl">تقييم المعلّم للتبرير</span>
+    <button class="btn primary rate" data-rate="convincing">مقنع</button>
+    <button class="btn rate" data-rate="acceptable">مقبول</button>
+    <button class="btn rate" data-rate="weak">ضعيف</button></div>
+</div>
+
+<div id="task" class="overlay hidden"><div class="card">
+  <h1 id="taskTitle"></h1>
+  <p id="taskMaw" class="hidden" style="background:#e7f5f7;border-radius:12px;padding:.1em .7em"></p>
+  <p id="taskReq"></p><p id="taskHead"></p><ol id="taskIdeas"></ol><p id="taskWords"></p><p id="taskStart"></p>
+  <div class="row">
+    <button id="timerBtn" class="btn">⏱️ ابدأ المؤقّت</button>
+    <input id="mins" type="number" min="1" max="60" value="15" aria-label="دقائق المؤقّت"><span>دقيقة</span>
+    <button id="taskHide" class="btn small">أخفِ البطاقة</button>
+    <span class="grow"></span>
+    <button id="doneBtn" class="btn primary">✅ أنهيتُ الكتابة</button>
+  </div>
+</div></div>
+<button id="taskMini" class="btn primary hidden">📜 أظهر بطاقة المهمة</button>
+
+<div id="teacherWin" class="overlay hidden"><div class="card">
+  <h2 style="color:var(--teal)">نافذة المعلّم</h2>
+  <p style="margin:.2em 0 .5em">علِّم على ما وجدتَه في ورقة الطالب، ثم أدخل الرمز.</p>
+  <div id="ideaChecks"></div>
+  <label><input type="checkbox" id="wordsCk"><span>استعمل ٣ كلمات من القصيدة</span></label>
+  <div class="row"><input id="codeIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="رمز المعلّم"><button id="codeBtn" class="btn primary">تأكيد</button><span class="grow"></span><button id="teacherBack" class="btn small">رجوع إلى المهمة</button></div>
+  <div id="codeMsg"></div>
+</div></div>
+
+<div id="diagram" class="overlay hidden"><div class="card">
+  <div class="row" style="margin:0 0 8px"><h2 class="grow">مسارُك في القصة</h2>
+    <button id="retryBtn" class="btn primary">🔀 جرّب مسارًا آخر</button><button id="diaReport" class="btn">📋 تقرير المعلّم</button><button id="diaClose" class="btn icon" aria-label="إغلاق">✕</button></div>
+  <div id="diaBody"></div>
+</div></div>
+
+<div id="report" class="overlay hidden"><div class="card">
+  <div class="row" style="margin:0 0 6px"><h2 class="grow" style="color:var(--teal)">تقرير المعلّم</h2>
+    <button id="printBtn" class="btn small noprint">🖨️ طباعة / PDF</button><button id="jsonBtn" class="btn small noprint">⬇️ تنزيل البيانات (JSON)</button><button id="repClose" class="btn icon noprint" aria-label="إغلاق">✕</button></div>
+  <div id="repBody"></div>
+</div></div>
+
+<div id="start" class="overlay"><div class="card">
+  <h1>أَمَاوِيّ</h1>
+  <p>اركب حصانك إلى مضارب طيّئ. حاوِرْ مالكًا بأبيات حاتم، ثم اكتب رسالةً إلى ماويّة.</p>
+  <input id="nameInput" placeholder="اسم الطالب (اختياري)" maxlength="40" autocomplete="off">
+  <p style="background:#eef7f8;border-radius:14px;padding:.4em 1em;font-size:1rem">الأسهم أو WASD: الحركة · E: التفاعل</p>
+  <button id="startBtn" class="btn primary" disabled style="font-size:1.3rem">ابدأ الرحلة</button>
+  <div id="loadMsg" style="color:var(--grey)">جارٍ تجهيز العالم…</div>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   إعدادات المعلّم. الرمزان غير مكتوبين هنا: المكتوب بصمة كل رمز، حتى لا يُقرأ من مصدر الصفحة.
+   لتغيير رمز: افتح اللعبة واكتب في Console المتصفح  __codeHash("الرمز الجديد")  ثم ضع الناتج مكان البصمة.
+   ===================================================================== */
+function codeHash(s){ const str='tawasul|'+String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[^0-9A-Za-z]/g,''); let h1=0xdeadbeef^str.length, h2=0x41c6ce57; for(let r=0;r<300;r++){ for(let i=0;i<str.length;i++){ const ch=str.charCodeAt(i)+r; h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677) } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909) } return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0') }
+window.__codeHash=codeHash;
+const TEACHER_CONFIG={
+  CONVINCED_HASH:"02ce8494f23d7ac3",   // أقنعتني الرسالة
+  REVISE_HASH:"e24f3893ffa1346d",      // تحتاج تعديلًا
+  TIMER_MINUTES:15,
+  MIN_SPEAK_SECONDS:15     // الحدّ الأدنى لكلام الطالب في كل تبرير قبل أن يقيّمه المعلّم
+};
+
+/* =====================================================================
+   النصوص — حرفيًّا كما في المواصفة. لا تُعدَّل.
+   ===================================================================== */
+const VERSES=[
+ ['أَمَاوِيَّ إِنَّ الْمَالَ غَادٍ وَرَائِحٌ','وَيَبْقَى مِنَ الْمَالِ الْأَحَادِيثُ وَالذِّكْرُ'],
+ ['أَمَاوِيَّ إِنِّي لَا أَقُولُ لِسَائِلٍ','إِذَا جَاءَ يَوْمًا: حَلَّ فِي مَالِنَا نَزْرُ'],
+ ['أَمَاوِيَّ مَا يُغْنِي الثَّرَاءُ عَنِ الْفَتَى','إِذَا حَشْرَجَتْ نَفْسٌ وَضَاقَ بِهَا الصَّدْرُ'],
+ ['إِذَا أَنَا دَلَّانِي الَّذِينَ أُحِبُّهُمْ','لِمَلْحُودَةٍ زُلْجٍ جَوَانِبُهَا غُبْرُ'],
+ ['وَرَاحُوا عِجَالًا يَنْفُضُونَ أَكُفَّهُمْ','يَقُولُونَ: قَدْ دَمَّى أَنَامِلَنَا الْحَفْرُ'],
+ ['تَرَيْ أَنَّ مَا أَنْفَقْتُ لَمْ يَكُ ضَرَّنِي','وَأَنَّ يَدِي مِمَّا بَخِلْتُ بِهِ صِفْرُ'],
+ ['وَقَدْ عَلِمَ الْأَقْوَامُ لَوْ أَنَّ حَاتِمًا','أَرَادَ ثَرَاءَ الْمَالِ كَانَ لَهُ وَفْرُ'],
+ ['غَنِينَا زَمَانًا بِالتَّصَعْلُكِ وَالْغِنَى','كَمَا الدَّهْرُ فِي أَيَّامِهِ الْعُسْرُ وَالْيُسْرُ'],
+ ['فَمَا زَادَنَا بَأْوًا عَلَى ذِي قَرَابَةٍ','غِنَانَا، وَلَا أَزْرَى بِأَحْسَابِنَا الْفَقْرُ']
+];
+// [الكلمة، المعنى، مفتاح بحث اختياري إن اختلف رسمها في البيت]
+const GLOSS=[
+ ['غادٍ ورائح','يذهب ويجيء'],['الذِّكْر','ما يتذكّره الناس عنك'],['السائل','الذي يطلب المساعدة','سائل'],['نَزْر','قليل'],
+ ['الثَّراء','الغنى','ثراء'],['حَشْرَجَت','تردّد النَّفَس في الصدر بصعوبة عند الموت'],['دَلّاني','أنزلوني'],['مَلْحُودة','القبر'],
+ ['زُلْج','ملساء'],['غُبْر','مغبرّة'],['عِجالًا','مسرعين'],['أنفقتُ','أعطيتُ'],['صِفْر','فارغة'],['الأقوام','الناس والقبائل'],
+ ['وَفْر','مال كثير'],['غَنِينا','عِشنا'],['التَّصَعْلُك','الفقر'],['العُسْر','الشدّة'],['اليُسْر','السهولة'],['بَأْو','الكِبْر'],
+ ['أزرى','أنقص من القَدْر'],['أحسابنا','شرفنا']
+];
+const INTRO='هَلْ تَعْرِفُ حَاتِمًا؟ كُلُّ مَنْ يَطْلُبُ مِنْهُ مَالًا يُعْطِيهِ! سَأَقُولُ لِمَاوِيَّةَ: امْنَعِيهِ. إِلَّا إِذَا قُلْتَ لِي: لِمَاذَا الْكَرَمُ جَمِيلٌ؟';
+// كلام مالك مبسَّط: سؤال قصير بكلمات يعرفها الطالب، حتى يفهمه فيعرف كيف يجيب.
+const ROUNDS=[
+ {say:'لِمَاذَا يُعْطِي حَاتِمٌ مَالَهُ؟ الْمَالُ إِذَا ذَهَبَ لَا يَرْجِعُ!',opts:[1,8,5],ok:1,rebut:'أَنَا أَسْأَلُ عَنِ الْمَالِ: هَلْ يَرْجِعُ؟ وَمَاذَا يَبْقَى بَعْدَهُ؟'},
+ {say:'إِذَا صَارَ مَالُهُ قَلِيلًا، لِمَاذَا لَا يَقُولُ لِلنَّاسِ: لَيْسَ عِنْدِي؟',opts:[2,7,9],ok:2,rebut:'أَنَا أَسْأَلُ: مَاذَا يَقُولُ لِمَنْ يَطْلُبُ مِنْهُ، وَمَالُهُ قَلِيلٌ؟'},
+ {say:'لِمَاذَا لَا يَجْمَعُ مَالَهُ؟ الْمَالُ يَنْفَعُهُ حِينَ يَمْرَضُ وَيَمُوتُ!',opts:[3,6,8],ok:3,rebut:'أَنَا أَسْأَلُ عَنْ آخِرِ الْعُمْرِ: هَلْ يَنْفَعُهُ الْمَالُ؟'},
+ {say:'سَيُعْطِي كُلَّ شَيْءٍ، وَلَنْ يَبْقَى فِي يَدِهِ شَيْءٌ!',opts:[6,2,7],ok:6,rebut:'أَنَا أَسْأَلُ: هَلْ يَضُرُّهُ مَا يُعْطِيهِ؟'},
+ {say:'النَّاسُ سَيَقُولُونَ: حَاتِمٌ فَقِيرٌ لِأَنَّهُ لَا يَعْرِفُ كَيْفَ يَجْمَعُ الْمَالَ!',opts:[7,3,9],ok:7,rebut:'أَنَا أَسْأَلُ: هَلْ يَسْتَطِيعُ حَاتِمٌ أَنْ يَكُونَ غَنِيًّا؟'},
+ {say:'الْغَنِيُّ يَتَكَبَّرُ عَلَى أَهْلِهِ، وَالْفَقِيرُ يَخْجَلُ أَمَامَهُمْ. أَلَيْسَ حَاتِمٌ مِثْلَهُمْ؟',opts:[9,1,4],ok:9,rebut:'أَنَا أَسْأَلُ عَنِ التَّكَبُّرِ فِي الْغِنَى، وَالْخَجَلِ فِي الْفَقْرِ.'}
+];
+const JUST={title:'قُلْ لِمَالِكٍ لِمَاذَا هَذَا الْبَيْتُ يَرُدُّ عَلَيْهِ',tips:['اذْكُرْ كَلِمَةً مِنَ الْبَيْتِ.','اشْرَحْ مَعْنَاهَا.','ارْبِطْهَا بِكَلَامِ مَالِكٍ.']};
+const RATE={convincing:{label:'مقنع',d:10,reply:'هَمْمْ… كَلَامُكَ صَحِيحٌ.'},acceptable:{label:'مقبول',d:5,reply:'رُبَّمَا… لَكِنِّي لَمْ أَقْتَنِعْ بَعْدُ.'},weak:{label:'ضعيف',d:-5,reply:'هَذَا لَيْسَ جَوَابَ سُؤَالِي.'}};
+const END1={A:{name:'أ) أقنعتَه',line:'صَدَقْتَ! الْكَرَمُ جَمِيلٌ. لَنْ أَقُولَ لِمَاوِيَّةَ شَيْئًا.'},B:{name:'ب) تردّد',line:'سَأُفَكِّرُ فِي كَلَامِكَ… اذْهَبْ إِلَيْهَا أَنْتَ.'},C:{name:'ج) لم يقتنع',line:'لَمْ أَقْتَنِعْ. سَأَذْهَبُ إِلَى مَاوِيَّةَ قَبْلَكَ!'}};
+const MAW={A:'جَاءَنِي مَالِكٌ مَعَكَ… فَاكْتُبْ لِي أَنْتَ: لِمَاذَا يُعْطِي حَاتِمٌ مَالَهُ؟',B:'أَنَا خَائِفَةٌ عَلَى أَوْلَادِي. اكْتُبْ لِي: لِمَاذَا يُعْطِي حَاتِمٌ مَالَهُ؟ أَقْنِعْنِي.',C:'جَاءَنِي مَالِكٌ وَقَالَ: سَيُعْطِي حَاتِمٌ كُلَّ شَيْءٍ، وَلَنْ يَبْقَى فِي يَدِهِ شَيْءٌ. اكْتُبْ لِي وَأَقْنِعْنِي، وَرُدَّ عَلَى كَلَامِهِ هَذَا.'};
+const TASK={title:'رِسَالَةٌ إِلَى مَاوِيَّةَ',req:'اكْتُبْ عَلَى وَرَقَتِكَ مِنْ ٦ إِلَى ٨ جُمَلٍ تَشْرَحُ فِيهَا لِمَاوِيَّةَ وِجْهَةَ نَظَرِ حَاتِمٍ.',head:'اسْتَعْمِلْ ٤ أَفْكَارٍ عَلَى الْأَقَلِّ مِنْ هَذِهِ الْأَفْكَارِ:',
+ ideas:['الْمَالُ يَذْهَبُ وَيَجِيءُ، وَيَبْقَى الذِّكْرُ الْحَسَنُ.','حَاتِمٌ لَا يَرُدُّ السَّائِلَ وَلَوْ كَانَ مَالُهُ قَلِيلًا.','الْمَالُ لَا يَنْفَعُ صَاحِبَهُ عِنْدَ الْمَوْتِ.','مَا يُنْفِقُهُ الْكَرِيمُ لَا يَضُرُّهُ، وَمَا يَبْخَلُ بِهِ الْبَخِيلُ يَذْهَبُ.','كَانَ حَاتِمٌ يَسْتَطِيعُ أَنْ يَكُونَ غَنِيًّا، لَكِنَّهُ اخْتَارَ الْكَرَمَ.','لَا يَتَكَبَّرُ فِي الْغِنَى، وَلَا يَذِلُّ فِي الْفَقْرِ.'],
+ words:'اسْتَعْمِلْ ٣ كَلِمَاتٍ عَلَى الْأَقَلِّ مِنَ الْقَصِيدَةِ، مِثْلَ: غَادٍ وَرَائِحٌ، نَزْرٌ، صِفْرٌ، وَفْرٌ، بَأْوٌ.',start:'ابْدَأْ رِسَالَتَكَ بِـ «يَا مَاوِيَّةُ…».'};
+const REVISE_LINE='كَلَامُكَ جَمِيلٌ… لَكِنْ لَمْ يُقْنِعْنِي بَعْدُ.', REVISE_MORE='حَدِّثْنِي أَيْضًا عَنْ:';
+const FINALE_LINE='أَمَاوِيَّ إِنَّ الْمَالَ غَادٍ وَرَائِحٌ… فَهِمْتُ الْآنَ مَا كَانَ يَقْصِدُ.';
+window.__data={VERSES,GLOSS,INTRO,ROUNDS,JUST,RATE,END1,MAW,TASK,REVISE_LINE,REVISE_MORE,FINALE_LINE}; // للاختبار (بلا رموز)
+
+/* =====================================================================
+   الحالة — متغيّر واحد
+   ===================================================================== */
+const TEST=new URLSearchParams(location.search).get('test')==='1';
+const TS=TEST?0.12:1;                 // تقصير المشاهد في وضع الاختبار
+const G={
+  phase:'start',          // start | ride1 | malik | ride2 | mawiyya | writing | teacher | finale | done
+  test:TEST, student:'', muted:false, ready:false,
+  meter:30, face:'frown',
+  round:0, step:null, attempt:0,
+  rounds:[],              // {first,second,correct,firstCorrect,rating,recorded,meterAfter}
+  ending:null, malikAt:'home', malikArrived:false,
+  writing:{submits:0,revisions:0,ideas:[false,false,false,false,false,false],words:false,missing:[],result:null,mustIdea4:false,timer:{minutes:TEACHER_CONFIG.TIMER_MINUTES,running:false,left:0,used:false}},
+  replay:false, runs:1, history:[],
+  race:null, raceResult:null,
+  finale:{step:0}, diagramOpen:false, reportOpen:false,
+  player:{x:0,z:0,yaw:0}, horse:{speed:0,phase:0,lean:0},
+  bubble:null, startedAt:null, finishedAt:null
+};
+window.__game=G;
+const REC={};   // تسجيلات التبرير (خارج الحالة القابلة للتصدير): مفتاح = "تشغيل-جولة"
+
+/* =====================================================================
+   أدوات
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const arNum=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const stripD=s=>s.replace(/[ً-ْٰـ]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+const after=(ms,fn)=>setTimeout(fn,ms*TS);
+const faceFor=m=>m>=70?'smile':(m>=40?'hesitant':'frown');
+const endingFor=m=>m>=70?'A':(m>=40?'B':'C');
+// قوة الحصان من أداء الطالب: نقطة لكل بيت صحيح من أول مرة، ونقطة لكل تبرير «مقنع» (٠..١٢)
+const horsePower=()=>G.rounds.filter(r=>r&&r.firstCorrect).length+G.rounds.filter(r=>r&&r.rating==='convincing').length;
+
+/* الصوت */
+const Snd={ctx:null,
+  init(){ if(this.ctx)return; try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; const c=this.ctx=new AC();
+      this.master=c.createGain(); this.master.gain.value=G.muted?0:.8; this.master.connect(c.destination);
+      const len=c.sampleRate*2,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0); for(let i=0;i<len;i++)d[i]=Math.random()*2-1; this.noise=buf;
+      const src=c.createBufferSource(); src.buffer=buf; src.loop=true; this.wf=c.createBiquadFilter(); this.wf.type='bandpass'; this.wf.frequency.value=380; this.wf.Q.value=.45;
+      this.wg=c.createGain(); this.wg.gain.value=.05; src.connect(this.wf); this.wf.connect(this.wg); this.wg.connect(this.master); src.start() }catch(e){this.ctx=null} },
+  setMuted(m){ if(this.ctx)this.master.gain.setTargetAtTime(m?0:.8,this.ctx.currentTime,.05) },
+  wind(l,f){ if(!this.ctx)return; const t=this.ctx.currentTime; this.wg.gain.setTargetAtTime(l,t,.5); this.wf.frequency.setTargetAtTime(f,t,.5) },
+  burst(dur,freq,gain){ if(!this.ctx)return; const c=this.ctx,t=c.currentTime,s=c.createBufferSource(); s.buffer=this.noise; s.loop=true;
+    const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=freq; const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(gain,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f); f.connect(g); g.connect(this.master); s.start(t,Math.random()); s.stop(t+dur+.05) },
+  tone(freq,dur,gain,delay){ if(!this.ctx)return; const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(); o.type='triangle'; o.frequency.value=freq;
+    const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(gain,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t+dur+.05) },
+  hoof(v){ this.burst(.07,750,.2*v); this.tone(80,.08,.18*v) },
+  up(){ this.tone(660,.2,.12); this.tone(990,.3,.1,.1) }, down(){ this.tone(300,.25,.12); this.tone(220,.35,.1,.12) }, blip(){ this.tone(520,.08,.07) }
+};
+
+/* =====================================================================
+   واجهة: المؤشر، الفقاعة، الأبيات
+   ===================================================================== */
+function drawFace(face){
+  const s=$('malikFace'); s.dataset.face=face;
+  const brow={frown:'M13 21l9 4M35 21l-9 4',hesitant:'M13 22l9 -1M26 19l9 2',smile:'M13 22q4.5 -3 9 0M26 22q4.5 -3 9 0'}[face];
+  const mouth={frown:'M17 37q7 -6 14 0',hesitant:'M18 35l12 1',smile:'M16 33q8 8 16 0'}[face];
+  s.innerHTML='<circle cx="24" cy="26" r="17" fill="#C99A6E" stroke="#04262F" stroke-width="2.5"/><path d="M7 20q17 -22 34 0q-2 -6 -17 -6q-15 0 -17 6z" fill="#1c1c1c" stroke="#04262F" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 19h32" stroke="#3a3a3a" stroke-width="3"/>'+
+    '<circle cx="18" cy="27" r="2" fill="#04262F"/><circle cx="30" cy="27" r="2" fill="#04262F"/><path d="'+brow+'" fill="none" stroke="#04262F" stroke-width="2.8" stroke-linecap="round"/><path d="'+mouth+'" fill="none" stroke="#04262F" stroke-width="2.8" stroke-linecap="round"/><path d="M19 42q5 6 10 0" fill="#1c1c1c" stroke="#04262F" stroke-width="2"/>';
+}
+function setMeter(v,delta){
+  G.meter=clamp(Math.round(v),0,100); G.face=faceFor(G.meter);
+  $('meterFill').style.width=G.meter+'%'; $('meterFill').style.background=G.face==='smile'?'#2E8B57':(G.face==='hesitant'?'#FFC529':'#C8553D');
+  $('meterVal').textContent=arNum(G.meter); drawFace(G.face); world.setMalikFace(G.face);
+  if(delta){ const d=$('meterDelta'); d.textContent=(delta>0?'+':'−')+arNum(Math.abs(delta)); d.style.color=delta>0?'#2E8B57':'#C8553D'; d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); if(delta>0)Snd.up(); else Snd.down() }
+}
+const addMeter=d=>setMeter(G.meter+d,d);
+function cine(on){ document.body.classList.toggle('cine',!!on) }
+function say(speaker,text,btn,cb,list){
+  const narr=!speaker; G.bubble={speaker:speaker||'',text,list:list||null};
+  $('bubSpeaker').textContent=speaker||'الراوي'; $('bubSpeaker').className=narr?'narr':''; $('bubText').className=narr?'narr':''; $('bubText').textContent=text;
+  const ul=$('bubList'); ul.innerHTML=''; ul.classList.toggle('hidden',!list); if(list)list.forEach(t=>ul.appendChild(el('li',null,esc(t))));
+  const b=$('bubNext'); b.textContent=btn; b.onclick=()=>{ $('bubble').classList.add('hidden'); G.bubble=null; Snd.blip(); cb() };
+  const bb=$('bubble'); bb.classList.remove('hidden'); bb.style.animation='none'; void bb.offsetWidth; bb.style.animation='';
+  $('prompt').classList.add('hidden');
+}
+// البيت: كلماته الصعبة بالتركوازي، والنقر يُظهر المعنى
+const GKEYS=GLOSS.map(g=>stripD(g[2]||g[0]).split(' '));
+function verseEl(n){
+  const box=el('div','verse'); box.dataset.verse=n;
+  VERSES[n-1].forEach(h=>{ const toks=h.split(' '), st=toks.map(stripD), mark=toks.map(()=>-1);
+    GKEYS.forEach((k,gi)=>{ for(let i=0;i+k.length<=toks.length;i++){ if(k.every((p,j)=>st[i+j].includes(p)&&mark[i+j]<0)){ k.forEach((p,j)=>mark[i+j]=gi) } } });
+    const line=el('span','hem'); let i=0;
+    while(i<toks.length){ if(i)line.appendChild(document.createTextNode(' '));
+      if(mark[i]<0){ line.appendChild(document.createTextNode(toks[i])); i++; continue }
+      let j=i; while(j+1<toks.length&&mark[j+1]===mark[i])j++;
+      const sp=el('span','hw'); sp.textContent=toks.slice(i,j+1).join(' '); sp.dataset.g=mark[i]; line.appendChild(sp); i=j+1 }
+    box.appendChild(line) });
+  return box;
+}
+document.addEventListener('click',e=>{ const h=e.target.closest('.hw'), gl=$('gloss');
+  document.querySelectorAll('.hw.on').forEach(x=>x.classList.remove('on'));
+  if(!h){ gl.classList.add('hidden'); return }
+  e.stopPropagation(); const g=GLOSS[+h.dataset.g]; h.classList.add('on'); gl.innerHTML='<b>'+esc(g[0])+':</b> '+esc(g[1]); gl.dataset.g=h.dataset.g; gl.classList.remove('hidden');
+  const r=h.getBoundingClientRect(); gl.style.left=clamp(r.left+r.width/2-150,8,innerWidth-308)+'px'; gl.style.top=(r.bottom+8)+'px'; Snd.blip() },true);
+
+/* =====================================================================
+   القسم الأول: المحادثة مع مالك
+   ===================================================================== */
+function startMalik(){
+  G.phase='malik'; G.step='intro'; cine(true); $('meter').classList.remove('hidden'); world.focus('malik'); updateHud();
+  say('مالك',INTRO,'ابدأ الحوار',()=>startRound(0));
+}
+function startRound(r){
+  G.round=r; G.attempt=0; G.step='argue'; G.rounds[r]={first:null,second:null,correct:false,firstCorrect:false,rating:null,recorded:false,meterAfter:null}; updateHud();
+  say('مالك',ROUNDS[r].say,'ردَّ عليه ببيت',()=>showChoices(r,ROUNDS[r].opts.slice()));
+}
+const SLOTS3=[{l:1.5,t:9},{l:67.5,t:9},{l:34.5,t:55}], SLOTS2=[{l:1.5,t:20},{l:67.5,t:20}];   // حول وجه مالك، لا فوقه
+function showChoices(r,list){
+  G.step='choose'; const box=$('choices'); box.querySelectorAll('.vcard').forEach(c=>c.remove());
+  const small=innerHeight<520||innerWidth<760, order=list.slice().sort(()=>Math.random()-.5), slots=order.length===3?(small?[{l:1,t:16},{l:34,t:16},{l:67,t:16}]:SLOTS3):(small?[{l:8,t:16},{l:60,t:16}]:SLOTS2);
+  order.forEach((n,i)=>{ const c=el('div','card vcard'); c.dataset.verse=n; c.style.left=slots[i].l+'%'; c.style.top=slots[i].t+'%';
+    c.appendChild(el('div','no','البيت '+arNum(n))); c.appendChild(verseEl(n));
+    const b=el('button','btn primary small pick','أختار هذا البيت'); b.dataset.verse=n; b.onclick=()=>pickVerse(r,n,list); c.appendChild(b); box.appendChild(c) });
+  box.classList.remove('hidden');
+}
+// البطاقات تميل نحو المؤشر، والتي تحته تنزلق إلى الأمام
+$('choices').addEventListener('mousemove',e=>{ const cards=[...document.querySelectorAll('.vcard')];
+  cards.forEach(c=>{ const r=c.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=e.clientX-cx, dy=e.clientY-cy, d=Math.hypot(dx,dy), hot=c.matches(':hover');
+    c.classList.toggle('hot',hot); const k=hot?0:Math.max(0,1-d/700)*16;
+    c.style.transform=hot?'translateY(-14px) scale(1.07)':'translate('+(dx/(d||1)*k)+'px,'+(dy/(d||1)*k)+'px) scale('+(1-Math.min(.06,d/9000))+')' }) });
+function pickVerse(r,n,list){
+  const R=ROUNDS[r], rec=G.rounds[r]; $('choices').classList.add('hidden'); $('gloss').classList.add('hidden');
+  if(G.attempt===0){rec.first=n; rec.firstCorrect=(n===R.ok)} else rec.second=n;
+  if(n===R.ok){ rec.correct=true; addMeter(10); return toJustify(r) }
+  addMeter(-10);
+  if(G.attempt===0){ G.attempt=1; G.step='rebut'; say('مالك',R.rebut,'اختر مرة أخرى',()=>showChoices(r,list.filter(x=>x!==n))) }
+  else{ G.step='reveal'; say('','البيت المناسب هنا هو البيت '+arNum(R.ok)+'. اقرأه، ثم قل لمالك لماذا يردّ عليه.','متابعة',()=>toJustify(r)) }
+}
+function toJustify(r){
+  G.step='justify'; $('jTitle').textContent=JUST.title; const jv=$('jVerse'); jv.innerHTML=''; jv.appendChild(verseEl(ROUNDS[r].ok)); jv.dataset.verse=ROUNDS[r].ok;
+  $('jTips').innerHTML=JUST.tips.map(t=>'<li>'+esc(t)+'</li>').join(''); $('recState').textContent=''; $('recBtn').textContent='🎙️ سجّل تبريري'; $('recBtn').disabled=false;
+  // الحدّ الأدنى للكلام: لا تُفتح أزرار التقييم قبل أن يتكلّم الطالب المدّة المطلوبة
+  speak={t:0,on:false,ok:false,need:TEACHER_CONFIG.MIN_SPEAK_SECONDS}; clearInterval(speakTimer);
+  $('jMin').textContent='الحدّ الأدنى: ثلاث جمل، و'+arNum(speak.need)+' ثانية من الكلام.'; $('speakBtn').disabled=false; $('speakBtn').textContent='▶️ ابدأ الكلام';
+  $('speakFill').style.width='0'; $('speakVal').textContent=arNum(0)+' / '+arNum(speak.need)+' ث'; document.querySelectorAll('.rate').forEach(b=>b.disabled=true);
+  $('justify').classList.remove('hidden');
+}
+let speak={t:0,on:false,ok:false,need:15}, speakTimer=null;
+function startSpeaking(){ if(speak.on||G.step!=='justify')return; speak.on=true; $('speakBtn').disabled=true; $('speakBtn').textContent='🗣️ تكلّم الآن…';
+  speakTimer=setInterval(()=>{ speak.t+=.2/TS; const sh=Math.min(speak.need,Math.floor(speak.t)); $('speakFill').style.width=Math.min(100,speak.t/speak.need*100)+'%'; $('speakVal').textContent=arNum(sh)+' / '+arNum(speak.need)+' ث';
+    if(!speak.ok&&speak.t>=speak.need){ speak.ok=true; document.querySelectorAll('.rate').forEach(b=>b.disabled=false); $('speakBtn').textContent='✓ بلغتَ الحدّ الأدنى'; Snd.blip() } },200) }
+$('speakBtn').onclick=startSpeaking;
+/* تسجيل التبرير (اختياري) */
+let rec=null;
+function stopRec(){ if(rec&&rec.mr&&rec.mr.state!=='inactive'){ try{rec.mr.stop()}catch(e){} } }
+$('recBtn').onclick=()=>{
+  const st=$('recState'), btn=$('recBtn'); startSpeaking();
+  if(rec&&rec.mr&&rec.mr.state==='recording'){ stopRec(); return }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){ st.textContent='التسجيل غير متاح هنا. أكمل بصوتك أمام المعلّم.'; return }
+  const key=G.runs+'-'+G.round, r=G.round;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    const mr=new MediaRecorder(stream), chunks=[]; rec={mr,stream};
+    mr.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data) };
+    mr.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); REC[key]={url:URL.createObjectURL(blob),type:blob.type,size:blob.size,round:r,run:G.runs};
+      if(G.rounds[r])G.rounds[r].recorded=true; st.textContent='حُفظ التسجيل ✓'; btn.textContent='🎙️ سجّل من جديد' };
+    mr.start(); st.innerHTML='<span class="recdot"></span>جارٍ التسجيل…'; btn.textContent='⏹️ أوقف التسجيل';
+  }).catch(()=>{ st.textContent='لم يُسمح بالميكروفون. لا بأس، قل تبريرك أمام المعلّم.' });
+};
+document.querySelectorAll('.rate').forEach(b=>b.onclick=()=>rate(b.dataset.rate));
+function rate(k){
+  if(G.step!=='justify'||!speak.ok)return; const r=G.round, R=G.rounds[r]; stopRec(); clearInterval(speakTimer); R.spoke=Math.round(speak.t); R.rating=k; $('justify').classList.add('hidden'); $('gloss').classList.add('hidden');
+  addMeter(RATE[k].d); R.meterAfter=G.meter; G.step='react';
+  say('مالك',RATE[k].reply,r<ROUNDS.length-1?'الجولة التالية':'متابعة',()=>{ if(r<ROUNDS.length-1)startRound(r+1); else endPart1() });
+}
+function endPart1(){
+  G.ending=endingFor(G.meter); G.step='ending'; G.writing.mustIdea4=(G.ending==='C');
+  say('مالك',END1[G.ending].line,'متابعة',()=>{ G.step=null; cine(false); world.focus(null);
+    G.malikAt=G.ending==='A'?'with':(G.ending==='C'?'ahead':'home'); G.malikArrived=false; world.malikMode(G.malikAt);
+    if(G.replay){ G.replay=false; G.phase='done'; updateHud(); openDiagram() } else { G.phase='ride2'; updateHud(); after(900,()=>world.startRace()) } });
+}
+
+/* =====================================================================
+   القسم الثاني: الكتابة لماويّة
+   ===================================================================== */
+function startMawiyya(){
+  G.phase='mawiyya'; cine(true); world.focus('maw'); updateHud();
+  say('ماويّة',MAW[G.ending],'اقرأ المهمة',openTask);
+}
+function renderTask(){
+  $('taskTitle').textContent=TASK.title; $('taskReq').textContent='المطلوب: '+TASK.req; $('taskHead').textContent=TASK.head; $('taskWords').textContent=TASK.words; $('taskStart').textContent=TASK.start;
+  const ol=$('taskIdeas'); ol.innerHTML='';
+  TASK.ideas.forEach((t,i)=>{ const li=el('li',null,esc(t)); li.dataset.idea=i+1; if(i===3&&G.writing.mustIdea4)li.classList.add('must'); if(G.writing.missing.includes(i))li.classList.add('miss'); ol.appendChild(li) });
+  const tm=$('taskMaw'); if(G.writing.revisions&&G.writing.missing.length){ tm.textContent='ماويّة: «'+REVISE_MORE+'» ما حوله إطار متقطّع.'; tm.classList.remove('hidden') } else tm.classList.add('hidden');
+}
+function openTask(){
+  G.phase='writing'; cine(false); world.focus('fire'); renderTask(); $('task').classList.remove('hidden'); $('taskMini').classList.add('hidden'); $('mins').value=G.writing.timer.minutes; updateHud();
+}
+$('taskHide').onclick=()=>{ $('task').classList.add('hidden'); $('taskMini').classList.remove('hidden') };
+$('taskMini').onclick=()=>{ $('task').classList.remove('hidden'); $('taskMini').classList.add('hidden') };
+$('timerBtn').onclick=()=>{ const t=G.writing.timer; t.minutes=clamp(parseInt($('mins').value,10)||TEACHER_CONFIG.TIMER_MINUTES,1,60); t.left=t.minutes*60; t.running=true; t.used=true; $('timerChip').classList.remove('hidden'); tickTimer(0); $('timerBtn').textContent='⏱️ أعد المؤقّت' };
+function tickTimer(dt){ const t=G.writing.timer; if(!t.running)return; t.left=Math.max(0,t.left-dt);
+  const s=Math.ceil(t.left); $('timerVal').textContent=arNum(Math.floor(s/60))+':'+arNum(String(s%60).padStart(2,'0'));
+  if(t.left<=0){ t.running=false; $('timerVal').textContent='انتهى الوقت'; Snd.up() } }
+$('doneBtn').onclick=openTeacher;
+function openTeacher(){
+  G.phase='teacher'; G.writing.submits++; $('task').classList.add('hidden'); $('taskMini').classList.add('hidden');
+  const box=$('ideaChecks'); box.innerHTML='';
+  TASK.ideas.forEach((t,i)=>{ const l=el('label'); l.innerHTML='<input type="checkbox" class="ideaCk" data-i="'+i+'"'+(G.writing.ideas[i]?' checked':'')+'><span>'+arNum(i+1)+'. '+esc(t)+(i===3&&G.writing.mustIdea4?' <b style="background:var(--yellow);border-radius:8px;padding:0 .4em">إلزامية</b>':'')+'</span>'; box.appendChild(l) });
+  $('wordsCk').checked=G.writing.words; $('codeIn').value=''; $('codeMsg').textContent=''; $('teacherWin').classList.remove('hidden'); updateHud(); setTimeout(()=>$('codeIn').focus(),40);
+}
+$('teacherBack').onclick=()=>{ G.writing.submits--; $('teacherWin').classList.add('hidden'); openTask() };
+$('codeIn').addEventListener('keydown',e=>{ if(e.key==='Enter')submitCode() });
+$('codeBtn').onclick=submitCode;
+function submitCode(){
+  const W=G.writing, code=$('codeIn').value.trim();
+  document.querySelectorAll('.ideaCk').forEach(c=>{W.ideas[+c.dataset.i]=c.checked}); W.words=$('wordsCk').checked;
+  if(codeHash(code)===TEACHER_CONFIG.REVISE_HASH){
+    W.revisions++; W.result='revise'; W.missing=W.ideas.map((v,i)=>v?-1:i).filter(i=>i>=0); $('teacherWin').classList.add('hidden'); G.phase='mawiyya'; cine(true); world.focus('maw'); updateHud();
+    say('ماويّة',REVISE_LINE,'متابعة',()=>{ if(W.missing.length)say('ماويّة',REVISE_MORE,'أعدّل ورقتي',openTask,W.missing.map(i=>TASK.ideas[i])); else openTask() });
+  }else if(codeHash(code)===TEACHER_CONFIG.CONVINCED_HASH){
+    if(W.mustIdea4&&!W.ideas[3]){ $('codeMsg').textContent='الفكرة ٤ إلزامية في هذا المسار. علِّم عليها إن وُجدت في الورقة، أو أدخل رمز التعديل.'; return }
+    W.result='convinced'; W.missing=[]; $('teacherWin').classList.add('hidden'); $('timerChip').classList.add('hidden'); W.timer.running=false; finale();
+  }else{ $('codeMsg').textContent='الرمز غير صحيح'; $('codeIn').value=''; $('codeIn').focus() }
+}
+function finale(){
+  G.phase='finale'; G.finale.step=1; cine(true); world.finale(1); updateHud();           // ماويّة تقف وتنظر نحو الخيمة الأخرى، فيخرج حاتم
+  after(4200,()=>{ G.finale.step=2; world.focus('maw');
+    say('ماويّة',FINALE_LINE,'متابعة',()=>{ G.finale.step=3; world.finale(3);            // العائلة حول النار، والنجوم تظهر
+      after(5200,()=>{ G.finale.step=4; G.finishedAt=Date.now(); say('','اجتمعت العائلة حول النار، وطلعت النجوم.','شاهد مسارك',()=>{ G.phase='done'; cine(false); updateHud(); openDiagram() }) }) }) });
+}
+
+/* =====================================================================
+   مخطّط التفرّع
+   ===================================================================== */
+function openDiagram(){
+  const W=1000, rowH=96, top=64, X=c=>W-c, cols=[80,300,540,790], H=top+ROUNDS.length*rowH+250;
+  let s='', lines='';
+  const node=(cx,cy,w,txt,lit,attrs)=>'<g class="dn" data-lit="'+(lit?1:0)+'" '+(attrs||'')+'><rect x="'+(cx-w/2)+'" y="'+(cy-14)+'" width="'+w+'" height="28" rx="14" fill="'+(lit?'#07839A':'#12323D')+'" stroke="'+(lit?'#FFC529':'#4c757f')+'" stroke-width="'+(lit?2.5:1.5)+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="700" font-size="14" fill="'+(lit?'#FFFBF8':'#4c757f')+'">'+(lit?txt:'🔒')+'</text></g>';
+  const link=(x1,y1,x2,y2,lit)=>{ lines+='<path d="M'+x1+' '+y1+'C'+((x1+x2)/2)+' '+y1+' '+((x1+x2)/2)+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+(lit?'#FFC529':'#28505c')+'" stroke-width="'+(lit?3:1.3)+'"'+(lit?'':' stroke-dasharray="4 5"')+'/>' };
+  ['الجولة','الاختيار الأول','الاختيار الثاني','تقييم التبرير'].forEach((t,i)=>{ s+='<text x="'+X(cols[i])+'" y="30" text-anchor="middle" font-family="\'Baloo Bhaijaan 2\',sans-serif" font-weight="800" font-size="17" fill="#FFC529">'+t+'</text>' });
+  ROUNDS.forEach((R,r)=>{ const cy=top+r*rowH+rowH/2, rec=G.rounds[r]||{}, played=rec.first!=null;
+    s+=node(X(cols[0]),cy,110,'الجولة '+arNum(r+1),played,'data-round="'+r+'" data-stage="0"');
+    let prev=[X(cols[0])-55,cy];
+    // الاختيار الأول
+    let p1=null; R.opts.forEach((o,k)=>{ const y=cy+(k-1)*30, lit=rec.first===o; s+=node(X(cols[1]),y,150,'البيت '+arNum(o)+(o===R.ok?' ✓':' ✗'),lit,'data-round="'+r+'" data-stage="1" data-verse="'+o+'"'); link(prev[0],prev[1],X(cols[1])+75,y,lit); if(lit)p1=[X(cols[1])-75,y] });
+    // الاختيار الثاني (يُفتح فقط بعد خطأ)
+    let p2=p1; const rest=R.opts.filter(o=>o!==rec.first).slice(0,2);
+    (rec.first!=null&&!rec.firstCorrect?rest:[R.opts[1],R.opts[2]]).forEach((o,k)=>{ const y=cy+(k?15:-15), lit=rec.second===o; s+=node(X(cols[2]),y,150,'البيت '+arNum(o)+(o===R.ok?' ✓':' ✗'),lit,'data-round="'+r+'" data-stage="2" data-verse="'+o+'"'); if(p1)link(p1[0],p1[1],X(cols[2])+75,y,lit); if(lit)p2=[X(cols[2])-75,y] });
+    // تقييم التبرير
+    Object.keys(RATE).forEach((k,i)=>{ const y=cy+(i-1)*30, lit=rec.rating===k; s+=node(X(cols[3]),y,120,RATE[k].label,lit,'data-round="'+r+'" data-stage="3" data-rate="'+k+'"'); if(p2)link(p2[0],p2[1],X(cols[3])+60,y,lit) });
+  });
+  const ey=top+ROUNDS.length*rowH+56, wy=ey+92;
+  s+='<text x="'+X(80)+'" y="'+(ey+5)+'" text-anchor="middle" font-family="\'Baloo Bhaijaan 2\',sans-serif" font-weight="800" font-size="17" fill="#FFC529">نهاية الحوار</text>';
+  ['A','B','C'].forEach((e,i)=>{ s+=node(X(300+i*230),ey,190,END1[e].name+' ('+arNum(G.meter)+')',G.ending===e,'data-end="'+e+'"') });
+  s+='<text x="'+X(80)+'" y="'+(wy+5)+'" text-anchor="middle" font-family="\'Baloo Bhaijaan 2\',sans-serif" font-weight="800" font-size="17" fill="#FFC529">الكتابة</text>';
+  const Wt=G.writing;
+  s+=node(X(300),wy,190,'محاولات الكتابة: '+arNum(Wt.submits),Wt.submits>0,'data-write="submits" data-n="'+Wt.submits+'"')+node(X(530),wy,190,'طُلب التعديل ×'+arNum(Wt.revisions),Wt.revisions>0,'data-write="revisions" data-n="'+Wt.revisions+'"')+node(X(760),wy,190,'أقنعتني الرسالة ✓',Wt.result==='convinced','data-write="convinced"');
+  $('diaBody').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" id="diaSvg">'+lines+s+'</svg><p style="text-align:center;color:#9fc3cc;margin:.4em 0 0">المضيء هو الطريق الذي سلكتَه. والمقفل 🔒 طرقٌ أخرى لم تسلكها.</p>';
+  G.diagramOpen=true; $('diagram').classList.remove('hidden');
+}
+$('diaClose').onclick=()=>{ G.diagramOpen=false; $('diagram').classList.add('hidden') };
+$('diaReport').onclick=openReport;
+$('retryBtn').onclick=()=>{   // يعيد القسم الأول فقط
+  G.history.push({run:G.runs,rounds:JSON.parse(JSON.stringify(G.rounds)),meter:G.meter,ending:G.ending});
+  G.runs++; G.replay=true; G.rounds=[]; G.ending=null; G.malikAt='home'; G.malikArrived=false; G.diagramOpen=false; $('diagram').classList.add('hidden');
+  world.malikMode('home'); world.resetScene(); setMeter(30); world.place('malik'); startMalik();
+};
+
+/* =====================================================================
+   تقرير المعلّم
+   ===================================================================== */
+function exportData(){ const o=JSON.parse(JSON.stringify(G)); delete o.player; delete o.horse; delete o.bubble; o.recordings=Object.keys(REC).map(k=>({run:REC[k].run,round:REC[k].round+1,type:REC[k].type,bytes:REC[k].size})); o.exportedAt=new Date().toISOString(); return o }
+function openReport(){
+  const b=$('repBody'), W=G.writing; let h='';
+  h+='<p>الطالب: <b>'+esc(G.student||'—')+'</b> · عدد مرات لعب الحوار: '+arNum(G.runs)+'</p>';
+  h+='<h3>المحادثة</h3><table id="repRounds"><thead><tr><th>الجولة</th><th>الاختيار الأول</th><th>الاختيار الثاني</th><th>الاختيار</th><th>تقييم التبرير</th><th>تسجيل التبرير</th></tr></thead><tbody>';
+  ROUNDS.forEach((R,r)=>{ const c=G.rounds[r]; const key=G.runs+'-'+r, a=REC[key];
+    h+='<tr data-round="'+r+'"><td>'+arNum(r+1)+'</td><td class="f">'+(c&&c.first!=null?'البيت '+arNum(c.first):'—')+'</td><td class="s">'+(c&&c.second!=null?'البيت '+arNum(c.second):'—')+'</td><td class="k">'+(!c||c.first==null?'—':(c.firstCorrect?'<span class="tag ok">صحيح من أول مرة</span>':(c.correct?'<span class="tag mid">صحيح في الفرصة الثانية</span>':'<span class="tag no">خطأ</span>')))+'</td><td class="r">'+(c&&c.rating?RATE[c.rating].label:'—')+'</td><td>'+(a?'<audio controls src="'+a.url+'" style="height:34px;max-width:210px"></audio> <a class="dl" href="'+a.url+'" download="tabrir-jawla-'+(r+1)+'.webm">تنزيل</a>':'—')+'</td></tr>' });
+  h+='</tbody></table><p id="repMeter">المؤشر النهائي: <b>'+arNum(G.meter)+'</b> من ١٠٠ · النهاية: <b>'+(G.ending?END1[G.ending].name:'—')+'</b></p><p id="repRace">قوة الحصان: <b>'+arNum(horsePower())+'</b> من ١٢ · السباق إلى خيمة ماويّة: <b>'+(G.raceResult?(G.raceResult.won?'فاز':'سبقه الفارس'):'لم يُجرَ')+'</b></p>';
+  h+='<h3>الكتابة</h3><table id="repIdeas"><tbody>'+TASK.ideas.map((t,i)=>'<tr data-idea="'+(i+1)+'" data-on="'+(W.ideas[i]?1:0)+'"><td style="width:3em">'+(W.ideas[i]?'✅':'⬜')+'</td><td>'+arNum(i+1)+'. '+esc(t)+(i===3&&W.mustIdea4?' <span class="tag mid">إلزامية</span>':'')+'</td></tr>').join('')+
+     '<tr data-words="'+(W.words?1:0)+'"><td>'+(W.words?'✅':'⬜')+'</td><td>استعمل ٣ كلمات من القصيدة</td></tr></tbody></table>';
+  h+='<p id="repWrite">عدد مرات التعديل: <b>'+arNum(W.revisions)+'</b> · مرات التسليم: <b>'+arNum(W.submits)+'</b> · النتيجة: <b>'+(W.result==='convinced'?'أقنعت الرسالةُ ماويّة':(W.result==='revise'?'تحتاج تعديلًا':'لم تُقيَّم بعد'))+'</b>'+(W.timer.used?' · المؤقّت: '+arNum(W.timer.minutes)+' دقيقة':'')+'</p>';
+  b.innerHTML=h; G.reportOpen=true; $('report').classList.remove('hidden');
+}
+$('reportBtn').onclick=openReport; $('repClose').onclick=()=>{ G.reportOpen=false; $('report').classList.add('hidden') };
+$('printBtn').onclick=()=>window.print();
+$('jsonBtn').onclick=()=>{ const blob=new Blob([JSON.stringify(exportData(),null,2)],{type:'application/json'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hatim-amawiyya-'+(G.student||'student')+'.json'; document.body.appendChild(a); a.click(); a.remove(); G.lastExport=Date.now() };
+$('muteBtn').onclick=()=>{ G.muted=!G.muted; Snd.setMuted(G.muted); $('muteBtn').textContent=G.muted?'🔇':'🔊'; $('muteBtn').blur() };
+
+/* الهدف الحالي */
+function updateHud(){
+  const t={start:'',ride1:'اذهب إلى خيمة مالك (الضوء التركوازي)',malik:'أقنِعْ مالكًا: الجولة '+arNum(Math.min(G.round+1,6))+' من ٦',ride2:'اذهب إلى خيمة ماويّة (الضوء الأصفر)',mawiyya:'استمع إلى ماويّة',writing:'اكتب رسالتك على الورقة',teacher:'المعلّم يقرأ الورقة',finale:'',done:'انتهت القصة'}[G.phase]||'';
+  $('objText').textContent=t; $('objective').style.visibility=t?'visible':'hidden';
+  const pw=$('power'); pw.classList.toggle('hidden',!G.ending); pw.textContent='🐎 قوة الحصان: '+arNum(horsePower())+'/١٢'+(G.raceResult?(G.raceResult.won?' · 🏆 فاز بالسباق':' · سبقه الفارس'):'');
+}
+
+/* =====================================================================
+   تحميل Three.js
+   ===================================================================== */
+const CDNS=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'];
+function loadThree(i){ if(window.THREE)return Promise.resolve(); return new Promise((res,rej)=>{ if(i>=CDNS.length)return rej(new Error('cdn')); const s=document.createElement('script'); s.src=CDNS[i]; s.onload=()=>res(); s.onerror=()=>{s.remove();loadThree(i+1).then(res,rej)}; document.head.appendChild(s) }) }
+const fontsReady=Promise.race([(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('800 40px "Baloo Bhaijaan 2"','حاتم'),document.fonts.load('700 20px "Tajawal"','حاتم')]):Promise.resolve()).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+let world={setMalikFace(){},focus(){},malikMode(){},finale(){},resetScene(){},place(){},startRace(){}};
+Promise.all([loadThree(0),fontsReady]).then(()=>{ try{boot()}catch(e){$('loadMsg').textContent='تعذّر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز.';throw e} },()=>{$('loadMsg').textContent='تعذّر تحميل مكتبة Three.js. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة.'});
+
+/* =====================================================================
+   العالم ثلاثي الأبعاد: مضارب طيّئ عند الغروب
+   ===================================================================== */
+function boot(){
+const THREE=window.THREE, canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+const TOUCH=('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||/[?&]touch=1/.test(location.search);
+renderer.setPixelRatio(TEST?.7:Math.min(window.devicePixelRatio||1,TOUCH?1.25:1.5)); renderer.shadowMap.enabled=!TEST&&!TOUCH; renderer.shadowMap.type=THREE.PCFSoftShadowMap;   // بلا ظلال في وضع الاختبار ليكون أسرع
+const camera=new THREE.PerspectiveCamera(58,1,.1,950), camLook=new THREE.Vector3(), camWant=new THREE.Vector3(), lookWant=new THREE.Vector3();
+let pScale=600;
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); pScale=h*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360)) }
+addEventListener('resize',resize);
+const mc={}; const M=(c,o)=>o?new THREE.MeshPhongMaterial(Object.assign({color:c,flatShading:true,shininess:5},o)):(mc[c]||(mc[c]=new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:5})));
+const mesh=(g,m,x,y,z,p)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.castShadow=true;o.receiveShadow=true;if(p)p.add(o);return o};
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl=(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s||7), ico=(r,d)=>new THREE.IcosahedronGeometry(r,d||0);
+const dotC=document.createElement('canvas'); dotC.width=dotC.height=64; { const x=dotC.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.4,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,64,64) }
+const dotTex=new THREE.CanvasTexture(dotC);
+class Puffs{ constructor(n,color,add){ this.n=n;this.i=0;this.pos=new Float32Array(n*3);this.vel=new Float32Array(n*3);this.life=new Float32Array(n);this.max=new Float32Array(n).fill(1);this.s0=new Float32Array(n);this.a0=new Float32Array(n);this.grow=new Float32Array(n);this.size=new Float32Array(n);this.alpha=new Float32Array(n);
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(this.pos,3)); g.setAttribute('aSize',new THREE.BufferAttribute(this.size,1)); g.setAttribute('aAlpha',new THREE.BufferAttribute(this.alpha,1));
+    this.mat=new THREE.ShaderMaterial({uniforms:{uColor:{value:new THREE.Color(color)},uScale:{value:600}},vertexShader:'attribute float aSize;attribute float aAlpha;varying float vA;uniform float uScale;void main(){vA=aAlpha;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=aSize*uScale/max(0.1,-mv.z);gl_Position=projectionMatrix*mv;}',fragmentShader:'uniform vec3 uColor;varying float vA;void main(){float d=length(gl_PointCoord-0.5);float a=smoothstep(0.5,0.12,d)*vA;if(a<0.004)discard;gl_FragColor=vec4(uColor,a);}',transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending});
+    this.points=new THREE.Points(g,this.mat); this.points.frustumCulled=false; this.drag=1.4 }
+  spawn(x,y,z,vx,vy,vz,life,size,alpha,grow){ const i=this.i; this.i=(i+1)%this.n; this.pos.set([x,y,z],i*3); this.vel.set([vx,vy,vz],i*3); this.life[i]=this.max[i]=life; this.s0[i]=size; this.a0[i]=alpha; this.grow[i]=grow==null?1.5:grow }
+  update(dt){ const k=Math.max(0,1-this.drag*dt); this.mat.uniforms.uScale.value=pScale;
+    for(let i=0;i<this.n;i++){ if(this.life[i]>0){ this.life[i]-=dt; const j=i*3; for(let a=0;a<3;a++){this.pos[j+a]+=this.vel[j+a]*dt;this.vel[j+a]*=k} const t=1-Math.max(0,this.life[i])/this.max[i]; this.size[i]=this.s0[i]*(1+this.grow[i]*t); this.alpha[i]=this.a0[i]*(1-t)*Math.min(1,t*10) } else this.alpha[i]=0 }
+    const a=this.points.geometry.attributes; a.position.needsUpdate=a.aSize.needsUpdate=a.aAlpha.needsUpdate=true } }
+
+/* ----- الأرض ----- */
+function hash(i,j){const n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)}
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return lerp(lerp(hash(xi,yi),hash(xi+1,yi),u),lerp(hash(xi,yi+1),hash(xi+1,yi+1),u),v)}
+const fbm=(x,y)=>vnoise(x,y)*.57+vnoise(x*2.1+5.3,y*2.1+1.7)*.29+vnoise(x*4.3+9.1,y*4.3+3.3)*.14;
+const CZ=70, P={spawn:{x:0,z:0},malikTent:{x:-16,z:58},mawTent:{x:20,z:120},hatimTent:{x:40,z:104}};
+const FLATS=[[0,0,14],[-16,56,15],[24,112,26]];
+function heightAt(x,z){ const dc=Math.hypot(x,z-CZ), amp=2.2+9*smooth(90,180,dc); let h=Math.pow(fbm(x*.016+10,z*.027+20),1.6)*amp*1.7+(fbm(x*.09,z*.09)-.5)*.3, m=1;
+  for(const f of FLATS){ m=Math.min(m,smooth(f[2],f[2]+22,Math.hypot(x-f[0],z-f[1]))) } return h*m }
+const S=new THREE.Scene(), FOG=new THREE.Color(0xF2BE8A); S.fog=new THREE.Fog(FOG.getHex(),45,340); S.background=FOG.clone();
+const sunDir=new THREE.Vector3(-.6,.2,.75).normalize();
+const hemi=new THREE.HemisphereLight(0xFFE2C0,0xC08552,.72); S.add(hemi);
+const sun=new THREE.DirectionalLight(0xFFC27A,.95); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); { const c=sun.shadow.camera; c.left=-34;c.right=34;c.top=34;c.bottom=-34;c.near=1;c.far=190; sun.shadow.bias=-.0008 } S.add(sun); S.add(sun.target);
+const skyU={sunDir:{value:sunDir},uNight:{value:0}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(700,24,14),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+  vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'varying vec3 vD;uniform vec3 sunDir;uniform float uNight;void main(){vec3 d=normalize(vD);float h=d.y;vec3 hor=vec3(0.949,0.745,0.541);vec3 mid=vec3(0.93,0.56,0.42);vec3 top=vec3(0.30,0.40,0.62);vec3 c=mix(hor,mid,smoothstep(0.0,0.16,h));c=mix(c,top,smoothstep(0.1,0.62,h));float s=max(dot(d,sunDir),0.0);c+=(vec3(1.0,0.68,0.32)*pow(s,6.0)*0.5+vec3(1.0,0.9,0.7)*pow(s,60.0)*0.5)*(1.0-uNight);vec3 n=mix(vec3(0.16,0.17,0.30),vec3(0.03,0.05,0.13),smoothstep(0.0,0.6,h));gl_FragColor=vec4(mix(c,n,uNight),1.0);}'})); S.add(sky);
+const sunSp=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0xFFE9B8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); sunSp.scale.set(170,170,1); S.add(sunSp);
+const SN=420, sp=new Float32Array(SN*3); for(let i=0;i<SN;i++){ const a=Math.random()*Math.PI*2, e=.08+Math.random()*1.4; sp[i*3]=Math.cos(a)*Math.cos(e)*640; sp[i*3+1]=Math.sin(e)*640; sp[i*3+2]=Math.sin(a)*Math.cos(e)*640 }
+const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({map:dotTex,color:0xFFF6E0,size:5,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,fog:false})); stars.frustumCulled=false; S.add(stars);
+{ let tg=new THREE.PlaneGeometry(460,460,120,120); tg.rotateX(-Math.PI/2); tg.translate(0,0,CZ); tg=tg.toNonIndexed(); const tp=tg.attributes.position, tc=new Float32Array(tp.count*3), a=new THREE.Color(0xD49C5E), b=new THREE.Color(0xEFC283), t=new THREE.Color();
+  for(let i=0;i<tp.count;i++){ const x=tp.getX(i),z=tp.getZ(i); tp.setY(i,heightAt(x,z)); t.copy(a).lerp(b,clamp(fbm(x*.016+10,z*.027+20)*1.25+(hash(Math.round(x*3),Math.round(z*3))-.5)*.14,0,1)); tc.set([t.r,t.g,t.b],i*3) }
+  tg.setAttribute('color',new THREE.BufferAttribute(tc,3)); tg.computeVertexNormals(); const terr=new THREE.Mesh(tg,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:3})); terr.receiveShadow=true; S.add(terr) }
+// جبال جرانيتية حمراء
+function crag(r,h,seed,mat){ const g=new THREE.CylinderGeometry(r*.25,r,h,9,3), p=g.attributes.position; for(let k=0;k<p.count;k++){ const x=p.getX(k),y=p.getY(k),z=p.getZ(k),f=(y+h/2)/h; if(f<.01)continue; const kx=Math.round(x*7)+seed*31,kz=Math.round(z*7)+Math.round(y*5); p.setXYZ(k,x+(hash(kx,kz)-.5)*r*.5,y+(hash(kz,kx)-.5)*h*.24,z+(hash(kx+9,kz+4)-.5)*r*.5) } g.computeVertexNormals(); return new THREE.Mesh(g,mat) }
+for(let i=0;i<17;i++){ const a=i/17*Math.PI*2+hash(i,3)*.3, r=205+hash(i,7)*70, hh=30+hash(i,11)*46, n=2+Math.floor(hash(i,13)*3);
+  for(let k=0;k<n;k++){ const rr=30+hash(i,5+k)*36, h2=hh*(1-.2*k)*(.8+hash(i,17+k)*.4), m=crag(rr,h2,i*7+k,M(k%2?0x9C4A38:0xB25A40)); m.position.set(Math.sin(a)*r+(k-(n-1)/2)*rr*.9,h2/2-5,CZ+Math.cos(a)*r+(hash(i,23+k)-.5)*26); m.rotation.y=hash(i,9+k)*6; S.add(m) } }
+for(let i=0;i<40;i++){ const x=(hash(i,21)*2-1)*120, z=CZ+(hash(i,22)*2-1)*125; if(FLATS.some(f=>Math.hypot(x-f[0],z-f[1])<f[2]*.85))continue; const r=mesh(ico(.5+hash(i,23)*1.2),M(i%2?0x9C4A38:0xA9623F),x,heightAt(x,z)+.15,z,S); r.scale.y=.6; r.rotation.y=i }
+const colliders=[];
+const place=(o,x,z,yaw)=>{o.position.set(x,heightAt(x,z),z); if(yaw!=null)o.rotation.y=yaw; S.add(o); return o};
+
+/* ----- الشخصيات (ثياب ما قبل الإسلام: إزار ورداء وعمامة؛ والمرأة بخمار ودرع وملحفة) ----- */
+function hood(r,mat,gap){ const m=mat.clone(); m.side=THREE.DoubleSide; const h=new THREE.Mesh(new THREE.SphereGeometry(r,10,7,Math.PI/2+gap,Math.PI*2-gap*2),m); h.castShadow=true; return h }
+function makeMan(o){
+  const g=new THREE.Group(), Pt={}, skin=M(o.skin||0xC99A6E), izar=M(o.izar||0xE8DCC6), rida=M(o.rida), turb=M(o.turban), dark=M(0x1a1410), w=o.thin?.86:1;
+  mesh(cyl(.2*w,.4*w,1.15,7),izar,0,.58,0,g); mesh(cyl(.27*w,.22*w,.36,7),izar,0,1.3,0,g);
+  mesh(cyl(.3*w,.36*w,.5,8),rida,0,1.22,0,g);                                   // الرداء على الكتفين
+  const band=mesh(box(.13,.86,.05),rida,0,1.02,.27*w,g); band.rotation.z=.55; mesh(box(.3*w,.6,.06),rida,-.05,.9,-.3*w,g);
+  const arm=x=>{const p=new THREE.Group(); p.position.set(x*w,1.42,0); mesh(cyl(.07,.085,.6,5),rida,0,-.3,0,p); mesh(ico(.07),skin,0,-.64,0,p); p.rotation.z=x>0?.16:-.16; g.add(p); return p};
+  Pt.armL=arm(.31); Pt.armR=arm(-.31);
+  const head=new THREE.Group(); head.position.y=1.7; g.add(head); Pt.head=head;
+  const hm=mesh(ico(.2,1),skin,0,0,0,head); if(o.thin)hm.scale.set(.88,1.12,.94);
+  mesh(new THREE.SphereGeometry(.028,6,5),dark,.075,.03,.18,head); mesh(new THREE.SphereGeometry(.028,6,5),dark,-.075,.03,.18,head);
+  Pt.browL=mesh(box(.1,.022,.03),dark,.078,.1,.185,head); Pt.browR=mesh(box(.1,.022,.03),dark,-.078,.1,.185,head);
+  Pt.mouth=mesh(new THREE.TorusGeometry(.055,.013,4,8,Math.PI),dark,0,-.1,.185,head); Pt.mouthFlat=mesh(box(.1,.02,.02),dark,0,-.085,.19,head);
+  if(o.nose){ const n=mesh(new THREE.ConeGeometry(.035,.12,4),skin,0,-.02,.21,head); n.rotation.x=Math.PI/2 }
+  if(o.beard){ const b=mesh(new THREE.ConeGeometry(o.thin?.075:.11,o.thin?.24:.22,5),M(o.beard),0,-.27,.07,head); b.rotation.x=Math.PI }
+  mesh(cyl(.25,.23,.15,9),turb,0,.17,0,head); mesh(cyl(.2,.25,.11,9),turb,0,.29,0,head); mesh(cyl(.1,.2,.07,9),turb,0,.37,0,head); mesh(box(.09,.34,.04),turb,-.2,-.02,-.14,head);
+  if(o.staff)mesh(cyl(.03,.035,1.9,5),M(0x6b4423),.48,.95,.15,g);
+  Pt.setFace=f=>{ Pt.browL.rotation.z=f==='frown'?-.5:(f==='hesitant'?.25:.08); Pt.browR.rotation.z=f==='frown'?.5:(f==='hesitant'?0:-.08); Pt.browL.position.y=f==='hesitant'?.125:.1;
+    Pt.mouth.visible=f!=='hesitant'; Pt.mouthFlat.visible=f==='hesitant'; Pt.mouth.rotation.z=f==='smile'?Math.PI:0; Pt.mouth.position.y=f==='smile'?-.07:-.13 };
+  Pt.setFace(o.face||'smile'); g.userData.parts=Pt; return g;
+}
+function makeWoman(o){   // حجاب كامل: خمار يغطّي الرأس والعنق والصدر، ودِرع طويل، وملحفة
+  const g=new THREE.Group(), Pt={}, skin=M(0xC99A6E), dark=M(0x1a1410), kh=M(o.khimar), dir=M(o.dir), mil=M(o.milhafa,{side:THREE.DoubleSide});
+  mesh(cyl(.24,.46,1.25,8),dir,0,.62,0,g);
+  mesh(new THREE.CylinderGeometry(.33,.5,.95,8,1,true),mil,0,.9,0,g); mesh(cyl(.3,.34,.2,8),M(o.milhafa),0,1.42,0,g);
+  const head=new THREE.Group(); head.position.y=1.7; g.add(head); Pt.head=head;
+  mesh(ico(.185,1),skin,0,0,.02,head); mesh(new THREE.SphereGeometry(.026,6,5),dark,.07,.03,.185,head); mesh(new THREE.SphereGeometry(.026,6,5),dark,-.07,.03,.185,head);
+  const hd=hood(.245,kh,.7); head.add(hd); mesh(cyl(.25,.42,.62,9),kh,0,-.42,-.01,head); mesh(box(.3,.1,.06),kh,0,-.2,.2,head);
+  g.userData.parts=Pt; return g;
+}
+function makeChild(o){ const g=makeMan(Object.assign({rida:o.rida,turban:o.turban,izar:0xE8DCC6},o)); g.scale.setScalar(.6); return g }
+function makeCamel(){ const g=new THREE.Group(), c=M(0xCFA46C), d=M(0xB58A54); mesh(box(.75,.8,1.8),c,0,1.75,0,g); const hp=mesh(ico(.48),c,0,2.25,-.1,g); hp.scale.set(.8,.9,1.1);
+  const legs=[[.26,.65],[-.26,.65],[.26,-.7],[-.26,-.7]].map(p=>{const l=new THREE.Group(); l.position.set(p[0],1.4,p[1]); mesh(box(.15,1.4,.16),d,0,-.7,0,l); g.add(l); return l});
+  const neck=new THREE.Group(); neck.position.set(0,1.95,.85); neck.rotation.x=.4; g.add(neck); mesh(box(.26,1.25,.3),c,0,.6,0,neck); const head=new THREE.Group(); head.position.set(0,1.2,.02); head.rotation.x=.9; neck.add(head); mesh(box(.27,.27,.6),c,0,.05,.2,head); mesh(box(.2,.16,.2),d,0,-.02,.55,head);
+  mesh(box(.8,.08,.9),M(0x8E3B2E),0,2.18,-.1,g); g.userData={neck,head,legs}; return g }
+
+/* ----- بيوت الشَّعر السوداء ----- */
+const beamC=document.createElement('canvas'); beamC.width=8; beamC.height=128; { const x=beamC.getContext('2d'), g=x.createLinearGradient(0,128,0,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.12,'rgba(255,255,255,.9)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,8,128) }
+const beamT=new THREE.CanvasTexture(beamC);
+function makeTent(color){
+  const g=new THREE.Group(), cloth=new THREE.MeshPhongMaterial({color:0x221a17,flatShading:true,side:THREE.DoubleSide,shininess:2});
+  let rg=new THREE.PlaneGeometry(9.4,6.4,4,2); rg.rotateX(-Math.PI/2); const rp=rg.attributes.position;
+  for(let k=0;k<rp.count;k++){ const x=rp.getX(k),z=rp.getZ(k), row=z>1?0:(z<-1?2:1), col=Math.round((x+4.7)/2.35); let y=[2.55,3.35,1.5][row]; y+=(col%2===0)?.22:-.18; if(col===0||col===4)y-=.25; rp.setY(k,y) }
+  rg=rg.toNonIndexed(); rg.computeVertexNormals(); const roof=new THREE.Mesh(rg,cloth); roof.castShadow=true; g.add(roof);
+  const bw=mesh(new THREE.PlaneGeometry(9.2,1.6),cloth,0,.75,-3.15,g); mesh(box(9,.16,.04),M(0xE8DCC6),0,1.1,-3.1,g); mesh(box(9,.1,.04),M(0x8E3B2E),0,.86,-3.1,g);
+  for(const sx of [-4.6,4.6]){ const sg2=new THREE.BufferGeometry(); sg2.setAttribute('position',new THREE.BufferAttribute(new Float32Array([sx,0,-3.15,sx,0,.6,sx,2.6,.6,sx,0,-3.15,sx,2.6,.6,sx,1.3,-3.15]),3)); sg2.computeVertexNormals(); const sw=new THREE.Mesh(sg2,cloth); sw.castShadow=true; g.add(sw) }
+  for(const x of [-4.7,0,4.7]){ mesh(cyl(.07,.08,2.75,5),M(0x6b4423),x,1.37,3.15,g); mesh(cyl(.07,.08,3.55,5),M(0x6b4423),x,1.77,0,g) }
+  mesh(box(7.2,.05,4.2),M(0x8E3B2E),0,.03,-.4,g); for(let k=0;k<6;k++)mesh(box(7.2,.06,.22),M(k%2?0xE8DCC6:0x3b2a22),0,.04,-2.2+k*.72,g);       // بساط صوف مخطّط
+  mesh(box(1.5,.3,.5),M(0xB58A54),-2.4,.2,-2.5,g); mesh(box(1.3,.28,.5),M(0xE8DCC6),2.2,.2,-2.6,g);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,46,12,1,true),new THREE.MeshBasicMaterial({map:beamT,color,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false})); beam.position.y=30; g.add(beam);
+  const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshBasicMaterial({color,fog:false})); gem.position.y=5.9; g.add(gem);
+  return {g,beam,gem,base:new THREE.Color(color)};
+}
+function putTent(t,p,face){ const yaw=Math.atan2(face[0]-p.x,face[1]-p.z); place(t.g,p.x,p.z,yaw); t.x=p.x; t.z=p.z; t.yaw=yaw; t.fx=p.x+Math.sin(yaw)*4.6; t.fz=p.z+Math.cos(yaw)*4.6;
+  for(const o of [[-2.6,-1.2],[2.6,-1.2],[0,-1.6],[-3.6,.4],[3.6,.4]])colliders.push({x:p.x+Math.cos(yaw)*o[0]+Math.sin(yaw)*o[1],z:p.z-Math.sin(yaw)*o[0]+Math.cos(yaw)*o[1],r:2.1}); return t }
+const tMalik=putTent(makeTent(0x07839A),P.malikTent,[0,34]), tMaw=putTent(makeTent(0xFFC529),P.mawTent,[26,104]), tHatim=putTent(makeTent(0x000000),P.hatimTent,[26,108]);
+tHatim.beam.visible=false; tHatim.gem.visible=false;
+// النار والجفنة الخشبية
+const FIRE={x:27,z:109};
+const fire=new THREE.Group(); place(fire,FIRE.x,FIRE.z);
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2; mesh(ico(.2),M(0x7d7468),Math.cos(a)*.75,.1,Math.sin(a)*.75,fire).scale.y=.7}
+for(let i=0;i<4;i++){const l=mesh(cyl(.08,.09,1.1,5),M(0x4a2c18),0,.2,0,fire); l.rotation.set(Math.PI/2-.25,i*Math.PI/4,0)}
+const flames=[[.26,.8,0xFF7A1A],[.18,.6,0xFFB02E],[.1,.42,0xFFE680]].map(f=>{const m=new THREE.Mesh(new THREE.ConeGeometry(f[0],f[1],6),new THREE.MeshBasicMaterial({color:f[2],transparent:true,opacity:.92,fog:false})); m.position.y=.25+f[1]/2; fire.add(m); return m});
+const fireL=new THREE.PointLight(0xff8a3a,1.4,30,2); fireL.position.set(0,1.3,0); fire.add(fireL);
+{ const j=new THREE.Group(); j.position.set(1.5,0,.9); fire.add(j); mesh(cyl(.42,.26,.22,9),M(0x7a4b2a),0,.13,0,j); mesh(cyl(.36,.36,.03,9),M(0xE8DCC6),0,.23,0,j) }   // جفنة خشبية
+colliders.push({x:FIRE.x,z:FIRE.z,r:1.3});
+const embers=new Puffs(50,0xffb347,true); embers.drag=.3; S.add(embers.points);
+// الإبل (قليلة)
+const camels=[[-34,70,2.2],[46,128,-.8]].map(p=>{const c=place(makeCamel(),p[0],p[1],p[2]); colliders.push({x:p[0],z:p[1],r:1.5}); return c});
+const mCamel=makeCamel(); S.add(mCamel); const MC={x:-25,z:50,yaw:1.2,speed:0,phase:0};
+// مالك وماويّة وحاتم والأولاد
+const malik=makeMan({thin:true,nose:true,rida:0x8a8f93,turban:0x161616,beard:0x1a1410,izar:0xD8D0C0,skin:0xC0906A,face:'frown'}); S.add(malik);
+const MALIK_HOME={x:tMalik.fx+Math.sin(tMalik.yaw)*1.2,z:tMalik.fz+Math.cos(tMalik.yaw)*1.2};
+const maw=makeWoman({khimar:0xFDECE5,dir:0x2B3A67,milhafa:0x7FB5B5}); S.add(maw);
+const MAW_SIT={x:FIRE.x-2.1,z:FIRE.z+.9}, MAW_TALK={x:FIRE.x-1.4,z:FIRE.z-2.4};
+const hatim=makeMan({rida:0xA63A2B,turban:0xF4EFE6,beard:0x2a1a12,izar:0xE8DCC6,face:'smile'}); S.add(hatim); hatim.visible=false;
+const kids=[makeChild({rida:0x7FB5B5,turban:0xE8DCC6}),makeChild({rida:0xB58A54,turban:0x8E3B2E})]; kids.forEach(k=>S.add(k));
+const A={malik:{x:0,z:0,y:0,yaw:0,sit:1},maw:{x:MAW_SIT.x,z:MAW_SIT.z,yaw:0,sit:1,tx:MAW_SIT.x,tz:MAW_SIT.z,tyaw:0,tsit:1},hatim:{x:0,z:0,yaw:0,sit:0,tx:0,tz:0,tsit:0,walk:false},kids:[{x:tMaw.fx-1.5,z:tMaw.fz-.5,tx:0,tz:0,sit:1},{x:tMaw.fx+1.2,z:tMaw.fz-.2,tx:0,tz:0,sit:1}]};
+A.kids.forEach(k=>{k.tx=k.x;k.tz=k.z});
+let malikOnCamel=false, nightT=0, nightWant=0;
+function seatMalik(on){ malikOnCamel=on; if(on){ mCamel.add(malik); malik.position.set(0,2.05,-.15); malik.rotation.set(0,0,0); malik.scale.setScalar(1) } else { S.add(malik) } }
+function malikHome(){ seatMalik(false); A.malik.x=MALIK_HOME.x; A.malik.z=MALIK_HOME.z; A.malik.yaw=tMalik.yaw; A.malik.sit=1; MC.x=-25; MC.z=50; MC.yaw=1.2; MC.speed=0 }
+malikHome();
+
+/* ----- الحصان والفارس ----- */
+function makeHorse(o){ o=o||{}; const root=new THREE.Group(), body=new THREE.Group(); body.position.y=1.5; root.add(body); root.rotation.order='YXZ';
+  const coat=M(o.coat||0x8B4A2B), dark=M(0x2B1A12), Pt={body};
+  mesh(box(.62,.7,1.75),coat,0,0,0,body); mesh(box(.66,.68,.5),coat,0,.03,-.72,body); mesh(box(.6,.74,.42),coat,0,.02,.76,body);
+  const neck=new THREE.Group(); neck.position.set(0,.22,.82); neck.rotation.x=.7; body.add(neck); Pt.neck=neck; mesh(box(.3,1,.42),coat,0,.45,0,neck); mesh(box(.09,1,.14),dark,0,.5,-.25,neck);
+  Pt.mane=[]; for(let i=0;i<5;i++){ const mg=new THREE.Group(); mg.position.set(0,.14+i*.2,-.3); neck.add(mg); mesh(box(.07,.08,.32),dark,0,0,-.14,mg); Pt.mane.push(mg) }
+  const head=new THREE.Group(); head.position.set(0,.93,.06); head.rotation.x=1; neck.add(head); mesh(box(.27,.62,.3),coat,0,.25,0,head); mesh(box(.22,.2,.26),dark,0,.62,0,head);
+  const tail=new THREE.Group(); tail.position.set(0,.25,-.96); tail.rotation.x=-2.5; body.add(tail); Pt.tail=tail; mesh(box(.13,.9,.13),dark,0,.45,0,tail);
+  Pt.legs=[[.22,.68],[-.22,.68],[.22,-.72],[-.22,-.72]].map(p=>{const up=new THREE.Group(); up.position.set(p[0],-.3,p[1]); body.add(up); mesh(box(.17,.62,.2),coat,0,-.3,0,up); const kn=new THREE.Group(); kn.position.y=-.6; up.add(kn); mesh(box(.13,.5,.15),coat,0,-.24,0,kn); mesh(box(.16,.12,.19),dark,0,-.53,0,kn); return {up,kn}});
+  mesh(box(.7,.07,.95),M(0x8E3B2E),0,.38,-.05,body); mesh(box(.72,.08,.1),M(0xE8DCC6),0,.385,.4,body); mesh(box(.72,.08,.1),M(0xE8DCC6),0,.385,-.5,body);
+  // الفارس (الطالب): إزار ورداء وعمامة صغيرة
+  const r=new THREE.Group(); r.position.set(0,.42,-.05); body.add(r); Pt.rider=r; mesh(box(.44,.52,.28),M(0xE8DCC6),0,.3,0,r); mesh(box(.5,.2,.32),M(o.rida||0x07839A),0,.48,0,r);
+  mesh(ico(.2,1),M(0xD9A078),0,.78,0,r); mesh(cyl(.22,.2,.13,8),M(o.turban||0xFFC529),0,.93,0,r); mesh(cyl(.14,.22,.08,8),M(o.turban||0xFFC529),0,1.02,0,r);
+  for(const sx of [.2,-.2]){ const l=mesh(box(.16,.5,.2),M(0xE8DCC6),sx*1.5,.02,.12,r); l.rotation.set(-1.1,0,sx*2) }
+  root.userData.parts=Pt; return root }
+const horse=makeHorse(); S.add(horse);
+const dust=new Puffs(150,0xE6C08A,false); dust.drag=1.6; S.add(dust.points);
+const PR=60, prints=[]; { const pg=new THREE.CircleGeometry(.13,6); pg.rotateX(-Math.PI/2); for(let i=0;i<PR;i++){ const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({color:0x9A7343,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); m.visible=false; S.add(m); prints.push({m,life:0}) } }
+let pri=0; const addPrint=(x,z)=>{ const p=prints[pri]; pri=(pri+1)%PR; p.m.position.set(x,heightAt(x,z)+.06,z); p.m.visible=true; p.life=7 };
+const WN=900, wp=new Float32Array(WN*3), wr=new Float32Array(WN); for(let i=0;i<WN;i++){wp[i*3]=(Math.random()*2-1)*45;wp[i*3+1]=Math.pow(Math.random(),2)*9+.1;wp[i*3+2]=(Math.random()*2-1)*45;wr[i]=.5+Math.random()}
+const wg=new THREE.BufferGeometry(); wg.setAttribute('position',new THREE.BufferAttribute(wp,3));
+const windPts=new THREE.Points(wg,new THREE.PointsMaterial({map:dotTex,color:0xFFF0CF,size:.14,transparent:true,opacity:.65,depthWrite:false,fog:false})); windPts.frustumCulled=false; S.add(windPts);
+
+/* ----- واجهة العالم للمنطق ----- */
+let focusName=null, camSnap=true;
+world={
+  setMalikFace(f){ malik.userData.parts.setFace(f) },
+  focus(n){ focusName=n },
+  malikMode(m){ if(m==='home')malikHome(); else { seatMalik(true); MC.speed=0 } },
+  place(n){ const t=n==='malik'?{x:MALIK_HOME.x+Math.sin(tMalik.yaw)*4.5,z:MALIK_HOME.z+Math.cos(tMalik.yaw)*4.5,to:MALIK_HOME}:{x:MAW_TALK.x-3.2,z:MAW_TALK.z-3.6,to:MAW_TALK};
+    G.player.x=t.x; G.player.z=t.z; G.player.yaw=Math.atan2(t.to.x-t.x,t.to.z-t.z); G.horse.speed=0; camSnap=true },
+  resetScene(){ nightWant=0; hatim.visible=false; A.maw.tx=MAW_SIT.x; A.maw.tz=MAW_SIT.z; A.maw.tsit=1 },
+  finale(step){ if(step===1){ A.maw.tsit=0; A.maw.tyaw=Math.atan2(tHatim.fx-A.maw.x,tHatim.fz-A.maw.z); A.maw.faceLock=true; hatim.visible=true; A.hatim.x=tHatim.x+Math.sin(tHatim.yaw)*1.5; A.hatim.z=tHatim.z+Math.cos(tHatim.yaw)*1.5; A.hatim.tx=FIRE.x+2.2; A.hatim.tz=FIRE.z+1.2; A.hatim.sit=0; A.hatim.tsit=0; A.hatim.walk=true; focusName='finaleWide' }
+    else if(step===3){ A.maw.faceLock=false; A.maw.tx=FIRE.x-2.0; A.maw.tz=FIRE.z+.8; A.maw.tsit=1; A.hatim.tx=FIRE.x+2.0; A.hatim.tz=FIRE.z+.9; A.hatim.tsit=1; A.kids[0].tx=FIRE.x-.8; A.kids[0].tz=FIRE.z+2.1; A.kids[1].tx=FIRE.x+.9; A.kids[1].tz=FIRE.z+2.2; nightWant=1; focusName='finaleWide' } }
+};
+world.setMalikFace(G.face);
+/* سباق من خيمة مالك إلى خيمة ماويّة ضد فارس من القبيلة: من أجاد الحوار قوي حصانه فسبق */
+const rival=makeHorse({coat:0x26262c,rida:0x8E3B2E,turban:0xE8DCC6}); rival.visible=false; S.add(rival);
+const RA={x:MALIK_HOME.x+4,z:MALIK_HOME.z-3}, RB={x:MAW_TALK.x-5,z:MAW_TALK.z-6}, RL=Math.hypot(RB.x-RA.x,RB.z-RA.z), RIVAL_SPEED=13.8; let rph=0;
+function placeRival(u,speed,dt){ const x=lerp(RA.x,RB.x,u), z=lerp(RA.z,RB.z,u); rival.position.set(x,heightAt(x,z),z); rival.rotation.y=Math.atan2(RB.x-RA.x,RB.z-RA.z); rph+=speed*dt*Math.PI*2/3;
+  const Pr=rival.userData.parts, amp=clamp(speed/7,0,.9); Pr.legs.forEach((L,k)=>{ const an=rph+[0,.7,Math.PI+.4,Math.PI+1.1][k]; L.up.rotation.x=Math.sin(an)*amp; L.kn.rotation.x=Math.max(0,Math.cos(an))*amp*1.3 }); Pr.body.position.y=1.5+Math.abs(Math.sin(rph))*.1*amp }
+function endRace(won){ const R=G.race; R.state='done'; R.t=0; G.raceResult={won,power:horsePower(),time:Math.round(R.time*10)/10}; const b=$('raceBanner'); b.textContent=won?'🏆 فزتَ بالسباق!':'سبقك الفارس!'; b.classList.remove('hidden'); if(won)Snd.up(); updateHud() }
+function updateRace(dt){ const R=G.race; if(!R)return; const b=$('raceBanner'); R.t+=dt/(TS<1?.3:1);
+  if(R.state==='count'){ const n=3-Math.floor(R.t); b.textContent=n>0?'🏁 سباق إلى خيمة ماويّة… '+arNum(n):'انطلق!'; if(R.t>=3){R.state='run';R.t=0} return }
+  if(R.state==='run'){ R.time+=dt; if(R.t>1.2)b.classList.add('hidden'); R.speed=Math.min(RIVAL_SPEED/TS,R.speed+6*dt/TS); R.u=Math.min(1,R.u+R.speed*dt/RL); placeRival(R.u,Math.min(R.speed,14),dt);
+    if(Math.hypot(G.player.x-MAW_TALK.x,G.player.z-MAW_TALK.z)<9)return endRace(true); if(R.u>=1)return endRace(false); return }
+  placeRival(R.u,0,dt); if(R.t>3.5){ b.classList.add('hidden'); rival.visible=false; G.race=null } }
+world.startRace=()=>{ if(G.phase!=='ride2'||G.race||G.bubble)return; G.race={state:'count',t:0,u:0,speed:0,time:0}; G.raceResult=null; rival.visible=true; placeRival(0,0,0); $('raceBanner').classList.remove('hidden'); updateHud() };
+
+/* ----- الإدخال والتفاعل ----- */
+const keys={};
+addEventListener('keydown',e=>{ const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault(); keys[e.code]=true;
+  if(e.code==='KeyE'&&!e.repeat)interact() });
+addEventListener('keyup',e=>{keys[e.code]=false}); addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+if(TOUCH){ document.body.classList.add('touch');   // أزرار اللمس: كالأسهم، و«تفاعل» كمفتاح E
+  document.querySelectorAll('#touch .tb[data-key]').forEach(b=>{ const k=b.dataset.key, on=e=>{e.preventDefault();keys[k]=true;b.classList.add('on')}, off=e=>{e.preventDefault();keys[k]=false;b.classList.remove('on')};
+    b.addEventListener('pointerdown',on); ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,off)); b.addEventListener('contextmenu',e=>e.preventDefault()) });
+  $('tE').addEventListener('pointerdown',e=>{ e.preventDefault(); interact() }) }
+function nearStation(){ const p=G.player;
+  if(G.phase==='ride1'&&Math.hypot(p.x-MALIK_HOME.x,p.z-MALIK_HOME.z)<7.5)return {id:'malik',text:'تحدّث مع مالك',act:startMalik};
+  if(G.phase==='ride2'&&Math.hypot(p.x-MAW_TALK.x,p.z-MAW_TALK.z)<8)return {id:'maw',text:'تحدّث مع ماويّة',act:startMawiyya};
+  if(G.phase==='ride1'&&Math.hypot(p.x-MAW_TALK.x,p.z-MAW_TALK.z)<8)return {id:'maw',locked:true,text:'🔒 حاوِرْ مالكًا أولًا'};
+  return null }
+function interact(){ if(G.bubble||G.diagramOpen||G.reportOpen)return; const n=nearStation(); if(n&&!n.locked){ Snd.blip(); n.act() } }
+$('prompt').onclick=()=>{interact();$('prompt').blur()};
+const freeRide=()=>(G.phase==='ride1'||G.phase==='ride2'||G.phase==='done')&&!G.bubble&&!G.diagramOpen&&!G.reportOpen&&!(G.race&&G.race.state==='count');
+
+/* ----- التحديث ----- */
+function collide(p,rad){ for(const c of colliders){ const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),r=c.r+rad; if(d<r&&d>1e-4){p.x=c.x+dx/d*r;p.z=c.z+dz/d*r} } }
+let lastFoot=1, camRoll=0, hudT=0;
+function stepActor(a,g,dt,speed){ const dx=a.tx-a.x, dz=a.tz-a.z, d=Math.hypot(dx,dz); a.moving=d>.08;
+  if(a.moving){ const s=Math.min(d,speed*dt/TS); a.x+=dx/d*s; a.z+=dz/d*s; a.yaw=Math.atan2(dx,dz) }
+  a.sit=lerp(a.sit,a.moving?0:a.tsit,Math.min(1,dt*3/TS)); g.position.set(a.x,heightAt(a.x,a.z)-.52*a.sit+(a.moving?Math.abs(Math.sin(performance.now()*.012))*.05:0),a.z); g.rotation.y=a.yaw }
+function update(dt,t){
+  const p=G.player, h=G.horse, HP=horse.userData.parts, MAX=11+horsePower()*.6, free=freeRide();   // الحصان يقوى بأداء الطالب في الحوار
+  const up=free&&(keys.KeyW||keys.ArrowUp), dn=free&&(keys.KeyS||keys.ArrowDown), lf=free&&(keys.KeyA||keys.ArrowLeft), rt=free&&(keys.KeyD||keys.ArrowRight), turn=(lf?1:0)-(rt?1:0);
+  if(up)h.speed+=5*dt*(1-h.speed/(MAX*1.05)); else if(dn)h.speed-=(h.speed>0?11:3)*dt; else h.speed-=Math.sign(h.speed)*Math.min(Math.abs(h.speed),4*dt);
+  h.speed=clamp(h.speed,-2.5,MAX); const sf=clamp(Math.abs(h.speed)/MAX,0,1);
+  p.yaw+=turn*(1.9-.9*sf)*dt*(h.speed<-.1?-1:1); const ox=p.x,oz=p.z; p.x+=Math.sin(p.yaw)*h.speed*dt; p.z+=Math.cos(p.yaw)*h.speed*dt;
+  collide(p,1); for(const q of [MALIK_HOME,{x:A.maw.x,z:A.maw.z}]){ const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz); if(d<1.6&&d>1e-4){p.x=q.x+dx/d*1.6;p.z=q.z+dz/d*1.6} }
+  const dc=Math.hypot(p.x,p.z-CZ); if(dc>150){p.x*=150/dc;p.z=CZ+(p.z-CZ)*150/dc}
+  h.phase+=Math.hypot(p.x-ox,p.z-oz)*Math.PI*2/lerp(1.5,3.4,sf); h.lean=lerp(h.lean,-turn*sf*.22,Math.min(1,dt*5));
+  const foot=Math.sin(h.phase)>=0?1:-1;
+  if(foot!==lastFoot&&Math.abs(h.speed)>.6){ lastFoot=foot; Snd.hoof(.45+sf*.55); const cs=Math.cos(p.yaw),sn=Math.sin(p.yaw);
+    for(const o of [[.22*foot,.7],[-.22*foot,-.7]]){ const x=p.x+cs*o[0]+sn*o[1], z=p.z-sn*o[0]+cs*o[1]; addPrint(x,z);
+      if(Math.abs(h.speed)>2.2){ const y=heightAt(x,z); for(let k=0;k<2+Math.round(sf*3);k++)dust.spawn(x+(Math.random()-.5)*.3,y+.12,z+(Math.random()-.5)*.3,-sn*h.speed*.12+(Math.random()-.5)*1.2,.6+Math.random()*1.3*sf+.3,-cs*h.speed*.12+(Math.random()-.5)*1.2,.9+Math.random()*.7,.45+sf*.5,.5,2.2) } } }
+  const y=heightAt(p.x,p.z), hf=heightAt(p.x+Math.sin(p.yaw),p.z+Math.cos(p.yaw)), hb=heightAt(p.x-Math.sin(p.yaw),p.z-Math.cos(p.yaw));
+  horse.position.set(p.x,y,p.z); horse.rotation.y=p.yaw; horse.rotation.x=lerp(horse.rotation.x,-Math.atan2(hf-hb,2),.15); horse.rotation.z=lerp(horse.rotation.z,h.lean,.2);
+  const mv=smooth(.05,.6,Math.abs(h.speed)), amp=lerp(.3,.95,sf)*mv, gal=smooth(.45,.8,sf), ph=h.phase, offs=[0,lerp(Math.PI,.7,gal),lerp(Math.PI,Math.PI+.4,gal),lerp(0,Math.PI+1.1,gal)];
+  HP.legs.forEach((L,i)=>{ const a=ph+offs[i]; L.up.rotation.x=Math.sin(a)*amp; L.kn.rotation.x=Math.max(0,Math.cos(a))*amp*1.3 });
+  HP.body.position.y=1.5+Math.abs(Math.sin(ph))*.09*mv*(.5+sf); HP.body.rotation.x=Math.sin(ph*2+.6)*.045*mv*(.4+gal); HP.neck.rotation.x=.7+sf*.28+Math.sin(ph*2)*.07*mv;
+  HP.tail.rotation.x=-2.5+sf*.9+Math.sin(ph*2)*.1*mv; HP.mane.forEach((m,i)=>{m.rotation.x=lerp(-1,.25,sf)+Math.sin(t*(3+sf*9)-i*.8)*(.05+.3*sf)}); HP.rider.rotation.x=sf*.2;
+  // مالك وجمله
+  if(malikOnCamel){ let tx,tz; if(G.malikAt==='ahead'){ tx=tMaw.fx+5.5; tz=tMaw.fz-1.5 } else { tx=p.x+Math.cos(p.yaw)*3.6-Math.sin(p.yaw)*2; tz=p.z-Math.sin(p.yaw)*3.6-Math.cos(p.yaw)*2 }
+    const dx=tx-MC.x, dz=tz-MC.z, d=Math.hypot(dx,dz), want=d>1.2?Math.min(G.malikAt==='ahead'?11/TS:13,d*1.6):0; MC.speed=lerp(MC.speed,want,Math.min(1,dt*3));
+    if(d>.4){ let dy=Math.atan2(dx,dz)-MC.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); MC.yaw+=dy*Math.min(1,dt*4); MC.x+=Math.sin(MC.yaw)*MC.speed*dt; MC.z+=Math.cos(MC.yaw)*MC.speed*dt }
+    if(G.malikAt==='ahead'&&d<2&&!G.malikArrived)G.malikArrived=true; MC.phase+=MC.speed*dt*2.2 }
+  mCamel.position.set(MC.x,heightAt(MC.x,MC.z),MC.z); mCamel.rotation.y=MC.yaw; mCamel.userData.legs.forEach((l,i)=>{l.rotation.x=Math.sin(MC.phase+(i%3?Math.PI:0))*.45*clamp(MC.speed/4,0,1)});
+  if(!malikOnCamel){ const a=A.malik; malik.position.set(a.x,heightAt(a.x,a.z)-.52*a.sit,a.z); const wy=G.phase==='malik'?Math.atan2(p.x-a.x,p.z-a.z):a.yaw; let dy=wy-malik.rotation.y; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); malik.rotation.y+=dy*Math.min(1,dt*3) }
+  { const Pm=malik.userData.parts, talk=G.bubble&&G.bubble.speaker==='مالك'; Pm.armR.rotation.x=talk?-.9+Math.sin(t*3.2)*.35:lerp(Pm.armR.rotation.x,0,.1); Pm.head.rotation.x=G.face==='frown'?.08:0; Pm.head.rotation.z=G.face==='hesitant'?.14:0 }
+  // ماويّة وحاتم والأولاد
+  { const a=A.maw; if(G.phase==='mawiyya'&&!a.faceLock){ a.tx=MAW_TALK.x; a.tz=MAW_TALK.z; a.tsit=0 } else if(G.phase==='writing'||G.phase==='teacher'){ a.tx=MAW_SIT.x; a.tz=MAW_SIT.z; a.tsit=1 }
+    stepActor(a,maw,dt,2.2); if(!a.moving){ const wy=a.faceLock?a.tyaw:(G.phase==='mawiyya'?Math.atan2(p.x-a.x,p.z-a.z):Math.atan2(FIRE.x-a.x,FIRE.z-a.z)); let dy=wy-a.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); a.yaw+=dy*Math.min(1,dt*3/TS); maw.rotation.y=a.yaw } }
+  if(hatim.visible){ const a=A.hatim; stepActor(a,hatim,dt,1.9); if(!a.moving){ let dy=Math.atan2(FIRE.x-a.x,FIRE.z-a.z)-a.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); a.yaw+=dy*Math.min(1,dt*3); hatim.rotation.y=a.yaw } }
+  A.kids.forEach((a,i)=>{ a.tsit=1; stepActor(a,kids[i],dt,2.4); if(!a.moving)kids[i].rotation.y=Math.atan2(FIRE.x-a.x,FIRE.z-a.z) }); kids.forEach(k=>k.scale.setScalar(.6));
+  // أضواء الخيام
+  const unlocked=G.phase!=='start'&&G.phase!=='ride1'&&G.phase!=='malik';
+  tMalik.beam.material.opacity=G.phase==='ride1'?.42+.18*Math.sin(t*3):.18; tMalik.gem.rotation.y=t*1.5;
+  tMaw.beam.material.opacity=unlocked?(G.phase==='ride2'?.45+.18*Math.sin(t*3):.22):.05; tMaw.gem.material.color.set(unlocked?0xFFC529:0x8a857c); tMaw.beam.material.color.set(unlocked?0xFFC529:0x8a857c); tMaw.gem.rotation.y=t*1.5;
+  // نار، ريح، سماء
+  const fl=.75+vnoise(t*9,3)*.5; fireL.intensity=.45+fl*.4+nightT*.9; flames.forEach((f,i)=>{f.scale.set(.85+vnoise(t*8+i*5,1)*.4,.8+vnoise(t*10+i*3,2)*.5,.85+vnoise(t*7+i,4)*.4);f.rotation.y=t*(1+i)});
+  if(Math.random()<dt*9)embers.spawn(FIRE.x+(Math.random()-.5)*.5,heightAt(FIRE.x,FIRE.z)+.7,FIRE.z+(Math.random()-.5)*.5,(Math.random()-.5)*.5+.4,1.2+Math.random()*1.2,(Math.random()-.5)*.5,1.8,.09,1,.2);
+  embers.update(dt); dust.update(dt); for(const q of prints){ if(q.life>0){q.life-=dt;q.m.material.opacity=Math.min(.5,q.life*.2);if(q.life<=0)q.m.visible=false} }
+  camels.forEach((c,i)=>{ const k=.5+.5*Math.sin(t*.35+i*2.1); c.userData.neck.rotation.x=lerp(.35,2.05,smooth(.35,.75,k)); c.userData.head.rotation.x=lerp(.9,-.6,smooth(.35,.75,k)) });
+  nightT=lerp(nightT,nightWant,Math.min(1,dt*.5/TS)); skyU.uNight.value=nightT; stars.material.opacity=nightT; sunSp.material.opacity=1-nightT;
+  hemi.intensity=.72-.4*nightT; sun.intensity=.95*(1-nightT*.9); S.fog.color.copy(FOG).lerp(new THREE.Color(0x1b1d33),nightT);
+  const a=wg.attributes.position.array, gust=1+.6*Math.sin(t*.4), cx=camera.position.x, cz=camera.position.z, cy=heightAt(cx,cz);
+  for(let i=0;i<WN;i++){ const j=i*3; a[j]+=7*gust*wr[i]*dt; a[j+2]+=2.5*gust*wr[i]*dt; if(a[j]-cx>45)a[j]-=90; else if(a[j]-cx<-45)a[j]+=90; if(a[j+2]-cz>45)a[j+2]-=90; else if(a[j+2]-cz<-45)a[j+2]+=90; if(a[j+1]<cy-1||a[j+1]>cy+11)a[j+1]=cy+Math.pow(Math.random(),2)*9+.1 }
+  wg.attributes.position.needsUpdate=true;
+  sky.position.copy(camera.position); stars.position.copy(camera.position); sunSp.position.copy(camera.position).addScaledVector(sunDir,600); sun.target.position.set(p.x,0,p.z); sun.position.set(p.x,0,p.z).addScaledVector(sunDir,90);
+  // الكاميرا: تتبع ناعم، ولقطة قريبة على المتكلّم أثناء الحوار
+  const sn=Math.sin(p.yaw), cs=Math.cos(p.yaw); let fov=58+sf*12;
+  if(focusName==='malik'||focusName==='maw'){ const who=focusName==='malik'?(malikOnCamel?{x:MC.x,z:MC.z,hy:3.6}:{x:A.malik.x,z:A.malik.z,hy:1.72-.52*A.malik.sit}):{x:A.maw.x,z:A.maw.z,hy:1.72-.52*A.maw.sit};
+    const dx=p.x-who.x, dz=p.z-who.z, L=Math.hypot(dx,dz)||1, ux=dx/L, uz=dz/L, gy=heightAt(who.x,who.z);
+    camWant.set(who.x+ux*3.1-uz*1.1,gy+who.hy+.2,who.z+uz*3.1+ux*1.1); lookWant.set(who.x,gy+who.hy-.62,who.z); fov=40 }
+  else if(focusName==='fire'){ camWant.set(FIRE.x+4.5,heightAt(FIRE.x,FIRE.z)+2.6,FIRE.z-7.5); lookWant.set(FIRE.x-1,heightAt(FIRE.x,FIRE.z)+1,FIRE.z+1); fov=50 }
+  else if(focusName==='finaleWide'){ const o=t*.05; camWant.set(FIRE.x+1+Math.sin(o)*1.5,heightAt(FIRE.x,FIRE.z)+3.4,FIRE.z-8.5); lookWant.set(FIRE.x,heightAt(FIRE.x,FIRE.z)-.9,FIRE.z+1.5); fov=56 }
+  else{ camWant.set(p.x-sn*(8.5+sf*3.5),y+3.7+sf*.5,p.z-cs*(8.5+sf*3.5)); lookWant.set(p.x+sn*2,y+2.3+Math.sin(h.phase*2)*.07*sf,p.z+cs*2) }
+  camWant.y=Math.max(camWant.y,heightAt(camWant.x,camWant.z)+1.1);
+  if(Math.abs(camera.fov-fov)>.05){camera.fov=lerp(camera.fov,fov,Math.min(1,dt*2.5));camera.updateProjectionMatrix()}
+  if(camSnap){camera.position.copy(camWant);camLook.copy(lookWant);camSnap=false} else {camera.position.lerp(camWant,1-Math.exp(-dt*(focusName?2.4:3.6)/Math.max(TS,.3)));camLook.lerp(lookWant,1-Math.exp(-dt*5))}
+  camera.lookAt(camLook); camRoll=lerp(camRoll,focusName?0:h.lean*.55,Math.min(1,dt*4)); if(Math.abs(camRoll)>.001)camera.rotateZ(camRoll);
+  updateRace(dt);
+  // HUD
+  tickTimer(dt); hudT+=dt; if(hudT>.12){ hudT=0; if(TOUCH)$('touch').classList.toggle('hidden',!freeRide()||G.phase==='done'); const n=(freeRide()&&G.phase!=='done')?nearStation():null, pr=$('prompt');
+    if(n){ pr.innerHTML=n.locked?'':'اضغط <kbd>E</kbd> — '; pr.appendChild(document.createTextNode(n.text)); pr.dataset.id=n.id; pr.classList.remove('hidden') } else pr.classList.add('hidden');
+    Snd.wind(G.phase==='writing'?.07:.05+sf*.1,360+sf*480) }
+}
+const clock=new THREE.Clock(); let T=0;
+function frame(){ requestAnimationFrame(frame); const dt=Math.min(.05,clock.getDelta()); T+=dt; G.frames=(G.frames||0)+1; update(dt,T); renderer.render(S,camera) }
+resize(); G.player.yaw=0; camSnap=true; updateHud(); setMeter(30); frame();
+
+/* ----- البدء ووضع الاختبار ----- */
+G.ready=true; $('loadMsg').textContent=''; const sb=$('startBtn'); sb.disabled=false;
+sb.onclick=()=>{ G.student=$('nameInput').value.trim(); G.phase='ride1'; G.startedAt=Date.now(); Snd.init(); $('start').classList.add('hidden'); $('hud').classList.remove('hidden'); sb.blur(); updateHud() };
+$('nameInput').addEventListener('keydown',e=>{ if(e.code==='Enter')sb.click() });
+if(TEST){
+  const closeAll=()=>{ ['bubble','choices','justify','task','teacherWin','diagram','report','taskMini'].forEach(i=>$(i).classList.add('hidden')); G.bubble=null; G.diagramOpen=G.reportOpen=false; if(G.phase==='start')sb.click() };
+  window.__test={
+    horseMax(){ return 11+horsePower()*.6 },
+    near(id){ if(G.phase==='start')sb.click(); world.place(id==='malik'?'malik':'maw'); return true },
+    jumpRound(n){ closeAll(); world.malikMode('home'); G.malikAt='home'; G.ending=null; world.place('malik'); G.phase='malik'; cine(true); $('meter').classList.remove('hidden'); world.focus('malik'); for(let r=0;r<n-1;r++)if(!G.rounds[r])G.rounds[r]={first:null,second:null,correct:false,firstCorrect:false,rating:null,recorded:false,meterAfter:null}; startRound(n-1) },
+    jumpPart2(e){ closeAll(); G.ending=e; setMeter({A:80,B:55,C:20}[e]); $('meter').classList.remove('hidden'); G.writing.mustIdea4=(e==='C'); G.malikAt=e==='A'?'with':(e==='C'?'ahead':'home'); G.malikArrived=false; world.malikMode(G.malikAt); world.focus(null); cine(false); G.phase='ride2'; world.place('maw'); updateHud() }
+  };
+  const tp=$('testPanel'); tp.classList.remove('hidden');
+  for(let n=1;n<=6;n++){ const b=el('button','btn','جولة '+arNum(n)); b.dataset.jump='r'+n; b.onclick=()=>window.__test.jumpRound(n); tp.appendChild(b) }
+  ['A','B','C'].forEach(e=>{ const b=el('button','btn','القسم ٢ ('+END1[e].name.slice(0,1)+')'); b.dataset.jump='p'+e; b.onclick=()=>window.__test.jumpPart2(e); tp.appendChild(b) });
+}
+}
+})();
+</script>
+</body>
+</html>

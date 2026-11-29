@@ -1032,7 +1032,7 @@ const desert=(function(){
   // الفارس المنافس
   const rival=makeHorse(0x26262c); rival.visible=false; S.add(rival);
   { const r=makePerson({robe:0x5b371f,cloth:TERRA,sash:YEL}); r.scale.setScalar(.9); r.position.set(0,-.5,-.05); rival.userData.parts.body.add(r);
-    const lb=makeLabel('الفارس المنافس',{scale:.8}); lb.position.y=3.7; rival.add(lb) }
+    const lb=makeLabel('الْفَارِسُ الْمُنَافِسُ',{scale:.42}); lb.position.y=3.7; rival.add(lb) }
   let rph=0;
   function setRival(si,speed,dt){ const i=clamp(Math.floor(si),0,path.length-2), f=clamp(si-i,0,1), a=path[i], b=path[i+1], L=Math.hypot(b.x-a.x,b.z-a.z)||1;
     const x=lerp(a.x,b.x,f)-(b.z-a.z)/L*2.4, z=lerp(a.z,b.z,f)+(b.x-a.x)/L*2.4; rival.position.set(x,heightAt(x,z),z); rival.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
@@ -1171,8 +1171,8 @@ function interactables(){
   }else if(G.phase==='desert'){
     if(!G.player.mounted)L.push({id:'horse',x:G.horse.x,z:G.horse.z,r:3.6,text:'اركب الحصان',act:mount});
     L.push({id:'man',x:POI.man.x,z:POI.man.z,r:5.5,text:'استمع إلى الرجل',act(){openParagraph(0,{x:POI.man.x,y:1.5,z:POI.man.z})}});
-    desert.tents.forEach((t,i)=>{ const unlocked=G.paragraphs[i].status==='done';
-      L.push({id:'tent'+(i+1),x:t.fx,z:t.fz,r:7,locked:!unlocked,text:unlocked?('اسأل: «'+ASK+'»'):'🔒 أنهِ المهمة السابقة أولًا',
+    desert.tents.forEach((t,i)=>{ const waitRace=G.race&&(G.race.state==='lineup'||G.race.state==='count'), unlocked=G.paragraphs[i].status==='done'&&!waitRace;
+      L.push({id:'tent'+(i+1),x:t.fx,z:t.fz,r:7,locked:!unlocked,text:unlocked?('اسأل: «'+ASK+'»'):(waitRace&&G.paragraphs[i].status==='done'?'🏁 سَابِقِ الْفَارِسَ أَوَّلًا: قِفْ بِجَانِبِهِ عِنْدَ خَطِّ الْبِدَايَةِ':'🔒 أنهِ المهمة السابقة أولًا'),
         act(){ const px=G.player.mounted?G.horse.x:G.player.x,pz=G.player.mounted?G.horse.z:G.player.z;
           t.npcYaw=Math.atan2(px-t.x,pz-t.z)-t.yaw; openParagraph(i+1,{x:t.x+Math.sin(t.yaw)*1.2,y:1.5,z:t.z+Math.cos(t.yaw)*1.2}) }}) });
     if(G.paragraphs[3].status==='done'&&!G.outroSeen)L.push({id:'outro',x:desert.tents[2].fx,z:desert.tents[2].fz,r:9,text:'اقرأ الخاتمة',act:openOutro});
@@ -1192,6 +1192,8 @@ function mount(){ G.player.mounted=true; G.horse.speed=0; G.horse.rear=1; seatKi
 function objective(){
   if(G.phase==='library')return {text:'امشِ إلى الكتاب المضيء',x:lib.BOOK.x,z:lib.BOOK.z,y:3.35};
   if(G.phase==='desert'){
+    if(G.race&&G.race.state==='lineup')return {text:'قِفْ بِجَانِبِ الْفَارِسِ عِنْدَ خَطِّ الْبِدَايَةِ',x:G.race.px,z:G.race.pz,y:3.4};
+    if(G.race&&(G.race.state==='count'||G.race.state==='run')){ const t=desert.tents[G.race.leg]; return {text:'اِسْبِقِ الْفَارِسَ إِلَى الْخَيْمَةِ '+ORDV[G.race.leg],x:t.fx,z:t.fz,y:-99} }
     if(G.paragraphs[0].status!=='done'){ if(!G.player.mounted)return {text:'ابحث عن الحصان واركبه',x:G.horse.x,z:G.horse.z,y:4.4};
       return {text:'اذهب إلى الرجل عند المدخل',x:POI.man.x,z:POI.man.z,y:3.2} }
     const i=G.paragraphs.slice(1).findIndex(p=>p.status!=='done');
@@ -1276,27 +1278,38 @@ function updateRecall(now){
 $('backBtn').onclick=()=>{recall();$('backBtn').blur()};
 
 /* ---------- السباق بين المحطات: كلما قوي الحصان بالأجوبة الصحيحة سبق الفارس ---------- */
-const RIVAL_SPEED=[10.2,12.4,14.6];
+const RIVAL_SPEED=[10.2,12.4,14.6], ORDV=['الْأُولَى','الثَّانِيَةِ','الثَّالِثَةِ'];
 applyHorseLevel=()=>desert.setHorseLevel(G.horseLevel);
+// بوّابة خطّ البداية: عمودان ورايات وخطّ على الرمل
+const raceGate=new THREE.Group(); raceGate.visible=false; desert.scene.add(raceGate);
+for(const x of [-5.4,5.4]){ mesh(cyl(.12,.15,3.6,6),M(0x6b4423),x,1.8,0,raceGate); mesh(box(.5,.5,.06),M(x<0?NAVY:CREAM),x,3.4,0,raceGate) }
+for(let k=0;k<14;k++){ const pn=mesh(new THREE.ConeGeometry(.2,.5,3),M(k%2?YEL:TEAL),-5.2+k*.8,3.2-Math.sin(k/13*Math.PI)*.5,0,raceGate); pn.rotation.x=Math.PI; pn.scale.z=.2 }
+{ const ln=mesh(box(10.8,.03,.5),new THREE.MeshBasicMaterial({color:CREAM,transparent:true,opacity:.85}),0,.07,0,raceGate); ln.castShadow=false }
 startRace=function(leg){
   if(G.phase!=='desert'||!G.player.mounted||G.race||G.dialog)return;
-  const from=desert.stops[leg], to=desert.stops[leg+1];
-  G.race={leg,state:'count',t:0,s:from+2,to,speed:0,time:0,result:null};
-  desert.rival.visible=true; desert.setRival(G.race.s,0,0); $('raceBanner').classList.remove('hidden'); updateHud();
+  const P_=desert.path, from=desert.stops[leg], to=desert.stops[leg+1], st=Math.min(from+10,to-12), a=P_[st], b=P_[st+1], L=Math.hypot(b.x-a.x,b.z-a.z)||1, nx=-(b.z-a.z)/L, nz=(b.x-a.x)/L;
+  // الفارس واقف على خطّ البداية، ومكان الطالب بجانبه في الجهة الأخرى من الطريق
+  G.race={leg,state:'lineup',t:0,s:st,to,speed:0,time:0,result:null,px:a.x-nx*2.4,pz:a.z-nz*2.4,yaw:Math.atan2(b.x-a.x,b.z-a.z)};
+  desert.rival.visible=true; desert.setRival(st,0,0);
+  raceGate.position.set(a.x,heightAt(a.x,a.z),a.z); raceGate.rotation.y=G.race.yaw; raceGate.visible=true;
+  toast('🏁 قِفْ بِجَانِبِ الْفَارِسِ عِنْدَ خَطِّ الْبِدَايَةِ'); updateHud();
 };
 function endRace(won){ const R=G.race; R.state='done'; R.result=won?'won':'lost'; R.t=0;
   G.races.push({leg:R.leg,won,time:Math.round(R.time*10)/10,level:G.horseLevel});
-  const b=$('raceBanner'); b.textContent=won?'🏆 فزتَ بالسباق!':'سبقك الفارس!'; b.classList.remove('hidden'); if(won)Snd.chime();
-  toast(won?'⭐ حصانك أسرع من الفارس!':'أجب صحيحًا في الخيمة ليقوى حصانك ويسبق.'); updateHud() }
+  const b=$('raceBanner'); b.textContent=won?'🏆 فُزْتَ بِالسِّبَاقِ!':'سَبَقَكَ الْفَارِسُ!'; b.classList.remove('hidden'); if(won)Snd.chime();
+  toast(won?'⭐ حِصَانُكَ أَسْرَعُ مِنَ الْفَارِسِ!':'أَجِبْ صَحِيحًا فِي الْخَيْمَةِ لِيَقْوَى حِصَانُكَ وَيَسْبِقَ.'); updateHud() }
 function updateRace(dt){
   const R=G.race; if(!R)return; const b=$('raceBanner'); R.t+=dt;
-  if(R.state==='count'){ const n=3-Math.floor(R.t); b.textContent=n>0?'🏁 سباق إلى الخيمة '+ORD[R.leg]+'… '+arNum(n):'انطلق!'; if(R.t>=3){R.state='run';R.t=0;updateHud()} return }
+  if(R.state==='lineup'){ desert.setRival(R.s,0,dt); const h=G.horse;       // ينتظر الفارسُ حتى يقف الطالب بجانبه
+    if(Math.hypot(h.x-R.px,h.z-R.pz)<3&&!G.dialog&&!G.recall){ h.x=R.px; h.z=R.pz; h.yaw=R.yaw; h.speed=0; G.player.x=h.x; G.player.z=h.z; G.player.yaw=h.yaw; R.state='count'; R.t=0; b.classList.remove('hidden'); updateHud() }
+    return }
+  if(R.state==='count'){ desert.setRival(R.s,0,dt); const n=3-Math.floor(R.t); b.textContent=n>0?'🏁 سِبَاقٌ إِلَى الْخَيْمَةِ '+ORDV[R.leg]+'… '+arNum(n):'انْطَلِقْ!'; if(R.t>=3){R.state='run';R.t=0;updateHud()} return }
   if(R.state==='run'){ R.time+=dt; if(R.t>1.2)b.classList.add('hidden');
     R.speed=Math.min(RIVAL_SPEED[R.leg],R.speed+6*dt); R.s=Math.min(R.to-5,R.s+R.speed*dt/1.2); desert.setRival(R.s,R.speed,dt);
     const g=desert.path[R.to], d=Math.hypot(G.horse.x-g.x,G.horse.z-g.z);
-    $('raceChip').textContent='🏁 أنت: '+arNum(Math.round(d))+' م · الفارس: '+arNum(Math.round((R.to-R.s)*1.2))+' م';
+    $('raceChip').textContent='🏁 أَنْتَ: '+arNum(Math.round(d))+' م · الْفَارِسُ: '+arNum(Math.round((R.to-R.s)*1.2))+' م';
     if(d<9)return endRace(true); if(R.s>=R.to-5)return endRace(false); return }
-  desert.setRival(R.s,0,dt); if(R.t>3.5){ b.classList.add('hidden'); desert.rival.visible=false; G.race=null; updateHud() }
+  desert.setRival(R.s,0,dt); if(R.t>3.5){ b.classList.add('hidden'); desert.rival.visible=false; raceGate.visible=false; G.race=null; updateHud() }
 }
 
 /* ---------- الحركة ---------- */
@@ -1435,7 +1448,7 @@ window.__gameDebug={
     tgt.x=it.x+ax/L*back; tgt.z=it.z+az/L*back; tgt.yaw=Math.atan2(it.x-tgt.x,it.z-tgt.z);
     if(G.player.mounted){G.player.x=tgt.x;G.player.z=tgt.z;G.horse.speed=0} camSnap=true; return true },
   nearestId(){ const n=findNearest(); return n?n.id:null },
-  horse(){ const P=desert.horse.userData.parts; return {scale:desert.horse.scale.x,deco:P.deco.filter(d=>d.m.visible).length,max:11.5+G.horseLevel*.85,rival:desert.rival.visible} },
+  horse(){ const P=desert.horse.userData.parts; return {scale:desert.horse.scale.x,deco:P.deco.filter(d=>d.m.visible).length,max:11.5+G.horseLevel*.85,rival:desert.rival.visible,rx:desert.rival.position.x,rz:desert.rival.position.z,ryaw:desert.rival.rotation.y} },
   heightAt
 };
 }

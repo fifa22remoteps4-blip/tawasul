@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تواصل المتقدم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#fdf2f8;--card:#ffffff;--card2:#fff7fb;--line:rgba(219,39,119,.2);--ink:#3b0a24;--mute:#9d4f74;--acc:#db2777;--acc-ink:#ffffff;--acc-soft:rgba(219,39,119,.10);--acc2:#f472b6;--edge:#5b1238;--good:#16a34a;--warn:#ea580c;--pause:#2563eb;--me:#b45309;--me-bg:rgba(245,158,11,.16);--tpl:#047857;--tpl-bg:rgba(16,185,129,.14)}
+body.theme-boy{--bg:#070810;--card:#181b32;--card2:#1f2340;--line:rgba(158,255,31,.18);--ink:#eef2ff;--mute:#9aa3c7;--acc:#9EFF1F;--acc-ink:#0b1200;--acc-soft:rgba(158,255,31,.10);--acc2:#FF66C4;--edge:#000000;--me:#fbbf24;--me-bg:rgba(251,191,36,.14);--tpl:#4ade80;--tpl-bg:rgba(74,222,128,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body.theme-girl{background:radial-gradient(1200px 600px at 90% -10%,#fbcfe8 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#fce7f3 0,transparent 60%),var(--bg)}
+body.theme-boy{background:radial-gradient(1000px 600px at 85% -10%,rgba(158,255,31,.08) 0,transparent 60%),var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:'Noto Naskh Arabic',serif}
+.naskh,.tt{font-family:'Noto Naskh Arabic',serif}
+.tt{line-height:2.1}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrapf{flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center;align-items:center;text-align:center}.grow{flex:1}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);padding:16px}
+body.theme-girl .card{background:rgba(255,255,255,.86)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line)}
+body.theme-girl .pill{color:#be185d}
+.h1{font-size:34px;font-weight:800;line-height:1.25}.h2{font-size:24px;font-weight:800;line-height:1.3}.h3{font-size:19px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:8px;font-weight:800;font-size:17px;background:var(--acc);color:var(--acc-ink);border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn.lg{padding:12px 26px;font-size:20px}
+.chip{padding:7px 13px;border-radius:8px;border:2px solid var(--line);background:var(--card2);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+body.theme-girl .chip.on{color:#be185d}
+.grid{display:grid;gap:12px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s ease both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.slot{color:var(--me);background:var(--me-bg);border-radius:8px;padding:0 4px;font-weight:700}
+.tpl{color:var(--tpl);background:var(--tpl-bg);border-radius:6px;padding:0 3px;font-weight:700}
+.px{image-rendering:pixelated;display:inline-block;vertical-align:middle}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;background:linear-gradient(135deg,#FF66C4,#9EFF1F);color:#14001a}
+.harvest{position:fixed;bottom:0;left:0;right:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1.5px solid var(--line);padding:8px 12px}
+.hv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hslot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:1.5px dashed var(--line);opacity:.45;font-size:14px;font-weight:700;white-space:nowrap}
+.hslot.on{opacity:1;border-style:solid;border-color:var(--acc);background:var(--acc-soft)}
+.game{position:fixed;left:0;right:0;top:56px;bottom:52px;background:#1d2b1a;overflow:hidden}
+.game canvas{position:absolute;inset:0;image-rendering:pixelated}
+.qlog{background:rgba(255,253,245,.95);color:#2a1d24;border:3px solid #2a1d24;border-radius:8px;box-shadow:3px 3px 0 #2a1d24;padding:8px 12px;font-size:14px;max-width:270px}
+.qlog .qi{display:flex;gap:6px;line-height:1.5}.qlog .qi.done{opacity:.45;text-decoration:line-through}.qlog .qi.next{font-weight:800;color:#b5179e}
+.placebar{position:absolute;top:10px;left:10px;background:#2a1d24;color:#fff;border-radius:8px;padding:6px 12px;font-weight:800}
+.dpad{position:absolute;bottom:14px;left:14px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;direction:ltr}
+.dpad button{background:rgba(255,253,245,.9);border:3px solid #2a1d24;border-radius:10px;font-size:20px;font-weight:900;color:#2a1d24;touch-action:none;user-select:none}
+.talk{position:absolute;bottom:20px;left:0;right:0;margin:0 auto;width:max-content;animation:floaty 1.4s infinite}
+.rpg{position:fixed;left:0;right:0;bottom:52px;z-index:41;padding:10px;display:flex;justify-content:center}
+.rpg .box{width:min(900px,100%);background:#fffdf5;color:#2a1d24;border:4px solid #2a1d24;border-radius:10px;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;max-height:70vh;overflow:auto}
+body.theme-boy .rpg .box{background:#181b32;color:#eef2ff;border-color:#9EFF1F}
+.rpg .portrait{flex:0 0 auto;background:#cfe8ff;border:3px solid #2a1d24;border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;align-items:center}
+body.theme-boy .rpg .portrait{background:#0d1020}
+.panel-bg{position:fixed;inset:0;z-index:60;background:rgba(8,6,20,.62);display:flex;align-items:flex-start;justify-content:center;padding:66px 12px 70px;overflow:auto}
+.panel{width:min(1040px,100%);background:var(--card);border:4px solid var(--edge);border-radius:12px;box-shadow:6px 6px 0 var(--edge);padding:16px}
+body.theme-girl .panel{background:#fffafd}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lobby-av{background:linear-gradient(#bfe3ff,#d8f5c9);border:4px solid var(--edge);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;height:190px}
+.bub{max-width:88%;padding:10px 16px;border-radius:20px;font-size:22px;border:1.5px solid var(--line)}
+.bub.them{background:var(--card2);align-self:flex-start}
+.bub.me{background:var(--acc-soft);align-self:flex-end;border-color:var(--acc)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
+.tbar .lbl{font-size:13px;font-weight:800;color:var(--mute)}
+.tb{padding:7px 12px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;border:2px solid rgba(0,0,0,.45);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.tb.g{background:var(--good)}.tb.w{background:var(--warn)}.tb.p{background:var(--pause)}
+.story p{font-size:23px;line-height:2.2;margin:6px 0}
+.story .dia{display:block;background:var(--card2);border-right:5px solid var(--acc);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:23px;line-height:2.1}
+.story .who{font-family:'Baloo Bhaijaan 2';font-size:14px;font-weight:800;color:var(--mute)}
+.story .dia.dl{border-right-color:#c2410c}
+.gl{display:block;font-size:17px;color:var(--mute);border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.opt{display:block;width:100%;text-align:right;padding:10px 14px;border-radius:10px;border:2.5px solid var(--line);background:var(--card2);font-size:20px;font-family:'Noto Naskh Arabic',serif}
+.opt.right{border-color:var(--good);background:rgba(22,163,74,.12)}.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.note{border-radius:10px;padding:8px 12px;font-size:15px;border:2px dashed var(--line);background:var(--acc-soft)}
+.note.ok{border-color:var(--good);background:rgba(22,163,74,.1)}.note.warn{border-color:var(--warn);background:rgba(234,88,12,.08)}
+.vfield{position:relative;height:300px;border-radius:16px;overflow:hidden;background:var(--card2);border:1.5px solid var(--line)}
+.virus{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;animation:drift 6s ease-in-out infinite}
+.virus .vl{font-weight:800;background:#ef4444;color:#fff;border-radius:10px;padding:0 8px;font-size:15px}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-14px)}66%{transform:translate(-14px,10px)}}
+.wheel{transition:transform 3.2s cubic-bezier(.17,.89,.23,1)}
+.ladder-step{border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--card2)}
+.ladder-step.on{border-color:var(--acc);background:var(--acc-soft)}.ladder-step.lock{opacity:.35}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:80;background:var(--acc);color:var(--acc-ink);padding:10px 20px;border-radius:16px;font-weight:800;animation:pop .35s both}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(420px,92vw);z-index:70;background:var(--card);border-left:2px solid var(--line);overflow:auto;padding:18px}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(5,6,15,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.citycard{border-radius:18px;padding:18px;border:4px solid var(--edge);background:linear-gradient(135deg,var(--card),var(--card2));box-shadow:5px 5px 0 var(--edge)}
+#err{position:fixed;inset:auto 10px 10px 10px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 monospace;white-space:pre-wrap;display:none;max-height:40vh;overflow:auto;direction:ltr;text-align:left}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0d1020;color:#fff;z-index:9998}
+#boot .sp{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#FF66C4;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:720px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.qlog{max-width:170px;font-size:12px}.rpg .portrait{display:none}.h1{font-size:26px}.h2{font-size:20px}.bub,.story p,.story .dia{font-size:19px}.wrap{padding:12px}.hide-sm{display:none}}
+</style>
+</head>
+<body class="theme-girl">
+<div id="boot"><div class="sp"></div><div>جَارٍ تَحْمِيلُ الْمَدِينَةِ…</div></div>
+<div id="err"></div>
+<div id="root"></div>
+<script>
+(function(){
+  function show(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=(e.textContent?'\n':'')+m;var b=document.getElementById('boot');if(b)b.style.display='none';}
+  window.__showErr=show;
+  window.addEventListener('error',function(ev){show('Error: '+(ev.message||ev));});
+  setTimeout(function(){ if(!window.React||!window.ReactDOM||!window.Babel){ show('تعذّر تحميل المكتبات. تحقّق من الاتصال ثم أعد التحميل.'); } },9000);
+})();
+</script>
+<script>
+/* رسوم البكسل — منقولة من مدينة المستوى الأول */
+const PX = {};
+(function () {
+  const KID_D = ["...oooooo...","..ohhhhhho..",".ohhhhhhhho.",".ohhhhhhhho.",".ohssssssho.",".ossessesso.",".osssmmssso.","..osssssso..","..oTttttTo..",".oTttttttTo.","osTttttttTso","osTttttttTso",".oppppppppo.","..oppooppo..","..offooffo..","...oo..oo..."];
+  const KID_D_B = KID_D.slice(0, 13).concat(["..oppooppo..", "..oppooffo..", "..offo.oo..."]);
+  const KID_U = KID_D.slice(0, 4).concat([".ohhhhhhhho.", ".ohhhhhhhho.", ".ohhhhhhhho.", "..ohhhhhho.."], KID_D.slice(8));
+  const KID_U_B = KID_U.slice(0, 13).concat(KID_D_B.slice(13));
+  const KID_S = ["...ooooo....","..ohhhhho...",".ohhhhhhho..",".ohhhhhhho..",".ohhhsssso..",".ohhssseso..",".ohssssssso.","..ossssmso..","...oTttTo...","..oTttttTo..","..oTttttTo..","..oTtttsso..","..oppppppo..","...oppppo...","...offfffo..","...oooooo..."];
+  const KID_S_B = KID_S.slice(0, 12).concat(["..oppppppo..", "..oppo.oppo.", ".offo...offo", "..oo.....oo."]);
+  const setC = (rows, r, c, ch) => { if (!rows[r]) return; const a = rows[r].split(''); if (c >= 0 && c < a.length) a[c] = ch; rows[r] = a.join(''); };
+  function styleRows(base, dir, style, adult) {
+    let rows = base.slice();
+    if (style === 'long') {
+      for (let r = 4; r <= 9; r++) {
+        if (dir === 's') { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); if (r >= 8) setC(rows, r, 2, 'h'); }
+        else { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir !== 'u') { setC(rows, 1, dir === 's' ? 3 : 8, 'b'); setC(rows, 1, dir === 's' ? 4 : 9, 'b'); setC(rows, 0, dir === 's' ? 3 : 9, 'b'); }
+    }
+    if (style === 'hijab') {
+      for (let r = 4; r <= 7; r++) {
+        if (dir === 's') { setC(rows, r, 1, 'h'); setC(rows, r, 0, 'o'); }
+        else { setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 0, 'o'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir === 'd') { rows[7] = ".ohsssssshho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 'u') { rows[7] = ".ohhhhhhhhho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 's') { rows[7] = ".ohhssssmso."; rows[8] = ".ohhhhhhhho."; }
+    }
+    if (style === 'cap') {
+      for (let r = 0; r <= 2; r++) rows[r] = rows[r].replace(/h/g, 'c');
+      if (dir === 'd') rows[3] = "occcccccccco";
+      if (dir === 's') rows[3] = ".occcccccccc";
+      if (dir === 'u') rows[3] = ".occcccccco.";
+    }
+    if (adult) {
+      if (adult === 'm' && dir === 'd') { setC(rows, 6, 4, 'h'); setC(rows, 6, 5, 'h'); setC(rows, 6, 6, 'h'); setC(rows, 6, 7, 'h'); }
+      if (adult === 'm' && dir === 's') { setC(rows, 7, 6, 'h'); setC(rows, 7, 7, 'h'); }
+      rows = rows.slice(0, 10).concat([rows[9], rows[9]], rows.slice(10, 14), [rows[13], rows[13]], rows.slice(14));
+    }
+    return rows;
+  }
+  PX.charRows = function (def, dir, frame) {
+    const base = dir === 'u' ? (frame ? KID_U_B : KID_U) : dir === 's' ? (frame ? KID_S_B : KID_S) : (frame ? KID_D_B : KID_D);
+    return styleRows(base, dir, def.style, def.adult);
+  };
+  PX.charPal = function (def) {
+    return Object.assign({ o: '#2a1d24', e: '#1b1420', w: '#ffffff', m: '#b4434f', s: '#f1c39b', h: '#3b2416', t: '#4f9ad8', T: '#3576b0', p: '#3b4466', f: '#2b2b33', b: '#ff5fa2', c: '#2e3b8f' }, def.pal || {});
+  };
+  const I = {};
+  const P = (pal, rows) => ({ pal: Object.assign({ o: '#2a1d24', w: '#ffffff', k: '#1b1b1b' }, pal), rows });
+  I.book = P({ r: '#d64545', R: '#a83232', y: '#f6d365' }, ["............",".ooooooooo..",".oRrrrrrrro.",".oRrrrrrrro.",".oRryyyyyro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRwwwwwwwo.","..ooooooooo.","............"]);
+  I.house = P({ r: '#d9534f', R: '#a83a37', y: '#f6e2b3', d: '#8a5a2e', b: '#8fd0ff' }, [".....oo.....","....oRRo....","...oRrrRo...","..oRrrrrRo..",".oRrrrrrrRo.","oooooooooooo",".oyyyyyyyyo.",".oybboyyyyo.",".oybboyoddo.",".oyyyyyoddo.",".oyyyyyoddo.",".oooooooooo."]);
+  I.ball = P({ k: '#222222', g: '#cfd6de' }, ["...oooooo...","..owwwkwwo..",".owwwkkkwwo.","owkwwkkwwkwo","okkwwwwwwkko","owkwwwwwwkwo","owwwkwwkwwwo","owwkkkkkkwgo",".owwkkkkwgo.","..owwwwwgo..","...oooooo...","............"]);
+  I.palette = P({ b: '#e0b07a', r: '#e2483d', y: '#f2b632', g: '#2f9e44', u: '#3a7bd5', B: '#b0844f' }, ["...ooooo....","..obbbbboo..",".obrrbbbbbo.","obbrrbyybbbo","obbbbbyybbBo","obuubbbbbBo.","obuubbbbo...","obbbbbbbbo..",".obggbbbbbo.","..obggbbBBo.","...ooBBBoo..",".....ooo...."]);
+  I.cat = P({ c: '#f0a04b', C: '#c47a2c', p: '#ff9db0', e: '#2f9e44' }, [".o......o...",".oo....oo...",".ocooooco...",".occccccco..","occecccecco.","occccpccccoo",".occcccccco.","..oCcccccCo.",".occcccccccoo",".occcccccco.",".oCCooooCCo.","..oo....oo.."]);
+  I.stories = P({ r: '#d64545', b: '#3a7bd5', g: '#2f9e44', y: '#f6d365' }, ["............","..oooooooo..","..orrrrrro..","..oyyyyyyo..",".ooooooooo..",".obbbbbbbo..",".oyyyyyyyo..","oooooooooo..","ogggggggggo.","oyyyyyyyyyo.","oooooooooooo","............"]);
+  I.swim = P({ b: '#3a8fd9', l: '#9fd8ff', s: '#f1c39b', h: '#3b2416', r: '#e2483d' }, ["............","....ooo.....","...ohhho....","...osssoo...","..osssso....","oosrrrsoo...","lllllllllll.","bbbbbbbbbbbb","blllbbblllbb","bbbbbbbbbbbb","bbllbbbbllbb","bbbbbbbbbbbb"]);
+  I.car = P({ r: '#e2483d', R: '#a83232', b: '#9fd8ff', k: '#2b2b33', g: '#bfc6cf', y: '#f6d365' }, ["............","............","...oooooo...","..orbbbbro..",".orrbbbbrro.","orrrrrrrrrro","oyrrrrrrrrgo","oRRRRRRRRRRo","oookkooookko","...okko.okko","....oo...oo.","............"]);
+  I.pan = P({ g: '#4b4f5c', G: '#2f323b', y: '#f6d365', w: '#ffffff', b: '#8a5a2e' }, ["............","...oooooo...","..oGggggGo..",".oGgwwwwgGo.",".oGwwyywgGo.",".oGwwyywgGo.",".oGgwwwwgGo.","..oGggggGoooo","...oooooobbbo","..........ooo","............","............"]);
+  I.camera = P({ g: '#4b4f5c', G: '#2f323b', b: '#5fb8ff', r: '#e2483d' }, ["............","....oooo....","...oggggo...","oooooooooooo","ogggggggggro","oggooooogggo","oggobbbogggo","oggobwbogggo","oggobbbogggo","oggooooogggo","oGGGGGGGGGGo","oooooooooooo"]);
+  I.openbook = P({ l: '#b9d7f2', b: '#3a7bd5' }, ["............","............",".oooo..oooo.","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","obbbbbbbbbbo",".oooooooooo.","............"]);
+  I.laptop = P({ g: '#9aa3b5', G: '#6b7487', s: '#5fb8ff', S: '#3d8fd6' }, ["............","..oooooooo..","..oggggggo..","..ogssSSgo..","..ogsssSgo..","..ogSsssgo..","..oggggggo..","..oooooooo..",".oGGGGGGGGo.","oGgGgGgGgGGo","oooooooooooo","............"]);
+  I.globe = P({ b: '#4aa3ff', B: '#2f7ccf', g: '#3fae4f' }, ["...oooooo...","..obbggbbo..",".obgggbbbbo.","obbgggbbggbo","obbbggbbggbo","obbbbbbbgbbo","obggbbbbbbbo","obgggbbbbbBo",".obgggbbbBo.","..obbbbbBo..","...oooooo...","............"]);
+  I.mic = P({ g: '#9aa3b5', G: '#5b6378', k: '#2f323b' }, ["....oooo....","...ogGgGo...","...oGgGgo...","...ogGgGo...","...oGgGgo...","..oooooooo..","..o.oooo.o..","...o.oo.o...","....oooo....",".....oo.....","...oooooo...","............"]);
+  I.heart = P({ r: '#ff4d6d', R: '#c9184a', l: '#ffb3c1' }, ["............",".ooo...ooo..","orllo.orrRo.","orlrrorrrRo.","orrrrrrrrRo.",".orrrrrrRo..","..orrrrRo...","...orrRo....","....oRo.....",".....o......","............","............"]);
+  I.cake = P({ p: '#ff9db0', w: '#fff4e6', b: '#b07a45', y: '#f6d365', r: '#e2483d' }, ["...y..y..y..","...r..r..r..","...o..o..o..",".oooooooooo.",".opppppppppo",".owpwpwpwpwo",".obbbbbbbbbo",".owwwwwwwwwo",".obbbbbbbbbo",".oooooooooo.","............","............"]);
+  I.tag = P({ y: '#f6d365', Y: '#d9ad2a' }, ["............","....oooooooo","...oyyyyyyyo","..oyyyyyyyyo",".oyowyyyyyyo",".oyooyyyyyyo","..oyyyyyyyyo","...oyyyyyyYo","....oooooooo","............","............","............"]);
+  I.hand = P({ s: '#f1c39b', S: '#d39a6e' }, ["...o.o.o....","..osososo...","..osososo.o.","..osososooso","..ososososo.","..ossssssso.","..osssssSo..","..osssssSo..","...osssSo...","...osssSo...","...ooooo....","............"]);
+  I.question = P({ b: '#7a5cff', B: '#5338d6' }, ["...oooooo...","..obbbbbbo..",".obbooobbbo.",".oboo.obbbo.","..o...obbbo.",".....obbbo..","....obbbo...","....obbo....","....oooo....","....obbo....","....obbo....","....oooo...."]);
+  I.star = P({ y: '#f6d365', Y: '#d9ad2a' }, [".....oo.....",".....oyo....","....oyyo....","ooooyyyyoooo","oyyyyyyyyyYo",".oyyyyyyyYo.","..oyyyyyYo..","..oyyooyYo..",".oyyo..oYYo.",".oyo....oYo.",".oo......oo.","............"]);
+  I.stethoscope = P({ r: '#e2483d', w: '#ffffff' }, ["............","....oooo....","...owwwwo...","..owwrrwwo..","..owrrrrwo..","..owwrrwwo..","...owwwwo...","....oooo....","............","............","............","............"]);
+  I.speaker = P({ g: '#5b6378', y: '#f6d365' }, ["............","......oo....",".....ogo..y.","....oggo.y..","oooogggo..y.","ogggggggo.y.","ogggggggo.y.","oooogggo..y.","....oggo.y..",".....ogo..y.","......oo....","............"]);
+  I.virus = P({ g: '#6bd36b', G: '#3e9e3e', r: '#ff4d6d', k: '#1b1b1b' }, [".o...o...o..","..o..o..o...","...oooooo...","o.oggggggo.o",".oggkggkggo.","ooggggggggoo",".oggrrrrggo.","o.oggggggo.o","...oooooo...","..o..o..o...",".o...o...o..","............"]);
+  I.paper = P({ l: '#b9d7f2', g: '#e6e6e6' }, ["..oooooooo..","..owwwwwwgo.","..owllllwwo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owlllllwo.","..owwwwwwwo.","..ooooooooo.","............"]);
+  PX.icons = I;
+  PX.draw = function (ctx, rows, pal, x, y, flip) {
+    for (let r = 0; r < rows.length; r++) { const row = rows[r];
+      for (let c = 0; c < row.length; c++) { const ch = row[c]; if (ch === '.' || ch === ' ') continue; const col = pal[ch]; if (!col) continue;
+        ctx.fillStyle = col; ctx.fillRect(flip ? x + (row.length - 1 - c) : x + c, y + r, 1, 1); } }
+  };
+  PX.drawChar = function (ctx, def, dir, frame, x, y) {
+    const d = dir === 'l' || dir === 'r' ? 's' : dir;
+    PX.draw(ctx, PX.charRows(def, d, frame), PX.charPal(def), x, y, dir === 'l');
+  };
+  const cache = {};
+  PX.url = function (name) {
+    if (cache[name]) return cache[name];
+    const ic = I[name]; if (!ic) return '';
+    const w = Math.max(...ic.rows.map(r => r.length)), h = ic.rows.length;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    PX.draw(c.getContext('2d'), ic.rows, ic.pal, 0, 0, false);
+    return (cache[name] = c.toDataURL());
+  };
+  PX.charUrl = function (def, key) {
+    if (cache['ch:' + key]) return cache['ch:' + key];
+    const rows = PX.charRows(def, 'd', 0);
+    const c = document.createElement('canvas'); c.width = 12; c.height = rows.length;
+    PX.draw(c.getContext('2d'), rows, PX.charPal(def), 0, 0, false);
+    return (cache['ch:' + key] = c.toDataURL());
+  };
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+/* ===== تواصل المتقدم — المحرك الموحّد =====
+   ترتيب ثابت: الحكاية المستقلة ← معطياتي ← فقرتي ← أقرأ سطرًا سطرًا ← التحليل ← الاختبار ← (إعادة القراءة) ← الكلام ← الكتابة ← الوظيفة الجديدة ← الواقع */
+const mkG = f => s => String(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, a, b) => f ? a : b);
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const strip = t => String(t).replace(/[⟦⟧⟪⟫]/g, '');
+const norm = t => strip(t).replace(/[ً-ْٰـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+function speak(t) { try { const u = new SpeechSynthesisUtterance(strip(t)); u.lang = 'ar-SA'; u.rate = .85; const v = speechSynthesis.getVoices().find(v => (v.lang || '').startsWith('ar')); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
+function TT({ text }) { return <span className="tt">{String(text || '').split(/(⟦[^⟧]*⟧|⟪[^⟫]*⟫)/g).map((p, i) => p.startsWith('⟦') ? <span key={i} className="slot">{p.slice(1, -1)}</span> : p.startsWith('⟪') ? <span key={i} className="tpl">{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}</span>; }
+function Icon({ n, s = 3 }) { const u = PX.url(n); return u ? <img className="px" src={u} alt="" style={{ width: 12 * s, height: 12 * s }} /> : null; }
+const frameCache = {};
+function charFrame(def, dir, f) { const k = JSON.stringify(def) + dir + f; if (frameCache[k]) return frameCache[k]; const c = document.createElement('canvas'); c.width = 12; c.height = def.adult ? 20 : 16; PX.drawChar(c.getContext('2d'), def, dir, f, 0, 0); return (frameCache[k] = c.toDataURL()); }
+function Char({ def, s = 4, dir = 'd', anim = false }) { const [f, setF] = useState(0); useEffect(() => { if (!anim) { setF(0); return; } const iv = setInterval(() => setF(x => 1 - x), 220); return () => clearInterval(iv); }, [anim]); return <img className="px" src={charFrame(def, dir, f)} alt="" style={{ width: 12 * s, height: (def.adult ? 20 : 16) * s }} />; }
+function Talker({ def, text, who, big = 23 }) {
+  const [n, setN] = useState(0); const plain = strip(text);
+  useEffect(() => { setN(0); const iv = setInterval(() => setN(x => { if (x >= plain.length) { clearInterval(iv); return x; } return x + 2; }), 35); return () => clearInterval(iv); }, [text]);
+  const talking = n < plain.length;
+  return <div className="row" style={{ alignItems: 'flex-end', gap: 10 }}><div style={{ animation: talking ? 'floaty .35s infinite' : 'none' }}><Char def={def} s={5} anim={talking} /></div>
+    <div className="bub them naskh" style={{ fontSize: big, maxWidth: '100%', flex: 1 }}>{who && <div className="small mute">{who}</div>}{talking ? plain.slice(0, n) : <TT text={text} />}</div></div>;
+}
+function TeacherBar({ onGrade, label = 'المعلم' }) { return <div className="tbar"><span className="lbl">{label}:</span><button className="tb g" onClick={() => onGrade('full')}>✓ فصحى كاملة</button><button className="tb w" onClick={() => onGrade('switch')}>⇄ تبديل لهجة</button><button className="tb p" onClick={() => onGrade('pause')}>… توقف ← مفتاح</button></div>; }
+const skel = t => String(t).split(/(⟪[^⟫]*⟫)/g).map(p => p.startsWith('⟪') ? p : (p.trim() ? ' … ' : p)).join('').replace(/(\s*…\s*)+/g, ' … ');
+const STAR = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+function Stars({ n }) { return <span style={{ color: '#f5b301', fontSize: 30, letterSpacing: 3 }}>{STAR(n)}</span>; }
+function Next({ onGo, label = 'انْطَلِقْ' }) { return <div className="row center" style={{ marginTop: 10 }}><button className="btn lg" data-go onClick={onGo}>{label} ←</button></div>; }
+const ME = { boy: { style: 'short', pal: { t: '#4f9ad8', T: '#3576b0', h: '#2b1a0e' } }, girl: { style: 'long', pal: { t: '#ff7aa8', T: '#d9538a', h: '#5a2e14' } } };
+/* بوابة الكلام: بلا نص ← مفتاح ← نموذج ← يختفي ويعيد */
+function useGate() { const [lv, setLv] = useState(0), [again, setAgain] = useState(false); return { lv, again, reset() { setLv(0); setAgain(false); }, grade(g, pass, fail) { if (g === 'pause') { setLv(l => Math.min(2, l + 1)); setAgain(false); fail && fail(); } else if (g === 'switch') { fail && fail(); } else if (lv === 2) { setLv(0); setAgain(true); } else { setLv(0); setAgain(false); pass(); } } }; }
+function Gate({ g, text, C }) { return g.lv === 0 ? <div className="note">{g.again ? C.S('{رَأَيْتِ|رَأَيْتَ} النَّمُوذَجَ… الْآنَ {قُولِيهَا|قُلْهَا} بِلَا نَصٍّ.') : C.S('بِلَا نَصٍّ: {تَكَلَّمِي|تَكَلَّمْ} مِنْ ذَاكِرَتِ{كِ|كَ}.')}</div> : <div style={{ fontSize: 22, background: 'var(--acc-soft)', borderRadius: 8, padding: 8 }}><span className="pill">{g.lv === 1 ? 'مِفْتَاحٌ' : 'النَّمُوذَجُ'}</span> <TT text={g.lv === 1 ? skel(text) : text} /></div>; }
+
+const STATIONS = [
+  { id: 'story', t: 'الْحِكَايَةُ', ic: 'openbook' }, { id: 'data', t: 'مُعْطَيَاتِي ← فِقْرَتِي', ic: 'paper' }, { id: 'read', t: 'أَقْرَأُ فِقْرَتِي', ic: 'book' },
+  { id: 'rules', t: 'التَّحْلِيلُ', ic: 'question' }, { id: 'test', t: 'الِاخْتِبَارُ', ic: 'ball' }, { id: 'reread', t: 'أَقْرَأُ مَرَّةً أُخْرَى', ic: 'book' },
+  { id: 'talk', t: 'الْكَلَامُ', ic: 'mic' }, { id: 'write', t: 'الْكِتَابَةُ', ic: 'laptop' }, { id: 'fn', t: 'وَظِيفَةٌ جَدِيدَةٌ', ic: 'stories' }, { id: 'sim', t: 'الْوَاقِعُ', ic: 'globe' },
+];
+function Road({ cur, done, go, me }) {
+  const i = STATIONS.findIndex(s => s.id === cur); const [moving, setMoving] = useState(false), [pos, setPos] = useState(i);
+  useEffect(() => { setMoving(true); setPos(i); const t = setTimeout(() => setMoving(false), 700); return () => clearTimeout(t); }, [i]);
+  const x = k => 4 + k * (92 / (STATIONS.length - 1));
+  return <div style={{ position: 'relative', height: 118, margin: '8px 0 4px', background: 'linear-gradient(#bfe3ff,#e0f2fe 55%,#86c96a 55%)', borderRadius: 14, border: '3px solid var(--edge)', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 78, height: 14, background: '#d8c9a8' }} />
+    {STATIONS.map((s, k) => <button key={s.id} data-st={s.id} onClick={() => go(s.id)} title={s.t} style={{ position: 'absolute', left: x(k) + '%', top: 8, transform: 'translateX(-50%)', background: s.id === cur ? '#fff' : done[s.id] ? '#bbf7d0' : '#fef3c7', border: '2px solid #2a1d24', borderRadius: 8, padding: '2px 4px', fontSize: 11, fontWeight: 800, color: '#2a1d24', display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 54 }}><Icon n={s.ic} s={2} /><span className="hide-sm">{k + 1}</span>{done[s.id] ? <span style={{ color: '#b45309' }}>{STAR(done[s.id])}</span> : null}</button>)}
+    <div style={{ position: 'absolute', left: x(pos) + '%', top: 52, transform: 'translateX(-50%)', transition: 'left .7s linear', pointerEvents: 'none' }}><Char def={me} s={2.6} dir={moving ? 's' : 'd'} anim={moving} /></div>
+  </div>;
+}
+
+/* ١) الحكاية المستقلة */
+function MCQ({ qs, onAll }) {
+  const opts = useMemo(() => qs.map(q => shuffle(q.o.map((t, i) => ({ t, ok: !i })))), [qs]); const [a, setA] = useState({});
+  useEffect(() => { if (qs.every((_, i) => a[i] && a[i].ok)) onAll(); }, [a]);
+  return <div className="col">{qs.map((q, i) => <div key={i} className="col" style={{ gap: 6 }}><b className="naskh" style={{ fontSize: 20 }}>{i + 1}. {q.q}</b>{opts[i].map((o, j) => <button key={j} data-q={i + (o.ok ? 'r' : 'w')} className={'opt' + (a[i] === o ? (o.ok ? ' right' : ' wrong') : '')} onClick={() => setA(x => ({ ...x, [i]: o }))}>{o.t}</button>)}</div>)}</div>;
+}
+function OrderGame({ items, onEnd }) {
+  const [view] = useState(() => shuffle(items.map((_, i) => i))); const [got, setGot] = useState([]), [err, setErr] = useState(0), [bad, setBad] = useState(null);
+  useEffect(() => { if (got.length === items.length) onEnd(err === 0 ? 3 : err <= 2 ? 2 : 1); }, [got]);
+  return <div className="col"><b>لُعْبَةُ الْخِتَامِ: رَتِّبْ أَحْدَاثَ الْحِكَايَةِ — الْأَخْطَاءُ: {err}</b>
+    {got.map((i, n) => <div key={i} className="opt right naskh">{n + 1}. {items[i]}</div>)}
+    {view.filter(i => !got.includes(i)).map(i => <button key={i} data-ev={i === got.length ? 'r' : 'w'} className={'opt naskh' + (bad === i ? ' shake wrong' : '')} onClick={() => { if (i === got.length) setGot([...got, i]); else { setErr(e => e + 1); setBad(i); setTimeout(() => setBad(null), 500); } }}>{items[i]}</button>)}</div>;
+}
+/* ===== لعبة سريعة بعد كل فقرة من الحكاية ===== */
+const PUN = /[.،,؛!؟?:«»"()…]/g;
+const bareW = w => norm(w).replace(PUN, '');
+function sentsOf(t) { return strip(t).split(/(?<=[.!؟»])\s+/).map(s => s.trim()).filter(Boolean); }
+function MiniGame({ text, pool, kind, onEnd, C }) {
+  const plan = useMemo(() => {
+    const ss = sentsOf(text);
+    if (kind === 'order') { const c = shuffle(ss.map(s => s.replace(PUN, ' ').split(/\s+/).filter(Boolean)).filter(w => w.length >= 4 && w.length <= 9)); if (c.length) return { kind: 'order', words: c[0] }; }
+    const cands = []; ss.forEach(s => { const ws = s.split(/\s+/); ws.forEach((w, i) => { const cw = w.replace(PUN, ''); if (i > 0 && bareW(cw).length >= 4) cands.push({ s, ws, i, cw }); }); });
+    if (!cands.length) return null;
+    const c = cands[Math.floor(Math.random() * cands.length)];
+    const others = shuffle(pool.filter(w => bareW(w) !== bareW(c.cw) && bareW(w).length >= 4)).slice(0, 2);
+    return { kind: 'bubble', pre: c.ws.slice(0, c.i).join(' '), post: c.ws.slice(c.i + 1).join(' '), tail: c.ws[c.i].replace(c.cw, ''), ans: c.cw, opts: shuffle([c.cw, ...others]) };
+  }, [text]);
+  const [fb, setFb] = useState(null), [left, setLeft] = useState(12), [got, setGot] = useState([]), [err, setErr] = useState(0), [bad, setBad] = useState(null);
+  const box = useRef(null); useEffect(() => { try { box.current && box.current.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }, []);
+  const order = useMemo(() => plan && plan.kind === 'order' ? shuffle(plan.words.map((w, i) => ({ w, i }))) : [], [plan]);
+  useEffect(() => { if (!plan || plan.kind !== 'bubble' || fb) return; const iv = setInterval(() => setLeft(l => { if (l <= 1) { clearInterval(iv); setFb('t'); setTimeout(() => onEnd(0), 1100); return 0; } return l - 1; }), 1000); return () => clearInterval(iv); }, [plan, fb]);
+  useEffect(() => { if (plan && plan.kind === 'order' && got.length === plan.words.length) setTimeout(() => onEnd(err <= 1 ? 1 : 0), 700); }, [got]);
+  useEffect(() => { if (!plan) onEnd(1); }, [plan]);
+  if (!plan) return null;
+  if (plan.kind === 'bubble') return <div ref={box} className="card col center fade" style={{ gap: 10, background: 'var(--acc-soft)' }}>
+    <b>لُعْبَةٌ سَرِيعَةٌ: فُقَّاعَةُ الْكَلِمَةِ الطَّائِرَةِ · {left} ث</b>
+    <div className="naskh" style={{ fontSize: 24, lineHeight: 1.9 }}>{plan.pre} <b style={{ color: fb === 'g' ? 'var(--good)' : 'var(--acc)', borderBottom: '3px dashed var(--acc)', padding: '0 10px' }}>{fb === 'g' ? plan.ans : '؟'}</b>{plan.tail} {plan.post}</div>
+    <div className="row wrapf center" style={{ gap: 16 }}>{plan.opts.map((o, k) => <button key={k} data-mg={o === plan.ans ? 'r' : 'w'} disabled={!!fb} className="naskh" onClick={() => { const g = o === plan.ans; setFb(g ? 'g' : 'w'); setTimeout(() => onEnd(g ? 1 : 0), g ? 700 : 1300); }}
+      style={{ width: 118, height: 118, borderRadius: '50%', border: '3px solid var(--edge)', background: fb && o === plan.ans ? '#bbf7d0' : 'radial-gradient(circle at 35% 30%,#fff,#bfe3ff 55%,#8cc8ff)', color: '#1b1b1b', fontSize: 19, fontWeight: 700, animation: `floaty ${1.6 + k * .4}s ease-in-out infinite`, boxShadow: '3px 3px 0 var(--edge)' }}>{o}</button>)}</div>
+    {fb === 'w' && <div className="note warn">الصَّحِيحَةُ: <b>{plan.ans}</b></div>}{fb === 't' && <div className="note warn">انْتَهَى الْوَقْتُ! الْكَلِمَةُ: <b>{plan.ans}</b></div>}</div>;
+  return <div ref={box} className="card col center fade" style={{ gap: 10, background: 'var(--acc-soft)', marginBottom: 70 }}>
+    <b>لُعْبَةٌ سَرِيعَةٌ: {C.S('{أَعِيدِي|أَعِدْ}')} بِنَاءَ الْجُمْلَةِ مِنَ الْفِقْرَةِ · الْأَخْطَاءُ: {err}</b>
+    <div className="row wrapf center" style={{ gap: 6, minHeight: 50, background: 'var(--card)', borderRadius: 10, padding: 8, width: '100%' }}>{got.map(i => <span key={i} className="chip on naskh" style={{ fontSize: 20 }}>{plan.words[i]}</span>)}</div>
+    <div className="row wrapf center" style={{ gap: 8 }}>{order.filter(o => !got.includes(o.i)).map(o => <button key={o.i} data-mg={o.i === got.length ? 'r' : 'w'} className={'chip naskh' + (bad === o.i ? ' shake' : '')} style={{ fontSize: 21, padding: '8px 14px' }} onClick={() => { if (o.i === got.length) setGot([...got, o.i]); else { setErr(e => e + 1); setBad(o.i); setTimeout(() => setBad(null), 450); } }}>{o.w}</button>)}</div></div>;
+}
+function ParaReader({ paras, C, onDone }) {
+  const pool = useMemo(() => [...new Set(paras.flatMap(t => strip(t).split(/\s+/).map(w => w.replace(PUN, ''))))], [paras]);
+  const [i, setI] = useState(0), [phase, setPhase] = useState('read'), [score, setScore] = useState(0), [fin, setFin] = useState(false);
+  const end = ok => { setScore(s => s + ok); if (i + 1 < paras.length) { setI(i + 1); setPhase('read'); } else { setFin(true); onDone && onDone(); } };
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="row between"><span className="pill">الْفِقْرَةُ {Math.min(i + 1, paras.length)} / {paras.length}</span><span className="pill">أَلْعَابُ الْفِقْرَاتِ: {score} ✓</span></div>
+    <div className="story card">{paras.slice(0, i + 1).map((t, k) => <p key={k} className="naskh fade" style={{ fontSize: 22, lineHeight: 2.1, opacity: k < i || fin ? .75 : 1, borderRight: k === i && !fin ? '5px solid var(--acc)' : 'none', paddingRight: 8 }}><TT text={t} /></p>)}</div>
+    {!fin && (phase === 'read' ? <button className="btn" data-pread style={{ alignSelf: 'center' }} onClick={() => setPhase('game')}>قَرَأْتُ الْفِقْرَةَ ← لُعْبَةٌ سَرِيعَةٌ</button>
+      : <MiniGame key={i} text={paras[i]} pool={pool} kind={i % 2 ? 'order' : 'bubble'} onEnd={end} C={C} />)}
+    {fin && <div className="note ok">{C.S('{أَنْهَيْتِ|أَنْهَيْتَ}')} الْحِكَايَةَ: {score} / {paras.length} فِي أَلْعَابِ الْفِقْرَاتِ.</div>}
+  </div>;
+}
+function Story({ L, C, finish }) {
+  const T = L.story; const [tab, setTab] = useState('read'), [ok, setOk] = useState(false), [gl, setGl] = useState(false), [vault, setVault] = useState([]), [res, setRes] = useState(0);
+  const qs = useMemo(() => T.plot, []);
+  return <div className="col">
+    <div className="tabs"><button className={'chip' + (tab === 'read' ? ' on' : '')} onClick={() => setTab('read')}>أَقْرَأُ</button><button data-tab="q" className={'chip' + (tab === 'q' ? ' on' : '')} onClick={() => setTab('q')}>الْحَبْكَةُ {ok ? '✓' : ''}</button><button data-tab="g" className={'chip' + (tab === 'g' ? ' on' : '')} onClick={() => setTab('g')}>لُعْبَةُ الْخِتَامِ {res ? STAR(res) : ''}</button></div>
+    {tab === 'read' && <div className="col fade">
+      <div className="row"><Char def={T.char} s={4} anim /><b className="h2 naskh">{T.title}</b></div>
+      <ParaReader paras={T.paras(C.S)} C={C} />
+      <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => setGl(!gl)}>كَلِمَاتٌ جَدِيدَةٌ</button>
+      {gl && <div className="row wrapf">{T.gloss.map(([w, m]) => <span key={w} className="chip naskh"><b>{w}</b> = {m}</span>)}</div>}
+      <div className="card col" style={{ gap: 6 }}><b>خِزَانَتِي: {C.S('{انْقُرِي|انْقُرِ}')} الْعِبَارَاتِ الَّتِي {C.S('{سَتَأْخُذِينَهَا|سَتَأْخُذُهَا}')} لِكَلَامِ{C.S('{كِ|كَ}')} ({vault.length}/{T.vault.length})</b>
+        <div className="row wrapf">{T.vault.map(w => <button key={w} className={'chip naskh' + (vault.includes(w) ? ' on' : '')} onClick={() => setVault(v => v.includes(w) ? v : [...v, w])}>{w}</button>)}</div></div>
+      <button className="btn" style={{ alignSelf: 'center' }} onClick={() => setTab('q')}>إِلَى الْحَبْكَةِ ←</button></div>}
+    {tab === 'q' && <div className="col fade"><MCQ qs={qs} onAll={() => setOk(true)} />{ok && <button className="btn" style={{ alignSelf: 'center' }} onClick={() => setTab('g')}>إِلَى لُعْبَةِ الْخِتَامِ ←</button>}</div>}
+    {tab === 'g' && <div className="col fade">{res ? <div className="card col center"><Stars n={res} /><b>{C.S('{فَهِمْتِ|فَهِمْتَ}')} الْحَبْكَةَ.</b></div> : <OrderGame items={T.events} onEnd={n => setRes(n)} />}{res > 0 && <Next onGo={() => finish(res)} />}</div>}
+  </div>;
+}
+
+/* ٢) المعطيات ← الفقرة */
+function Pick({ title, children }) { return <div className="col" style={{ gap: 6 }}><b>{title}</b><div className="row wrapf" style={{ gap: 6 }}>{children}</div></div>; }
+function MultiPick({ sec, p, set, inp }) {
+  const sel = Array.isArray(p[sec.k]) ? p[sec.k] : [], cus = Array.isArray(p[sec.k + '_c']) ? p[sec.k + '_c'] : []; const [nw, setNw] = useState('');
+  const tog = i => set(sec.k, sel.includes(i) ? sel.filter(x => x !== i) : [...sel, i]);
+  const empty = !sel.length && !cus.length;
+  return <div id={'sec-' + sec.k} style={{ border: empty ? '3px dashed #ea580c' : '3px solid transparent', borderRadius: 12, padding: 8, transition: 'all .3s' }}>{empty && <div className="note warn" style={{ marginBottom: 6, fontSize: 16 }}>{'↓ انْقُرْ نَشَاطًا وَاحِدًا عَلَى الْأَقَلِّ مِنْ هُنَا (أَوِ اكْتُبْ نَشَاطَكَ وَاضْغَطْ «أَضِفْ»)'}</div>}<Pick title={<>{sec.title} <span className="small mute">({'اخْتَرْ أَكْثَرَ مِنْ وَاحِدٍ بِالتَّرْتِيبِ'})</span></>}>
+    {sec.opts.map((o, i) => <button key={i} data-multi={sec.k} className={'chip naskh' + (sel.includes(i) ? ' on' : '')} onClick={() => tog(i)}>{sel.includes(i) && <b className="pill" style={{ padding: '0 6px' }}>{sel.indexOf(i) + 1}</b>}{o}</button>)}
+    {cus.map((c, j) => <button key={'c' + j} className="chip naskh on" onClick={() => set(sec.k + '_c', cus.filter((_, x) => x !== j))}>{c} ✗</button>)}
+    <input style={inp} value={nw} onChange={e => setNw(e.target.value)} placeholder={sec.other || 'أَضِفْ نَشَاطًا آخَرَ'} onKeyDown={e => { if (e.key === 'Enter' && nw.trim()) { set(sec.k + '_c', [...cus, nw.trim()]); setNw(''); } }} />
+    <button className="btn sm" disabled={!nw.trim()} onClick={() => { set(sec.k + '_c', [...cus, nw.trim()]); setNw(''); }}>أَضِفْ</button></Pick></div>;
+}
+function Data({ L, p, setP, C, finish }) {
+  const set = (k, v) => setP(o => ({ ...o, [k]: v }));
+  const [show, setShow] = useState(false), [line, setLine] = useState(0);
+  const inp = { padding: '8px 12px', fontSize: 19, borderRadius: 8, border: '3px solid var(--edge)', background: 'var(--card2)', color: 'var(--ink)', flex: '1 1 220px' };
+  const secs = L.sections(C, p);
+  const mm = secs.filter(s => s.multi && !((Array.isArray(p[s.k]) && p[s.k].length) || (Array.isArray(p[s.k + '_c']) && p[s.k + '_c'].length))).map(s => ({ t: s.need || s.title, k: s.k }));
+  const miss = [!p.gender && { t: 'وَلَدٌ أَمْ بِنْتٌ' }, !(p.name || '').trim() && { t: 'الِاسْمُ', k: 'nm' }].concat(mm, (L.missing ? L.missing(p) : (L.ready(p) || mm.length ? [] : ['بَاقِي الِاخْتِيَارَاتِ'])).filter(Boolean).map(x => typeof x === 'string' ? { t: x } : x)).filter(Boolean);
+  const goSec = k => { const el = document.getElementById(k === 'nm' ? 'nm' : 'sec-' + k); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.animate && el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }, { transform: 'scale(1)' }], { duration: 600, iterations: 2 }); } };
+  const ready = true;
+  if (show) return <div className="col">
+    <div className="note">{C.S('هَذِهِ فِقْرَتُ{كِ|كَ}: بُنِيَتْ مِنْ مُعْطَيَاتِ{كِ|كَ}. الْأَخْضَرُ قَوَالِبُ الدَّرْسِ، وَالْبُرْتُقَالِيُّ مُعْطَيَاتُ{كِ|كَ}.')}</div>
+    {C.scene && <Scene3D spec={C.scene} me={C.me} focus={L.harvest[line] && L.harvest[line].k} labels height={340} />}
+    {C.para.slice(0, line + 1).map((l, i) => i < line ? <div key={i} className="card row" style={{ gap: 8, padding: 10 }}><Icon n={L.harvest[i].ic} s={2.4} /><span style={{ fontSize: 21 }}><TT text={l.fu} /></span></div>
+      : <div key={i} className="card"><Talker def={C.me} who={L.harvest[i].label} text={l.fu} /></div>)}
+    {line < C.para.length - 1 ? <button className="btn" data-nextline style={{ alignSelf: 'center' }} onClick={() => setLine(line + 1)}>السَّطْرُ التَّالِي</button> : <Next onGo={() => finish(3)} label="إِلَى الْقِرَاءَةِ" />}
+    <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => { setShow(false); setLine(0); }}>عَدِّلِ الْمُعْطَيَاتِ</button></div>;
+  return <div className="card col" style={{ gap: 12 }}>
+    {C.scene && <><div className="note" style={{ fontSize: 16 }}>{C.S('كُلُّ اخْتِيَارٍ {تَخْتَارِينَهُ|تَخْتَارُهُ} يَظْهَرُ فِي الْمَكَانِ فَوْرًا.')}</div><Scene3D spec={C.scene} me={C.me} labels height={250} sticky /></>}
+    <Pick title="أَنَا…"><button className={'chip' + (p.gender === 'boy' ? ' on' : '')} onClick={() => set('gender', 'boy')}><Char def={ME.boy} s={2.2} /> وَلَدٌ</button><button className={'chip' + (p.gender === 'girl' ? ' on' : '')} onClick={() => set('gender', 'girl')}><Char def={ME.girl} s={2.2} /> بِنْتٌ</button>
+      <input id="nm" style={inp} value={p.name || ''} onChange={e => set('name', e.target.value)} placeholder="اسْمِي" /></Pick>
+    {secs.map((sec, si) => sec.note ? <div key={si} className="note" style={{ fontSize: 16 }}>{sec.note}</div>
+      : sec.multi ? <MultiPick key={si} sec={sec} p={p} set={set} inp={inp} />
+      : <Pick key={si} title={sec.title}>{sec.opts.map((o, i) => <button key={i} className={'chip naskh' + (p[sec.k] === i ? ' on' : '')} onClick={() => { set(sec.k, i); sec.onPick && sec.onPick(set, i); }}>{o}</button>)}
+        {sec.other && <><button className={'chip' + (p[sec.k] === -1 ? ' on' : '')} onClick={() => set(sec.k, -1)}>غَيْرُ ذَلِكَ</button>{p[sec.k] === -1 && (sec.fields || [[sec.k + '_x', sec.other]]).map(([fk, ph]) => <input key={fk} style={inp} value={p[fk] || ''} onChange={e => set(fk, e.target.value)} placeholder={ph} />)}</>}</Pick>)}
+    {miss.length > 0 && <div className="note col" style={{ alignSelf: 'center', fontSize: 16, gap: 6 }}><b>{'لَمْ تَخْتَرْ بَعْدُ (سَتُبْنَى الْفِقْرَةُ بِاخْتِيَارٍ مُقْتَرَحٍ، وَيُمْكِنُكَ تَعْدِيلُهَا):'}</b><div className="row wrapf" style={{ gap: 6 }}>{miss.map((m, i) => <button key={i} className="btn sm" onClick={() => m.k && goSec(m.k)}>{m.t}{m.k ? ' ← اذْهَبْ إِلَيْهَا' : ''}</button>)}</div></div>}
+    <button id="buildBtn" className="btn lg" disabled={!ready} style={{ alignSelf: 'center' }} onClick={() => { setShow(true); setLine(0); }}>حَوِّلِ الْمُعْطَيَاتِ إِلَى فِقْرَةٍ</button>
+  </div>;
+}
+
+/* ٣) برج القراءة */
+function Read({ L, C, finish, again }) {
+  const [h, setH] = useState(0), [miss, setMiss] = useState(0), [msg, setMsg] = useState(''); const P = C.para; const cur = P[h]; const st = miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+  return <div className="col">
+    <div className="note">{again ? 'قِرَاءَةٌ ثَانِيَةٌ قَبْلَ الْكَلَامِ — ' : ''}{C.S('{اقْرَئِي|اقْرَأْ} فِقْرَتَ{كِ|كَ} سَطْرًا سَطْرًا بِتَشْكِيلٍ صَحِيحٍ. كُلُّ سَطْرٍ مُتْقَنٍ طَابِقٌ فِي الْبُرْجِ.')}</div>
+    {C.scene && cur && <Scene3D spec={C.scene} me={C.me} focus={L.harvest[h].k} labels height={300} />}
+    {cur ? <div className="card col center" style={{ gap: 8 }}><span className="pill">{h + 1} / {P.length} · {L.harvest[h].label}</span><div style={{ fontSize: 26 }}><TT text={cur.fu} /></div>
+      <TeacherBar label="الْقِرَاءَةُ" onGrade={g => { if (g === 'full') { setH(h + 1); setMsg(''); } else { setMiss(m => m + 1); if (g === 'pause') speak(cur.fu); setMsg(g === 'pause' ? C.S('{اسْمَعِي|اسْمَعِ} النَّمُوذَجَ ثُمَّ {اقْرَئِي|اقْرَأْ}.') : C.S('{أَعِيدِي|أَعِدِ} السَّطْرَ… {انْتَبِهِي|انْتَبِهْ} لِأَوَاخِرِ الْكَلِمَاتِ.')); } }} />{msg && <div className="note warn">{msg}</div>}</div>
+      : <div className="card col center"><Stars n={st} /><b>الْبُرْجُ كَامِلٌ · التَّعَثُّرُ: {miss}</b></div>}
+    <div className="col" style={{ flexDirection: 'column-reverse', alignItems: 'center', gap: 4 }}>{P.map((l, k) => <div key={k} style={{ width: 'min(380px,90%)', height: 24, borderRadius: 6, border: '3px solid var(--edge)', background: k < h ? 'var(--acc)' : 'transparent', opacity: k < h ? 1 : .25, transition: 'all .3s' }} />)}</div>
+    {!cur && <Next onGo={() => finish(st)} />}
+  </div>;
+}
+
+/* ٤) التحليل */
+function Rules({ L, C, finish }) {
+  const cards = useMemo(() => [{ t: 'خَرِيطَةُ الْفِقْرَةِ: بِهَذَا التَّرْتِيبِ', b: <div className="col" style={{ gap: 6 }}>{L.harvest.map((h, k) => <div key={k} className="row" style={{ gap: 8 }}><b>{k + 1}</b><Icon n={h.ic} s={2.4} /><b>{h.label}</b><span className="small mute naskh">{h.why}</span></div>)}</div> }].concat(L.rules(C)), [C]);
+  const [i, setI] = useState(0); const c = cards[i];
+  return <div className="col"><span className="pill">{i + 1} / {cards.length}</span><div className="card col fade" key={i} style={{ gap: 10 }}><b className="h2">{c.t}</b><div className="naskh" style={{ fontSize: 21, lineHeight: 2 }}>{c.b}</div></div>
+    <div className="row center" style={{ gap: 8 }}>{i > 0 && <button className="btn ghost" onClick={() => setI(i - 1)}>السَّابِقُ</button>}{i < cards.length - 1 ? <button className="btn" data-rnext onClick={() => setI(i + 1)}>التَّالِي</button> : <button className="btn lg" data-go onClick={() => finish(3)}>إِلَى الِاخْتِبَارِ ←</button>}</div></div>;
+}
+const B = ({ children }) => <b style={{ color: 'var(--acc)' }}>{children}</b>;
+
+
+/* ===== لعبة الغرفة: أفهم جملة المكان ثم أنطقها ===== */
+function RoomScene({ R, placed, hl, onTap, tapOk, spots, ring }) {
+  return <div style={{ position: 'relative', height: 340, borderRadius: 12, border: '3px solid var(--edge)', overflow: 'hidden', background: 'linear-gradient(#fdf6e3 0,#fdf6e3 70%,#d6b48a 70%)' }}>
+    {R.furn.map(f => <div key={f.t} style={{ position: 'absolute', left: f.x + '%', top: f.y + '%', width: f.w + '%', height: f.h + '%', background: f.c, border: '2px solid #2a1d24', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, color: '#1b1b1b', fontFamily: 'Noto Naskh Arabic' }}>{f.t}</div>)}
+    {ring && <div style={{ position: 'absolute', left: ring.x + '%', top: ring.y + '%', transform: 'translate(-50%,-50%)', width: 58, height: 58, borderRadius: '50%', border: '4px solid #f59e0b', animation: 'floaty .8s infinite', zIndex: 2 }} />}
+    {placed.map((q, k) => <div key={k} className="fade" style={{ position: 'absolute', left: q.s.x + '%', top: q.s.y + '%', transform: 'translate(-50%,-50%)', pointerEvents: 'none', zIndex: 3 }}><Icon n={q.o.ic} s={3.2} /></div>)}
+    {spots && R.spots.map(s => <button key={s.id} data-room={tapOk === s.id ? 'r' : 'w'} onClick={() => onTap(s.id)} style={{ position: 'absolute', left: s.x + '%', top: s.y + '%', transform: 'translate(-50%,-50%)', width: 46, height: 46, borderRadius: '50%', border: '3px dashed ' + (hl && hl[s.id] ? hl[s.id] : '#2a1d24'), background: hl && hl[s.id] ? hl[s.id] + '66' : 'rgba(255,255,255,.35)', zIndex: 4 }} />)}
+  </div>;
+}
+function RoomGame({ R, C, onEnd }) {
+  const N = R.rounds || 8, NS = 3;
+  const plan = useMemo(() => { const sp = shuffle(R.spots), ob = shuffle(R.objs); return Array.from({ length: N + NS }, (_, i) => ({ s: sp[i % sp.length], o: ob[i % ob.length] })); }, []);
+  const [i, setI] = useState(0), [ok, setOk] = useState(0), [fb, setFb] = useState(null), [left, setLeft] = useState(12), [placed, setPlaced] = useState([]), [rev, setRev] = useState(false), [msg, setMsg] = useState('');
+  const cur = plan[i]; const say = c => `⟪${c.s.t}⟫ ⟦${c.o.t}⟧.`;
+  const pick = id => { if (fb || i >= N) return; const g = id === cur.s.id; setFb({ g, id }); if (g) { setOk(o => o + 1); setPlaced(p => [...p, cur]); } setTimeout(() => { setFb(null); setI(x => x + 1); }, g ? 700 : 1700); };
+  useEffect(() => { if (i >= N || fb) return; setLeft(12); const iv = setInterval(() => setLeft(l => { if (l <= 1) { clearInterval(iv); pick('__none'); return 0; } return l - 1; }), 1000); return () => clearInterval(iv); }, [i, fb]);
+  const tot = N + NS, st = ok >= tot - 1 ? 3 : ok >= tot * .7 ? 2 : ok >= tot / 2 ? 1 : 0;
+  if (i >= tot) return <div className="card col center" style={{ gap: 8 }}><Stars n={st} /><b>غُرْفَةُ الْأَلْغَازِ: {ok} / {tot}</b><button className="btn lg" data-roomend onClick={() => onEnd(ok, tot)}>اللُّعْبَةُ التَّالِيَةُ ←</button></div>;
+  if (i < N) { const hl = fb ? (fb.g ? { [cur.s.id]: '#16a34a' } : { [cur.s.id]: '#16a34a', [fb.id]: '#ef4444' }) : null;
+    return <div className="col" style={{ gap: 8 }}>
+      <div className="row between"><span className="pill">الْجُزْءُ أ: أَفْهَمُ · {i + 1} / {N} · {ok} ✓</span><span className="pill">{left} ث</span></div>
+      <div className="card row center wrapf" style={{ gap: 10, padding: 10 }}><span className="naskh" style={{ fontSize: 28 }}><TT text={say(cur)} /></span><button className="btn ghost sm" onClick={() => speak(say(cur))}>اسْمَعْ</button></div>
+      <div className="note" style={{ fontSize: 16 }}>{C.S('{انْقُرِي|انْقُرْ} الْمَكَانَ الصَّحِيحَ فِي الْغُرْفَةِ قَبْلَ أَنْ يَنْتَهِيَ الْوَقْتُ. الْأَخْضَرُ مَكَانٌ، وَالْبُرْتُقَالِيُّ شَيْءٌ آخِرُهُ ضَمَّةٌ.')}</div>
+      <RoomScene R={R} placed={placed} hl={hl} onTap={pick} tapOk={cur.s.id} spots />
+      {fb && !fb.g && <div className="note warn">الْمَكَانُ الصَّحِيحُ: <b>{cur.s.t}</b> (الدَّائِرَةُ الْخَضْرَاءُ)</div>}</div>; }
+  return <div className="col" style={{ gap: 8 }}>
+    <div className="row between"><span className="pill">الْجُزْءُ ب: أَنْطِقُ · {i - N + 1} / {NS} · {ok} ✓</span></div>
+    <div className="note">{C.S('دَوْرُ{كِ|كَ}: أَيْنَ هَذَا الشَّيْءُ؟ {قُولِي|قُلْ} جُمْلَةَ الْمَكَانِ بِلَا نَصٍّ: الْمَكَانُ أَوَّلًا، ثُمَّ الشَّيْءُ.')}</div>
+    <RoomScene R={R} placed={[cur]} ring={cur.s} />
+    {rev && <div className="card center naskh" style={{ fontSize: 26 }}><span className="pill">النَّمُوذَجُ</span> <TT text={say(cur)} /></div>}{msg && <div className="note warn">{msg}</div>}
+    <TeacherBar onGrade={g => { if (g === 'full') { if (!rev) setOk(o => o + 1); setRev(false); setMsg(''); setI(i + 1); } else if (g === 'switch') setMsg('بِالْفُصْحَى… وَآخِرُ الشَّيْءِ ضَمَّةٌ: قِطَّةٌ، كِتَابٌ.'); else { setRev(true); setMsg(C.S('{أَعِيدِيهَا|أَعِدْهَا} الْآنَ… (لَا تُحْسَبُ نُقْطَةً).')); } }} /></div>;
+}
+/* ===== لعبة الخريطة: أفهم الإرشاد ===== */
+function MapGame({ M, C, onEnd }) {
+  const qs = useMemo(() => shuffle(M.qs(C)), []); const [i, setI] = useState(0), [ok, setOk] = useState(0), [fb, setFb] = useState(null), [pos, setPos] = useState(M.start);
+  const cur = qs[i]; const me = C.me;
+  const pick = id => { if (fb || !cur) return; const g = id === cur.ans; setFb({ g, id }); if (g) { setOk(o => o + 1); const b = M.B.find(x => x.id === id); setPos({ x: b.x + b.w / 2, y: b.y + b.h / 2 }); } setTimeout(() => { setFb(null); setPos(M.start); setI(x => x + 1); }, g ? 1400 : 1900); };
+  const st = ok >= qs.length - 1 ? 3 : ok >= qs.length * .6 ? 2 : 1;
+  if (!cur) return <div className="card col center" style={{ gap: 8 }}><Stars n={st} /><b>لُعْبَةُ الْخَرِيطَةِ: {ok} / {qs.length}</b><button className="btn lg" data-mapend onClick={() => onEnd(ok, qs.length)}>{C.S('الْآنَ {أَنْتِ|أَنْتَ}')} الْمُرْشِدُ ←</button></div>;
+  const road = { position: 'absolute', background: '#9ca3af', border: '2px solid #4b5563' };
+  return <div className="col" style={{ gap: 8 }}>
+    <div className="row between"><span className="pill">{i + 1} / {qs.length} · {ok} ✓</span><button className="btn ghost sm" onClick={() => speak(cur.say)}>اسْمَعْ</button></div>
+    <div className="card naskh" style={{ fontSize: 23, lineHeight: 2 }}><TT text={cur.say} /> <b style={{ color: 'var(--acc)' }}>← {C.S('إِلَى أَيْنَ {تَصِلِينَ|تَصِلُ}؟')}</b></div>
+    <div style={{ position: 'relative', height: 360, borderRadius: 12, border: '3px solid var(--edge)', overflow: 'hidden', background: '#a7d98a', direction: 'ltr' }}>
+      <div style={{ ...road, left: '44%', width: '12%', top: '9%', bottom: 0 }} /><div style={{ ...road, top: '42%', height: '14%', left: '12%', right: '12%' }} />
+      <div style={{ position: 'absolute', left: '57%', top: '33%', background: '#1f2937', borderRadius: 4, padding: '1px 3px', display: 'flex', gap: 2, zIndex: 2 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#ef4444' }} /><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#facc15' }} /><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e' }} /></div>
+      <div className="naskh" style={{ position: 'absolute', left: '57%', top: '26%', fontSize: 12, fontWeight: 800, color: '#1b1b1b' }}>الْإِشَارَةُ</div>
+      {M.B.map(b => { const c = fb && (b.id === cur.ans ? '#16a34a' : b.id === fb.id ? '#ef4444' : null); return <button key={b.id} data-map={b.id === cur.ans ? 'r' : 'w'} onClick={() => pick(b.id)} className="naskh" style={{ position: 'absolute', left: b.x + '%', top: b.y + '%', width: b.w + '%', height: b.h + '%', background: c || b.c, border: '3px solid #2a1d24', borderRadius: 6, fontSize: 13, fontWeight: 800, color: c ? '#fff' : '#1b1b1b', boxShadow: '2px 2px 0 #2a1d24', lineHeight: 1.2, padding: 2 }}>{b.t}</button>; })}
+      <div className="naskh" style={{ position: 'absolute', left: '50%', top: '97%', transform: 'translate(-50%,-100%)', fontSize: 12, fontWeight: 800, background: '#fff', color: '#1b1b1b', border: '2px solid #2a1d24', borderRadius: 6, padding: '0 6px', zIndex: 2 }}>{C.S('{أَنْتِ|أَنْتَ}')} هُنَا</div>
+      <div style={{ position: 'absolute', left: pos.x + '%', top: pos.y + '%', transform: 'translate(-50%,-100%)', transition: 'left 1.1s linear, top 1.1s linear', pointerEvents: 'none', zIndex: 5 }}><Char def={me} s={2.4} dir="u" anim={!!(fb && fb.g)} /></div>
+    </div>
+    {fb && !fb.g && <div className="note warn">الصَّحِيحُ: <b>{M.B.find(b => b.id === cur.ans).t}</b></div>}
+  </div>;
+}
+
+/* ٥) الاختبار: (لعبة الغرفة) + لعبة تصنيف على الوقت + مصلح الجمل */
+function Test({ L, C, finish }) {
+  const SO = L.test.sort; const RM = L.test.room; const items = useMemo(() => shuffle(SO.items), []); const RQ = useMemo(() => L.test.fix(C), []);
+  const [i, setI] = useState(0), [ok, setOk] = useState(0), [fb, setFb] = useState(null), [phase, setPhase] = useState(RM ? 0 : 1), [q2, setQ2] = useState({}), [left, setLeft] = useState(8), [rm, setRm] = useState({ ok: 0, max: 0 }); const n0 = RM ? 1 : 0;
+  useEffect(() => { if (phase !== 1 || fb || i >= items.length) return; setLeft(8); const iv = setInterval(() => setLeft(l => { if (l <= 1) { clearInterval(iv); ans(-1); return 0; } return l - 1; }), 1000); return () => clearInterval(iv); }, [i, fb, phase]);
+  const ans = k => { const g = k === items[i][1]; setFb(g ? 'g' : 'w'); if (g) setOk(o => o + 1); setTimeout(() => { setFb(null); setI(x => x + 1); }, g ? 400 : 1000); };
+  const opts = useMemo(() => RQ.map(r => shuffle(r.o.map((t, k) => ({ t, ok: !k })))), []);
+  const r2 = Object.values(q2).filter(Boolean).length, tot = ok + r2 + rm.ok, max = items.length + RQ.length + rm.max, stars = tot >= max - 1 ? 3 : tot >= max * .75 ? 2 : tot >= max / 2 ? 1 : 0;
+  if (phase === 0) return <div className="col"><b className="h2">لُعْبَةٌ ١: {RM.title}</b><RoomGame R={RM} C={C} onEnd={(o, m) => { setRm({ ok: o, max: m }); setPhase(1); }} /></div>;
+  if (phase === 1) return <div className="col"><b className="h2">لُعْبَةٌ {n0 ? '٢' : '١'}: {SO.title}</b>
+    {i < items.length ? <div className="card col center" style={{ gap: 10 }}><span className="pill">{i + 1} / {items.length} · {ok} ✓ · {left} ث</span><b className="naskh" style={{ fontSize: 28, color: fb === 'g' ? 'var(--good)' : fb === 'w' ? '#ef4444' : undefined }}>{items[i][0]}</b>
+      <div className="row center wrapf" style={{ gap: 12 }}>{SO.cats.map((c, k) => <button key={k} data-sort={items[i][1] === k ? 'r' : 'w'} disabled={!!fb} className="btn" onClick={() => ans(k)}><Icon n={c.ic} s={2.4} /> {c.t}</button>)}</div>
+      {fb === 'w' && <div className="note warn">الصَّحِيحُ: {SO.cats[items[i][1]].t}</div>}</div>
+      : <button className="btn lg" data-p2 style={{ alignSelf: 'center' }} onClick={() => setPhase(2)}>اللُّعْبَةُ {n0 ? '٣' : '٢'} ←</button>}</div>;
+  return <div className="col"><b className="h2">لُعْبَةٌ {n0 ? '٣' : '٢'}: مُصْلِحُ الْجُمَلِ — {C.S('{اخْتَارِي|اخْتَرْ}')} الصَّحِيحَ</b>
+    {RQ.map((r, k) => <div key={k} className="card col" style={{ gap: 6 }}><b className="naskh" style={{ fontSize: 21 }}>{r.q}</b><div className="row wrapf">{opts[k].map((o, j) => <button key={j} data-rq={o.ok ? 'r' : 'w'} disabled={k in q2} className={'chip naskh' + (k in q2 && o.ok ? ' on' : '')} style={{ fontSize: 19 }} onClick={() => setQ2(x => ({ ...x, [k]: o.ok }))}>{o.t}</button>)}{k in q2 && <b style={{ color: q2[k] ? 'var(--good)' : '#ef4444' }}>{q2[k] ? '✓' : '✗'}</b>}</div></div>)}
+    {Object.keys(q2).length === RQ.length && <div className="card col center"><Stars n={stars} /><b>{tot} / {max}</b>{stars < 2 ? <span className="note warn">{C.S('{تَحْتَاجِينَ|تَحْتَاجُ}')} إِلَى قِرَاءَةِ الْفِقْرَةِ مَرَّةً أُخْرَى قَبْلَ الْكَلَامِ.</span> : <span className="note ok">{C.S('{يُمْكِنُكِ|يُمْكِنُكَ}')} الِانْتِقَالُ إِلَى الْكَلَامِ مُبَاشَرَةً.</span>}
+      <Next onGo={() => finish(stars, stars < 2 ? 'reread' : 'talk')} /></div>}</div>;
+}
+
+/* ٧) الكلام بلا نص + دقيقة النقل */
+function Talk({ L, C, earn, finish }) {
+  const P = C.para; const g = useGate(); const [i, setI] = useState(0), [phase, setPhase] = useState(1), [pts, setPts] = useState(0), [on, setOn] = useState(false), [left, setLeft] = useState(60), [k, setK] = useState(0);
+  const others = useMemo(() => shuffle(L.transfer(C)), []);
+  useEffect(() => { if (!on) return; const iv = setInterval(() => setLeft(l => { if (l <= 1) { clearInterval(iv); setOn(false); return 0; } return l - 1; }), 1000); return () => clearInterval(iv); }, [on]);
+  const st = pts >= 3 ? 3 : pts >= 2 ? 2 : pts ? 1 : 0;
+  if (phase === 1) return <div className="col">
+    <div className="note">{C.S('{قُولِي|قُلْ} فِقْرَتَ{كِ|كَ} مِنَ الْخَرِيطَةِ وَحْدَهَا. «تَوَقُّفٌ» يُظْهِرُ الْمِفْتَاحَ، وَالثَّانِيَةُ النَّمُوذَجَ، ثُمَّ يَخْتَفِي {وَتُعِيدِينَ|وَتُعِيدُ}.')}</div>
+    <div className="row wrapf center" style={{ gap: 6 }}>{L.harvest.map((h, n) => <span key={h.k} className={'chip' + (n < i ? ' on' : '')} style={{ outline: n === i ? '3px solid var(--acc)' : 'none' }}><Icon n={h.ic} s={2.2} />{h.label}</span>)}</div>
+    {C.scene && i < P.length && <Scene3D spec={C.scene} me={C.me} focus={L.harvest[i].k} labels={false} parts={L.harvest} height={360} />}
+    {i < P.length ? <div className="card col" style={{ gap: 8 }}><div className="row"><Icon n={L.harvest[i].ic} s={4} /><b className="h2">{L.harvest[i].label}</b></div><Gate g={g} text={P[i].fu} C={C} />
+      <TeacherBar onGrade={x => g.grade(x, () => { earn(P[i].k); setI(i + 1); })} /></div>
+      : <div className="card col center"><b>{C.S('{قُلْتِ|قُلْتَ}')} الْفِقْرَةَ كُلَّهَا مِنْ ذَاكِرَتِ{C.S('{كِ|كَ}')}!</b><button className="btn lg" data-p2 onClick={() => setPhase(2)}>نَقْلُ الْمَهَارَةِ ←</button></div>}</div>;
+  return <div className="col"><b className="h2">لُعْبَةُ الْخِتَامِ: دَقِيقَةُ النَّقْلِ</b>
+    <div className="note">{C.S('مَوْقِفٌ جَدِيدٌ بَعْدَ مَوْقِفٍ: {اسْتَعْمِلِي|اسْتَعْمِلِ} الْخَرِيطَةَ نَفْسَهَا وَالْقَوَالِبَ نَفْسَهَا. كُلُّ جَوَابٍ مُرَتَّبٍ فَصِيحٍ نُقْطَةٌ.')}</div>
+    {!on && left === 60 ? <button id="goMin" className="btn lg" style={{ alignSelf: 'center' }} onClick={() => setOn(true)}>ابْدَأِ الدَّقِيقَةَ</button>
+      : on ? <div className="card col center" style={{ gap: 8 }}><b style={{ fontSize: 30 }}>{left}</b><b className="naskh" style={{ fontSize: 25 }}>{others[k % others.length]}</b><span className="pill">النِّقَاطُ: {pts}</span>
+        <TeacherBar onGrade={x => { if (x === 'full') setPts(v => v + 1); setK(k + 1); }} /><button className="btn ghost sm" onClick={() => { setOn(false); setLeft(0); }}>إِنْهَاءٌ</button></div>
+        : <div className="card col center"><Stars n={st} /><b>أَجْوِبَةٌ مُرَتَّبَةٌ: {pts}</b><Next onGo={() => finish(st)} /></div>}</div>;
+}
+
+/* ٨) الكتابة: موجهة أو حرة + مدقق الخانات + دفتر */
+function Write({ L, C, finish }) {
+  const [mode, setMode] = useState(null), [box, setBox] = useState({}), [free, setFree] = useState('');
+  const text = mode === 'g' ? Object.values(box).join(' ') : free; const n = norm(text);
+  const checks = L.checks; const got = checks.map(([, re]) => n.length > 0 && re.test(n)), cnt = got.filter(Boolean).length, need = checks.length - 1;
+  const starters = C.para.map(l => skel(l.fu).split('…')[0].replace(/[⟪⟫]/g, '').trim());
+  if (!mode) return <div className="col center" style={{ gap: 10 }}><div className="note">{C.S('{اكْتُبِي|اكْتُبْ} فِقْرَتَ{كِ|كَ} هُنَا وَفِي الدَّفْتَرِ. {اخْتَارِي|اخْتَرْ}:')}</div>
+    <div className="row" style={{ gap: 10 }}><button className="btn" data-mode="g" onClick={() => setMode('g')}>كِتَابَةٌ مُوَجَّهَةٌ (خَانَاتٌ)</button><button className="btn" data-mode="f" onClick={() => setMode('f')}>كِتَابَةٌ حُرَّةٌ كَامِلَةٌ</button></div></div>;
+  return <div className="col">
+    {C.scene && <Scene3D spec={C.scene} me={C.me} labels={false} parts={L.harvest} height={280} />}
+    {mode === 'g' ? L.harvest.map((h, k) => <div key={k} className="card col" style={{ gap: 4, padding: 10 }}><b className="row" style={{ gap: 6 }}><Icon n={h.ic} s={2} />{h.label} <span className="tpl naskh">{starters[k]}</span></b><textarea data-box={k} dir="rtl" rows={2} value={box[k] || ''} onChange={e => setBox(b => ({ ...b, [k]: e.target.value }))} style={{ fontSize: 20, padding: 8, borderRadius: 8, border: '2px solid var(--line)', fontFamily: 'Noto Naskh Arabic' }} placeholder={starters[k] + ' …'} /></div>)
+      : <textarea data-free dir="rtl" rows={9} value={free} onChange={e => setFree(e.target.value)} style={{ fontSize: 21, padding: 10, borderRadius: 10, border: '3px solid var(--edge)', fontFamily: 'Noto Naskh Arabic' }} placeholder={C.S('{اكْتُبِي|اكْتُبْ} فِقْرَةً كَامِلَةً بِخَرِيطَةِ الْخَانَاتِ…')} />}
+    <div className="card row wrapf" style={{ gap: 6 }}><b>الْمُدَقِّقُ:</b>{checks.map(([l], k) => <span key={k} className={'chip' + (got[k] ? ' on' : '')}>{got[k] ? '✓' : '○'} {l}</span>)}</div>
+    {cnt >= need ? <div className="card col center"><Stars n={cnt === checks.length ? 3 : 2} /><TeacherBar label="الْمُعَلِّمُ يَقْرَأُ النَّصَّ وَيُصَحِّحُهُ" onGrade={x => { if (x === 'full') finish(cnt === checks.length ? 3 : 2); }} /></div> : <div className="note">{C.S('{أَكْمِلِي|أَكْمِلْ}')} الْخَانَاتِ النَّاقِصَةَ فِي الْمُدَقِّقِ.</div>}
+    <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => setMode(null)}>غَيِّرِ الطَّرِيقَةَ</button></div>;
+}
+
+/* ٩) الوظيفة الجديدة: شرح ← مواقف بالكلام */
+function Fn({ L, C, finish }) {
+  const F = L.fn; const cards = useMemo(() => F.cards(C), []); const g = useGate(); const [i, setI] = useState(-1), [miss, setMiss] = useState(0), [mp, setMp] = useState(null); const s0 = miss === 0 ? 3 : miss <= 2 ? 2 : 1; const sM = mp ? (mp.ok >= mp.max - 1 ? 3 : mp.ok >= mp.max * .6 ? 2 : 1) : 3; const st = F.map ? Math.max(1, Math.round((s0 + sM) / 2)) : s0;
+  return <div className="col">
+    <div className="card col" style={{ gap: 8, background: 'var(--acc-soft)' }}><b className="h2">{F.title}</b><div className="naskh" style={{ fontSize: 20, lineHeight: 2 }}>{F.explain(C)}</div></div>
+    {i === -1 ? <button className="btn lg" data-fstart style={{ alignSelf: 'center' }} onClick={() => setI(F.map ? -2 : 0)}>{F.map ? 'لُعْبَةُ الْخَرِيطَةِ ←' : 'إِلَى الْمَوَاقِفِ ←'}</button>
+      : i === -2 ? <MapGame M={F.map} C={C} onEnd={(o, m) => { setMp({ ok: o, max: m }); setI(0); }} />
+      : i < cards.length ? <div className="card col" style={{ gap: 8 }}><span className="pill">{i + 1} / {cards.length}</span><Talker def={F.char || C.me} who={F.who} text={cards[i].sit} /><Gate g={g} text={cards[i].model} C={C} />
+        <TeacherBar onGrade={x => g.grade(x, () => setI(i + 1), () => setMiss(m => m + 1))} /></div>
+        : <div className="card col center"><Stars n={st} /><Next onGo={() => finish(st)} /></div>}
+  </div>;
+}
+
+/* ١٠) الواقع */
+function Sim({ L, C, finish }) {
+  const S0 = L.sim; const S = { ...S0, char: typeof S0.char === 'function' ? S0.char(C) : S0.char, who: typeof S0.who === 'function' ? S0.who(C) : S0.who }; const steps = useMemo(() => S.steps(C), []); const g = useGate(); const [s, setS] = useState(0), [miss, setMiss] = useState(0), [end, setEnd] = useState(false); const st = miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+  if (end) return <div className="col center"><Talker def={S.char} who={S.who} text={S.end(C)} /><Stars n={st} /><Next onGo={() => finish(st)} label="لَوْحَةُ النُّجُومِ" /></div>;
+  const x = steps[s];
+  return <div className="col"><div className="note">{S.intro(C)}</div>
+    {C.scene && x.focus && <Scene3D spec={C.scene} me={C.me} focus={x.focus} labels={false} height={300} />}
+    <div className="card col" style={{ gap: 8 }}><span className="pill">{s + 1} / {steps.length}</span><Talker def={S.char} who={S.who} text={x.q} />
+      {x.words && <div className="row wrapf">{x.words.map(w => <span key={w} className="chip naskh">{w}</span>)}</div>}<Gate g={g} text={x.key} C={C} />
+      <TeacherBar onGrade={v => g.grade(v, () => { if (s + 1 < steps.length) setS(s + 1); else setEnd(true); }, () => setMiss(m => m + 1))} /></div></div>;
+}
+
+function GenderToggle({ g, set, big }) {
+  const sz = big ? 4 : 1.8;
+  return <div className="row" style={{ gap: 6 }}>{[['boy', 'وَلَدٌ'], ['girl', 'بِنْتٌ']].map(([k, t]) => <button key={k} data-gender={k} className={'chip' + (g === k ? ' on' : '')} style={big ? { padding: '10px 18px', fontSize: 20 } : null} onClick={() => set(k)}><Char def={ME[k]} s={sz} /> {t}</button>)}</div>;
+}
+/* ===== لوحة النهاية ===== */
+function Board({ L, C, done, reset }) {
+  const tot = Object.values(done).reduce((a, b) => a + b, 0);
+  return <div className="card col" style={{ gap: 6 }}><b className="h2">لَوْحَةُ النُّجُومِ · {C.name}</b>{STATIONS.map(s => <div key={s.id} className="row between" style={{ borderBottom: '1px dashed var(--line)' }}><span>{s.t}</span><span style={{ color: '#f5b301' }}>{done[s.id] ? STAR(done[s.id]) : '—'}</span></div>)}<b>الْمَجْمُوعُ: {tot}</b><button className="btn ghost sm" onClick={reset}>↺ إِعَادَةُ الدَّرْسِ</button></div>;
+}
+const PKEYS = ['gender', 'name', 'age', 'age_x', 'from', 'from_x', 'live', 'live_x'];
+function Lesson({ L, back, profile, setProfile }) {
+  const store = { get(k, d) { try { const v = localStorage.getItem(L.store + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(L.store + k, JSON.stringify(v)); } catch (e) { } } };
+  const [p, setP] = useState(() => store.get('p', { ...L.DEF })), [cur, setCur] = useState('story'), [done, setDone] = useState(() => store.get('done', {})), [harv, setHarv] = useState([]), [drawer, setDrawer] = useState(false);
+  useEffect(() => store.set('p', p), [p]); useEffect(() => store.set('done', done), [done]);
+  const first = useRef(true);
+  useEffect(() => { const d = {}; PKEYS.forEach(k => { const v = profile[k]; if (v !== undefined && v !== null && v !== '' && p[k] !== v) d[k] = v; }); if (Object.keys(d).length) setP(o => ({ ...o, ...d })); }, [profile]);
+  useEffect(() => { if (first.current) { first.current = false; return; } const d = {}; PKEYS.forEach(k => { const v = p[k]; if (v !== undefined && v !== null && v !== '' && v !== profile[k]) d[k] = v; }); if (Object.keys(d).length) setProfile(d); }, [p]);
+  const C = useMemo(() => { const sg = p.gender === 'girl', S = mkG(sg); const b = L.build(p, S, sg); return { ...b, S, sg, me: sg ? ME.girl : ME.boy, name: (p.name || '').trim() || S('{الطَّالِبَةُ|الطَّالِبُ}') }; }, [p]);
+  window.__dbg = { done, harv, cur, lesson: L.id };
+  const finish = id => (stars, nextId) => { setDone(d => ({ ...d, [id]: Math.max(stars || 0, d[id] || 0) })); const i = STATIONS.findIndex(s => s.id === id); setCur(nextId || (id === 'test' ? 'talk' : id === 'reread' ? 'talk' : (STATIONS[i + 1] || STATIONS[i]).id)); window.scrollTo(0, 0); };
+  const earn = k => setHarv(h => h.includes(k) ? h : [...h, k]);
+  const st = STATIONS.find(s => s.id === cur); const tot = Object.values(done).reduce((a, b) => a + b, 0);
+  const needData = false;
+  return <div className="wrap" style={{ maxWidth: 1100, paddingBottom: 90 }}>
+    <div className="row between wrapf" style={{ marginTop: 8 }}><div><b className="h2">تَوَاصُل الْمُتَقَدِّمُ · الدَّرْسُ {L.num}: {L.title}</b><div className="small mute">{L.sub}</div></div>
+      <div className="row wrapf" style={{ gap: 6 }}><GenderToggle g={p.gender} set={g => setProfile({ gender: g })} /><span className="pill">★ {tot}</span><button className="btn ghost sm" onClick={() => setDrawer(!drawer)}>الْمُعَلِّمُ</button><button className="btn ghost sm" onClick={back}>الدُّرُوسُ</button></div></div>
+    <Road cur={cur} done={done} go={setCur} me={C.me} />
+    {drawer && <div className="card small col" style={{ gap: 4 }}><b>مسار الحصة ({L.minutes} د) — {L.goal}</b><ol style={{ paddingRight: 18 }}>{L.route.map((r, i) => <li key={i}>{r}</li>)}</ol><Board L={L} C={C} done={done} reset={() => { setDone({}); setHarv([]); setCur('story'); }} /></div>}
+    <div className="card col fade" key={cur} style={{ gap: 10, marginTop: 8 }}>
+      <div className="row" style={{ gap: 8 }}><Icon n={st.ic} s={3} /><b className="h2">{STATIONS.indexOf(st) + 1}. {cur === 'fn' ? L.fn.title : cur === 'sim' ? L.sim.title : st.t}</b></div>
+      {needData ? <div className="note warn">{'ابْدَأْ بِالْمُعْطَيَاتِ أَوَّلًا (الْمَحَطَّةُ ٢).'}</div> : <>
+        {cur === 'story' && <Story L={L} C={C} finish={finish('story')} />}
+        {cur === 'data' && <Data L={L} p={p} setP={setP} C={C} finish={finish('data')} />}
+        {(cur === 'read' || cur === 'reread') && <Read key={cur} L={L} C={C} again={cur === 'reread'} finish={finish(cur)} />}
+        {cur === 'rules' && <Rules L={L} C={C} finish={finish('rules')} />}
+        {cur === 'test' && <Test L={L} C={C} finish={finish('test')} />}
+        {cur === 'talk' && <Talk L={L} C={C} earn={earn} finish={finish('talk')} />}
+        {cur === 'write' && <Write L={L} C={C} finish={finish('write')} />}
+        {cur === 'fn' && <Fn L={L} C={C} finish={finish('fn')} />}
+        {cur === 'sim' && <Sim L={L} C={C} finish={finish('sim')} />}</>}
+    </div>
+    {done.sim && cur === 'sim' && <Board L={L} C={C} done={done} reset={() => { setDone({}); setHarv([]); setCur('story'); }} />}
+    <div className="harvest"><div className="row" style={{ gap: 8, maxWidth: 1100, margin: '0 auto' }}><b className="small">حَصَادِي</b><div className="hv grow">{L.harvest.map(h => <div key={h.k} className={'hslot' + (harv.includes(h.k) ? ' on' : '')}><Icon n={h.ic} s={2} />{h.label}</div>)}</div><b className="small">{harv.length}/{L.harvest.length}</b></div></div>
+  </div>;
+}
+
+/* ===== مشهد ثلاثي الأبعاد يُبنى من معطيات الطالب (الدرس ٥: مكان أحبه) ===== */
+const mat3 = (c, o) => { const T = THREE; const m = new T.MeshLambertMaterial(Object.assign({ color: c }, o || {})); return m; };
+function bx(g, w, h, d, c, x, y, z, o) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat3(c, o)); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+function cy(g, rt, rb, h, c, x, y, z, seg, o) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 16), mat3(c, o)); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+function sp(g, r, c, x, y, z, o) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mat3(c, o)); m.position.set(x, y, z); g.add(m); return m; }
+function cn(g, r, h, c, x, y, z, seg) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg || 16), mat3(c)); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+const GLOW = c => ({ emissive: new THREE.Color(c), emissiveIntensity: .8 });
+function tree3(g, x, z, s, leaf, fruit) { cy(g, .1 * s, .15 * s, 1.1 * s, '#6b4423', x, 0, z); sp(g, .75 * s, leaf || '#16a34a', x, 1.55 * s, z); sp(g, .5 * s, leaf || '#22c55e', x + .35 * s, 1.35 * s, z + .2 * s); if (fruit) [[.4, 1.7, .5], [-.4, 1.5, .5], [.1, 2, .6], [-.2, 1.2, .6], [.5, 1.3, 0]].forEach(([a, b, c]) => sp(g, .12 * s, fruit, x + a * s, b * s, z + c * s)); }
+const BOOKC = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#14b8a6', '#ec4899'];
+/* الأشياء: تُبنى حول نقطة الأصل وتُرجع ارتفاعها */
+const TH3 = [
+  g => { bx(g, 1.8, .45, 2.6, '#8b5a2b', 0, 0, 0); bx(g, 1.7, .25, 2.5, '#f8fafc', 0, .45, 0); bx(g, 1.72, .1, 1.5, '#60a5fa', 0, .7, .45); bx(g, 1.1, .2, .45, '#ffffff', 0, .7, -.95); bx(g, 1.8, 1.1, .12, '#8b5a2b', 0, 0, -1.3); return 1.3; },
+  g => { bx(g, 1.8, .1, .9, '#a0522d', 0, .85, 0); [[-.8, -.38], [.8, -.38], [-.8, .38], [.8, .38]].forEach(([x, z]) => bx(g, .1, .85, .1, '#7a3e1d', x, 0, z)); bx(g, .6, .04, .4, '#374151', 0, .95, .05); bx(g, .6, .4, .04, '#111827', 0, .95, -.17); bx(g, .6, .08, .6, '#2563eb', 0, .45, .85); bx(g, .6, .6, .08, '#2563eb', 0, .5, 1.15); cy(g, .05, .05, .45, '#555', 0, 0, .85); return 1.45; },
+  g => { bx(g, 1.6, 2.5, .7, '#b45309', 0, 0, 0); bx(g, .03, 2.3, .02, '#7c2d12', 0, .1, .36); sp(g, .05, '#fcd34d', -.12, 1.3, .38); sp(g, .05, '#fcd34d', .12, 1.3, .38); return 2.6; },
+  g => { bx(g, 1.8, 2.2, .1, '#92400e', 0, 0, -.25); bx(g, .1, 2.2, .5, '#92400e', -.85, 0, 0); bx(g, .1, 2.2, .5, '#92400e', .85, 0, 0); [0, .72, 1.44, 2.12].forEach(y => bx(g, 1.7, .08, .5, '#92400e', 0, y, 0)); [.08, .8, 1.52].forEach((y, r) => { for (let k = 0; k < 8; k++) bx(g, .15, .45 + ((k + r) % 3) * .06, .36, BOOKC[(k + r * 3) % 8], -.68 + k * .19, y, .02); }); return 2.3; },
+  g => { cy(g, .9, .9, .08, '#a16207', 0, .75, 0, 28); cy(g, .08, .14, .75, '#78350f', 0, 0, 0); cy(g, .35, .35, .02, '#ffffff', 0, .83, 0, 20); return 1.0; },
+  g => { bx(g, 2.2, .45, .9, '#7c3aed', 0, 0, 0); bx(g, 1.9, .15, .78, '#8b5cf6', 0, .45, .05); bx(g, 2.2, .75, .25, '#6d28d9', 0, .45, -.33); bx(g, .25, .7, .9, '#6d28d9', -1.0, 0, 0); bx(g, .25, .7, .9, '#6d28d9', 1.0, 0, 0); return 1.3; },
+  g => { bx(g, 2, .35, 1, '#92400e', 0, 0, 0); bx(g, 1.9, .05, .9, '#3f2a14', 0, .35, 0); for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { const x = -.75 + i * .38, z = -.2 + j * .4; cy(g, .015, .015, .35, '#15803d', x, .38, z); sp(g, .1, ['#ef4444', '#f59e0b', '#ec4899', '#a855f7', '#fde047'][(i + j) % 5], x, .78, z); } return .95; },
+  g => { cy(g, 1.1, 1.2, .4, '#d1d5db', 0, 0, 0, 28); cy(g, 1, 1, .05, '#60a5fa', 0, .37, 0, 28); cy(g, .12, .15, 1, '#d1d5db', 0, .4, 0); cy(g, .45, .2, .15, '#d1d5db', 0, 1.4, 0); sp(g, .13, '#93c5fd', 0, 1.68, 0, GLOW('#1d4ed8')); return 1.85; },
+  g => { [-.55, .65].forEach(z => { bx(g, 1.7, .08, .45, '#a16207', 0, .45, z); bx(g, .08, .45, .4, '#78350f', -.72, 0, z); bx(g, .08, .45, .4, '#78350f', .72, 0, z); bx(g, 1.7, .38, .06, '#a16207', 0, .6, z - .22); }); return 1.1; },
+  g => { bx(g, 2.6, .03, 1.8, '#dc2626', 0, 0, 0); ['#fde047', '#2563eb', '#16a34a', '#ffffff'].forEach((c, k) => bx(g, 2.4, .035, .14, c, 0, 0, -.6 + k * .4)); bx(g, 2.6, .036, .08, '#7f1d1d', 0, 0, -.86); bx(g, 2.6, .036, .08, '#7f1d1d', 0, 0, .86); return .25; },
+  g => { bx(g, 2.4, .08, .8, '#e5e7eb', 0, .8, 0); [-1.1, 1.1].forEach(x => bx(g, .08, .8, .7, '#9ca3af', x, 0, 0)); [-.8, 0, .8].forEach(x => { bx(g, .6, .42, .05, '#111827', x, .95, -.2); bx(g, .55, .36, .052, '#38bdf8', x, .98, -.19, GLOW('#0369a1')); bx(g, .1, .1, .1, '#374151', x, .88, -.2); bx(g, .5, .03, .18, '#374151', x, .88, .15); }); return 1.5; },
+  g => { bx(g, 2.6, .02, 1.8, '#22c55e', 0, 0, 0); bx(g, .04, .025, 1.7, '#ffffff', 0, 0, 0); [-.4, .4].forEach(x => bx(g, .05, .6, .05, '#ffffff', x, 0, -.85)); bx(g, .85, .05, .05, '#ffffff', 0, .6, -.85); sp(g, .12, '#ffffff', .3, .12, .2); return .85; },
+  g => { for (let k = 0; k < 5; k++) bx(g, .8, .25 * (k + 1), .32, '#92400e', 0, 0, .75 - .32 * k); bx(g, .9, 1.4, .3, '#7c2d12', 0, 1.25, -.85); cn(g, .45, .55, '#fbbf24', 0, 2.65, -.85, 8); bx(g, .05, .9, 1.6, '#fbbf24', -.42, .4, .1); bx(g, .05, .9, 1.6, '#fbbf24', .42, .4, .1); return 3.2; },
+  g => { tree3(g, -.8, -.2, .9, '#6b8e23'); tree3(g, .35, .3, 1, '#7a9a3a'); tree3(g, 1.0, -.4, .8, '#6b8e23'); return 2.1; },
+  g => { bx(g, .08, 1.8, .08, '#dc2626', -.9, 0, -.25); bx(g, .08, 1.8, .08, '#dc2626', -.9, 0, .25); bx(g, .08, 1.8, .08, '#dc2626', .9, 0, -.25); bx(g, .08, 1.8, .08, '#dc2626', .9, 0, .25); bx(g, 1.9, .08, .08, '#dc2626', 0, 1.8, 0); bx(g, .02, 1.1, .02, '#444444', -.25, .7, 0); bx(g, .02, 1.1, .02, '#444444', .25, .7, 0); bx(g, .6, .06, .3, '#fbbf24', 0, .65, 0); return 2.0; },
+  g => { bx(g, 1.7, 2.5, .25, '#0f766e', 0, 0, 0); bx(g, 1.0, 1.6, .05, '#fde68a', 0, 0, .14); const s = sp(g, .5, '#fde68a', 0, 1.6, .12); s.scale.set(1, 1, .12); bx(g, 1.8, .14, .3, '#fbbf24', 0, 2.45, 0); return 2.7; },
+  g => { bx(g, .03, .7, .03, '#a3a3a3', 0, 2.75, 0); cy(g, .5, .2, .3, '#fbbf24', 0, 2.45, 0); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; sp(g, .09, '#fffbeb', Math.cos(a) * .55, 2.4, Math.sin(a) * .55, GLOW('#fde68a')); } return 3.5; },
+  g => { bx(g, 2.2, .06, 1.2, '#15803d', 0, .75, 0); [[-.95, -.5], [.95, -.5], [-.95, .5], [.95, .5]].forEach(([x, z]) => bx(g, .07, .75, .07, '#374151', x, 0, z)); bx(g, .03, .16, 1.24, '#ffffff', 0, .81, 0); bx(g, 2.2, .062, .03, '#ffffff', 0, .75, 0); return 1.1; },
+];
+const MYST3 = g => { bx(g, .8, .8, .8, '#f59e0b', 0, 0, 0); bx(g, .82, .12, .82, '#dc2626', 0, .6, 0); bx(g, .12, .82, .82, '#dc2626', 0, 0, 0); return 1.0; };
+/* ما يُرى من النافذة أو خلف السور */
+const VIEW3 = [
+  g => { bx(g, 60, .03, 3, '#4b5563', 0, -.08, -2.5); for (let x = -20; x <= 20; x += 2) bx(g, 1, .035, .12, '#ffffff', x, -.07, -2.5); bx(g, 1.4, .5, .7, '#ef4444', -3, 0, -2); bx(g, .8, .35, .65, '#fecaca', -3, .5, -2); bx(g, 1.4, .5, .7, '#2563eb', 2.5, 0, -3); bx(g, .8, .35, .65, '#bfdbfe', 2.5, .5, -3); [-5, 0, 5].forEach(x => { cy(g, .05, .05, 2.6, '#374151', x, 0, -1); sp(g, .15, '#fde68a', x, 2.65, -1, GLOW('#fbbf24')); }); [-6, -2, 2, 6].forEach((x, k) => bx(g, 3, 3 + k % 2 * 2, 2, ['#cbd5e1', '#e2e8f0', '#94a3b8', '#d6d3d1'][k], x, 0, -7)); },
+  g => { [[-3, -3], [0, -4.5], [3, -2.5], [-1.5, -8], [2, -9], [5, -6], [-5, -6]].forEach(([x, z], k) => tree3(g, x, z, 1 + (k % 3) * .2)); for (let k = 0; k < 14; k++) sp(g, .12, ['#ef4444', '#f59e0b', '#ec4899', '#fde047'][k % 4], -6 + k, .1, -1.2 - (k % 3) * .4); },
+  g => { bx(g, 60, .03, 3, '#fde68a', 0, -.08, -2); bx(g, 60, .03, 40, '#2563eb', 0, -.09, -23.5); sp(g, 1.4, '#fde047', 4, 4, -28, GLOW('#f59e0b')); bx(g, 1.4, .3, .5, '#ffffff', -3, 0, -8); bx(g, .06, 1.2, .06, '#78350f', -3, .3, -8); cn(g, .45, .9, '#f87171', -2.8, .5, -8, 3); },
+  g => { cn(g, 5, 8, '#4d7c0f', -4, 0, -15); cn(g, 6, 10, '#3f6212', 3, 0, -19); cn(g, 1.2, 2, '#ffffff', 3, 8, -19); cn(g, 4, 6, '#65a30d', 8, 0, -13); [[-2, -4], [1, -5], [4, -4]].forEach(([x, z]) => tree3(g, x, z, .9)); },
+  g => { bx(g, 9, .03, 5.5, '#16a34a', 0, -.07, -4.5); bx(g, .06, .035, 5.4, '#ffffff', 0, -.06, -4.5); [-4.2, 4.2].forEach(x => { bx(g, .06, .9, .06, '#ffffff', x, 0, -5.3); bx(g, .06, .9, .06, '#ffffff', x, 0, -3.7); bx(g, .06, .06, 1.6, '#ffffff', x, .9, -4.5); }); sp(g, .2, '#ffffff', 1, .2, -4); },
+  g => { bx(g, 16, .03, 11, '#d6d3d1', 0, -.07, -6); const f = new THREE.Group(); f.position.set(0, 0, -6); f.scale.set(.8, .8, .8); g.add(f); TH3[7](f); [-4, 4].forEach(x => { bx(g, 1.6, .08, .45, '#a16207', x, .45, -6); bx(g, .1, .45, .4, '#78350f', x, 0, -6); }); [[-6, -9], [6, -9], [-6, -3], [6, -3]].forEach(([x, z]) => tree3(g, x, z, .9)); },
+  g => { [[-6, -4, '#fecaca'], [-2, -5, '#fde68a'], [2.2, -4, '#bfdbfe'], [6, -5, '#bbf7d0'], [0, -9, '#e9d5ff']].forEach(([x, z, c]) => { bx(g, 3, 2.4, 2.4, c, x, 0, z); const r = cn(g, 2.3, 1.2, '#b91c1c', x, 2.4, z, 4); r.rotation.y = Math.PI / 4; bx(g, .5, .5, .05, '#38bdf8', x - .6, 1.2, z + 1.22); bx(g, .5, .9, .05, '#78350f', x + .6, 0, z + 1.22); }); },
+  g => { bx(g, 60, .03, 2.6, '#38bdf8', 0, -.07, -4); [[-5, -2], [-1, -2.2], [3, -1.9], [-3, -6.5], [1.5, -6.8], [5.5, -6.3]].forEach(([x, z]) => tree3(g, x, z, .9)); bx(g, 3, .12, 3, '#a16207', 6, .1, -4); },
+  g => { ['#65a30d', '#a3e635', '#ca8a04', '#84cc16', '#facc15', '#4d7c0f', '#a3e635', '#ca8a04', '#65a30d'].forEach((c, k) => bx(g, 60, .03, 1.6, c, 0, -.07, -1.8 - k * 1.7)); bx(g, 2, 1.8, 1.6, '#b91c1c', 6, 0, -9); cn(g, 1.5, 1, '#78350f', 6, 1.8, -9, 4); },
+];
+const VDEF3 = g => { [[-3, -3], [2, -4], [5, -7], [-4, -8]].forEach(([x, z]) => tree3(g, x, z, 1)); };
+const DOORC = ['#8b5a2b', '#f8fafc', '#1f2937', '#1f2937', '#93c5fd', null, '#8b5a2b'];
+function door3(g, i, nm) {
+  const big = i === 3, hw = big ? 1.15 : .65, H = big ? 2.7 : 2.3;
+  bx(g, .15, H, .22, '#e5e7eb', -hw, 0, 0); bx(g, .15, H, .22, '#e5e7eb', hw, 0, 0); bx(g, hw * 2 + .15, .15, .22, '#e5e7eb', 0, H, 0);
+  if (i === 5) { [[.35, .3], [.7, .2], [1.05, .1]].forEach(([z, h]) => bx(g, 1.4, h, .35, '#d6d3d1', 0, 0, z)); return H; }
+  const leaf = (side, w) => { const pv = new THREE.Group(); pv.position.set(side * hw, 0, 0); pv.rotation.y = side * 1.15; g.add(pv); const o = i === 4 ? { transparent: true, opacity: .45 } : null; bx(pv, w, H - .05, .07, DOORC[i] || '#8b5a2b', -side * w / 2, 0, 0, o); if (i === 2 || i === 3) for (let k = 1; k < 4; k++) bx(pv, .04, H - .2, .09, '#6b7280', -side * k * w / 4, .1, 0); sp(pv, .05, '#fcd34d', -side * (w - .12), 1.1, .06); };
+  if (big) { leaf(-1, hw); leaf(1, hw); } else leaf(1, hw * 2 - .1);
+  if (i === 6) bx(g, 1.8, .5, .08, '#1e3a8a', 0, H + .15, .14);
+  return H + (i === 6 ? .7 : 0);
+}
+function best3(W, i, out, G, add) {
+  const at = (x, z, grp) => { const g = new THREE.Group(); g.position.set(x, 0, z); W.add(g); G.best.push(g); return g; };
+  if (i === 0) { const g = at(-3.7, -3.0); bx(g, 1, .4, .9, '#f97316', 0, 0, 0); bx(g, 1, .7, .2, '#ea580c', 0, .4, -.35); cy(g, .03, .03, 1.7, '#374151', .75, 0, -.3); cn(g, .3, .35, '#fde68a', .75, 1.6, -.3); sp(g, .12, '#fffbeb', .75, 1.6, -.3, GLOW('#fde68a')); bx(g, .3, .05, .22, '#3b82f6', -.1, .42, .05); return add([-3.7, 2.2, -3.0]); }
+  if (i === 1) { const g = at(0, -2.5); bx(g, 2.6, .02, 3.2, '#fde047', 0, .01, 0, { transparent: true, opacity: .5, emissive: new THREE.Color('#facc15'), emissiveIntensity: .5 }); return add([0, 1.0, -2.4]); }
+  if (i === 2) { const g = at(out ? -4.6 : -5.0, 0); if (out) bx(g, .1, 2.2, 2.4, '#a16207', 0, 0, 0); [[-.8, '#f472b6'], [0, '#60a5fa'], [.8, '#fbbf24']].forEach(([z, c], k) => { bx(g, .06, .65, .55, '#78350f', .1, 1.25 + (k % 2) * .25, z); bx(g, .07, .5, .4, c, .12, 1.32 + (k % 2) * .25, z); }); return add([out ? -4.4 : -4.8, 2.4, 0]); }
+  if (i === 3) { const g = at(-3.7, -3.0); tree3(g, 0, 0, 1.05, '#15803d', '#fde047'); return add([-3.7, 2.6, -3.0]); }
+  if (i === 4) { const g = at(out ? 4.6 : 5.0, -.8); if (out) bx(g, .1, 2.2, 1.6, '#a16207', 0, 0, 0); bx(g, .06, 1, 1.3, '#78350f', -.1, 1.1, 0); bx(g, .07, .8, 1.1, '#fef9c3', -.12, 1.2, 0); sp(g, .15, '#ef4444', -.16, 1.75, -.25); bx(g, .08, .25, .5, '#22c55e', -.16, 1.3, .15); return add([out ? 4.4 : 4.8, 2.4, -.8]); }
+  if (i === 5) { const g = at(-3.7, -3.0); cy(g, .45, .45, .06, '#a16207', 0, .7, 0); cy(g, .06, .1, .7, '#78350f', 0, 0, 0); const l = sp(g, .3, '#d97706', 0, .9, 0); l.scale.set(1.4, .6, .8); [0, 1, 2].forEach(k => sp(g, .07 + k * .02, '#ffffff', .05 * k, 1.25 + k * .3, 0, { transparent: true, opacity: .6 })); return add([-3.7, 2.2, -3.0]); }
+  if (i === 6) { const g = new THREE.Group(); g.position.set(out ? 4 : 1.6, 0, out ? -9 : -11); W.add(g); G.best.push(g); cy(g, .45, .55, 6, '#f5f5f4', 0, 0, 0); cy(g, .75, .75, .2, '#d6d3d1', 0, 4.4, 0); cn(g, .5, 1.1, '#16a34a', 0, 6, 0); sp(g, .1, '#fde047', 0, 7.2, 0, GLOW('#f59e0b')); return add(out ? [4, 7.6, -9] : [1.6, 3.3, -4.3]); }
+  if (i === 7) { const g = at(-3.7, -3.0); ['#ef4444', '#3b82f6', '#22c55e'].forEach((c, k) => sp(g, .22, c, -.4 + k * .4, .22, .2 * k)); [['#f59e0b', 0], ['#a855f7', .3], ['#14b8a6', .6]].forEach(([c, y], k) => bx(g, .3, .3, .3, c, .5, y, -.3)); return add([-3.7, 1.6, -3.0]); }
+  if (i === 8) return add([0, 3.4, 0]);
+  const g = at(-3.7, -3.0); MYST3(g); return add([-3.7, 1.5, -3.0]);
+}
+function build3(sp0) {
+  const T = THREE, W = new T.Group(), G = { where: [], door: [], inside: [], best: [], feel: [] }, A = [];
+  const out = sp0.out, wc = sp0.wall || '#f1f5f9';
+  const slot = (x, z, grp) => { const g = new T.Group(); g.position.set(x, 0, z); W.add(g); if (grp) G[grp].push(g); return g; };
+  const item = (g, it, arr, myst) => it.i >= 0 && arr[it.i] ? arr[it.i](g) : myst(g);
+  const ww = sp0.first.i === 0 && !out ? 2.6 : 1.7;
+  if (!out) {
+    bx(W, 10.4, .1, 8.4, sp0.floor || '#d6b48a', 0, -.1, 0);
+    bx(W, .15, 3.6, 8.4, wc, -5.2, 0, 0); bx(W, .15, 3.6, 8.4, wc, 5.2, 0, 0);
+    bx(W, 10.4, 1.0, .15, wc, 0, 0, -4.2); bx(W, 10.4, .55, .15, wc, 0, 3.05, -4.2);
+    bx(W, 5.2 - ww, 2.05, .15, wc, -(ww + (5.2 - ww) / 2), 1.0, -4.2); bx(W, 5.2 - ww, 2.05, .15, wc, ww + (5.2 - ww) / 2, 1.0, -4.2);
+    bx(W, ww * 2 + .2, .12, .32, '#ffffff', 0, .92, -4.15); bx(W, ww * 2 + .2, .12, .25, '#ffffff', 0, 3.0, -4.2); bx(W, .1, 2.05, .22, '#ffffff', 0, 1.0, -4.2);
+    bx(W, 8.1, .35, .15, wc, -1.15, 0, 4.2); bx(W, .3, .35, .15, wc, 5.05, 0, 4.2);
+  } else {
+    bx(W, 14, .1, 10, '#7cc46a', 0, -.1, 0);
+    for (let x = -6.6; x <= 6.6; x += 1.1) bx(W, .1, .8, .1, '#a16207', x, 0, -4.6);
+    for (let z = -4.6; z <= 4.4; z += 1.1) { bx(W, .1, .8, .1, '#a16207', -6.6, 0, z); bx(W, .1, .8, .1, '#a16207', 6.6, 0, z); }
+    bx(W, 13.3, .07, .06, '#a16207', 0, .6, -4.6); bx(W, .06, .07, 9, '#a16207', -6.6, .6, -.1); bx(W, .06, .07, 9, '#a16207', 6.6, .6, -.1);
+  }
+  const vg = new T.Group(); vg.position.set(0, 0, out ? -5 : -4.4); W.add(vg);
+  bx(vg, 70, .02, 40, '#86c96a', 0, -.12, -20);
+  (sp0.view.i >= 0 && VIEW3[sp0.view.i] ? VIEW3[sp0.view.i] : VDEF3)(vg);
+  A.push({ id: 'view', g: 'where', p: out ? [0, 2.2, -7] : [0, 3.3, -4.2], t: sp0.view.t });
+  const dg = slot(3.8, 4.2, 'door'); const dh = door3(dg, sp0.door.i >= 0 ? sp0.door.i : 0, sp0.place); A.push({ id: 'door', g: 'door', p: [3.8, dh + .2, 4.2], t: sp0.door.t });
+  if (sp0.door.i === 6) A.push({ id: 'sign', g: 'door', p: [3.8, dh - .25, 4.35], t: sp0.place, sign: true });
+  const fi = sp0.first.i;
+  if (fi === 0 && !out) A.push({ id: 'first', g: 'door', p: [0, 1.9, -4.0], t: sp0.first.t });
+  else if (fi === 4 || fi === 6) { const g = slot(3.6, 2.9, 'door'); bx(g, 1.1, .03, 2.4, fi === 4 ? '#b91c1c' : '#9ca3af', 0, 0, 0); if (fi === 6) { bx(g, .08, 1.3, 2.4, '#e5e7eb', -.75, 0, 0); } A.push({ id: 'first', g: 'door', p: [3.6, .6, 2.6], t: sp0.first.t }); }
+  else { const g = slot(out ? 0 : 2.8, -3.3, 'door'); let h = 1;
+    if (fi === 1) h = TH3[3](g); else if (fi === 2) { bx(g, 1.8, 1.1, .06, '#78350f', 0, .3, -.2); bx(g, 1.6, .9, .07, '#38bdf8', 0, .4, -.19); sp(g, .15, '#fde047', .5, 1.05, -.14); cn(g, .45, .5, '#15803d', -.3, .4, -.14, 3); h = 1.5; }
+    else if (fi === 3) { tree3(g, 0, 0, 1.5); h = 3.2; } else if (fi === 5) { cy(g, .3, .22, .5, '#c2410c', 0, 0, 0); sp(g, .4, '#16a34a', 0, .85, 0); sp(g, .3, '#22c55e', .2, 1.15, .1); h = 1.4; }
+    else if (fi === 7) h = TH3[7](g); else if (fi === 0) h = .2; else h = MYST3(g);
+    A.push({ id: 'first', g: 'door', p: [out ? 0 : 2.8, h + .15, -3.3], t: sp0.first.t }); }
+  [['mid', 0, .2], ['rt', 3.2, .2], ['lf', -3.2, .2]].forEach(([k, x, z]) => { const it = sp0[k]; const g = slot(x, z, 'inside'); const h = item(g, it, TH3, MYST3); A.push({ id: k, g: 'inside', p: [x, h + .15, z], t: it.t }); });
+  best3(W, sp0.best.i, out, G, p => A.push({ id: 'best', g: 'best', p, t: sp0.best.t }));
+  A.push({ id: 'me', g: 'feel', p: [2.3, 0, 2.8], t: sp0.feel, me: true });
+  W.userData = { G }; return { W, A };
+}
+const disp3 = o => o.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(x => x.dispose()); });
+const PRESET3 = { inside: { th: 0, ph: .62, rad: 12.5, tg: [0, .8, 0] }, where: { th: 0, ph: .3, rad: 6, tg: [0, 1.6, -4.2] }, whereO: { th: 0, ph: .28, rad: 10, tg: [0, 1.4, -5] }, door: { th: .6, ph: .36, rad: 7.2, tg: [3.6, 1.1, 3.4] }, feel: { th: .3, ph: .25, rad: 5.8, tg: [2.3, 1, 2.8] } };
+function Scene3D({ spec, focus, labels: lab0 = true, height = 380, sticky = false, me, parts }) {
+  const host = useRef(null), cv = useRef(null), R = useRef({}), lref = useRef({});
+  const [labels, setLabels] = useState(lab0), [loc, setLoc] = useState(null), [err, setErr] = useState(null), [anch, setAnch] = useState([]);
+  useEffect(() => setLabels(lab0), [lab0]);
+  useEffect(() => setLoc(null), [focus]);
+  const f = loc || focus || null; const key = JSON.stringify(spec);
+  useEffect(() => {
+    if (!window.THREE) { setErr(1); return; }
+    let r; try { r = new THREE.WebGLRenderer({ antialias: true }); if (!r.getContext()) throw 0; } catch (e) { setErr(1); return; }
+    const el = host.current; r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); cv.current.appendChild(r.domElement);
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#cfe8ff');
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a6a4a, .9)); const dl = new THREE.DirectionalLight(0xffffff, .55); dl.position.set(5, 10, 7); scene.add(dl);
+    const cam = new THREE.PerspectiveCamera(45, 1, .1, 200);
+    const S = R.current; Object.assign(S, { r, scene, cam, th: 0, ph: .62, rad: 12.5, tg: new THREE.Vector3(0, .8, 0), want: { th: 0, ph: .62, rad: 12.5, tg: new THREE.Vector3(0, .8, 0) }, anchors: [], pulse: [], t0: performance.now() });
+    const size = () => { const w = el.clientWidth || 600; r.setSize(w, height); cam.aspect = w / height; cam.updateProjectionMatrix(); };
+    size(); window.addEventListener('resize', size);
+    let raf; const v = new THREE.Vector3();
+    const loop = () => { raf = requestAnimationFrame(loop); const W = S.want; S.th += (W.th - S.th) * .07; S.ph += (W.ph - S.ph) * .07; S.rad += (W.rad - S.rad) * .07; S.tg.lerp(W.tg, .07);
+      cam.position.set(S.tg.x + S.rad * Math.sin(S.th) * Math.cos(S.ph), S.tg.y + S.rad * Math.sin(S.ph), S.tg.z + S.rad * Math.cos(S.th) * Math.cos(S.ph)); cam.lookAt(S.tg);
+      const t = (performance.now() - S.t0) / 1000; S.pulse.forEach(g => { const k = 1 + .06 * Math.sin(t * 5); g.scale.set(k, k, k); });
+      r.render(scene, cam);
+      const w = r.domElement.clientWidth, h = r.domElement.clientHeight;
+      S.anchors.forEach(a => { const d = lref.current[a.id]; if (!d) return; v.set(a.p[0], a.p[1], a.p[2]).project(cam); d.style.transform = `translate(${(v.x * .5 + .5) * w}px,${(-v.y * .5 + .5) * h}px) translate(-50%,-100%)`; d.style.display = v.z < 1 ? 'block' : 'none'; });
+    };
+    loop();
+    let drag = null; const c = r.domElement; c.style.touchAction = 'none'; c.style.cursor = 'grab';
+    const dn = e => { drag = { x: e.clientX, y: e.clientY }; }, mv = e => { if (!drag) return; S.want.th -= (e.clientX - drag.x) * .008; S.want.ph = Math.max(.08, Math.min(1.35, S.want.ph + (e.clientY - drag.y) * .006)); drag = { x: e.clientX, y: e.clientY }; }, up = () => { drag = null; };
+    c.addEventListener('pointerdown', dn); window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', size); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); disp3(scene); r.dispose(); try { r.forceContextLoss(); } catch (e) { } c.remove(); };
+  }, []);
+  useEffect(() => { const S = R.current; if (!S.scene) return; if (S.world) { S.scene.remove(S.world); disp3(S.world); } const { W, A } = build3(spec); S.world = W; S.scene.add(W); S.anchors = A; S.G = W.userData.G; setAnch(A); }, [key]);
+  useEffect(() => { const S = R.current; if (!S.scene || !S.G) return;
+    let P = PRESET3[f === 'where' && spec.out ? 'whereO' : f] || PRESET3.inside;
+    if (f === 'best') { const a = S.anchors.find(x => x.id === 'best'); if (a) P = { th: a.p[0] < -1 ? .55 : a.p[0] > 1 ? -.55 : 0, ph: .35, rad: 6.5, tg: [a.p[0], Math.min(a.p[1], 2) * .6, a.p[2]] }; }
+    S.want = { th: P.th, ph: P.ph, rad: P.rad, tg: new THREE.Vector3(...P.tg) };
+    S.pulse.forEach(g => g.scale.set(1, 1, 1)); S.pulse = f && S.G[f] ? S.G[f] : []; }, [f, key, anch.length]);
+  const chip = { position: 'absolute', left: 0, top: 0, pointerEvents: 'none', display: 'none', zIndex: 3 };
+  const lbl = hot => ({ display: 'inline-block', background: hot ? '#ea580c' : 'rgba(255,255,255,.92)', color: hot ? '#fff' : '#1b1b1b', border: '2px solid #2a1d24', borderRadius: 8, padding: '0 8px', fontFamily: 'Noto Naskh Arabic', fontSize: 16, fontWeight: 700, whiteSpace: 'nowrap', boxShadow: '2px 2px 0 #2a1d24' });
+  if (err) return <div className="note warn">{'الْمَشْهَدُ ثُلَاثِيُّ الْأَبْعَادِ لَا يَعْمَلُ عَلَى هَذَا الْجِهَازِ.'}</div>;
+  return <div ref={host} data-scene3d style={{ position: sticky ? 'sticky' : 'relative', top: sticky ? 4 : undefined, zIndex: sticky ? 6 : 1, height, borderRadius: 12, overflow: 'hidden', border: '3px solid var(--edge)', background: '#cfe8ff', boxShadow: '4px 4px 0 var(--edge)' }}>
+    <div ref={cv} style={{ position: 'absolute', inset: 0 }} />
+    {anch.map(a => <div key={a.id} ref={el => { lref.current[a.id] = el; }} style={chip}>
+      {a.me ? <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>{f === 'feel' && labels && a.t && <span style={lbl(true)}>{a.t}</span>}{f === 'feel' && <span style={{ animation: 'floaty .6s infinite' }}><Icon n="heart" s={2.6} /></span>}<Char def={me || ME.boy} s={3.2} anim={f === 'feel'} /></div>
+        : a.sign ? <span style={{ ...lbl(false), background: '#1e3a8a', color: '#fff', fontSize: 13 }}>{a.t}</span>
+        : labels ? <span style={lbl(f === a.g)}>{a.t}</span>
+        : f === a.g ? <span style={{ display: 'inline-block', color: '#ea580c', fontSize: 30, fontWeight: 900, textShadow: '0 0 3px #fff, 0 0 3px #fff', animation: 'floaty .6s infinite' }}>▼</span> : null}
+    </div>)}
+    {(labels || f === 'where') && spec.loc && <div className="naskh" style={{ position: 'absolute', top: 8, right: 8, zIndex: 4, ...lbl(f === 'where'), whiteSpace: 'normal', maxWidth: '70%' }}>{labels ? <>{spec.place}: {spec.loc}</> : <Icon n="globe" s={2} />}</div>}
+    <div style={{ position: 'absolute', bottom: 6, left: 6, right: 6, zIndex: 5, display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+      <button className="chip" data-lbl3 style={{ background: labels ? '#16a34a' : 'rgba(255,255,255,.9)', color: labels ? '#fff' : '#1b1b1b', fontSize: 14 }} onClick={() => setLabels(!labels)}>{labels ? 'الْكَلِمَاتُ: ظَاهِرَةٌ' : 'الْكَلِمَاتُ: مَخْفِيَّةٌ'}</button>
+      {parts && parts.map((h, n) => <button key={h.k} data-part={h.k} className="chip" style={{ background: f === h.k ? '#ea580c' : 'rgba(255,255,255,.9)', color: f === h.k ? '#fff' : '#1b1b1b', fontSize: 14 }} onClick={() => setLoc(loc === h.k ? null : h.k)}>{n + 1} · {h.label}</button>)}
+      <span className="small" style={{ background: 'rgba(255,255,255,.85)', color: '#1b1b1b', borderRadius: 6, padding: '0 6px' }}>{'اسْحَبْ لِتَدُورَ حَوْلَ الْمَكَانِ'}</span>
+    </div>
+  </div>;
+}
+
+/* ================= محتوى الدروس الثلاثة ================= */
+const pk = (arr, i, x) => (i === -1 && (x || '').trim()) ? x.trim() : (arr[i] !== undefined ? arr[i] : arr[0]);
+const kid = (t, T, h, long) => ({ style: long ? 'long' : 'short', pal: { t, T, h, b: '#facc15' } });
+
+/* ---------- الدرس ١: مَنْ أَنَا؟ ---------- */
+const AGE_W = ['اثْنَتَا عَشْرَةَ سَنَةً', 'ثَلَاثَ عَشْرَةَ سَنَةً', 'أَرْبَعَ عَشْرَةَ سَنَةً', 'خَمْسَ عَشْرَةَ سَنَةً', 'سِتَّ عَشْرَةَ سَنَةً', 'سَبْعَ عَشْرَةَ سَنَةً', 'ثَمَانِيَ عَشْرَةَ سَنَةً'];
+const FROM = ['سُورِيَا', 'الْأُرْدُنِّ', 'فِلَسْطِينَ', 'مِصْرَ', 'الْعِرَاقِ', 'لُبْنَانَ', 'الْمَغْرِبِ', 'الْجَزَائِرِ', 'الْيَمَنِ', 'السُّودَانِ', 'لِيبْيَا', 'تُرْكِيَا'];
+const LIVE = ['تُرْكِيَا', 'كَنَدَا', 'أَلْمَانْيَا', 'السُّوِيدِ', 'بِرِيطَانْيَا', 'فَرَنْسَا', 'أَمْرِيكَا', 'هُولَنْدَا', 'الْأُرْدُنِّ', 'قَطَرَ'];
+const PASSION = ['كُرَةِ الْقَدَمِ', 'كُرَةِ السَّلَّةِ', 'الرَّسْمِ', 'الْقِرَاءَةِ', 'الْبَرْمَجَةِ', 'التَّصْوِيرِ', 'الطَّبْخِ', 'السِّبَاحَةِ', 'الْخَطِّ الْعَرَبِيِّ', 'رُكُوبِ الْخَيْلِ', 'الْأَلْعَابِ الْإِلِكْتُرُونِيَّةِ', 'الْإِنْشَادِ', 'الْعُلُومِ وَالتَّجَارِبِ'];
+const SINCE = ['{كُنْتُ صَغِيرَةً|كُنْتُ صَغِيرًا}', 'ثَلَاثِ سَنَوَاتٍ', 'سَنَتَيْنِ', 'الصَّفِّ الْخَامِسِ', 'الصَّيْفِ الْمَاضِي'];
+const WHY = ['أَنْسَى تَعَبَ الْيَوْمِ', 'أَتَعَلَّمُ شَيْئًا جَدِيدًا كُلَّ مَرَّةٍ', 'أُعَبِّرُ عَنْ نَفْسِي', 'أَتَحَدَّى نَفْسِي', 'أَلْتَقِي بِأَصْدِقَائِي', 'أَشْعُرُ أَنَّنِي أَصْنَعُ شَيْئًا جَمِيلًا'];
+const TRAIT1 = ['أَصْبِرُ حَتَّى أُنْهِيَ مَا أَبْدَأُ', 'أُسَاعِدُ زُمَلَائِي فِي الدُّرُوسِ', 'أَتَعَلَّمُ بِسُرْعَةٍ', 'أَتَكَلَّمُ ثَلَاثَ لُغَاتٍ', 'أُنَظِّمُ وَقْتِي جَيِّدًا', 'لَا أَسْتَسْلِمُ بِسُهُولَةٍ', 'أَسْأَلُ عَنْ كُلِّ شَيْءٍ'];
+const GOAL = ['{طَبِيبَةً|طَبِيبًا}', '{مُهَنْدِسَةً|مُهَنْدِسًا}', '{مُبَرْمِجَةً|مُبَرْمِجًا}', '{مُعَلِّمَةً|مُعَلِّمًا}', '{صَحَفِيَّةً|صَحَفِيًّا}', '{مُصَمِّمَةً|مُصَمِّمًا}', '{رَائِدَةَ أَعْمَالٍ|رَائِدَ أَعْمَالٍ}', '{مُحَامِيَةً|مُحَامِيًا}', '{طَيَّارَةً|طَيَّارًا}', '{لَاعِبَةً مُحْتَرِفَةً|لَاعِبًا مُحْتَرِفًا}'];
+const PLAN = ['أَدْرُسُ الْعُلُومَ بِجِدٍّ', 'أَتَعَلَّمُ الْبَرْمَجَةَ عَلَى الْإِنْتَرْنِتْ', 'أَقْرَأُ كُلَّ يَوْمٍ', 'أَتَدَرَّبُ كُلَّ أُسْبُوعٍ', 'أَشْتَرِكُ فِي الْمُسَابَقَاتِ', 'أَتَعَلَّمُ الْإِنْجِلِيزِيَّةَ جَيِّدًا'];
+const L1 = {
+  id: 1, num: '١', store: 'twADV1:', title: 'مَنْ أَنَا؟', sub: 'تَعْرِيفٌ مُرَتَّبٌ غَنِيٌّ: مَنْ أَنَا ← شَغَفِي وَسَبَبُهُ ← مَا يُمَيِّزُنِي ← طُمُوحِي · الْوَظِيفَةُ الْجَدِيدَةُ: تَقْدِيمُ شَخْصٍ آخَرَ', minutes: 45, goal: 'من الجملة الواحدة «أحب الكرة» إلى تعريف من أربع خانات بأسباب وأدلة',
+  DEF: { gender: null, name: '', age: 2, from: 0, live: 0, since: 0, why: 0, plan: 0 },
+  ready: p => p.passion !== undefined && p.trait !== undefined && p.goal !== undefined,
+  missing: p => [p.passion === undefined && 'شَغَفِي', p.trait === undefined && 'مَا يُمَيِّزُنِي', p.goal === undefined && 'طُمُوحِي'],
+  story: { title: 'الْجُمْلَةُ الْوَاحِدَةُ', char: kid('#0ea5e9', '#0369a1', '#1b120c'),
+    paras: S => [
+      'كَانَ سَامِرٌ يَحْلُمُ بِأَنْ يَنْضَمَّ إِلَى فَرِيقِ الْإِذَاعَةِ فِي مَدْرَسَتِهِ. وَفِي يَوْمِ الِاخْتِبَارِ، وَقَفَ أَمَامَ ثَلَاثَةِ مُعَلِّمِينَ.',
+      'قَالَتِ الْمُعَلِّمَةُ: «عَرِّفْنَا بِنَفْسِكَ». فَقَالَ: «أَنَا سَامِرٌ… أُحِبُّ الْكُرَةَ». ثُمَّ سَكَتَ. انْتَظَرُوا قَلِيلًا، ثُمَّ قَالُوا: «شُكْرًا… التَّالِي».',
+      'خَرَجَ سَامِرٌ حَزِينًا، فَلَقِيَهُ هَادِي، مُذِيعُ الْمَدْرَسَةِ، وَسَأَلَهُ: «مَاذَا قُلْتَ لَهُمْ؟». فَلَمَّا سَمِعَ الْجَوَابَ ضَحِكَ وَقَالَ: «جُمْلَةٌ وَاحِدَةٌ؟! الْمُسْتَمِعُ يُرِيدُ أَنْ يَعْرِفَكَ، لَا أَنْ يَعْرِفَ اسْمَكَ فَقَطْ».',
+      'أَخْرَجَ هَادِي وَرَقَةً، وَرَسَمَ عَلَيْهَا أَرْبَعَةَ مُرَبَّعَاتٍ: مَنْ أَنْتَ؟ مَاذَا تُحِبُّ، وَلِمَاذَا؟ بِمَاذَا تَتَمَيَّزُ؟ إِلَى مَاذَا تَطْمَحُ؟',
+      'فِي تِلْكَ اللَّيْلَةِ، مَلَأَ سَامِرٌ الْمُرَبَّعَاتِ، وَتَدَرَّبَ أَمَامَ الْمِرْآةِ حَتَّى صَارَ يَقُولُهَا بِلَا وَرَقَةٍ.',
+      'فِي الْأُسْبُوعِ التَّالِي طَلَبَ فُرْصَةً ثَانِيَةً، وَقَالَ: «اسْمِي سَامِرٌ، وَعُمْرِي أَرْبَعَ عَشْرَةَ سَنَةً. ⟪أَنَا شَغُوفٌ بِـ⟫كُرَةِ الْقَدَمِ ⟪مُنْذُ⟫ كُنْتُ صَغِيرًا، ⟪وَالسَّبَبُ أَنَّنِي⟫ أَتَعَلَّمُ مِنْهَا الصَّبْرَ وَالْعَمَلَ مَعَ الْفَرِيقِ. ⟪وَمَا يُمَيِّزُنِي أَنَّنِي⟫ أَصِفُ الْمُبَارَيَاتِ بِصَوْتٍ عَالٍ لِأَصْدِقَائِي. ⟪وَأَطْمَحُ إِلَى أَنْ أَصِيرَ⟫ مُعَلِّقًا رِيَاضِيًّا».',
+      'نَظَرَ الْمُعَلِّمُونَ بَعْضُهُمْ إِلَى بَعْضٍ، ثُمَّ قَالَتِ الْمُعَلِّمَةُ: «مُعَلِّقٌ رِيَاضِيٌّ؟ إِذَنْ سَتُقَدِّمُ فَقْرَةَ الرِّيَاضَةِ يَوْمَ الْخَمِيسِ».',
+    ],
+    gloss: [['يَنْضَمَّ', 'يَدْخُلَ وَيَصِيرَ عُضْوًا'], ['شَغُوفٌ بِـ', 'يُحِبُّ الشَّيْءَ حُبًّا كَبِيرًا'], ['يُمَيِّزُنِي', 'يَجْعَلُنِي مُخْتَلِفًا عَنْ غَيْرِي'], ['أَطْمَحُ', 'أُرِيدُ بِقُوَّةٍ وَأَسْعَى'], ['مُعَلِّقٌ رِيَاضِيٌّ', 'مَنْ يَصِفُ الْمُبَارَاةَ لِلنَّاسِ']],
+    plot: [
+      { q: 'لِمَاذَا لَمْ يُقْبَلْ سَامِرٌ فِي الْمَرَّةِ الْأُولَى؟', o: ['لِأَنَّهُ عَرَّفَ بِنَفْسِهِ بِجُمْلَةٍ وَاحِدَةٍ قَصِيرَةٍ', 'لِأَنَّهُ تَكَلَّمَ بِالْعَامِّيَّةِ', 'لِأَنَّهُ تَأَخَّرَ عَنِ الِاخْتِبَارِ'] },
+      { q: 'مَا الَّذِي غَيَّرَ الْقِصَّةَ؟', o: ['وَرَقَةُ هَادِي ذَاتُ الْمُرَبَّعَاتِ الْأَرْبَعَةِ', 'نَصِيحَةُ الْمُدِيرِ', 'مُبَارَاةٌ فَازَ بِهَا سَامِرٌ'] },
+      { q: 'كَيْفَ اسْتَعَدَّ سَامِرٌ لِلْفُرْصَةِ الثَّانِيَةِ؟', o: ['تَدَرَّبَ أَمَامَ الْمِرْآةِ حَتَّى قَالَهَا بِلَا وَرَقَةٍ', 'حَفِظَ نَصًّا كَتَبَهُ هَادِي', 'قَرَأَ مِنَ الْوَرَقَةِ أَمَامَ الْمُعَلِّمِينَ'] },
+      { q: 'لِمَاذَا اخْتَارَتْهُ الْمُعَلِّمَةُ لِفَقْرَةِ الرِّيَاضَةِ بِالذَّاتِ؟', o: ['لِأَنَّهُ يَطْمَحُ إِلَى أَنْ يَصِيرَ مُعَلِّقًا رِيَاضِيًّا', 'لِأَنَّهُ أَطْوَلُ الطُّلَّابِ', 'لِأَنَّ هَادِيًا طَلَبَ ذَلِكَ'] },
+    ],
+    events: ['حَلُمَ سَامِرٌ بِفَرِيقِ الْإِذَاعَةِ.', 'عَرَّفَ بِنَفْسِهِ بِجُمْلَةٍ وَاحِدَةٍ، فَرُفِضَ.', 'رَسَمَ لَهُ هَادِي أَرْبَعَةَ مُرَبَّعَاتٍ.', 'تَدَرَّبَ أَمَامَ الْمِرْآةِ.', 'عَرَّفَ بِنَفْسِهِ تَعْرِيفًا كَامِلًا.', 'صَارَ مُقَدِّمَ فَقْرَةِ الرِّيَاضَةِ.'],
+    vault: ['أَنْضَمُّ إِلَى', 'أَنَا شَغُوفٌ بِـ', 'مُنْذُ كُنْتُ صَغِيرًا', 'وَالسَّبَبُ أَنَّنِي', 'مَا يُمَيِّزُنِي أَنَّنِي', 'أَطْمَحُ إِلَى أَنْ أَصِيرَ', 'فُرْصَةٌ ثَانِيَةٌ', 'بِلَا وَرَقَةٍ'] },
+  sections: (C, p) => [
+    { note: 'الْخَانَةُ ١: مَنْ أَنَا؟' },
+    { k: 'age', title: 'عُمْرِي', opts: ['12', '13', '14', '15', '16', '17', '18'], other: 'مَثَلًا: عِشْرُونَ سَنَةً' },
+    { k: 'from', title: 'أَنَا مِنْ', opts: FROM, other: 'اكْتُبِ الْبَلَدَ' },
+    { k: 'live', title: 'وَأَعِيشُ الْآنَ فِي', opts: LIVE, other: 'اكْتُبِ الْبَلَدَ أَوِ الْمَدِينَةَ' },
+    { note: 'الْخَانَةُ ٢: شَغَفِي — مُنْذُ مَتَى؟ وَلِمَاذَا؟' },
+    { k: 'passion', title: C.S('أَنَا {شَغُوفَةٌ|شَغُوفٌ} بِـ'), opts: PASSION, other: 'مَثَلًا: الْفَلَكِ' },
+    { k: 'since', title: 'مُنْذُ', opts: SINCE.map(C.S), other: 'مَثَلًا: انْتَقَلْنَا إِلَى هُنَا' },
+    { k: 'why', title: 'وَالسَّبَبُ أَنَّنِي', opts: WHY, other: 'مَثَلًا: أَرَى الْعَالَمَ بِعَيْنٍ أُخْرَى' },
+    { note: 'الْخَانَةُ ٣: مَا يُمَيِّزُنِي' },
+    { k: 'trait', title: 'وَمَا يُمَيِّزُنِي أَنَّنِي', opts: TRAIT1, other: 'مَثَلًا: أُصْلِحُ الْأَجْهِزَةَ' },
+    { note: 'الْخَانَةُ ٤: طُمُوحِي وَخُطَّتِي' },
+    { k: 'goal', title: 'وَأَطْمَحُ إِلَى أَنْ أَصِيرَ', opts: GOAL.map(C.S), other: 'مَثَلًا: مُتَرْجِمًا' },
+    { k: 'plan', title: 'وَلِذَلِكَ', opts: PLAN, other: 'مَثَلًا: أُشَاهِدُ دُرُوسًا عَنِ الطِّبِّ' },
+  ],
+  harvest: [{ k: 'who', ic: 'tag', label: 'مَنْ أَنَا؟', why: 'الِاسْمُ وَالْعُمْرُ وَالْبَلَدُ' }, { k: 'passion', ic: 'heart', label: 'شَغَفِي وَسَبَبُهُ', why: 'لَا «أُحِبُّ» فَقَطْ: مُنْذُ مَتَى؟ وَلِمَاذَا؟' }, { k: 'trait', ic: 'star', label: 'مَا يُمَيِّزُنِي', why: 'شَيْءٌ فِيكَ لَيْسَ فِي غَيْرِكَ' }, { k: 'goal', ic: 'globe', label: 'طُمُوحِي وَخُطَّتِي', why: 'الْهَدَفُ + مَا تَفْعَلُهُ لَهُ الْآنَ' }, { k: 'close', ic: 'hand', label: 'الْخِتَامُ', why: 'جُمْلَةٌ لَطِيفَةٌ تُنْهِي الْكَلَامَ' }],
+  build: (p, S, sg) => ({ para: [
+    { k: 'who', fu: `⟪اسْمِي⟫ ⟦${(p.name || '').trim() || S('{رِيمُ|عُمَرُ}')}⟧⟪، وَعُمْرِي⟫ ⟦${pk(AGE_W, p.age, p.age_x)}⟧⟪. أَنَا مِنْ⟫ ⟦${pk(FROM, p.from, p.from_x)}⟧⟪، وَأَعِيشُ الْآنَ فِي⟫ ⟦${pk(LIVE, p.live, p.live_x)}⟧.` },
+    { k: 'passion', fu: `⟪أَنَا ${sg ? 'شَغُوفَةٌ' : 'شَغُوفٌ'} بِـ⟫⟦${pk(PASSION, p.passion, p.passion_x)}⟧ ⟪مُنْذُ⟫ ⟦${S(pk(SINCE, p.since, p.since_x))}⟧⟪، وَالسَّبَبُ أَنَّنِي⟫ ⟦${pk(WHY, p.why, p.why_x)}⟧.` },
+    { k: 'trait', fu: `⟪وَمَا يُمَيِّزُنِي أَنَّنِي⟫ ⟦${pk(TRAIT1, p.trait, p.trait_x)}⟧.` },
+    { k: 'goal', fu: `⟪وَأَطْمَحُ إِلَى أَنْ أَصِيرَ⟫ ⟦${S(pk(GOAL, p.goal, p.goal_x))}⟧⟪، وَلِذَلِكَ⟫ ⟦${pk(PLAN, p.plan, p.plan_x)}⟧.` },
+    { k: 'close', fu: '⟪هَذَا أَنَا… وَيَسْعَدُنِي أَنْ أَتَعَرَّفَ إِلَيْكُمْ.⟫' },
+  ] }),
+  rules: C => [
+    { t: 'مِنْ «أُحِبُّ» إِلَى «أَنَا شَغُوفٌ بِـ»', b: <>«أُحِبُّ الْكُرَةَ» جُمْلَةٌ فَقِيرَةٌ… السَّامِعُ لَا يَعْرِفُ عَنْكَ شَيْئًا.<br />أُحِبُّ ← <B>{C.S('أَنَا {شَغُوفَةٌ|شَغُوفٌ} بِـ')}</B> + اسْمٌ: بِكُرَةِ الْقَدَمِ<br />مُنْذُ مَتَى؟ ← <B>مُنْذُ</B> كُنْتُ صَغِيرًا · مُنْذُ ثَلَاثِ سَنَوَاتٍ<br />لِمَاذَا؟ ← <B>وَالسَّبَبُ أَنَّنِي</B> + فِعْلٌ<br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[1].fu} /></> },
+    { t: '«أَنَّنِي» وَ«أَنْ»', b: <><B>مَا يُمَيِّزُنِي أَنَّنِي</B> + فِعْلٌ عَادِيٌّ: أَنَّنِي أَتَعَلَّمُ<br /><B>أَطْمَحُ إِلَى أَنْ</B> + فِعْلٌ آخِرُهُ فَتْحَةٌ: أَنْ أَصِيرَ — لَا «أَنْ أَصِيرُ»<br />وَبَعْدَ «أَصِيرَ» تَنْتَهِي الْمِهْنَةُ بِـ«ـًا»: طَبِيبًا · مُهَنْدِسَةً<br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[3].fu} /></> },
+    { t: 'كَلِمَاتٌ أَقْوَى', b: <>أُرِيدُ ← <B>أَطْمَحُ إِلَى</B><br />أَنَا شَاطِرٌ فِي ← <B>مَا يُمَيِّزُنِي أَنَّنِي</B><br />هِوَايَتِي ← <B>شَغَفِي</B><br />«عَشَانْ» ← <B>لِأَنَّ / وَالسَّبَبُ أَنَّ</B><br />«بِدِّي» ← <B>أُرِيدُ</B> · «هَلَّأْ» ← <B>الْآنَ</B></> },
+  ],
+  test: { sort: { title: 'جُمْلَةٌ فَقِيرَةٌ أَمْ غَنِيَّةٌ؟', cats: [{ t: 'فَقِيرَةٌ', ic: 'question' }, { t: 'غَنِيَّةٌ', ic: 'star' }],
+    items: [['أُحِبُّ الرَّسْمَ.', 0], ['أَنَا شَغُوفٌ بِالرَّسْمِ مُنْذُ صِغَرِي.', 1], ['أُرِيدُ أَنْ أَصِيرَ طَبِيبًا.', 0], ['أَطْمَحُ إِلَى أَنْ أَصِيرَ طَبِيبًا، وَلِذَلِكَ أَدْرُسُ الْعُلُومَ.', 1], ['أَنَا جَيِّدٌ.', 0], ['مَا يُمَيِّزُنِي أَنَّنِي أُنْهِي مَا أَبْدَأُ.', 1], ['هِوَايَتِي الْكُرَةُ.', 0], ['أُحِبُّ الْقِرَاءَةَ لِأَنَّنِي أُسَافِرُ بِخَيَالِي.', 1], ['أَنَا مِنْ هُنَاكَ.', 0], ['أَتَعَلَّمُ الْبَرْمَجَةَ مُنْذُ سَنَتَيْنِ، وَالسَّبَبُ أَنَّنِي أُحِبُّ التَّحَدِّيَ.', 1]] },
+    fix: C => [
+      { q: 'أَطْمَحُ إِلَى أَنْ ____ مُهَنْدِسًا.', o: ['أَصِيرَ', 'أَصِيرُ'] },
+      { q: 'أَنَا شَغُوفٌ ____ الْقِرَاءَةِ.', o: ['بِـ', 'عَلَى'] },
+      { q: 'مَا يُمَيِّزُنِي ____ أُسَاعِدُ زُمَلَائِي.', o: ['أَنَّنِي', 'لِأَنَّنِي'] },
+      { q: 'أُرِيدُ أَنْ أَصِيرَ ____.', o: ['طَبِيبًا', 'طَبِيبٌ'] },
+      { q: 'أَتَعَلَّمُ الْعَرَبِيَّةَ ____ ثَلَاثِ سَنَوَاتٍ.', o: ['مُنْذُ', 'حَتَّى'] },
+      { q: 'أَيُّ تَعْرِيفٍ مُرَتَّبٌ؟', o: ['مَنْ أَنَا ← شَغَفِي ← مَا يُمَيِّزُنِي ← طُمُوحِي', 'طُمُوحِي ← اسْمِي ← شَغَفِي ← عُمْرِي'] },
+    ] },
+  transfer: C => ['{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} فِي مُقَابَلَةِ عَمَلٍ صَيْفِيٍّ', '{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} لِفَرِيقٍ رِيَاضِيٍّ جَدِيدٍ', '{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} فِي أَوَّلِ يَوْمٍ بِمَدْرَسَةٍ جَدِيدَةٍ', '{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} فِي أَوَّلِ مَقْطَعٍ لِقَنَاتِ{كِ|كَ}', '{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} لِأُسْرَةٍ {تَسْتَضِيفُكِ|تَسْتَضِيفُكَ} فِي رِحْلَةٍ', '{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} فِي مُسَابَقَةِ إِلْقَاءٍ'].map(C.S),
+  checks: [['مَنْ أَنَا', /اسمي|عمري/], ['الشَّغَفُ', /شغوف|احب/], ['مُنْذُ / السَّبَبُ', /منذ|السبب|لان/], ['مَا يُمَيِّزُنِي', /يميزني|انني/], ['الطُّمُوحُ وَالْخُطَّةُ', /اطمح|لذلك/], ['الْخِتَامُ', /يسعدني|هذا انا|شكرا/]],
+  fn: { title: 'وَظِيفَةٌ جَدِيدَةٌ: تَقْدِيمُ شَخْصٍ آخَرَ', who: 'مُذِيعُ الْمَدْرَسَةِ', char: { style: 'short', pal: { t: '#7c3aed', T: '#5b21b6', h: '#1b120c' } },
+    explain: C => <>{C.S('{عَرَّفْتِ|عَرَّفْتَ}')} بِنَفْسِ{C.S('{كِ|كَ}')}… وَالْآنَ {C.S('{تُقَدِّمِينَ|تُقَدِّمُ}')} غَيْرَ{C.S('{كِ|كَ}')} لِلنَّاسِ. كُلُّ «أَنَا» تَصِيرُ «هُوَ / هِيَ»:<br />اسْمِي ← <B>اسْمُهُ</B> · أَنَا شَغُوفٌ ← <B>هُوَ شَغُوفٌ</B> · يُمَيِّزُنِي أَنَّنِي ← <B>يُمَيِّزُهُ أَنَّهُ</B> · أَطْمَحُ ← <B>يَطْمَحُ</B> · أَنْ أَصِيرَ ← <B>أَنْ يَصِيرَ</B><br />وَلِلْبِنْتِ: <B>هِيَ شَغُوفَةٌ · يُمَيِّزُهَا أَنَّهَا · تَطْمَحُ</B> · وَالْبِدَايَةُ: <B>أُقَدِّمُ لَكُمْ…</B></>,
+    cards: C => [
+      { sit: C.S('فَقْرَةُ الرِّيَاضَةِ بَعْدَ دَقِيقَةٍ! {قَدِّمِي|قَدِّمْ} سَامِرًا لِلْمُسْتَمِعِينَ.'), model: '⟪أُقَدِّمُ لَكُمْ⟫ سَامِرًا. ⟪هُوَ شَغُوفٌ بِـ⟫كُرَةِ الْقَدَمِ ⟪مُنْذُ⟫ كَانَ صَغِيرًا، ⟪وَمَا يُمَيِّزُهُ أَنَّهُ⟫ يَصِفُ الْمُبَارَيَاتِ بِصَوْتٍ عَالٍ، ⟪وَيَطْمَحُ إِلَى أَنْ يَصِيرَ⟫ مُعَلِّقًا رِيَاضِيًّا.' },
+      { sit: C.S('جَاءَ مُعَلِّمٌ جَدِيدٌ. {قَدِّمِي|قَدِّمْ} لَهُ صَدِيقًا {لَكِ|لَكَ}.'), model: '⟪أُقَدِّمُ لَكَ⟫ صَدِيقِي … ⟪هُوَ شَغُوفٌ بِـ⟫… ⟪مُنْذُ⟫ … ⟪وَمَا يُمَيِّزُهُ أَنَّهُ⟫ … ⟪وَيَطْمَحُ إِلَى أَنْ يَصِيرَ⟫ …' },
+      { sit: C.S('ضَيْفٌ فِي الْبَيْتِ. {قَدِّمِي|قَدِّمْ} لَهُ أُخْتَ{كِ|كَ} أَوْ أُمَّ{كِ|كَ}.'), model: '⟪أُقَدِّمُ لَكَ⟫ أُخْتِي … ⟪هِيَ شَغُوفَةٌ بِـ⟫… ⟪وَمَا يُمَيِّزُهَا أَنَّهَا⟫ … ⟪وَتَطْمَحُ إِلَى أَنْ تَصِيرَ⟫ …' },
+      { sit: C.S('{عَرِّفِي|عَرِّفْ} بِ{نَفْسِكِ|نَفْسِكَ} أَوَّلًا، ثُمَّ {قَدِّمِي|قَدِّمْ} مَنْ بِجَانِبِ{كِ|كَ}.'), model: '⟪أَنَا⟫ … ⟪وَهَذَا زَمِيلِي⟫ … ⟪هُوَ شَغُوفٌ بِـ⟫… ⟪أَمَّا أَنَا فَـ⟫…' },
+    ] },
+  sim: { title: 'الْوَاقِعُ: مُقَابَلَةُ الْقَبُولِ', who: 'مُشْرِفَةُ بَرْنَامَجِ «الْقَادَةُ الصِّغَارُ»', char: { style: 'hijab', adult: 'f', pal: { h: '#0ea5e9', t: '#f2b632', T: '#c98a12' } },
+    intro: C => C.S('بَرْنَامَجٌ صَيْفِيٌّ لِلتَّطَوُّعِ يَقْبَلُ عَشَرَةَ طُلَّابٍ فَقَطْ. الْمُشْرِفَةُ {تُقَابِلُكِ|تُقَابِلُكَ} الْآنَ… لَا وَرَقَةَ، وَلَا عَامِّيَّةَ. الْمُعَلِّمُ هُوَ الْحَكَمُ.'),
+    steps: C => [
+      { q: C.S('أَهْلًا! {تَفَضَّلِي|تَفَضَّلْ}… {عَرِّفِينَا|عَرِّفْنَا} بِ{نَفْسِكِ|نَفْسِكَ} بِاخْتِصَارٍ.'), key: C.para[0].fu },
+      { q: C.S('مَا الشَّيْءُ الَّذِي {تُحِبِّينَهُ|تُحِبُّهُ} كَثِيرًا؟ مُنْذُ مَتَى؟ وَلِمَاذَا؟'), key: C.para[1].fu },
+      { q: C.S('عِنْدَنَا مِئَةُ مُتَقَدِّمٍ… لِمَاذَا {نَخْتَارُكِ أَنْتِ|نَخْتَارُكَ أَنْتَ}؟'), key: C.para[2].fu },
+      { q: C.S('أَيْنَ {تَرَيْنَ نَفْسَكِ|تَرَى نَفْسَكَ} بَعْدَ عَشْرِ سَنَوَاتٍ؟'), key: C.para[3].fu },
+      { q: C.S('سُؤَالٌ أَخِيرٌ: هَلْ {عِنْدَكِ|عِنْدَكَ} سُؤَالٌ لَنَا؟'), key: '⟪نَعَمْ، مَتَى⟫ يَبْدَأُ الْبَرْنَامَجُ؟ ⟪وَمَاذَا⟫ سَأَتَعَلَّمُ فِيهِ؟' },
+    ],
+    end: C => C.S('مُقَابَلَةٌ مُمْتَازَةٌ، {عَرَفْنَاكِ|عَرَفْنَاكَ} جَيِّدًا. مَبْرُوكٌ… {قُبِلْتِ|قُبِلْتَ} فِي الْبَرْنَامَجِ!') },
+  route: ['الحكاية «الجملة الواحدة»: قراءة ← أسئلة الحبكة ← الخزانة ← «رتّب الأحداث» (٨ د).', 'المعطيات ← الفقرة: الشخصية تقولها سطرًا سطرًا (٥ د).', 'برج القراءة (٣ د).', 'التحليل: الخريطة، من «أحب» إلى «شغوف بـ»، «أنّني/أنْ»، كلمات أقوى (٥ د).', 'الاختبار: «فقيرة أم غنية؟» + «مصلح الجمل»؛ إن قلّت النجوم ← إعادة القراءة (٥ د).', 'الكلام بلا نص ← «دقيقة النقل» في مواقف جديدة (٧ د).', 'الكتابة موجهة أو حرة + المدقق + الدفتر (٥ د).', 'الوظيفة الجديدة: تقديم شخص آخر (هو/هي) (٤ د).', 'الواقع: مقابلة القبول (٣ د).'],
+};
+
+/* ---------- الدرس ٢: يَوْمِي ---------- */
+const WAKE_L = ['الرَّابِعَةِ وَالنِّصْفِ', 'الْخَامِسَةِ', 'الْخَامِسَةِ وَالنِّصْفِ', 'السَّادِسَةِ', 'السَّادِسَةِ وَالرُّبْعِ', 'السَّادِسَةِ وَالنِّصْفِ', 'السَّابِعَةِ', 'السَّابِعَةِ وَالرُّبْعِ', 'السَّابِعَةِ وَالنِّصْفِ', 'الثَّامِنَةِ', 'الثَّامِنَةِ وَالنِّصْفِ', 'التَّاسِعَةِ', 'التَّاسِعَةِ وَالنِّصْفِ', 'الْعَاشِرَةِ', 'الْحَادِيَةَ عَشْرَةَ', 'الثَّانِيَةَ عَشْرَةَ ظُهْرًا'];
+const WAKE = WAKE_L.map(h => 'السَّاعَةِ ' + h);
+const SLEEP_L = ['الثَّامِنَةِ', 'الثَّامِنَةِ وَالنِّصْفِ', 'التَّاسِعَةِ', 'التَّاسِعَةِ وَالنِّصْفِ', 'الْعَاشِرَةِ', 'الْعَاشِرَةِ وَالنِّصْفِ', 'الْحَادِيَةَ عَشْرَةَ', 'الْحَادِيَةَ عَشْرَةَ وَالنِّصْفِ', 'الثَّانِيَةَ عَشْرَةَ لَيْلًا', 'الْوَاحِدَةِ بَعْدَ مُنْتَصَفِ اللَّيْلِ', 'الثَّانِيَةِ بَعْدَ مُنْتَصَفِ اللَّيْلِ'];
+const SLEEP = SLEEP_L.map(h => 'السَّاعَةِ ' + h);
+const FIRST = ['أَغْسِلُ وَجْهِي', 'أُصَلِّي الْفَجْرَ', 'أُرَتِّبُ سَرِيرِي', 'أَشْرَبُ كُوبًا مِنَ الْمَاءِ', 'أَفْتَحُ النَّافِذَةَ', 'أَتَوَضَّأُ', 'أَقْرَأُ وِرْدًا مِنَ الْقُرْآنِ', 'أَلْبَسُ ثِيَابِي', 'أُطْعِمُ قِطَّتِي', 'أَمْشِي قَلِيلًا', 'أُوقِظُ أَخِي الصَّغِيرَ', 'أَنْظُرُ إِلَى هَاتِفِي'];
+const multi = (arr, sel, cus) => (Array.isArray(sel) ? sel : []).map(i => arr[i]).filter(Boolean).concat(Array.isArray(cus) ? cus : []);
+const mdef = (arr, sel, cus) => { const m = multi(arr, sel, cus); return m.length ? m : [arr[0]]; };
+const chain = xs => !xs.length ? '…' : xs.length === 1 ? `⟦${xs[0]}⟧` : xs.slice(0, -1).map(x => `⟦${x}⟧`).join('⟪، ثُمَّ⟫ ') + `⟪، وَبَعْدَ ذَلِكَ⟫ ⟦${xs[xs.length - 1]}⟧`;
+const andJ = xs => !xs.length ? '…' : xs.map(x => `⟦${x}⟧`).join('⟪، وَ⟫');
+const BEFORE = ['أَتَنَاوَلُ فُطُورِي', 'أُحَضِّرُ حَقِيبَتِي', 'أُرَاجِعُ دَرْسًا سَرِيعًا', 'أُسَاعِدُ أُمِّي قَلِيلًا', 'أَشْرَبُ الْحَلِيبَ', 'أُوَدِّعُ عَائِلَتِي'];
+const HOW = ['بِالْحَافِلَةِ', 'بِالسَّيَّارَةِ مَعَ أَبِي', 'مَشْيًا', 'بِالْمِتْرُو', 'بِالدَّرَّاجَةِ'];
+const DUR = ['خَمْسَ دَقَائِقَ', 'عَشْرَ دَقَائِقَ', 'رُبْعَ سَاعَةٍ', 'عِشْرِينَ دَقِيقَةً', 'نِصْفَ سَاعَةٍ', 'خَمْسًا وَأَرْبَعِينَ دَقِيقَةً', 'سَاعَةً كَامِلَةً', 'سَاعَةً وَنِصْفًا'];
+const AFTER2 = ['أَرْتَاحُ قَلِيلًا', 'أَتَغَدَّى مَعَ عَائِلَتِي', 'أُنْهِي وَاجِبَاتِي'];
+const ACT2 = ['أَتَدَرَّبُ فِي النَّادِي', 'أَحْفَظُ الْقُرْآنَ فِي الْمَسْجِدِ', 'أَخْرُجُ مَعَ أَصْدِقَائِي', 'أَتَعَلَّمُ الْبَرْمَجَةَ', 'أُسَاعِدُ أَبِي فِي عَمَلِهِ', 'أَذْهَبُ إِلَى دَرْسٍ خُصُوصِيٍّ', 'أَلْعَبُ كُرَةَ الْقَدَمِ', 'أَرْسُمُ', 'أَقْرَأُ قِصَّةً', 'أُسَاعِدُ فِي الْبَيْتِ'];
+const FREQ = ['دَائِمًا', 'غَالِبًا', 'أَحْيَانًا', 'نَادِرًا مَا'];
+const EVE = ['أَجْلِسُ مَعَ عَائِلَتِي', 'أَقْرَأُ كِتَابًا', 'أُشَاهِدُ مُسَلْسَلًا', 'أَلْعَبُ عَلَى الْحَاسُوبِ', 'أَتَكَلَّمُ مَعَ أَصْدِقَائِي', 'أَتَعَشَّى مَعَ عَائِلَتِي', 'أُرَاجِعُ دُرُوسِي', 'أُصَلِّي الْعِشَاءَ', 'أُحَضِّرُ حَقِيبَةَ الْغَدِ'];
+const HARD = [{ t: 'الِاسْتِيقَاظُ صَبَاحًا', fix: 'أَنَامَ مُبَكِّرًا' }, { t: 'الْوَاجِبَاتُ بَعْدَ يَوْمٍ طَوِيلٍ', fix: 'أُنْهِيَهَا قَبْلَ الْمَغْرِبِ' }, { t: 'تَرْكُ الْهَاتِفِ قَبْلَ النَّوْمِ', fix: 'أَضَعَهُ بَعِيدًا عَنْ سَرِيرِي' }, { t: 'الطَّرِيقُ الطَّوِيلُ', fix: 'أَقْرَأَ أَوْ أُرَاجِعَ فِيهِ' }];
+const L2 = {
+  id: 2, num: '٢', store: 'twADV2b:', title: 'يَوْمِي', sub: 'سَرْدُ الْيَوْمِ بِتَرْتِيبٍ زَمَنِيٍّ دَقِيقٍ: قَبْلَ أَنْ / بَعْدَ أَنْ · الْمُدَّةُ · التَّكْرَارُ · الْوَظِيفَةُ الْجَدِيدَةُ: خُطَّةُ الْغَدِ', minutes: 45, goal: 'من «بصحى… بعدين بروح» إلى يوم مرتّب بالوقت والمدة والتكرار',
+  DEF: { gender: null, name: '', wake: 6, first: [], before: 0, how: 0, dur: 3, after: 1, freq: 1, sleep: 4, act: [], eve: [] },
+  ready: p => multi(FIRST, p.first, p.first_c).length > 0 && multi(ACT2, p.act, p.act_c).length > 0 && multi(EVE, p.eve, p.eve_c).length > 0 && p.hard !== undefined,
+  missing: p => [p.hard === undefined && 'أَصْعَبُ شَيْءٍ'],
+  story: { title: 'أَيْنَ يَذْهَبُ وَقْتِي؟', char: kid('#16a34a', '#15803d', '#2b1a0e'),
+    paras: S => [
+      'كَانَ زِيَادٌ يَقُولُ دَائِمًا: «لَيْسَ عِنْدِي وَقْتٌ!». فَاتَهُ تَدْرِيبُ السِّبَاحَةِ ثَلَاثَ مَرَّاتٍ، فَقَالَ لَهُ الْمُدَرِّبُ: «مَرَّةٌ أُخْرَى، وَتَخْرُجُ مِنَ الْفَرِيقِ».',
+      'سَمِعَتْ أُخْتُهُ لَيْلَى ذَلِكَ، فَقَالَتْ: «أَعْطِنِي يَوْمًا وَاحِدًا، وَسَأُخْبِرُكَ أَيْنَ يَذْهَبُ وَقْتُكَ». وَأَخَذَتْ وَرَقَةً وَقَلَمًا.',
+      'فِي الْيَوْمِ التَّالِي كَتَبَتْ كُلَّ شَيْءٍ: اسْتَيْقَظَ فِي السَّابِعَةِ وَالنِّصْفِ، وَبَقِيَ فِي سَرِيرِهِ مَعَ هَاتِفِهِ حَتَّى الثَّامِنَةِ. ثُمَّ خَرَجَ بِلَا فُطُورٍ، وَرَكَضَ إِلَى الْحَافِلَةِ.',
+      'بَعْدَ أَنْ رَجَعَ نَامَ سَاعَةً، ثُمَّ جَلَسَ أَمَامَ الْأَلْعَابِ «دَقَائِقَ قَلِيلَةً»… دَامَتْ سَاعَتَيْنِ! وَفِي الْمَسَاءِ بَدَأَ وَاجِبَاتِهِ مُتْعَبًا، فَأَنْهَاهَا فِي الْحَادِيَةَ عَشْرَةَ.',
+      'فِي اللَّيْلِ وَضَعَتْ لَيْلَى الْوَرَقَةَ أَمَامَهُ. قَرَأَ زِيَادٌ، وَسَكَتَ طَوِيلًا، ثُمَّ قَالَ: «ثَلَاثُ سَاعَاتٍ… لِلْهَاتِفِ وَالْأَلْعَابِ؟!».',
+      'كَتَبَ زِيَادٌ جَدْوَلًا جَدِيدًا: «⟪أَسْتَيْقِظُ⟫ فِي السَّابِعَةِ، ⟪وَقَبْلَ أَنْ أَخْرُجَ⟫ أَتَنَاوَلُ فُطُورِي. ⟪وَبَعْدَ أَنْ أَرْجِعَ⟫ أُنْهِي وَاجِبَاتِي، ⟪ثُمَّ⟫ أَذْهَبُ إِلَى التَّدْرِيبِ. ⟪وَلَا أَلْعَبُ إِلَّا⟫ نِصْفَ سَاعَةٍ ⟪بَعْدَ⟫ الْعَشَاءِ».',
+      'بَعْدَ شَهْرٍ وَقَفَ زِيَادٌ فِي سِبَاقِ الْمَدْرَسَةِ. وَعِنْدَمَا وَصَلَ ثَانِيًا، كَانَتْ لَيْلَى تُصَفِّقُ… وَفِي يَدِهَا الْوَرَقَةُ الْقَدِيمَةُ.',
+    ],
+    gloss: [['فَاتَهُ', 'لَمْ يَلْحَقْهُ'], ['دَامَتْ', 'اسْتَمَرَّتْ'], ['جَدْوَلٌ', 'تَرْتِيبُ الْأَعْمَالِ بِالسَّاعَاتِ'], ['لَا… إِلَّا', 'فَقَطْ']],
+    plot: [
+      { q: 'مَا مُشْكِلَةُ زِيَادٍ فِي الْبِدَايَةِ؟', o: ['يَظُنُّ أَنَّهُ لَا يَمْلِكُ وَقْتًا، فَيَفُوتُهُ التَّدْرِيبُ', 'لَا يُحِبُّ السِّبَاحَةَ', 'مَرِيضٌ وَمُتْعَبٌ دَائِمًا'] },
+      { q: 'كَيْفَ عَرَفَ أَيْنَ يَذْهَبُ وَقْتُهُ؟', o: ['كَتَبَتْ أُخْتُهُ يَوْمَهُ سَاعَةً بِسَاعَةٍ', 'سَأَلَ الْمُدَرِّبَ', 'اشْتَرَى سَاعَةً جَدِيدَةً'] },
+      { q: 'أَيْنَ ضَاعَ أَكْثَرُ وَقْتِهِ؟', o: ['فِي الْهَاتِفِ وَالْأَلْعَابِ', 'فِي الْحَافِلَةِ', 'فِي الْوَاجِبَاتِ'] },
+      { q: 'لِمَاذَا كَانَتِ الْوَرَقَةُ الْقَدِيمَةُ فِي يَدِ لَيْلَى فِي النِّهَايَةِ؟', o: ['لِأَنَّ التَّغْيِيرَ بَدَأَ مِنْ تِلْكَ الْوَرَقَةِ', 'لِأَنَّهَا نَسِيَتْهَا فِي يَدِهَا', 'لِأَنَّهَا وَاجِبٌ مَدْرَسِيٌّ'] },
+    ],
+    events: ['فَاتَ زِيَادًا التَّدْرِيبُ ثَلَاثَ مَرَّاتٍ.', 'قَرَّرَتْ لَيْلَى أَنْ تَكْتُبَ يَوْمَهُ.', 'بَقِيَ فِي سَرِيرِهِ مَعَ الْهَاتِفِ.', 'لَعِبَ سَاعَتَيْنِ بَدَلَ دَقَائِقَ.', 'قَرَأَ الْوَرَقَةَ وَكَتَبَ جَدْوَلًا جَدِيدًا.', 'وَصَلَ ثَانِيًا فِي السِّبَاقِ.'],
+    vault: ['قَبْلَ أَنْ أَخْرُجَ', 'بَعْدَ أَنْ أَرْجِعَ', 'حَتَّى الثَّامِنَةِ', 'دَامَتْ سَاعَتَيْنِ', 'لَا أَلْعَبُ إِلَّا', 'دَائِمًا', 'جَدْوَلٌ', 'عِنْدَمَا'] },
+  sections: (C, p) => [
+    { note: 'الصَّبَاحُ' },
+    { k: 'wake', title: 'أَسْتَيْقِظُ فِي السَّاعَةِ…', opts: WAKE_L, other: 'مَثَلًا: السَّاعَةِ السَّابِعَةِ إِلَّا رُبْعًا' },
+    { k: 'first', multi: 1, need: 'نَشَاطُ الصَّبَاحِ', title: 'ثُمَّ… (مَاذَا أَفْعَلُ فِي الصَّبَاحِ؟)', opts: FIRST, other: 'أَضِفْ: مَثَلًا أَسْقِي الزَّرْعَ' },
+    { k: 'before', title: 'وَقَبْلَ أَنْ أَخْرُجَ', opts: BEFORE, other: 'مَثَلًا: أُوقِظُ أَخِي الصَّغِيرَ' },
+    { note: 'الطَّرِيقُ' },
+    { k: 'how', title: 'أَذْهَبُ إِلَى الْمَدْرَسَةِ', opts: HOW, other: 'مَثَلًا: مَعَ جَارِنَا' },
+    { k: 'dur', title: 'وَيَسْتَغْرِقُ الطَّرِيقُ', opts: DUR, other: 'مَثَلًا: سَاعَتَيْنِ' },
+    { note: 'بَعْدَ الْمَدْرَسَةِ' },
+    { k: 'after', title: 'بَعْدَ أَنْ أَرْجِعَ', opts: AFTER2 },
+    { k: 'act', multi: 1, need: 'نَشَاطُ بَعْدِ الْمَدْرَسَةِ', title: 'وَمَاذَا أَفْعَلُ بَعْدَ ذَلِكَ حَتَّى الْمَغْرِبِ؟', opts: ACT2, other: 'أَضِفْ: مَثَلًا أَتَعَلَّمُ الْخَطَّ' },
+    { note: 'الْمَسَاءُ' },
+    { k: 'freq', title: 'كَمْ مَرَّةً؟', opts: FREQ },
+    { k: 'eve', multi: 1, need: 'نَشَاطُ الْمَسَاءِ', title: 'مَاذَا أَفْعَلُ فِي الْمَسَاءِ؟', opts: EVE, other: 'أَضِفْ: مَثَلًا أَكْتُبُ يَوْمِيَّاتِي' },
+    { k: 'sleep', title: 'وَأَنَامُ فِي السَّاعَةِ…', opts: SLEEP_L, other: 'مَثَلًا: السَّاعَةِ الْعَاشِرَةِ إِلَّا رُبْعًا' },
+    { note: 'تَحَدِّي يَوْمِي' },
+    { k: 'hard', title: 'أَصْعَبُ شَيْءٍ فِي يَوْمِي', opts: HARD.map(h => h.t), other: 'أَصْعَبُ شَيْءٍ…', fields: [['hard_x', 'أَصْعَبُ شَيْءٍ: الِاسْتِيقَاظُ لِلصَّلَاةِ'], ['fix_x', 'لَكِنَّنِي أُحَاوِلُ أَنْ: أَنَامَ بَعْدَ الْعِشَاءِ']] },
+  ],
+  harvest: [{ k: 'morning', ic: 'star', label: 'صَبَاحِي', why: 'الِاسْتِيقَاظُ ← أَوَّلُ شَيْءٍ ← قَبْلَ الْخُرُوجِ' }, { k: 'road', ic: 'car', label: 'طَرِيقِي', why: 'كَيْفَ؟ وَكَمْ يَسْتَغْرِقُ؟' }, { k: 'after', ic: 'ball', label: 'بَعْدَ الْمَدْرَسَةِ', why: 'بَعْدَ أَنْ أَرْجِعَ… ثُمَّ…' }, { k: 'eve', ic: 'house', label: 'مَسَائِي', why: 'كَمْ مَرَّةً؟ وَمَتَى أَنَامُ؟' }, { k: 'hard', ic: 'question', label: 'تَحَدِّي يَوْمِي', why: 'الصَّعْبُ… وَكَيْفَ أُحَاوِلُ' }],
+  build: (p, S) => { const h = p.hard === -1 ? { t: (p.hard_x || '').trim() || '…', fix: (p.fix_x || '').trim() || '…' } : (HARD[p.hard] || HARD[0]); return { fix: h.fix, para: [
+    { k: 'morning', fu: `⟪أَسْتَيْقِظُ فِي⟫ ⟦${pk(WAKE, p.wake, p.wake_x)}⟧⟪، ثُمَّ⟫ ${chain(mdef(FIRST, p.first, p.first_c))}⟪. وَقَبْلَ أَنْ أَخْرُجَ،⟫ ⟦${pk(BEFORE, p.before, p.before_x)}⟧.` },
+    { k: 'road', fu: `⟪أَذْهَبُ إِلَى الْمَدْرَسَةِ⟫ ⟦${pk(HOW, p.how, p.how_x)}⟧⟪، وَيَسْتَغْرِقُ الطَّرِيقُ⟫ ⟦${pk(DUR, p.dur, p.dur_x)}⟧.` },
+    { k: 'after', fu: `⟪بَعْدَ أَنْ أَرْجِعَ،⟫ ⟦${pk(AFTER2, p.after)}⟧⟪، ثُمَّ⟫ ${andJ(mdef(ACT2, p.act, p.act_c))} ⟪حَتَّى الْمَغْرِبِ.⟫` },
+    { k: 'eve', fu: `⟪فِي الْمَسَاءِ⟫ ⟦${pk(FREQ, p.freq)}⟧ ${andJ(mdef(EVE, p.eve, p.eve_c))}⟪، وَأَنَامُ فِي⟫ ⟦${pk(SLEEP, p.sleep, p.sleep_x)}⟧.` },
+    { k: 'hard', fu: `⟪أَصْعَبُ شَيْءٍ فِي يَوْمِي⟫ ⟦${h.t}⟧⟪، لَكِنَّنِي أُحَاوِلُ أَنْ⟫ ⟦${h.fix}⟧.` },
+  ] }; },
+  rules: C => [
+    { t: 'قَبْلَ أَنْ / بَعْدَ أَنْ', b: <><B>قَبْلَ أَنْ / بَعْدَ أَنْ</B> + فِعْلٌ آخِرُهُ فَتْحَةٌ: قَبْلَ أَنْ أَخْرُجَ · بَعْدَ أَنْ أَرْجِعَ<br />وَبِلَا «أَنْ» يَأْتِي اسْمٌ: <B>قَبْلَ</B> الْخُرُوجِ · <B>بَعْدَ</B> الْعَشَاءِ<br />«بَعْدِينْ بَرُوحْ» ← <B>بَعْدَ أَنْ أَرْجِعَ أَذْهَبُ…</B><br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[2].fu} /></> },
+    { t: 'كَمْ مَرَّةً؟ كَلِمَاتُ التَّكْرَارِ', b: <><B>دَائِمًا</B> ← <B>غَالِبًا</B> ← <B>أَحْيَانًا</B> ← <B>نَادِرًا مَا</B> ← <B>لَا… أَبَدًا</B><br />تُغْنِيكَ عَنْ «كُلَّ يَوْمٍ كُلَّ يَوْمٍ»، وَتَجْعَلُ وَصْفَكَ دَقِيقًا.<br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[3].fu} /></> },
+    { t: 'الْمُدَّةُ وَالْحَدُّ', b: <><B>يَسْتَغْرِقُ</B> الطَّرِيقُ + مُدَّةٌ آخِرُهَا فَتْحَةٌ: نِصْفَ سَاعَةٍ · عِشْرِينَ دَقِيقَةً<br /><B>حَتَّى</B> الْمَغْرِبِ = إِلَى وَقْتِ الْمَغْرِبِ · <B>طَوَالَ</B> الْيَوْمِ = الْيَوْمَ كُلَّهُ<br /><B>لَا… إِلَّا</B>: لَا أَلْعَبُ إِلَّا نِصْفَ سَاعَةٍ = نِصْفَ سَاعَةٍ فَقَطْ</> },
+    { t: 'كَلِمَاتٌ أَقْوَى', b: <>«بَصْحَى» ← <B>أَسْتَيْقِظُ</B> · «بَرُوحْ» ← <B>أَذْهَبُ</B> · «بَقْضِي» ← <B>أَقْضِي</B><br />«بِالْعَصِرْ» ← <B>بَعْدَ الظُّهْرِ</B> · «بِاللِّيلْ» ← <B>فِي الْمَسَاءِ</B> · «بَعْدِينْ» ← <B>بَعْدَ ذَلِكَ</B></> },
+  ],
+  test: { sort: { title: '«قَبْلَ» أَمْ «قَبْلَ أَنْ»؟ — مَاذَا يَأْتِي بَعْدَهَا؟', cats: [{ t: 'قَبْلَ / بَعْدَ + اسْمٌ', ic: 'tag' }, { t: 'قَبْلَ أَنْ / بَعْدَ أَنْ + فِعْلٌ', ic: 'star' }],
+    items: [['… النَّوْمِ', 0], ['… أَنَامَ', 1], ['… الْفُطُورِ', 0], ['… أَخْرُجَ', 1], ['… الْمَدْرَسَةِ', 0], ['… أَرْجِعَ', 1], ['… الْعَشَاءِ', 0], ['… أُنْهِيَ وَاجِبِي', 1], ['… التَّدْرِيبِ', 0], ['… أَبْدَأَ', 1]] },
+    fix: C => [
+      { q: 'بَعْدَ أَنْ ____ مِنَ الْمَدْرَسَةِ أَتَغَدَّى.', o: ['أَرْجِعَ', 'أَرْجِعُ'] },
+      { q: 'قَبْلَ ____ أَغْسِلُ أَسْنَانِي.', o: ['النَّوْمِ', 'أَنَامُ'] },
+      { q: 'أَبْقَى فِي النَّادِي ____ الْمَغْرِبِ.', o: ['حَتَّى', 'مُنْذُ'] },
+      { q: 'أَيُّهَا أَكْثَرُ تَكْرَارًا؟', o: ['غَالِبًا', 'نَادِرًا'] },
+      { q: 'لَا أَلْعَبُ ____ نِصْفَ سَاعَةٍ.', o: ['إِلَّا', 'لَكِنْ'] },
+      { q: 'أَيُّ تَرْتِيبٍ صَحِيحٌ؟', o: ['أَسْتَيْقِظُ ← أَخْرُجُ ← أَرْجِعُ ← أَنَامُ', 'أَخْرُجُ ← أَسْتَيْقِظُ ← أَنَامُ ← أَرْجِعُ'] },
+    ] },
+  transfer: C => ['{صِفِي|صِفْ} يَوْمَ الْجُمُعَةِ عِنْدَ{كِ|كَ}', '{صِفِي|صِفْ} يَوْمًا فِي رَمَضَانَ', '{صِفِي|صِفْ} يَوْمَ الِامْتِحَانِ', '{صِفِي|صِفْ} يَوْمَ عَمَلِ أَبِي{كِ|كَ}: يَسْتَيْقِظُ… يَذْهَبُ…', '{صِفِي|صِفْ} يَوْمَ لَاعِبٍ مُحْتَرِفٍ كَمَا {تَتَخَيَّلِينَهُ|تَتَخَيَّلُهُ}', '{صِفِي|صِفْ} أَوَّلَ يَوْمٍ فِي الْعُطْلَةِ الصَّيْفِيَّةِ'].map(C.S),
+  checks: [['الِاسْتِيقَاظُ', /استيقظ/], ['قَبْلَ أَنْ / بَعْدَ أَنْ', /قبل ان|بعد ان/], ['الطَّرِيقُ وَالْمُدَّةُ', /يستغرق|دقيق|ساعه/], ['كَلِمَاتُ التَّكْرَارِ', /دائما|غالبا|احيانا|نادرا/], ['الْمَسَاءُ وَالنَّوْمُ', /المساء|انام/], ['التَّحَدِّي', /اصعب|احاول/]],
+  fn: { title: 'وَظِيفَةٌ جَدِيدَةٌ: خُطَّةُ الْغَدِ', who: 'لَيْلَى', char: { style: 'long', pal: { t: '#f472b6', T: '#db2777', h: '#2b1a0e', b: '#a855f7' } },
+    explain: C => <>{C.S('{وَصَفْتِ|وَصَفْتَ}')} يَوْمَ{C.S('{كِ|كَ}')} كَمَا يَتَكَرَّرُ… وَالْآنَ {C.S('{تُخَطِّطِينَ|تُخَطِّطُ}')} لِيَوْمٍ قَادِمٍ:<br /><B>سَـ / سَوْفَ</B> + الْفِعْلُ: سَأَسْتَيْقِظُ · سَوْفَ أَذْهَبُ<br />وَالنَّفْيُ: <B>لَنْ</B> + فِعْلٌ آخِرُهُ فَتْحَةٌ: لَنْ أَتَأَخَّرَ · لَنْ أَسْهَرَ<br />وَالْبِدَايَةُ: <B>غَدًا · مِنَ الْغَدِ · فِي الْأُسْبُوعِ الْقَادِمِ</B></>,
+    cards: C => [
+      { sit: C.S('غَدًا رِحْلَةُ الْمَدْرَسَةِ، وَالْحَافِلَةُ تَتَحَرَّكُ فِي السَّابِعَةِ. مَا {خُطَّتُكِ|خُطَّتُكَ}؟'), model: '⟪غَدًا⟫ يَوْمُ الرِّحْلَةِ، ⟪لِذَلِكَ سَأَسْتَيْقِظُ⟫ فِي السَّادِسَةِ، ⟪وَسَأُحَضِّرُ⟫ حَقِيبَتِي اللَّيْلَةَ، ⟪وَلَنْ⟫ أَسْهَرَ.' },
+      { sit: C.S('الِامْتِحَانُ بَعْدَ يَوْمَيْنِ. كَيْفَ {سَتُغَيِّرِينَ|سَتُغَيِّرُ} يَوْمَ{كِ|كَ}؟'), model: '⟪سَأُنْهِي⟫ وَاجِبَاتِي قَبْلَ الْمَغْرِبِ، ⟪ثُمَّ سَأُرَاجِعُ⟫ سَاعَتَيْنِ، ⟪وَلَنْ أَلْعَبَ⟫ بِالْهَاتِفِ.' },
+      { sit: C.S('أَوَّلُ يَوْمٍ فِي الْعُطْلَةِ: {صِفِي|صِفْ} يَوْمَ{كِ|كَ} الْمِثَالِيَّ.'), model: '⟪فِي أَوَّلِ يَوْمٍ⟫ سَأَنَامُ مُتَأَخِّرًا قَلِيلًا، ⟪ثُمَّ سَوْفَ⟫ أَخْرُجُ مَعَ أَصْدِقَائِي، ⟪وَفِي الْمَسَاءِ سَـ⟫أَجْلِسُ مَعَ عَائِلَتِي.' },
+      { sit: C.S('وَالْآنَ «أَصْعَبُ شَيْءٍ فِي {يَوْمِكِ|يَوْمِكَ}»… مَاذَا {سَتُغَيِّرِينَ|سَتُغَيِّرُ} مِنَ الْغَدِ؟'), model: `⟪مِنَ الْغَدِ سَأُحَاوِلُ بِجِدٍّ أَنْ⟫ ${C.fix}⟪، وَلَنْ⟫ أَسْتَسْلِمَ.` },
+    ] },
+  sim: { title: 'الْوَاقِعُ: عِنْدَ طَبِيبِ الْمَدْرَسَةِ', who: 'طَبِيبُ الْمَدْرَسَةِ', char: { style: 'short', adult: 'm', pal: { t: '#f1f5f9', T: '#cbd5e1', h: '#1b120c', s: '#e3b088' } },
+    intro: C => C.S('{نَعَسْتِ|نَعَسْتَ} فِي الصَّفِّ ثَلَاثَ مَرَّاتٍ، {فَأَرْسَلَتْكِ|فَأَرْسَلَتْكَ} الْمُعَلِّمَةُ إِلَى طَبِيبِ الْمَدْرَسَةِ. لَنْ يَعْرِفَ السَّبَبَ إِلَّا إِذَا {وَصَفْتِ|وَصَفْتَ} يَوْمَ{كِ|كَ} بِدِقَّةٍ.'),
+    steps: C => [
+      { q: C.S('أَرَا{كِ مُتْعَبَةً|كَ مُتْعَبًا}… مَتَى {تَسْتَيْقِظِينَ|تَسْتَيْقِظُ}؟ وَمَاذَا {تَفْعَلِينَ|تَفْعَلُ} قَبْلَ أَنْ {تَخْرُجِي|تَخْرُجَ}؟'), key: C.para[0].fu },
+      { q: C.S('وَكَيْفَ {تَذْهَبِينَ|تَذْهَبُ} إِلَى الْمَدْرَسَةِ؟ كَمْ يَسْتَغْرِقُ الطَّرِيقُ؟'), key: C.para[1].fu },
+      { q: C.S('وَبَعْدَ أَنْ {تَرْجِعِي|تَرْجِعَ}؟'), key: C.para[2].fu },
+      { q: C.S('وَفِي الْمَسَاءِ؟ وَمَتَى {تَنَامِينَ|تَنَامُ}؟'), key: C.para[3].fu },
+      { q: C.S('مَا أَصْعَبُ شَيْءٍ فِي {يَوْمِكِ|يَوْمِكَ}؟ وَمَاذَا {سَتُغَيِّرِينَ|سَتُغَيِّرُ} مِنَ الْغَدِ؟'), key: C.para[4].fu + ' ⟪وَمِنَ الْغَدِ سَـ⟫…' },
+    ],
+    end: C => C.S('الْآنَ فَهِمْتُ! {خُطَّتُكِ|خُطَّتُكَ} جَيِّدَةٌ… نَلْتَقِي بَعْدَ أُسْبُوعٍ لِنَرَى النَّتِيجَةَ.') },
+  route: ['الحكاية «أين يذهب وقتي؟»: قراءة ← الحبكة ← الخزانة ← «رتّب الأحداث» (٨ د).', 'المعطيات ← الفقرة بالشخصية المتكلمة (٥ د).', 'برج القراءة (٣ د).', 'التحليل: قبل أن/بعد أن، التكرار، المدة والحد، كلمات أقوى (٥ د).', 'الاختبار: «قبل أم قبل أن؟» + «مصلح الجمل» (٥ د).', 'الكلام بلا نص ← «دقيقة النقل» (٧ د).', 'الكتابة + المدقق + الدفتر (٥ د).', 'الوظيفة الجديدة: خطة الغد (سـ/سوف/لن) (٤ د).', 'الواقع: عند طبيب المدرسة (٣ د).'],
+};
+
+/* ---------- الدرس ٣: يَوْمٌ لَا يُنْسَى ---------- */
+const EV3 = [
+  { id: 'match', l: 'الْمُبَارَاةُ النِّهَائِيَّةُ', day: 'الْمُبَارَاةِ النِّهَائِيَّةِ', place: 'مَلْعَبِ الْمَدْرَسَةِ', with: 'فَرِيقِي', bg: 'نَلْعَبُ بِقُوَّةٍ، وَالنَّتِيجَةُ تَعَادُلٌ', sudden: 'سَقَطَ لَاعِبٌ مِنَ الْفَرِيقِ الْآخَرِ وَأُصِيبَ', act: 'تَرَكْتُ الْكُرَةَ، وَسَاعَدْتُهُ عَلَى الْوُقُوفِ', end: 'خَسِرْنَا الْمُبَارَاةَ، لَكِنَّ الْجُمْهُورَ صَفَّقَ لَنَا طَوِيلًا', learn: 'الْأَخْلَاقَ أَهَمُّ مِنَ الْفَوْزِ', say: { who: 'الْمُدَرِّبُ', t: 'أَنَا فَخُورٌ {بِكِ|بِكَ} أَكْثَرَ مِنْ أَيِّ كَأْسٍ' } },
+  { id: 'stage', l: 'نَسِيتُ كَلِمَتِي عَلَى الْمَسْرَحِ', day: 'حَفْلِ الْمَدْرَسَةِ', place: 'مَسْرَحِ الْمَدْرَسَةِ', with: 'زُمَلَائِي', bg: 'نَنْتَظِرُ دَوْرَنَا خَلْفَ السِّتَارَةِ', sudden: 'نَسِيتُ كَلِمَتِي كُلَّهَا أَمَامَ الْجُمْهُورِ', act: 'أَخَذْتُ نَفَسًا عَمِيقًا، وَتَكَلَّمْتُ بِكَلِمَاتِي أَنَا', end: 'صَفَّقَ الْجَمِيعُ، وَشَكَرَنِي الْمُدِيرُ', learn: 'الْخَطَأَ لَيْسَ نِهَايَةَ الطَّرِيقِ', say: { who: 'الْمُدِيرُ', t: 'هَذِهِ أَصْدَقُ كَلِمَةٍ سَمِعْتُهَا الْيَوْمَ' } },
+  { id: 'airport', l: 'الْحَقِيبَةُ الضَّائِعَةُ', day: 'السَّفَرِ', place: 'الْمَطَارِ', with: 'عَائِلَتِي', bg: 'نَنْتَظِرُ الطَّائِرَةَ وَنَضْحَكُ', sudden: 'اكْتَشَفْتُ أَنَّ حَقِيبَتِي الصَّغِيرَةَ ضَاعَتْ، وَفِيهَا جَوَازُ سَفَرِي', act: 'ذَهَبْتُ مَعَ أَبِي إِلَى مَكْتَبِ الْمَفْقُودَاتِ، وَوَصَفْتُ الْحَقِيبَةَ بِدِقَّةٍ', end: 'وَجَدُوهَا قَبْلَ الرِّحْلَةِ بِدَقَائِقَ', learn: 'الْهُدُوءَ يَحُلُّ الْمَشَاكِلَ', say: { who: 'الْمُوَظَّفُ', t: '{وَصْفُكِ|وَصْفُكَ} دَقِيقٌ جِدًّا، لِذَلِكَ وَجَدْنَاهَا' } },
+  { id: 'new', l: 'أَوَّلُ يَوْمٍ فِي بَلَدٍ جَدِيدٍ', day: 'وُصُولِي إِلَى الْمَدْرَسَةِ الْجَدِيدَةِ', place: 'مَدْرَسَةٍ لَا أَعْرِفُ فِيهَا أَحَدًا', with: 'أُمِّي', bg: 'نَبْحَثُ عَنْ صَفِّي فِي مَمَرٍّ طَوِيلٍ', sudden: 'جَاءَ طَالِبٌ وَسَأَلَنِي بِلُغَةٍ لَا أَفْهَمُهَا', act: 'ابْتَسَمْتُ، وَحَاوَلْتُ أَنْ أُجِيبَهُ بِالْإِشَارَةِ', end: 'صَارَ ذَلِكَ الطَّالِبُ أَقْرَبَ أَصْدِقَائِي', learn: 'الِابْتِسَامَةَ لُغَةٌ يَفْهَمُهَا الْجَمِيعُ', say: { who: 'صَدِيقِي الْجَدِيدُ', t: 'لَا {تَقْلَقِي|تَقْلَقْ}، سَأُسَاعِدُ{كِ|كَ}' } },
+  { id: 'help', l: 'الرَّجُلُ الْعَجُوزُ فِي الْمَطَرِ', day: 'الْعَاصِفَةِ', place: 'مَحَطَّةِ الْحَافِلَاتِ', with: 'أَخِي', bg: 'نَنْتَظِرُ الْحَافِلَةَ تَحْتَ الْمَطَرِ', sudden: 'سَقَطَ رَجُلٌ عَجُوزٌ أَمَامَنَا', act: 'رَكَضْتُ إِلَيْهِ، وَاتَّصَلْتُ بِالْإِسْعَافِ', end: 'جَاءَتِ الْإِسْعَافُ، وَشَكَرَتْنَا ابْنَتُهُ فِي الْيَوْمِ التَّالِي', learn: 'دَقِيقَةً وَاحِدَةً قَدْ تُغَيِّرُ حَيَاةَ إِنْسَانٍ', say: { who: 'ابْنَتُهُ', t: 'جَزَاكُمَا اللَّهُ خَيْرًا، لَنْ نَنْسَى مَا فَعَلْتُمَا' } },
+];
+const FEEL3 = ['الْخَوْفِ', 'الْقَلَقِ', 'الْحُزْنِ', 'الْخَجَلِ', 'الدَّهْشَةِ', 'الْفَرَحِ', 'الْفَخْرِ'];
+const INTEN = ['يَمْلَأُ صَدْرِي', 'حَتَّى ارْتَجَفَتْ يَدَايَ', 'وَلَمْ أَعْرِفْ مَاذَا أَفْعَلُ', 'لِلَحْظَةٍ'];
+const LEARN3 = ['الْهُدُوءَ يَحُلُّ الْمَشَاكِلَ', 'الْأَصْدِقَاءَ الْحَقِيقِيِّينَ يَظْهَرُونَ فِي الشِّدَّةِ', 'الْخَطَأَ أَوَّلُ الطَّرِيقِ إِلَى التَّعَلُّمِ'];
+const ev3 = p => p.ev === -1 ? { day: (p.ev_day || '').trim() || 'لَا أَنْسَاهُ', place: (p.ev_place || '').trim() || 'الْبَيْتِ', with: 'عَائِلَتِي', bg: 'نَقْضِي يَوْمًا عَادِيًّا', sudden: (p.ev_sudden || '').trim() || 'حَدَثَ شَيْءٌ غَرِيبٌ', act: 'فَكَّرْتُ بِهُدُوءٍ، وَتَصَرَّفْتُ بِسُرْعَةٍ', end: (p.ev_end || '').trim() || 'انْتَهَى كُلُّ شَيْءٍ عَلَى خَيْرٍ', learn: LEARN3[0], say: { who: 'أَبِي', t: 'أَنَا فَخُورٌ {بِكِ|بِكَ}' } } : (EV3[p.ev] || EV3[0]);
+const L3 = {
+  id: 3, num: '٣', store: 'twADV3:', title: 'يَوْمٌ لَا يُنْسَى', sub: 'سَرْدُ حَدَثٍ مَاضٍ: الزَّمَانُ ← الْخَلْفِيَّةُ ← الْمُفَاجَأَةُ ← الشُّعُورُ ← النِّهَايَةُ ← الْعِبْرَةُ · الْوَظِيفَةُ الْجَدِيدَةُ: الْحِوَارُ دَاخِلَ الْقِصَّةِ', minutes: 45, goal: 'من «رحنا… وصار… وبالآخر» إلى قصة مشوّقة بخلفية وحدث وشعور وعبرة',
+  DEF: { gender: null, name: '', feel: 0, inten: 0, learn: 0 },
+  ready: p => p.ev !== undefined && (p.ev !== -1 || ((p.ev_sudden || '').trim() && (p.ev_end || '').trim())),
+  missing: p => [p.ev === undefined && 'الْيَوْمُ الَّذِي لَا {تَنْسَاهُ}'.replace('{تَنْسَاهُ}', 'أَنْسَاهُ'), p.ev === -1 && !((p.ev_sudden || '').trim() && (p.ev_end || '').trim()) && 'خَانَتَا «وَفَجْأَةً» وَ«وَفِي النِّهَايَةِ»'],
+  story: { title: 'الضَّبَابُ', char: kid('#65a30d', '#3f6212', '#1b120c'),
+    paras: S => [
+      'فِي رِحْلَةِ الْكَشَّافَةِ إِلَى الْجَبَلِ، ⟪كُنَّا⟫ نَمْشِي فِي صَفٍّ طَوِيلٍ، ⟪وَكَانَ⟫ الْقَائِدُ يُكَرِّرُ: «لَا يَبْتَعِدْ أَحَدٌ عَنِ الطَّرِيقِ».',
+      'تَوَقَّفْتُ أَنَا وَصَدِيقِي مَالِكٌ لِنُصَوِّرَ شَلَّالًا صَغِيرًا. ⟪وَبَيْنَمَا كُنَّا⟫ نُصَوِّرُ، نَزَلَ ضَبَابٌ كَثِيفٌ، فَلَمْ نَعُدْ نَرَى شَيْئًا.',
+      'نَادَيْنَا بِأَعْلَى أَصْوَاتِنَا، فَلَمْ يُجِبْنَا أَحَدٌ. نَظَرَ مَالِكٌ إِلَى هَاتِفِهِ، وَقَالَ بِصَوْتٍ مُرْتَجِفٍ: «لَا شَبَكَةَ!».',
+      '⟪شَعَرْتُ بِـ⟫الْخَوْفِ يَمْلَأُ صَدْرِي. ثُمَّ تَذَكَّرْتُ كَلَامَ جَدِّي: «إِذَا ضِعْتَ فِي الْجَبَلِ، فَاتْبَعِ الْمَاءَ إِلَى الْأَسْفَلِ».',
+      'قُلْتُ لِمَالِكٍ: «الشَّلَّالُ يَصُبُّ فِي النَّهْرِ، وَالْمُخَيَّمُ قُرْبَ النَّهْرِ!». فَمَشَيْنَا بِجَانِبِ الْمَاءِ بِبُطْءٍ، وَيَدُ كُلٍّ مِنَّا فِي يَدِ الْآخَرِ.',
+      'بَعْدَ سَاعَةٍ طَوِيلَةٍ سَمِعْنَا صَفَّارَةَ الْقَائِدِ. ⟪وَعِنْدَمَا⟫ رَآنَا، رَكَضَ نَحْوَنَا وَعَانَقَنَا… ثُمَّ حَرَمَنَا مِنْ نَارِ الْمُخَيَّمِ تِلْكَ اللَّيْلَةَ!',
+      '⟪لَمْ أَنْسَ ذَلِكَ الْيَوْمَ أَبَدًا. تَعَلَّمْتُ مِنْهُ أَنَّ⟫ كَلِمَةً صَغِيرَةً مِنْ جَدٍّ قَدْ تُنْقِذُ يَوْمًا كَامِلًا.',
+    ],
+    gloss: [['الْكَشَّافَةُ', 'فِرْقَةٌ تَتَعَلَّمُ الرِّحَلَاتِ وَالْخِدْمَةَ'], ['ضَبَابٌ كَثِيفٌ', 'غُيُومٌ قَرِيبَةٌ مِنَ الْأَرْضِ تَمْنَعُ الرُّؤْيَةَ'], ['مُرْتَجِفٌ', 'يَهْتَزُّ مِنَ الْخَوْفِ'], ['يَصُبُّ', 'يَنْزِلُ مَاؤُهُ فِي'], ['حَرَمَنَا', 'مَنَعَنَا']],
+    plot: [
+      { q: 'لِمَاذَا ضَاعَ الصَّدِيقَانِ؟', o: ['تَوَقَّفَا لِلتَّصْوِيرِ، ثُمَّ نَزَلَ الضَّبَابُ', 'سَقَطَا فِي النَّهْرِ', 'نَامَا فِي الطَّرِيقِ'] },
+      { q: 'مَا الَّذِي أَنْقَذَهُمَا؟', o: ['تَذَكُّرُ نَصِيحَةِ الْجَدِّ وَاتِّبَاعُ الْمَاءِ', 'الْهَاتِفُ', 'خَرِيطَةٌ فِي الْحَقِيبَةِ'] },
+      { q: 'لِمَاذَا عَانَقَهُمَا الْقَائِدُ ثُمَّ عَاقَبَهُمَا؟', o: ['فَرِحَ بِسَلَامَتِهِمَا، لَكِنَّهُمَا خَالَفَا التَّعْلِيمَاتِ', 'لِأَنَّهُمَا تَأَخَّرَا عَنِ الْعَشَاءِ فَقَطْ', 'لِأَنَّهُمَا أَضَاعَا الْهَاتِفَ'] },
+      { q: 'بِمَاذَا خَتَمَ الرَّاوِي قِصَّتَهُ؟', o: ['بِمَا تَعَلَّمَهُ مِنْ ذَلِكَ الْيَوْمِ', 'بِوَصْفِ الْجَبَلِ', 'بِسُؤَالٍ لِلْقَارِئِ'] },
+    ],
+    events: ['مَشَى الْكَشَّافَةُ فِي صَفٍّ طَوِيلٍ.', 'تَوَقَّفَ الصَّدِيقَانِ لِتَصْوِيرِ الشَّلَّالِ.', 'نَزَلَ الضَّبَابُ، وَلَا شَبَكَةَ.', 'تَذَكَّرَ الرَّاوِي نَصِيحَةَ جَدِّهِ.', 'مَشَيَا بِجَانِبِ الْمَاءِ.', 'وَجَدَهُمَا الْقَائِدُ وَعَانَقَهُمَا.'],
+    vault: ['بَيْنَمَا كُنَّا نُصَوِّرُ', 'فَلَمْ نَعُدْ نَرَى شَيْئًا', 'بِصَوْتٍ مُرْتَجِفٍ', 'شَعَرْتُ بِالْخَوْفِ يَمْلَأُ صَدْرِي', 'ثُمَّ تَذَكَّرْتُ', 'بَعْدَ سَاعَةٍ طَوِيلَةٍ', 'وَعِنْدَمَا رَآنَا', 'لَمْ أَنْسَ ذَلِكَ الْيَوْمَ أَبَدًا'] },
+  sections: (C, p) => { const E = ev3(p); return [
+    { note: C.S('الْقِصَّةُ: أَيُّ يَوْمٍ لَا {تَنْسَيْنَهُ|تَنْسَاهُ}؟') },
+    { k: 'ev', title: 'يَوْمٌ لَا أَنْسَاهُ', opts: EV3.map(e => e.l), other: '1', fields: [['ev_day', 'يَوْمَ… (مَثَلًا: عِيدِ الْأَضْحَى الْمَاضِي)'], ['ev_place', 'أَيْنَ؟ (مَثَلًا: بَيْتِ جَدِّي)'], ['ev_sudden', 'وَفَجْأَةً… مَاذَا حَدَثَ؟'], ['ev_end', 'وَفِي النِّهَايَةِ…']] },
+    { note: 'الشُّعُورُ' },
+    { k: 'feel', title: 'شَعَرْتُ بِـ', opts: FEEL3 },
+    { k: 'inten', title: 'وَكَيْفَ كَانَ الشُّعُورُ؟', opts: INTEN, other: 'مَثَلًا: حَتَّى دَمَعَتْ عَيْنَايَ' },
+    { note: 'الْعِبْرَةُ' },
+    { k: 'learn', title: 'تَعَلَّمْتُ مِنْ ذَلِكَ الْيَوْمِ أَنَّ', opts: [E.learn].concat(LEARN3.filter(l => l !== E.learn)), other: 'مَثَلًا: الصَّبْرَ مِفْتَاحُ الْفَرَجِ' },
+  ]; },
+  harvest: [{ k: 'when', ic: 'globe', label: 'الزَّمَانُ وَالْمَكَانُ', why: 'مَتَى؟ أَيْنَ؟ مَعَ مَنْ؟' }, { k: 'bg', ic: 'openbook', label: 'الْخَلْفِيَّةُ: كُنَّا…', why: 'مَا كَانَ يَحْدُثُ قَبْلَ الْمُفَاجَأَةِ' }, { k: 'sudden', ic: 'star', label: 'الْمُفَاجَأَةُ', why: 'الْحَدَثُ الَّذِي قَطَعَ كُلَّ شَيْءٍ' }, { k: 'feel', ic: 'heart', label: 'الشُّعُورُ وَالتَّصَرُّفُ', why: 'مَاذَا شَعَرْتُ؟ فَمَاذَا فَعَلْتُ؟' }, { k: 'end', ic: 'house', label: 'النِّهَايَةُ', why: 'كَيْفَ انْتَهَى الْأَمْرُ؟' }, { k: 'learn', ic: 'question', label: 'الْعِبْرَةُ', why: 'مَا الَّذِي تَغَيَّرَ فِيكَ؟' }],
+  build: (p, S) => { const E = ev3(p); const learn = p.learn === -1 && (p.learn_x || '').trim() ? p.learn_x.trim() : ([E.learn].concat(LEARN3.filter(l => l !== E.learn)))[p.learn >= 0 ? p.learn : 0]; return { E, say: { who: E.say.who, t: S(E.say.t) }, para: [
+    { k: 'when', fu: `⟪لَنْ أَنْسَى يَوْمَ⟫ ⟦${E.day}⟧ ⟪أَبَدًا. كَانَ ذَلِكَ فِي⟫ ⟦${E.place}⟧⟪، وَكُنْتُ مَعَ⟫ ⟦${E.with}⟧.` },
+    { k: 'bg', fu: `⟪فِي الْبِدَايَةِ، كُنَّا⟫ ⟦${E.bg}⟧.` },
+    { k: 'sudden', fu: `⟪وَفَجْأَةً،⟫ ⟦${E.sudden}⟧!` },
+    { k: 'feel', fu: `⟪شَعَرْتُ بِ⟫⟦${pk(FEEL3, p.feel)}⟧ ⟦${pk(INTEN, p.inten, p.inten_x)}⟧⟪، فَ⟫⟦${E.act}⟧.` },
+    { k: 'end', fu: `⟪وَفِي النِّهَايَةِ،⟫ ⟦${E.end}⟧.` },
+    { k: 'learn', fu: `⟪تَعَلَّمْتُ مِنْ ذَلِكَ الْيَوْمِ أَنَّ⟫ ⟦${learn}⟧.` },
+  ] }; },
+  rules: C => [
+    { t: 'خَلْفِيَّةٌ أَمْ حَدَثٌ؟', b: <><B>كُنَّا / كُنْتُ + فِعْلٌ مُضَارِعٌ</B> = مَا كَانَ يَسْتَمِرُّ (الْخَلْفِيَّةُ): كُنَّا نَمْشِي · كُنَّا نَنْتَظِرُ<br /><B>الْفِعْلُ الْمَاضِي</B> = الْحَدَثُ الَّذِي يَقْطَعُهَا: نَزَلَ الضَّبَابُ · سَقَطَ اللَّاعِبُ<br />وَيَجْمَعُهُمَا: <B>وَبَيْنَمَا كُنَّا</B> نُصَوِّرُ، <B>نَزَلَ</B> الضَّبَابُ.<br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[1].fu + ' ' + C.para[2].fu} /></> },
+    { t: 'تَاءُ الْمُتَكَلِّمِ', b: <>{C.S('{أَنْتِ تَحْكِينَ|أَنْتَ تَحْكِي}')} عَنْ نَفْسِ{C.S('{كِ|كَ}')}: ذَهَبْ<B>تُ</B> · شَعَرْ<B>تُ</B> · تَذَكَّرْ<B>تُ</B> · رَأَيْ<B>تُ</B><br />وَمَعَ غَيْرِكَ: ذَهَبْ<B>نَا</B> · مَشَيْ<B>نَا</B><br />لَا «ذَهَبَ» (هَذِهِ لِغَيْرِكَ)، وَلَا «رُحْتْ» (عَامِّيَّةٌ).</> },
+    { t: '«أَنَّ» + اسْمٌ آخِرُهُ فَتْحَةٌ', b: <>تَعَلَّمْتُ <B>أَنَّ</B> الصَّبْرَ مُهِمٌّ — لَا «إِنُّو لَازِمْ نِصْبُرْ»<br />أَنَّ الْأَخْلَاقَ · أَنَّ الْهُدُوءَ · أَنَّ الْخَطَأَ<br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[5].fu} /></> },
+    { t: 'كَلِمَاتٌ أَقْوَى', b: <>«صَارْ» ← <B>حَدَثَ</B> · «خِفْتْ كْتِيرْ» ← <B>شَعَرْتُ بِخَوْفٍ شَدِيدٍ</B><br />«بِالْآخِرْ» ← <B>وَفِي النِّهَايَةِ</B> · «رُحْنَا» ← <B>ذَهَبْنَا</B> · «شِفْتْ» ← <B>رَأَيْتُ</B><br />«مْبَارِحْ» ← <B>أَمْسِ</B> · «كُنَّا عَمْ نِلْعَبْ» ← <B>كُنَّا نَلْعَبُ</B></> },
+  ],
+  test: { sort: { title: 'خَلْفِيَّةٌ أَمْ حَدَثٌ؟', cats: [{ t: 'خَلْفِيَّةٌ (كَانَ يَسْتَمِرُّ)', ic: 'openbook' }, { t: 'حَدَثٌ (قَطَعَ كُلَّ شَيْءٍ)', ic: 'star' }],
+    items: [['كُنَّا نَمْشِي فِي صَفٍّ طَوِيلٍ', 0], ['نَزَلَ ضَبَابٌ كَثِيفٌ', 1], ['كَانَ الْقَائِدُ يُكَرِّرُ التَّعْلِيمَاتِ', 0], ['سَقَطَ اللَّاعِبُ', 1], ['كَانَتِ الشَّمْسُ تَغِيبُ', 0], ['رَنَّ الْهَاتِفُ', 1], ['كُنَّا نَنْتَظِرُ الْحَافِلَةَ', 0], ['انْقَطَعَتِ الْكَهْرَبَاءُ', 1], ['كَانَ الْجُمْهُورُ يَهْتِفُ', 0], ['ضَاعَتِ الْحَقِيبَةُ', 1]] },
+    fix: C => [
+      { q: 'أَمْسِ ____ إِلَى السُّوقِ.', o: ['ذَهَبْتُ', 'أَذْهَبُ'] },
+      { q: 'وَبَيْنَمَا ____ نَلْعَبُ، انْقَطَعَتِ الْكَهْرَبَاءُ.', o: ['كُنَّا', 'كَانَ'] },
+      { q: 'تَعَلَّمْتُ أَنَّ ____ مُهِمٌّ.', o: ['الصَّبْرَ', 'الصَّبْرُ'] },
+      { q: 'شَعَرْتُ ____ شَدِيدٍ.', o: ['بِخَوْفٍ', 'خَوْفٌ'] },
+      { q: '____، رَجَعْنَا إِلَى الْبَيْتِ سَالِمِينَ.', o: ['وَفِي النِّهَايَةِ', 'وَفِي الْبِدَايَةِ'] },
+      { q: 'أَيُّ تَرْتِيبٍ لِلْقِصَّةِ؟', o: ['الزَّمَانُ ← الْخَلْفِيَّةُ ← الْمُفَاجَأَةُ ← الشُّعُورُ ← النِّهَايَةُ ← الْعِبْرَةُ', 'الْعِبْرَةُ ← الْمُفَاجَأَةُ ← الزَّمَانُ ← النِّهَايَةُ ← الشُّعُورُ'] },
+    ] },
+  transfer: C => ['{احْكِي|احْكِ} عَنْ أَوَّلِ يَوْمٍ {لَكِ|لَكَ} فِي الْمَدْرَسَةِ', '{احْكِي|احْكِ} مَوْقِفًا {ضَحِكْتِ|ضَحِكْتَ} فِيهِ كَثِيرًا', '{احْكِي|احْكِ} عَنْ يَوْمٍ ضَاعَ فِيهِ شَيْءٌ مِنْ{كِ|كَ}', '{احْكِي|احْكِ} عَنْ رِحْلَةٍ لَا {تَنْسَيْنَهَا|تَنْسَاهَا}', '{احْكِي|احْكِ} مَوْقِفًا {سَاعَدَكِ|سَاعَدَكَ} فِيهِ شَخْصٌ', '{احْكِي|احْكِ} عَنْ يَوْمٍ {خِفْتِ|خِفْتَ} فِيهِ ثُمَّ {نَجَحْتِ|نَجَحْتَ}'].map(C.S),
+  checks: [['الزَّمَانُ وَالْمَكَانُ', /لن انسي|كان ذلك/], ['الْخَلْفِيَّةُ', /كنا|كنت/], ['الْمُفَاجَأَةُ', /فجاه|بينما/], ['الشُّعُورُ', /شعرت/], ['النِّهَايَةُ', /النهايه|اخيرا/], ['الْعِبْرَةُ', /تعلمت/]],
+  fn: { title: 'وَظِيفَةٌ جَدِيدَةٌ: الْحِوَارُ دَاخِلَ الْقِصَّةِ', who: 'مَالِكٌ', char: kid('#f97316', '#c2410c', '#1b120c'),
+    explain: C => <>الْقِصَّةُ تَحْيَا حِينَ يَتَكَلَّمُ أَبْطَالُهَا! {C.S('{انْقُلِي|انْقُلْ}')} كَلَامَهُمْ بَيْنَ «…»:<br /><B>قَالَ لِي:</B> «…» · <B>سَأَلَنِي:</B> «…؟» · <B>فَأَجَبْتُهُ:</B> «…» · <B>صَاحَ:</B> «…!»<br />وَصِفِ الصَّوْتَ: قَالَ <B>بِصَوْتٍ مُرْتَجِفٍ</B> · <B>بِهُدُوءٍ</B> · <B>بِفَرَحٍ</B></>,
+    cards: C => [
+      { sit: C.S('{أَعِيدِي|أَعِدْ} مَشْهَدَ الضَّبَابِ بِالْحِوَارِ: مَاذَا قَالَ مَالِكٌ؟ وَبِمَاذَا أَجَابَهُ الرَّاوِي؟'), model: '⟪قَالَ⟫ مَالِكٌ ⟪بِصَوْتٍ مُرْتَجِفٍ: «⟫لَا شَبَكَةَ!⟪» فَقُلْتُ لَهُ: «⟫لَا تَخَفْ، سَنَتْبَعُ الْمَاءَ⟪».⟫' },
+      { sit: C.S('{أَضِيفِي|أَضِفْ} إِلَى قِصَّتِ{كِ|كَ} جُمْلَةً قَالَهَا شَخْصٌ فِي النِّهَايَةِ.'), model: `⟪وَعِنْدَهَا قَالَ لِي⟫ ${C.say.who}⟪: «⟫${C.say.t}⟪»، فَأَجَبْتُهُ: «⟫شُكْرًا، لَنْ أَنْسَى ذَلِكَ⟪».⟫` },
+      { sit: C.S('{احْكِي|احْكِ} مَوْقِفًا قَصِيرًا فِيهِ سُؤَالٌ وَجَوَابٌ: {تَأَخَّرْتِ|تَأَخَّرْتَ} عَنِ الْبَيْتِ.'), model: C.S('⟪سَأَلَتْنِي⟫ أُمِّي ⟪بِقَلَقٍ: «⟫لِمَاذَا تَأَخَّرْ{تِ|تَ}؟⟪» فَأَجَبْتُهَا: «⟫لِأَنَّ الْحَافِلَةَ تَعَطَّلَتْ⟪».⟫') },
+    ] },
+  sim: { title: 'الْوَاقِعُ: شَاهِدٌ عَلَى حَادِثٍ', who: 'الشُّرْطِيُّ', char: { style: 'short', adult: 'm', pal: { t: '#1e3a8a', T: '#172554', h: '#1b120c', s: '#e3b088' } },
+    intro: C => C.S('{رَأَيْتِ|رَأَيْتَ} حَادِثَ دَرَّاجَةٍ فِي الشَّارِعِ. الشُّرْطِيُّ يَكْتُبُ التَّقْرِيرَ، وَيَحْتَاجُ قِصَّةً مُرَتَّبَةً بِالتَّفَاصِيلِ… بِالْفُصْحَى.'),
+    steps: C => [
+      { q: C.S('{أَنْتِ رَأَيْتِ|أَنْتَ رَأَيْتَ} الْحَادِثَ؟ مَتَى كَانَ ذَلِكَ؟ وَأَيْنَ {كُنْتِ|كُنْتَ}؟'), key: '⟪كَانَ ذَلِكَ قَبْلَ⟫ سَاعَةٍ تَقْرِيبًا، ⟪وَكُنْتُ⟫ أَقِفُ عِنْدَ مَحَطَّةِ الْحَافِلَاتِ.' },
+      { q: 'مَاذَا كَانَ يَحْدُثُ قَبْلَ الْحَادِثِ؟', key: '⟪كَانَ⟫ وَلَدٌ يَرْكَبُ دَرَّاجَتَهُ بِسُرْعَةٍ، ⟪وَكَانَ⟫ الشَّارِعُ مُزْدَحِمًا.' },
+      { q: 'ثُمَّ؟ مَاذَا حَدَثَ بِالضَّبْطِ؟', key: '⟪وَفَجْأَةً،⟫ خَرَجَتْ سَيَّارَةٌ مِنَ الْمَوْقِفِ، ⟪فَـ⟫سَقَطَ الْوَلَدُ.' },
+      { q: C.S('وَمَاذَا {فَعَلْتِ|فَعَلْتَ} {أَنْتِ|أَنْتَ}؟'), key: '⟪رَكَضْتُ⟫ إِلَيْهِ، ⟪وَسَأَلْتُهُ: «⟫هَلْ أَنْتَ بِخَيْرٍ؟⟪» ثُمَّ اتَّصَلْتُ⟫ بِالْإِسْعَافِ.' },
+      { q: 'هَلْ قَالَ السَّائِقُ شَيْئًا؟', key: '⟪نَعَمْ، قَالَ بِصَوْتٍ حَزِينٍ: «⟫لَمْ أَرَهُ… أَنَا آسِفٌ⟪».⟫' },
+    ],
+    end: C => C.S('شُكْرًا لَ{كِ|كَ}. {شَهَادَتُكِ|شَهَادَتُكَ} مُرَتَّبَةٌ وَوَاضِحَةٌ جِدًّا… هَذَا مَا نَحْتَاجُهُ.') },
+  route: ['الحكاية «الضباب»: قراءة ← الحبكة ← الخزانة ← «رتّب الأحداث» (٨ د).', 'المعطيات ← الفقرة بالشخصية المتكلمة (٥ د).', 'برج القراءة (٣ د).', 'التحليل: خلفية أم حدث (كنّا + مضارع / الماضي)، تاء المتكلم، أنّ + منصوب، كلمات أقوى (٥ د).', 'الاختبار: «خلفية أم حدث؟» + «مصلح الجمل» (٥ د).', 'الكلام بلا نص ← «دقيقة النقل» (٧ د).', 'الكتابة + المدقق + الدفتر (٥ د).', 'الوظيفة الجديدة: الحوار داخل القصة (٤ د).', 'الواقع: شاهد على حادث (٣ د).'],
+};
+
+
+/* ---------- الدرس ٥: مَكَانٌ أُحِبُّهُ (وصف مكان + الإرشاد إلى الطريق) ---------- */
+const PLACES5 = [
+  { n: 'غُرْفَتِي', a: 'غُرْفَتِي', f: 1, d: { loc: 0, view: 0, door: 0, first: 0, mid: 9, rt: 0, lf: 1, best: 0 } },
+  { n: 'بَيْتُنَا', a: 'بَيْتَنَا', f: 0, d: { loc: 1, view: 6, door: 0, first: 2, mid: 4, rt: 5, lf: 3, best: 2 } },
+  { n: 'بَيْتُ جَدِّي', a: 'بَيْتَ جَدِّي', f: 0, d: { loc: 6, view: 3, door: 1, first: 3, mid: 7, rt: 13, lf: 6, best: 3 } },
+  { n: 'مَدْرَسَتِي', a: 'مَدْرَسَتِي', f: 1, d: { loc: 2, view: 4, door: 3, first: 6, mid: 11, rt: 10, lf: 3, best: 7 } },
+  { n: 'مَسْجِدُ حَيِّنَا', a: 'مَسْجِدَ حَيِّنَا', f: 0, d: { loc: 7, view: 5, door: 3, first: 4, mid: 16, rt: 12, lf: 3, best: 6 } },
+  { n: 'حَدِيقَةُ الْحَيِّ', a: 'حَدِيقَةَ الْحَيِّ', f: 1, d: { loc: 5, view: 7, door: 6, first: 3, mid: 7, rt: 8, lf: 14, best: 7 } },
+  { n: 'الْمَكْتَبَةُ الْعَامَّةُ', a: 'الْمَكْتَبَةَ الْعَامَّةَ', f: 1, d: { loc: 3, view: 5, door: 4, first: 1, mid: 4, rt: 3, lf: 10, best: 0 } },
+  { n: 'النَّادِي الرِّيَاضِيُّ', a: 'النَّادِيَ الرِّيَاضِيَّ', f: 0, d: { loc: 7, view: 4, door: 3, first: 6, mid: 11, rt: 8, lf: 17, best: 7 } },
+  { n: 'مَزْرَعَةُ عَمِّي', a: 'مَزْرَعَةَ عَمِّي', f: 1, d: { loc: 6, view: 8, door: 3, first: 3, mid: 6, rt: 13, lf: 14, best: 3 } },
+];
+const LOC5 = ['فِي الطَّابِقِ الثَّانِي مِنْ بَيْتِنَا', 'فِي آخِرِ شَارِعِنَا', 'قُرْبَ بَيْتِنَا', 'فِي وَسَطِ الْمَدِينَةِ', 'بِجَانِبِ الْمَسْجِدِ', 'عَلَى طَرَفِ الْحَيِّ', 'فِي قَرْيَةٍ صَغِيرَةٍ بَيْنَ الْجِبَالِ', 'عَلَى بُعْدِ خَمْسِ دَقَائِقَ مِنْ بَيْتِنَا'];
+const VIEW5 = ['الشَّارِعِ', 'حَدِيقَةٍ وَاسِعَةٍ', 'الْبَحْرِ', 'جَبَلٍ أَخْضَرَ', 'مَلْعَبٍ صَغِيرٍ', 'سَاحَةِ الْحَيِّ', 'بُيُوتِ الْجِيرَانِ', 'نَهْرٍ صَغِيرٍ', 'حُقُولٍ خَضْرَاءَ'];
+const DOOR5 = ['بَابٌ خَشَبِيٌّ بُنِّيٌّ', 'بَابٌ أَبْيَضُ', 'بَابٌ حَدِيدِيٌّ أَسْوَدُ', 'بَوَّابَةٌ كَبِيرَةٌ', 'بَابٌ زُجَاجِيٌّ', 'دَرَجٌ صَغِيرٌ', 'لَوْحَةٌ عَلَيْهَا اسْمُ الْمَكَانِ'];
+const FIRST5 = ['نَافِذَةٌ وَاسِعَةٌ', 'رُفُوفُ كُتُبٍ', 'صُورَةٌ كَبِيرَةٌ عَلَى الْجِدَارِ', 'شَجَرَةٌ عَالِيَةٌ', 'سَجَّادٌ أَحْمَرُ', 'نَبْتَةٌ خَضْرَاءُ', 'مَمَرٌّ طَوِيلٌ', 'نَافُورَةُ مَاءٍ'];
+const THINGS5 = ['سَرِيرٌ مُرِيحٌ', 'مَكْتَبٌ صَغِيرٌ', 'خِزَانَةُ مَلَابِسَ', 'رُفُوفُ كُتُبٍ', 'طَاوِلَةٌ مُسْتَدِيرَةٌ', 'أَرِيكَةٌ مُرِيحَةٌ', 'حَوْضُ أَزْهَارٍ', 'نَافُورَةُ مَاءٍ', 'مَقَاعِدُ خَشَبِيَّةٌ', 'سَجَّادَةٌ مُلَوَّنَةٌ', 'أَجْهِزَةُ حَاسُوبٍ', 'مَلْعَبٌ صَغِيرٌ', 'مِنْبَرٌ خَشَبِيٌّ', 'أَشْجَارُ زَيْتُونٍ', 'أُرْجُوحَةٌ', 'مِحْرَابٌ جَمِيلٌ', 'ثُرَيَّا كَبِيرَةٌ', 'طَاوِلَةُ تِنِسٍ'];
+const BEST5 = ['زَاوِيَةٌ هَادِئَةٌ أَقْرَأُ فِيهَا', 'نَافِذَةٌ تَدْخُلُ مِنْهَا الشَّمْسُ صَبَاحًا', 'صُوَرُ عَائِلَتِي عَلَى الْجِدَارِ', 'شَجَرَةُ لَيْمُونٍ زَرَعَهَا جَدِّي', 'رَسْمَةٌ رَسَمْتُهَا بِيَدِي', 'رَائِحَةُ الْخُبْزِ فِي الصَّبَاحِ', 'صَوْتُ الْأَذَانِ فِي الْفَجْرِ', 'زَاوِيَةٌ صَغِيرَةٌ أَلْعَبُ فِيهَا مَعَ أَصْدِقَائِي', 'الْهُدُوءُ الَّذِي يَمْلَأُ الْمَكَانَ'];
+const FEEL5 = ['الرَّاحَةِ', 'الْأَمَانِ', 'الْهُدُوءِ', 'السَّعَادَةِ', 'الْحُرِّيَّةِ', 'الدِّفْءِ', 'النَّشَاطِ'];
+const WHY5 = ['أَتَصَرَّفُ هُنَاكَ عَلَى طَبِيعَتِي', 'أَتَذَكَّرُ هُنَاكَ أَجْمَلَ أَيَّامِي', 'أَلْتَقِي هُنَاكَ بِمَنْ أُحِبُّ', 'أَبْتَعِدُ هُنَاكَ عَنِ الضَّجِيجِ', 'أَتَعَلَّمُ هُنَاكَ شَيْئًا جَدِيدًا كُلَّ مَرَّةٍ', 'أَصْنَعُ هُنَاكَ مَا أُحِبُّ'];
+const fem5 = p => p.place === -1 ? p.pf === 1 : !!(PLACES5[p.place] || PLACES5[0]).f;
+const plc5 = p => { if (p.place === -1 && (p.place_x || '').trim()) { const x = p.place_x.trim(); return { n: x, a: x }; } return PLACES5[p.place] || PLACES5[0]; };
+const WALL5 = ['#e0f2fe', '#fef3c7', '#f5e6cc', '#fefce8', '#f8fafc', '#ecfccb', '#efe6d8', '#e0e7ff', '#ecfccb'];
+const FLOOR5 = ['#d6b48a', '#c8a27a', '#b08d67', '#d4d4d8', '#be123c', '#7cc46a', '#a16207', '#94a3b8', '#7cc46a'];
+const ix5 = (arr, i, x) => (i === -1 && (x || '').trim()) ? -1 : (arr[i] !== undefined ? i : 0);
+const it5 = (arr, p, k) => ({ i: ix5(arr, p[k], p[k + '_x']), t: pk(arr, p[k], p[k + '_x']) });
+const scene5 = (p, P) => { const c = p.place === -1 ? -1 : (PLACES5[p.place] ? p.place : 0); return { out: [5, 7, 8].includes(c), wall: WALL5[c] || '#f1f5f9', floor: FLOOR5[c] || '#d6b48a', place: P.n, loc: pk(LOC5, p.loc, p.loc_x), view: it5(VIEW5, p, 'view'), door: it5(DOOR5, p, 'door'), first: it5(FIRST5, p, 'first'), mid: it5(THINGS5, p, 'mid'), rt: it5(THINGS5, p, 'rt'), lf: it5(THINGS5, p, 'lf'), best: it5(BEST5, p, 'best'), feel: pk(FEEL5, p.feel, p.feel_x) }; };
+const L5 = {
+  id: 5, num: '٥', store: 'twADV5:', title: 'مَكَانٌ أُحِبُّهُ', sub: 'وَصْفُ مَكَانٍ بِتَرْتِيبٍ مَكَانِيٍّ: مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ · جُمْلَةُ الْمَكَانِ «فِي وَسَطِهَا سَرِيرٌ» · أَفْعَالُ الْمَكَانِ · الْوَظِيفَةُ الْجَدِيدَةُ: الْإِرْشَادُ إِلَى الطَّرِيقِ', minutes: 45, goal: 'من «فيه تخت بنصّ الغرفة» إلى وصف مرتّب من البعيد إلى القريب، ثم إرشاد شخص إلى المكان',
+  DEF: { gender: null, name: '', age: 2, from: 0, live: 0, place: 0, pf: 0, loc: 0, view: 0, door: 0, first: 0, mid: 9, rt: 0, lf: 1, best: 0, feel: 0, why: 0 },
+  ready: p => true,
+  missing: p => [],
+  story: { title: 'أَرْبَعَةُ أَسْئِلَةٍ', char: kid('#0891b2', '#0e7490', '#1b120c'),
+    paras: S => [
+      'كَانَ جَدُّ نَادِرٍ يَجْلِسُ كُلَّ مَسَاءٍ عِنْدَ النَّافِذَةِ، وَيَقُولُ: «لَيْتَنِي أَرَى بَيْتِي فِي حَلَبَ مَرَّةً وَاحِدَةً». تَرَكَ الْجَدُّ ذَلِكَ الْبَيْتَ قَبْلَ أَرْبَعِينَ سَنَةً، وَلَا يَعْرِفُ أَحَدٌ فِي الْعَائِلَةِ أَيْنَ هُوَ الْآنَ.',
+      'وَفِي يَوْمٍ اتَّصَلَ سَامِي، ابْنُ عَمِّ نَادِرٍ، وَقَالَ: «أَنَا الْآنَ فِي حَلَبَ! صِفُوا لِيَ الْبَيْتَ، وَسَأَبْحَثُ عَنْهُ». فَقَالَ الْجَدُّ بِسُرْعَةٍ: «بَيْتٌ كَبِيرٌ… فِيهِ شَجَرَةٌ».',
+      'بَعْدَ يَوْمَيْنِ أَرْسَلَ سَامِي عِشْرِينَ صُورَةً: عِشْرُونَ بَيْتًا كَبِيرًا، وَفِي كُلِّ بَيْتٍ شَجَرَةٌ! وَكَتَبَ تَحْتَهَا: «أَيُّهَا بَيْتُكَ يَا جَدِّي؟». نَظَرَ الْجَدُّ إِلَى الصُّوَرِ طَوِيلًا، ثُمَّ تَنَهَّدَ وَقَالَ: «وَلَا وَاحِدٌ مِنْهَا».',
+      'جَلَسَ نَادِرٌ بِجَانِبِ جَدِّهِ، وَفَتَحَ دَفْتَرَهُ، وَقَالَ: «لِنَبْدَأْ مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ يَا جَدِّي: أَيْنَ يَقَعُ الْبَيْتُ؟ وَمَاذَا تَرَى عِنْدَ بَابِهِ؟ وَمَاذَا فِي دَاخِلِهِ؟ وَمَا الشَّيْءُ الَّذِي لَا يُوجَدُ فِي بَيْتٍ غَيْرِهِ؟».',
+      'أَغْمَضَ الْجَدُّ عَيْنَيْهِ، وَبَدَأَ يَتَكَلَّمُ بِبُطْءٍ، وَنَادِرٌ يَكْتُبُ: «⟪يَقَعُ⟫ بَيْتِي ⟪فِي⟫ حَيِّ الْجُدَيْدَةِ، ⟪قُرْبَ⟫ جَامِعٍ صَغِيرٍ، ⟪وَيُطِلُّ عَلَى⟫ سَاحَةٍ فِيهَا بَائِعُ فُولٍ. ⟪عِنْدَ الْمَدْخَلِ⟫ بَابٌ خَشَبِيٌّ أَزْرَقُ، ⟪وَفَوْقَهُ⟫ قَنْطَرَةٌ مِنْ حَجَرٍ أَبْيَضَ. ⟪وَفِي وَسَطِ⟫ الدَّارِ بَحْرَةُ مَاءٍ، ⟪وَحَوْلَهَا⟫ أَشْجَارُ لَيْمُونٍ. ⟪وَأَجْمَلُ مَا فِيهِ⟫ اسْمِي، مَحْفُورٌ عَلَى حَجَرٍ بِجَانِبِ الْبَابِ؛ حَفَرْتُهُ وَأَنَا فِي الْعَاشِرَةِ».',
+      'أَرْسَلَ نَادِرٌ الْوَصْفَ إِلَى سَامِي. وَفِي الْمَسَاءِ رَنَّ الْهَاتِفُ: مُكَالَمَةُ فِيدْيُو. ظَهَرَ عَلَى الشَّاشَةِ بَابٌ أَزْرَقُ قَدِيمٌ، ثُمَّ اقْتَرَبَتِ الْكَامِيرَا مِنَ الْحَجَرِ… وَعَلَيْهِ اسْمٌ صَغِيرٌ: «مَحْمُودٌ».',
+      'لَمْ يَقُلِ الْجَدُّ شَيْئًا. وَضَعَ يَدَهُ عَلَى الشَّاشَةِ، كَأَنَّهُ يَلْمِسُ الْحَجَرَ. ثُمَّ الْتَفَتَ إِلَى نَادِرٍ وَقَالَ: «أَرْبَعُونَ سَنَةً وَأَنَا أَقُولُ: بَيْتٌ كَبِيرٌ فِيهِ شَجَرَةٌ… وَأَنْتَ وَجَدْتَهُ بِأَرْبَعَةِ أَسْئِلَةٍ».',
+    ],
+    gloss: [['يُطِلُّ عَلَى', 'يُرَى مِنْهُ الشَّيْءُ مِنْ مَكَانٍ عَالٍ أَوْ قَرِيبٍ'], ['قَنْطَرَةٌ', 'بِنَاءٌ مُقَوَّسٌ فَوْقَ الْبَابِ'], ['الدَّارُ', 'السَّاحَةُ الْمَكْشُوفَةُ فِي وَسَطِ الْبَيْتِ الْقَدِيمِ'], ['بَحْرَةٌ', 'حَوْضُ مَاءٍ فِي وَسَطِ الدَّارِ'], ['مَحْفُورٌ', 'مَنْقُوشٌ فِي الْحَجَرِ'], ['تَنَهَّدَ', 'أَخْرَجَ نَفَسًا طَوِيلًا حَزِينًا']],
+    plot: [
+      { q: 'لِمَاذَا لَمْ يَجِدْ سَامِي الْبَيْتَ فِي الْمَرَّةِ الْأُولَى؟', o: ['لِأَنَّ وَصْفَ الْجَدِّ كَانَ عَامًّا يَصْلُحُ لِبُيُوتٍ كَثِيرَةٍ', 'لِأَنَّ الْبَيْتَ هُدِمَ', 'لِأَنَّ سَامِيًا لَمْ يَبْحَثْ جَيِّدًا'] },
+      { q: 'كَيْفَ رَتَّبَ نَادِرٌ أَسْئِلَتَهُ؟', o: ['مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ: الْمَوْقِعُ ← الْمَدْخَلُ ← الدَّاخِلُ ← مَا لَا يُوجَدُ فِي غَيْرِهِ', 'سَأَلَ عَنْ لَوْنِ الْبَيْتِ فَقَطْ', 'بَدَأَ بِالدَّاخِلِ ثُمَّ الشَّارِعِ ثُمَّ الْمَدِينَةِ'] },
+      { q: 'أَيُّ تَفْصِيلٍ جَعَلَهُمْ مُتَأَكِّدِينَ أَنَّهُ الْبَيْتُ الصَّحِيحُ؟', o: ['الِاسْمُ الْمَحْفُورُ عَلَى الْحَجَرِ', 'لَوْنُ السَّمَاءِ', 'عَدَدُ الْأَشْجَارِ'] },
+      { q: 'مَاذَا قَصَدَ الْجَدُّ بِقَوْلِهِ: «وَجَدْتَهُ بِأَرْبَعَةِ أَسْئِلَةٍ»؟', o: ['أَنَّ الْوَصْفَ الْمُرَتَّبَ أَوْصَلَ إِلَى مَا لَمْ يُوصِلْ إِلَيْهِ الْوَصْفُ الْعَامُّ', 'أَنَّ نَادِرًا سَافَرَ إِلَى حَلَبَ', 'أَنَّ الْأَسْئِلَةَ كَانَتْ صَعْبَةً'] },
+    ],
+    events: ['تَمَنَّى الْجَدُّ أَنْ يَرَى بَيْتَهُ فِي حَلَبَ.', 'وَصَفَهُ بِجُمْلَةٍ عَامَّةٍ: «بَيْتٌ كَبِيرٌ فِيهِ شَجَرَةٌ».', 'أَرْسَلَ سَامِي عِشْرِينَ صُورَةً خَاطِئَةً.', 'سَأَلَ نَادِرٌ أَرْبَعَةَ أَسْئِلَةٍ مُرَتَّبَةٍ.', 'وَصَفَ الْجَدُّ بَيْتَهُ مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ.', 'ظَهَرَ الِاسْمُ الْمَحْفُورُ فِي مُكَالَمَةِ الْفِيدْيُو.'],
+    vault: ['يَقَعُ فِي', 'قُرْبَ', 'يُطِلُّ عَلَى', 'عِنْدَ الْمَدْخَلِ', 'فَوْقَهُ', 'فِي وَسَطِ', 'حَوْلَهَا', 'أَجْمَلُ مَا فِيهِ', 'مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ'] },
+  sections: (C, p) => { const f = fem5(p); const R = s => s.replace(/\[([^\]|]*)\|([^\]|]*)\]/g, (_, a, b) => f ? a : b); return [
+    { note: C.S('الْمَكَانُ — عِنْدَ اخْتِيَارِهِ تَتَغَيَّرُ الِاقْتِرَاحَاتُ لِتُنَاسِبَهُ، وَ{يُمْكِنُكِ|يُمْكِنُكَ} تَعْدِيلُ كُلِّ شَيْءٍ.') },
+    { k: 'place', title: 'الْمَكَانُ الَّذِي أُحِبُّهُ', opts: PLACES5.map(x => x.n), other: 'مَثَلًا: مَقْهَى الْكُتُبِ', onPick: (set, i) => { const d = PLACES5[i] && PLACES5[i].d; if (d) Object.entries(d).forEach(([k, v]) => set(k, v)); } },
+    ...(p.place === -1 ? [{ k: 'pf', title: 'نَقُولُ عَنْ هَذَا الْمَكَانِ…', opts: ['«هُوَ» — مِثْلُ: بَيْتٌ، مَسْجِدٌ، مَقْهًى', '«هِيَ» — مِثْلُ: غُرْفَةٌ، مَزْرَعَةٌ، مَدْرَسَةٌ'] }] : []),
+    { note: R('الْخَانَةُ ١ — مِنَ الْبَعِيدِ: أَيْنَ [تَقَعُ|يَقَعُ]؟ وَعَلَامَ [تُطِلُّ|يُطِلُّ]؟') },
+    { k: 'loc', title: R('[تَقَعُ|يَقَعُ]…'), opts: LOC5, other: 'مَثَلًا: فِي الطَّابِقِ الْأَرْضِيِّ' },
+    { k: 'view', title: R('[وَتُطِلُّ|وَيُطِلُّ] عَلَى'), opts: VIEW5, other: 'مَثَلًا: مَوْقِفِ الْحَافِلَاتِ' },
+    { note: 'الْخَانَةُ ٢ — الْمَدْخَلُ: أَوَّلُ مَا يَرَاهُ الْقَادِمُ' },
+    { k: 'door', title: 'عِنْدَ الْمَدْخَلِ', opts: DOOR5, other: 'مَثَلًا: بَابٌ أَخْضَرُ صَغِيرٌ' },
+    { k: 'first', title: 'وَأَوَّلُ مَا يَرَاهُ الدَّاخِلُ', opts: FIRST5, other: 'مَثَلًا: سَاعَةٌ كَبِيرَةٌ' },
+    { note: 'الْخَانَةُ ٣ — فِي الدَّاخِلِ: الْوَسَطُ ← الْيَمِينُ ← الْيَسَارُ (وَالشَّيْءُ آخِرُهُ ضَمَّةٌ: سَرِيرٌ، مَكْتَبٌ)' },
+    { k: 'mid', title: R('وَفِي وَسَطِ[هَا|هِ]'), opts: THINGS5, other: 'مَثَلًا: طَاوِلَةُ طَعَامٍ' },
+    { k: 'rt', title: 'وَعَلَى الْيَمِينِ', opts: THINGS5, other: 'مَثَلًا: نَافِذَةٌ كَبِيرَةٌ' },
+    { k: 'lf', title: 'وَعَلَى الْيَسَارِ', opts: THINGS5, other: 'مَثَلًا: لَوْحَةٌ لِلْإِعْلَانَاتِ' },
+    { note: R('الْخَانَةُ ٤ — أَجْمَلُ مَا فِي[هَا|هِ]: تَفْصِيلٌ لَا يُوجَدُ فِي مَكَانٍ غَيْرِ[هَا|هِ]') },
+    { k: 'best', title: R('وَأَجْمَلُ مَا فِي[هَا|هِ]'), opts: BEST5, other: 'مَثَلًا: سَاعَةٌ قَدِيمَةٌ لِجَدِّي' },
+    { note: 'الْخَانَةُ ٥ — أَثَرُهُ فِيَّ: الشُّعُورُ وَسَبَبُهُ' },
+    { k: 'feel', title: R('وَحِينَ أَدْخُلُ[هَا|هُ] أَشْعُرُ بِـ'), opts: FEEL5, other: 'مَثَلًا: الْفَخْرِ' },
+    { k: 'why', title: 'لِأَنَّنِي', opts: WHY5, other: 'مَثَلًا: أَرَى هُنَاكَ تَعَبَ أَبِي' },
+  ]; },
+  harvest: [{ k: 'where', ic: 'globe', label: 'أَيْنَ يَقَعُ؟', why: 'مِنَ الْبَعِيدِ: الْمَوْقِعُ، وَمَا يُطِلُّ عَلَيْهِ' }, { k: 'door', ic: 'house', label: 'الْمَدْخَلُ', why: 'أَوَّلُ مَا يَرَاهُ الْقَادِمُ' }, { k: 'inside', ic: 'palette', label: 'فِي الدَّاخِلِ', why: 'الْوَسَطُ ← الْيَمِينُ ← الْيَسَارُ' }, { k: 'best', ic: 'star', label: 'أَجْمَلُ مَا فِيهِ', why: 'التَّفْصِيلُ الَّذِي لَا يُوجَدُ فِي غَيْرِهِ' }, { k: 'feel', ic: 'heart', label: 'أَثَرُهُ فِيَّ', why: 'الشُّعُورُ وَسَبَبُهُ' }],
+  build: (p, S, sg) => { const f = fem5(p), P = plc5(p), h = f ? 'هَا' : 'هِ'; return { f, place: P.n, scene: scene5(p, P), para: [
+    { k: 'where', fu: `⟪أُحِبُّ⟫ ⟦${P.a}⟧ ⟪كَثِيرًا. ${f ? 'تَقَعُ' : 'يَقَعُ'}⟫ ⟦${pk(LOC5, p.loc, p.loc_x)}⟧⟪، ${f ? 'وَتُطِلُّ' : 'وَيُطِلُّ'} عَلَى⟫ ⟦${pk(VIEW5, p.view, p.view_x)}⟧.` },
+    { k: 'door', fu: `⟪عِنْدَ الْمَدْخَلِ⟫ ⟦${pk(DOOR5, p.door, p.door_x)}⟧⟪، وَأَوَّلُ مَا يَرَاهُ الدَّاخِلُ⟫ ⟦${pk(FIRST5, p.first, p.first_x)}⟧.` },
+    { k: 'inside', fu: `⟪وَفِي وَسَطِ${h}⟫ ⟦${pk(THINGS5, p.mid, p.mid_x)}⟧⟪، وَعَلَى الْيَمِينِ⟫ ⟦${pk(THINGS5, p.rt, p.rt_x)}⟧⟪، وَعَلَى الْيَسَارِ⟫ ⟦${pk(THINGS5, p.lf, p.lf_x)}⟧.` },
+    { k: 'best', fu: `⟪وَأَجْمَلُ مَا فِي${h}⟫ ⟦${pk(BEST5, p.best, p.best_x)}⟧.` },
+    { k: 'feel', fu: `⟪وَحِينَ أَدْخُلُ${f ? 'هَا' : 'هُ'} أَشْعُرُ بِـ⟫⟦${pk(FEEL5, p.feel, p.feel_x)}⟧⟪؛ لِأَنَّنِي⟫ ⟦${pk(WHY5, p.why, p.why_x)}⟧.` },
+  ] }; },
+  rules: C => [
+    { t: 'جُمْلَةُ الْمَكَانِ: «فِي وَسَطِهَا سَرِيرٌ»', b: <>نَبْدَأُ بِالْمَكَانِ، ثُمَّ نَذْكُرُ الشَّيْءَ:<br /><B>فِي وَسَطِ الدَّارِ</B> بَحْرَةٌ · <B>عِنْدَ الْمَدْخَلِ</B> بَابٌ · <B>تَحْتَ السَّرِيرِ</B> قِطَّةٌ<br />الشَّيْءُ نَكِرَةٌ، وَآخِرُهُ ضَمَّةٌ: سَرِيرٌ · بَابٌ · رُفُوفُ كُتُبٍ — لَا «سَرِيرًا»<br />وَالضَّمِيرُ يَعُودُ عَلَى الْمَكَانِ: الْغُرْفَةُ ← فِي وَسَطِ<B>هَا</B> · الْبَيْتُ ← فِي وَسَطِ<B>هِ</B><br />«فِيه تَخْت بِنُصّ الْأُوضَة» ← <B>فِي وَسَطِ الْغُرْفَةِ سَرِيرٌ</B><br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[2].fu} /></> },
+    { t: 'أَفْعَالُ الْمَكَانِ… وَحُرُوفُهَا', b: <><B>يَقَعُ فِي</B> / قُرْبَ / بِجَانِبِ · <B>يُطِلُّ عَلَى</B> (لَا «يُطِلُّ فِي») · <B>يُحِيطُ بِـ</B>: تُحِيطُ بِهِ الْأَشْجَارُ · <B>يَتَوَسَّطُ</B>: تَتَوَسَّطُهُ بَحْرَةٌ<br />وَالْفِعْلُ يَتْبَعُ الْمَكَانَ: الْبَيْتُ <B>يَقَعُ</B> · الْغُرْفَةُ <B>تَقَعُ</B> · الْبَيْتُ <B>يُطِلُّ</B> · الْحَدِيقَةُ <B>تُطِلُّ</B><br /><span className="small">مِنْ فِقْرَتِكَ: </span><TT text={C.para[0].fu} /></> },
+    { t: 'كَلِمَاتُ الْمَكَانِ: مِنَ الْعَامِّيَّةِ إِلَى الْفُصْحَى', b: <>«بِنُصّ» ← <B>فِي وَسَطِ</B> · «جَنْب» ← <B>بِجَانِبِ</B> · «قِدَّام» ← <B>أَمَامَ</B> · «وَرَا» ← <B>خَلْفَ</B><br />«فُوق / تَحْت» ← <B>فَوْقَ / تَحْتَ</B> · «بَيْن» ← <B>بَيْنَ</B> · «عَ الْيَمِين» ← <B>عَلَى الْيَمِينِ</B><br />«حِلْو كْتِير» ← <B>أَجْمَلُ مَا فِيهِ</B> · «هْنِيك» ← <B>هُنَاكَ</B> · «بْحِسّ حَالِي مِرْتَاح» ← <B>أَشْعُرُ بِالرَّاحَةِ</B></> },
+  ],
+  test: {
+    room: { title: 'غُرْفَةُ الْأَلْغَازِ', rounds: 8,
+      furn: [{ t: 'نَافِذَةٌ', x: 38, y: 4, w: 24, h: 16, c: '#bfe3ff' }, { t: 'بَابٌ', x: 86, y: 40, w: 12, h: 52, c: '#c08a4a' }, { t: 'خِزَانَةٌ', x: 2, y: 22, w: 14, h: 52, c: '#d9a066' }, { t: 'سَرِيرٌ', x: 55, y: 68, w: 28, h: 16, c: '#f9a8d4' }, { t: 'مَكْتَبٌ', x: 18, y: 60, w: 22, h: 12, c: '#c9915a' }],
+      spots: [{ id: 'desk', t: 'فَوْقَ الْمَكْتَبِ', x: 29, y: 51 }, { id: 'under', t: 'تَحْتَ السَّرِيرِ', x: 69, y: 90 }, { id: 'onbed', t: 'عَلَى السَّرِيرِ', x: 69, y: 61 }, { id: 'door', t: 'بِجَانِبِ الْبَابِ', x: 80, y: 38 }, { id: 'ward', t: 'أَمَامَ الْخِزَانَةِ', x: 9, y: 82 }, { id: 'win', t: 'عِنْدَ النَّافِذَةِ', x: 50, y: 28 }, { id: 'mid', t: 'فِي وَسَطِ الْغُرْفَةِ', x: 47, y: 50 }, { id: 'betw', t: 'بَيْنَ السَّرِيرِ وَالْمَكْتَبِ', x: 47, y: 80 }],
+      objs: [{ t: 'كُرَةٌ', ic: 'ball' }, { t: 'قِطَّةٌ', ic: 'cat' }, { t: 'حَاسُوبٌ', ic: 'laptop' }, { t: 'كِتَابٌ', ic: 'book' }, { t: 'كَعْكَةٌ', ic: 'cake' }, { t: 'سَيَّارَةٌ صَغِيرَةٌ', ic: 'car' }, { t: 'لَوْحَةُ أَلْوَانٍ', ic: 'palette' }, { t: 'مِيكْرُوفُونٌ', ic: 'mic' }] },
+    sort: { title: 'أَيْنَ مَكَانُهَا فِي خَرِيطَةِ الْوَصْفِ؟', cats: [{ t: 'الْمَوْقِعُ', ic: 'globe' }, { t: 'الْمَدْخَلُ', ic: 'house' }, { t: 'الدَّاخِلُ', ic: 'palette' }, { t: 'أَجْمَلُ مَا فِيهِ', ic: 'star' }, { t: 'الْأَثَرُ', ic: 'heart' }],
+      items: [['يَقَعُ بَيْتُنَا فِي آخِرِ الشَّارِعِ.', 0], ['تُطِلُّ غُرْفَتِي عَلَى حَدِيقَةٍ وَاسِعَةٍ.', 0], ['عِنْدَ الْمَدْخَلِ بَابٌ حَدِيدِيٌّ أَسْوَدُ.', 1], ['أَوَّلُ مَا يَرَاهُ الدَّاخِلُ صُورَةٌ كَبِيرَةٌ.', 1], ['فِي وَسَطِ الْغُرْفَةِ سَجَّادَةٌ مُلَوَّنَةٌ.', 2], ['وَعَلَى الْيَسَارِ رُفُوفُ كُتُبٍ.', 2], ['وَأَجْمَلُ مَا فِيهَا نَافِذَةٌ تَدْخُلُ مِنْهَا الشَّمْسُ.', 3], ['وَأَجْمَلُ مَا فِيهِ شَجَرَةُ لَيْمُونٍ زَرَعَهَا جَدِّي.', 3], ['حِينَ أَدْخُلُهُ أَشْعُرُ بِالْأَمَانِ؛ لِأَنَّنِي أَتَذَكَّرُ هُنَاكَ أَجْمَلَ أَيَّامِي.', 4], ['أَشْعُرُ فِيهَا بِالْحُرِّيَّةِ.', 4]] },
+    fix: C => [
+      { q: 'فِي وَسَطِ الْغُرْفَةِ ____.', o: ['سَرِيرٌ', 'سَرِيرًا'] },
+      { q: 'الْمَدْرَسَةُ ____ قُرْبَ بَيْتِنَا.', o: ['تَقَعُ', 'يَقَعُ'] },
+      { q: 'يُطِلُّ بَيْتُ جَدِّي ____ الْبَحْرِ.', o: ['عَلَى', 'فِي'] },
+      { q: 'الْحَدِيقَةُ جَمِيلَةٌ، وَأَجْمَلُ مَا ____ النَّافُورَةُ.', o: ['فِيهَا', 'فِيهِ'] },
+      { q: '«فِيه تَخْت بِنُصّ الْأُوضَة» بِالْفُصْحَى:', o: ['فِي وَسَطِ الْغُرْفَةِ سَرِيرٌ.', 'يُوجَدُ تَخْتٌ بِنُصِّ الْغُرْفَةِ.'] },
+      { q: 'أَيُّ وَصْفٍ مُرَتَّبٌ؟', o: ['الْمَوْقِعُ ← الْمَدْخَلُ ← الدَّاخِلُ ← أَجْمَلُ مَا فِيهِ ← الْأَثَرُ', 'الْأَثَرُ ← الدَّاخِلُ ← الْمَوْقِعُ ← الْمَدْخَلُ'] },
+    ] },
+  transfer: C => ['{صِفِي|صِفْ} صَفَّ{كِ|كَ} فِي الْمَدْرَسَةِ', '{صِفِي|صِفْ} مَطْبَخَ بَيْتِكُمْ', '{صِفِي|صِفْ} مَكَانًا {زُرْتِهِ|زُرْتَهُ} فِي الْعُطْلَةِ', '{صِفِي|صِفْ} بَيْتَ جَدِّ{كِ|كَ} أَوْ جَدَّتِ{كِ|كَ}', '{صِفِي|صِفْ} غُرْفَةَ أَحْلَامِ{كِ|كَ}', '{صِفِي|صِفْ} مَطْعَمًا {تُحِبِّينَهُ|تُحِبُّهُ}', '{صِفِي|صِفْ} مَلْعَبًا أَوْ حَدِيقَةً {تَعْرِفِينَهَا|تَعْرِفُهَا}'].map(C.S),
+  checks: [['الْمَوْقِعُ', /يقع|تقع|يطل|تطل/], ['الْمَدْخَلُ', /المدخل|اول ما/], ['الدَّاخِلُ', /وسط|اليمين|اليسار/], ['أَجْمَلُ مَا فِيهِ', /اجمل ما/], ['الْأَثَرُ', /اشعر|لانني|لان/]],
+  fn: { title: 'وَظِيفَةٌ جَدِيدَةٌ: الْإِرْشَادُ إِلَى الطَّرِيقِ', who: 'سَائِحٌ', char: { style: 'short', adult: 'm', pal: { t: '#0f766e', T: '#115e59', h: '#5a3a1a', s: '#f1c27d' } },
+    explain: C => <>{C.S('{وَصَفْتِ|وَصَفْتَ}')} الْمَكَانَ… وَالْآنَ {C.S('{تُوصِلِينَ|تُوصِلُ}')} النَّاسَ إِلَيْهِ. الْإِرْشَادُ = <B>أَمْرٌ</B> + <B>اتِّجَاهٌ</B> + <B>عَلَامَةٌ</B>:<br /><B>امْشِ / سِرْ</B> إِلَى الْأَمَامِ · <B>انْعَطِفْ</B> يَمِينًا / يَسَارًا · <B>اعْبُرِ</B> الشَّارِعَ · <B>تَجَاوَزِ</B> الْإِشَارَةَ · <B>حَتَّى</B> + مَكَانٌ · <B>سَتَجِدُهُ</B> عَلَى يَمِينِكَ / أَمَامَكَ<br />وَلِلْبِنْتِ وَالْمَرْأَةِ: <B>امْشِي · انْعَطِفِي · اعْبُرِي · سَتَجِدِينَهُ</B><br />«دُغْرِي» ← <B>إِلَى الْأَمَامِ مُبَاشَرَةً</B> · «لِفّ» ← <B>انْعَطِفْ</B> · «بْتِلْقَاه» ← <B>سَتَجِدُهُ</B></>,
+    map: { start: { x: 50, y: 92 },
+      B: [{ id: 'ph', t: 'الصَّيْدَلِيَّةُ', x: 60, y: 64, w: 26, h: 20, c: '#bbf7d0' }, { id: 'bk', t: 'الْمَخْبَزُ', x: 14, y: 64, w: 26, h: 20, c: '#fde68a' }, { id: 'lib', t: 'الْمَكْتَبَةُ', x: 88, y: 32, w: 12, h: 34, c: '#bfdbfe' }, { id: 'ms', t: 'الْمَسْجِدُ', x: 0, y: 32, w: 12, h: 34, c: '#e9d5ff' }, { id: 'sc', t: 'الْمَدْرَسَةُ', x: 60, y: 12, w: 26, h: 22, c: '#fecaca' }, { id: 'pk', t: 'الْحَدِيقَةُ', x: 14, y: 12, w: 26, h: 22, c: '#86efac' }, { id: 'hs', t: 'الْمُسْتَشْفَى', x: 38, y: 0, w: 24, h: 9, c: '#fbcfe8' }],
+      qs: C => [
+        { say: C.S('⟪{امْشِي|امْشِ} قَلِيلًا إِلَى الْأَمَامِ،⟫ {سَتَجِدِينَهَا|سَتَجِدُهَا} ⟪عَلَى يَمِينِ{كِ|كَ}⟫ قَبْلَ الْإِشَارَةِ.'), ans: 'ph' },
+        { say: C.S('⟪{امْشِي|امْشِ} حَتَّى⟫ الْإِشَارَةِ⟪، ثُمَّ {انْعَطِفِي|انْعَطِفْ} يَمِينًا،⟫ {وَسِيرِي|وَسِرْ} إِلَى آخِرِ الشَّارِعِ.'), ans: 'lib' },
+        { say: C.S('عِنْدَ الْإِشَارَةِ ⟪{انْعَطِفِي|انْعَطِفْ} يَسَارًا،⟫ {سَتَجِدِينَهُ|سَتَجِدُهُ} فِي آخِرِ الشَّارِعِ.'), ans: 'ms' },
+        { say: C.S('⟪{تَجَاوَزِي|تَجَاوَزِ}⟫ الْإِشَارَةَ، {وَسَتَجِدِينَهَا|وَسَتَجِدُهَا} ⟪عَلَى يَسَارِ{كِ|كَ}⟫.'), ans: 'pk' },
+        { say: C.S('⟪{اعْبُرِي|اعْبُرِ}⟫ الْإِشَارَةَ، {وَامْشِي|وَامْشِ} قَلِيلًا، {سَتَجِدِينَهَا|سَتَجِدُهَا} ⟪عَلَى يَمِينِ{كِ|كَ}⟫.'), ans: 'sc' },
+        { say: C.S('قَبْلَ الْإِشَارَةِ، ⟪عَلَى يَسَارِ{كِ|كَ}⟫ مُبَاشَرَةً.'), ans: 'bk' },
+        { say: C.S('⟪{سِيرِي|سِرْ} إِلَى الْأَمَامِ حَتَّى⟫ نِهَايَةِ الشَّارِعِ الرَّئِيسِيِّ؛ {سَتَجِدِينَهُ|سَتَجِدُهُ} ⟪أَمَامَ{كِ|كَ}⟫.'), ans: 'hs' },
+      ] },
+    cards: C => [
+      { sit: C.S('سَائِحٌ يَقِفُ عِنْدَ «أَنْتَ هُنَا» فِي الْخَرِيطَةِ، وَيَسْأَلُ{كِ|كَ}: «مِنْ فَضْلِ{كِ|كَ}، أَيْنَ الْمَكْتَبَةُ؟»'), model: '⟪امْشِ إِلَى الْأَمَامِ حَتَّى⟫ الْإِشَارَةِ⟪، ثُمَّ انْعَطِفْ⟫ يَمِينًا⟪، وَسِرْ إِلَى⟫ آخِرِ الشَّارِعِ⟪؛ سَتَجِدُهَا⟫ أَمَامَكَ.' },
+      { sit: C.S('امْرَأَةٌ كَبِيرَةٌ فِي السِّنِّ تَسْأَلُ{كِ|كَ}: «يَا {ابْنَتِي|بُنَيَّ}، أَيْنَ الْمَسْجِدُ؟»'), model: '⟪يَا خَالَةُ،⟫ ⟪امْشِي حَتَّى⟫ الْإِشَارَةِ⟪، ثُمَّ انْعَطِفِي⟫ يَسَارًا⟪؛ سَتَجِدِينَهُ فِي⟫ آخِرِ الشَّارِعِ.' },
+      { sit: C.S('{زَمِيلَةٌ جَدِيدَةٌ|زَمِيلٌ جَدِيدٌ} فِي مَدْرَسَتِ{كِ|كَ} {تَسْأَلُ|يَسْأَلُ}: «أَيْنَ الْمَكْتَبَةُ؟». {دُلِّيهَا|دُلَّهُ} مِنْ بَابِ الصَّفِّ.'), model: C.S('⟪{اخْرُجِي|اخْرُجْ} مِنَ⟫ الصَّفِّ⟪، {وَانْعَطِفِي|وَانْعَطِفْ}⟫ يَسَارًا⟪، ثُمَّ {انْزِلِي|انْزِلِ}⟫ الدَّرَجَ⟪؛ {سَتَجِدِينَهَا|سَتَجِدُهَا} عَلَى⟫ يَمِينِ{كِ|كَ}.') },
+      { sit: C.S('{صَدِيقَتُكِ|صَدِيقُكَ} عِنْدَ بَابِ الْمَدْرَسَةِ، {وَتُرِيدُ|وَيُرِيدُ} أَنْ {تَزُورَكِ|يَزُورَكَ}. {دُلِّيهَا|دُلَّهُ} إِلَى بَيْتِكُمْ، {وَصِفِي|وَصِفْ} لَ{هَا|هُ} الْمَدْخَلَ.'), model: C.S('⟪{امْشِي|امْشِ}⟫ … ⟪ثُمَّ {انْعَطِفِي|انْعَطِفْ}⟫ … ⟪{سَتَجِدِينَ|سَتَجِدُ} بَيْتَنَا عَلَى⟫ … ⟪وَعِنْدَ الْمَدْخَلِ⟫ …') },
+    ] },
+  sim: { title: 'الْوَاقِعُ: نَلْتَقِي فِي مَكَانِي', who: C => C.S('{سَلْمَى — صَدِيقَتُكِ|يَزَنُ — صَدِيقُكَ} (عَلَى الْهَاتِفِ)'), char: C => C.sg ? kid('#a855f7', '#7e22ce', '#3b2412', true) : kid('#f97316', '#c2410c', '#1b120c'),
+    intro: C => C.S(`{اتَّفَقْتِ مَعَ صَدِيقَتِكِ سَلْمَى|اتَّفَقْتَ مَعَ صَدِيقِكَ يَزَنَ} أَنْ تَلْتَقِيَا الْيَوْمَ فِي مَكَانِ{كِ|كَ} الْمُفَضَّلِ: «${C.place}». لَكِنَّ {سَلْمَى لَمْ تَزُرِ|يَزَنَ لَمْ يَزُرِ} الْمَكَانَ مِنْ قَبْلُ، {وَهِيَ الْآنَ تَتَّصِلُ بِكِ تَائِهَةً|وَهُوَ الْآنَ يَتَّصِلُ بِكَ تَائِهًا}. لَا خَرِيطَةَ… {كَلَامُكِ|كَلَامُكَ} هُوَ الْخَرِيطَةُ.`),
+    steps: C => [
+      { q: 'أَلُو! أَنَا فِي الطَّرِيقِ… لَكِنْ أَيْنَ يَقَعُ الْمَكَانُ بِالضَّبْطِ؟ وَعَلَامَ يُطِلُّ؟', key: C.para[0].fu, focus: 'where' },
+      { q: 'أَنَا الْآنَ عِنْدَ الْإِشَارَةِ الْقَرِيبَةِ مِنْكُمْ. كَيْفَ أَصِلُ؟', focus: 'door', words: C.S('{امْشِي|امْشِ} · {انْعَطِفِي|انْعَطِفْ} يَمِينًا / يَسَارًا · {اعْبُرِي|اعْبُرِ} الشَّارِعَ · حَتَّى · {سَتَجِدِينَهُ|سَتَجِدُهُ} عَلَى {يَمِينِكِ|يَمِينِكَ}').split(' · '), key: C.S('⟪{امْشِي|امْشِ} إِلَى الْأَمَامِ حَتَّى⟫ … ⟪ثُمَّ {انْعَطِفِي|انْعَطِفْ}⟫ … ⟪{سَتَجِدِينَ|سَتَجِدُ} الْمَكَانَ عَلَى⟫ …') },
+      { q: 'وَصَلْتُ تَقْرِيبًا… كَيْفَ أَعْرِفُ أَنَّنِي فِي الْمَكَانِ الصَّحِيحِ؟ مَاذَا أَرَى عِنْدَ الْمَدْخَلِ؟', key: C.para[1].fu, focus: 'door' },
+      { q: C.S('دَخَلْتُ! لَكِنَّنِي لَا {أَرَاكِ|أَرَاكَ}… {صِفِي|صِفْ} لِي مَا فِي الدَّاخِلِ لِأَعْرِفَ أَيْنَ {أَنْتِ|أَنْتَ}.'), key: C.para[2].fu, focus: 'inside' },
+      { q: C.S('{وَجَدْتُكِ|وَجَدْتُكَ}! الْمَكَانُ جَمِيلٌ فِعْلًا… لِمَاذَا {تُحِبِّينَهُ|تُحِبُّهُ} إِلَى هَذَا الْحَدِّ؟'), key: C.para[3].fu + ' ' + C.para[4].fu, focus: 'best' },
+    ],
+    end: C => C.S('{كَلَامُكِ|كَلَامُكَ} كَانَ خَرِيطَةً حَقِيقِيَّةً… وَصَلْتُ مِنْ أَوَّلِ مَرَّةٍ!') },
+  route: ['الحكاية «أربعة أسئلة»: قراءة + لعبة سريعة بعد كل فقرة ← الحبكة ← الخزانة ← «رتّب الأحداث» (٨ د).', 'المعطيات ← الفقرة: مكان يحبه الطالب، بالترتيب المكاني؛ الشخصية تقولها سطرًا سطرًا (٥ د).', 'برج القراءة (٣ د).', 'التحليل: خريطة الوصف من البعيد إلى القريب، جملة المكان «في وسطها سريرٌ»، أفعال المكان وحروفها، من العامية إلى الفصحى (٥ د).', 'الاختبار: «غرفة الألغاز» (أفهم ثم أنطق) ← «أين مكانها في الخريطة؟» ← «مصلح الجمل»؛ إن قلّت النجوم ← إعادة القراءة (٧ د).', 'الكلام بلا نص ← «دقيقة النقل»: وصف أماكن أخرى (٦ د).', 'الكتابة موجهة أو حرة + المدقق + الدفتر (٤ د).', 'الوظيفة الجديدة: الإرشاد إلى الطريق — «لعبة الخريطة» ثم مواقف بالكلام (٤ د).', 'الواقع: نلتقي في مكاني — صديق تائه على الهاتف (٣ د).'],
+};
+
+/* ================= البوابة ================= */
+const LESSONS = [L1, L2, L3, L5];
+function Home({ open, profile: P, setProfile }) {
+  const inp = { padding: '8px 12px', fontSize: 20, borderRadius: 8, border: '3px solid var(--edge)', background: 'var(--card2)', color: 'var(--ink)', flex: '1 1 200px' };
+  const chips = (k, opts, ph) => <div className="row wrapf" style={{ gap: 6 }}>{opts.map((o, i) => <button key={i} className={'chip naskh' + (P[k] === i ? ' on' : '')} onClick={() => setProfile({ [k]: i })}>{o}</button>)}<button className={'chip' + (P[k] === -1 ? ' on' : '')} onClick={() => setProfile({ [k]: -1 })}>غَيْرُ ذَلِكَ</button>{P[k] === -1 && <input style={inp} value={P[k + '_x'] || ''} onChange={e => setProfile({ [k + '_x']: e.target.value })} placeholder={ph} />}</div>;
+  const S = mkG(P.gender === 'girl'); const ok = P.gender && (P.name || '').trim();
+  return <div className="wrap fade" style={{ maxWidth: 1000, paddingBottom: 40 }}>
+    <div className="col center" style={{ margin: '18px 0', gap: 6 }}><div className="h1">تَوَاصُل <span style={{ color: 'var(--acc)' }}>الْمُتَقَدِّمُ</span></div><div className="mute">لِمَنْ يَتَكَلَّمُ… وَيُرِيدُ خِزَانَةً أَغْنَى، وَأَفْكَارًا مُرَتَّبَةً، وَفَصَاحَةً</div>
+      <div className="row center" style={{ gap: 4 }}>{[L1.story.char, L2.story.char, L3.story.char, L5.story.char].map((d, i) => <Char key={i} def={d} s={3} anim />)}</div>
+    </div>
+    <div className="card col" style={{ gap: 10, marginBottom: 14 }}>
+      <div className="row between wrapf"><b className="h2">بِطَاقَةُ الطَّالِبِ {ok ? '✓' : ''}</b><span className="small mute">{S('تُكْتَبُ مَرَّةً وَاحِدَةً، وَتَدْخُلُ فِي كُلِّ الدُّرُوسِ. اللَّوْنُ وَطَرِيقَةُ الْمُخَاطَبَةِ {لِلْبِنْتِ|لِلْوَلَدِ}.')}</span></div>
+      <div className="row wrapf" style={{ gap: 10 }}><GenderToggle g={P.gender} set={g => setProfile({ gender: g })} big /><input id="pname" style={inp} value={P.name || ''} onChange={e => setProfile({ name: e.target.value })} placeholder="الِاسْمُ" /></div>
+      <div className="col" style={{ gap: 4 }}><b>الْعُمْرُ</b>{chips('age', ['12', '13', '14', '15', '16', '17', '18'], 'مَثَلًا: عِشْرُونَ سَنَةً')}</div>
+      <div className="col" style={{ gap: 4 }}><b>{S('أَنَا مِنْ')}</b>{chips('from', FROM, 'اكْتُبِ الْبَلَدَ')}</div>
+      <div className="col" style={{ gap: 4 }}><b>وَأَعِيشُ الْآنَ فِي</b>{chips('live', LIVE, 'اكْتُبِ الْبَلَدَ أَوِ الْمَدِينَةَ')}</div>
+    </div>
+    <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14 }}>
+      {LESSONS.map(L => <button key={L.id} data-lesson={L.id} className="card col" style={{ gap: 8, textAlign: 'right', alignItems: 'flex-start', cursor: 'pointer', order: L.id }} onClick={() => open(L.id)}>
+        <div className="row" style={{ gap: 8 }}><Char def={L.story.char} s={3} /><span className="pill">الدَّرْسُ {L.num}</span></div><b className="h2 naskh">{L.title}</b><span className="small naskh">{L.sub}</span>
+        <span className="small mute">الْحِكَايَةُ: «{L.story.title}» · الْوَاقِعُ: {L.sim.title.replace('الْوَاقِعُ: ', '')}</span></button>)}
+      <a className="card col" href="../wasf/" style={{ gap: 8, textDecoration: 'none', color: 'inherit', order: 4 }}><span className="pill">الدَّرْسُ ٤ (رَابِطٌ مُنْفَصِلٌ)</span><b className="h2 naskh">وَصْفُ شَخْصٍ مِنْ مُحِيطِي</b><span className="small">الْوَصْفُ الْخَلْقِيُّ وَالْخُلُقِيُّ · الدَّلِيلُ بِالْمَوْقِفِ · الْمُقَارَنَةُ</span></a>
+    </div>
+    <div className="note" style={{ marginTop: 14 }}>كُلُّ دَرْسٍ بِالتَّرْتِيبِ نَفْسِهِ: حِكَايَةٌ مُسْتَقِلَّةٌ ← مُعْطَيَاتِي تَصِيرُ فِقْرَتِي ← أَقْرَؤُهَا سَطْرًا سَطْرًا ← التَّحْلِيلُ ← الِاخْتِبَارُ ← (إِعَادَةُ الْقِرَاءَةِ) ← الْكَلَامُ ← الْكِتَابَةُ ← وَظِيفَةٌ جَدِيدَةٌ ← الْوَاقِعُ. وَكُلُّ مَحَطَّةٍ تَنْتَهِي بِلُعْبَةٍ أَوْ قِيَاسٍ.</div>
+  </div>;
+}
+function App() {
+  const [lid, setLid] = useState(() => { const h = +(location.hash || '').replace('#', ''); if (h && [1, 2, 3, 5].includes(h)) return h; try { return +localStorage.getItem('twADV:lesson') || 0; } catch (e) { return 0; } });
+  const [profile, setPr] = useState(() => { try { return JSON.parse(localStorage.getItem('twADV:profile')) || { age: 2, from: 0, live: 0 }; } catch (e) { return { age: 2, from: 0, live: 0 }; } });
+  const setProfile = d => setPr(o => { const n = { ...o, ...d }; try { localStorage.setItem('twADV:profile', JSON.stringify(n)); } catch (e) { } return n; });
+  useEffect(() => { document.body.className = profile.gender === 'boy' ? 'theme-boy' : 'theme-girl'; }, [profile.gender]);
+  useEffect(() => { const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
+  const go = id => { try { history.replaceState(null, '', id ? '#' + id : location.pathname); } catch (e) { } try { localStorage.setItem('twADV:lesson', id || ''); } catch (e) { } setLid(id); window.scrollTo(0, 0); };
+  const L = LESSONS.find(x => x.id === lid);
+  return L ? <Lesson key={lid} L={L} back={() => go(0)} profile={profile} setProfile={setProfile} /> : <Home open={go} profile={profile} setProfile={setProfile} />;
+}
+class Boundary extends React.Component { constructor(p) { super(p); this.state = { e: null }; } static getDerivedStateFromError(e) { return { e }; } componentDidCatch(e) { window.__showErr && window.__showErr('React: ' + e.message); } render() { return this.state.e ? <div className="wrap card">حدث خطأ — أعد التحميل</div> : this.props.children; } }
+ReactDOM.createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>);
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>أي مكان؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#fdf2f8;--card:#ffffff;--card2:#fff7fb;--line:rgba(219,39,119,.2);--ink:#3b0a24;--mute:#9d4f74;--acc:#db2777;--acc-ink:#ffffff;--acc-soft:rgba(219,39,119,.10);--acc2:#f472b6;--edge:#5b1238;--good:#16a34a;--warn:#ea580c;--pause:#2563eb;--me:#b45309;--me-bg:rgba(245,158,11,.16);--tpl:#047857;--tpl-bg:rgba(16,185,129,.14)}
+body.theme-boy{--bg:#070810;--card:#181b32;--card2:#1f2340;--line:rgba(158,255,31,.18);--ink:#eef2ff;--mute:#9aa3c7;--acc:#9EFF1F;--acc-ink:#0b1200;--acc-soft:rgba(158,255,31,.10);--acc2:#FF66C4;--edge:#000000;--me:#fbbf24;--me-bg:rgba(251,191,36,.14);--tpl:#4ade80;--tpl-bg:rgba(74,222,128,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body.theme-girl{background:radial-gradient(1200px 600px at 90% -10%,#fbcfe8 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#fce7f3 0,transparent 60%),var(--bg)}
+body.theme-boy{background:radial-gradient(1000px 600px at 85% -10%,rgba(158,255,31,.08) 0,transparent 60%),var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:'Noto Naskh Arabic',serif}
+.naskh,.tt{font-family:'Noto Naskh Arabic',serif}
+.tt{line-height:2.1}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrapf{flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center;align-items:center;text-align:center}.grow{flex:1}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);padding:16px}
+body.theme-girl .card{background:rgba(255,255,255,.86)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line)}
+body.theme-girl .pill{color:#be185d}
+.h1{font-size:34px;font-weight:800;line-height:1.25}.h2{font-size:24px;font-weight:800;line-height:1.3}.h3{font-size:19px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:8px;font-weight:800;font-size:17px;background:var(--acc);color:var(--acc-ink);border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn.lg{padding:12px 26px;font-size:20px}
+.chip{padding:7px 13px;border-radius:8px;border:2px solid var(--line);background:var(--card2);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+body.theme-girl .chip.on{color:#be185d}
+.grid{display:grid;gap:12px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s ease both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.slot{color:var(--me);background:var(--me-bg);border-radius:8px;padding:0 4px;font-weight:700}
+.tpl{color:var(--tpl);background:var(--tpl-bg);border-radius:6px;padding:0 3px;font-weight:700}
+.px{image-rendering:pixelated;display:inline-block;vertical-align:middle}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;background:linear-gradient(135deg,#FF66C4,#9EFF1F);color:#14001a}
+.harvest{position:fixed;bottom:0;left:0;right:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1.5px solid var(--line);padding:8px 12px}
+.hv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hslot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:1.5px dashed var(--line);opacity:.45;font-size:14px;font-weight:700;white-space:nowrap}
+.hslot.on{opacity:1;border-style:solid;border-color:var(--acc);background:var(--acc-soft)}
+.game{position:fixed;left:0;right:0;top:56px;bottom:52px;background:#1d2b1a;overflow:hidden}
+.game canvas{position:absolute;inset:0;image-rendering:pixelated}
+.qlog{background:rgba(255,253,245,.95);color:#2a1d24;border:3px solid #2a1d24;border-radius:8px;box-shadow:3px 3px 0 #2a1d24;padding:8px 12px;font-size:14px;max-width:270px}
+.qlog .qi{display:flex;gap:6px;line-height:1.5}.qlog .qi.done{opacity:.45;text-decoration:line-through}.qlog .qi.next{font-weight:800;color:#b5179e}
+.placebar{position:absolute;top:10px;left:10px;background:#2a1d24;color:#fff;border-radius:8px;padding:6px 12px;font-weight:800}
+.dpad{position:absolute;bottom:14px;left:14px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;direction:ltr}
+.dpad button{background:rgba(255,253,245,.9);border:3px solid #2a1d24;border-radius:10px;font-size:20px;font-weight:900;color:#2a1d24;touch-action:none;user-select:none}
+.talk{position:absolute;bottom:20px;left:0;right:0;margin:0 auto;width:max-content;animation:floaty 1.4s infinite}
+.rpg{position:fixed;left:0;right:0;bottom:52px;z-index:41;padding:10px;display:flex;justify-content:center}
+.rpg .box{width:min(900px,100%);background:#fffdf5;color:#2a1d24;border:4px solid #2a1d24;border-radius:10px;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;max-height:70vh;overflow:auto}
+body.theme-boy .rpg .box{background:#181b32;color:#eef2ff;border-color:#9EFF1F}
+.rpg .portrait{flex:0 0 auto;background:#cfe8ff;border:3px solid #2a1d24;border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;align-items:center}
+body.theme-boy .rpg .portrait{background:#0d1020}
+.panel-bg{position:fixed;inset:0;z-index:60;background:rgba(8,6,20,.62);display:flex;align-items:flex-start;justify-content:center;padding:66px 12px 70px;overflow:auto}
+.panel{width:min(1040px,100%);background:var(--card);border:4px solid var(--edge);border-radius:12px;box-shadow:6px 6px 0 var(--edge);padding:16px}
+body.theme-girl .panel{background:#fffafd}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lobby-av{background:linear-gradient(#bfe3ff,#d8f5c9);border:4px solid var(--edge);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;height:190px}
+.bub{max-width:88%;padding:10px 16px;border-radius:20px;font-size:22px;border:1.5px solid var(--line)}
+.bub.them{background:var(--card2);align-self:flex-start}
+.bub.me{background:var(--acc-soft);align-self:flex-end;border-color:var(--acc)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
+.tbar .lbl{font-size:13px;font-weight:800;color:var(--mute)}
+.tb{padding:7px 12px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;border:2px solid rgba(0,0,0,.45);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.tb.g{background:var(--good)}.tb.w{background:var(--warn)}.tb.p{background:var(--pause)}
+.story p{font-size:23px;line-height:2.2;margin:6px 0}
+.story .dia{display:block;background:var(--card2);border-right:5px solid var(--acc);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:23px;line-height:2.1}
+.story .who{font-family:'Baloo Bhaijaan 2';font-size:14px;font-weight:800;color:var(--mute)}
+.story .dia.dl{border-right-color:#c2410c}
+.gl{display:block;font-size:17px;color:var(--mute);border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.opt{display:block;width:100%;text-align:right;padding:10px 14px;border-radius:10px;border:2.5px solid var(--line);background:var(--card2);font-size:20px;font-family:'Noto Naskh Arabic',serif}
+.opt.right{border-color:var(--good);background:rgba(22,163,74,.12)}.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.note{border-radius:10px;padding:8px 12px;font-size:15px;border:2px dashed var(--line);background:var(--acc-soft)}
+.note.ok{border-color:var(--good);background:rgba(22,163,74,.1)}.note.warn{border-color:var(--warn);background:rgba(234,88,12,.08)}
+.vfield{position:relative;height:300px;border-radius:16px;overflow:hidden;background:var(--card2);border:1.5px solid var(--line)}
+.virus{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;animation:drift 6s ease-in-out infinite}
+.virus .vl{font-weight:800;background:#ef4444;color:#fff;border-radius:10px;padding:0 8px;font-size:15px}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-14px)}66%{transform:translate(-14px,10px)}}
+.wheel{transition:transform 3.2s cubic-bezier(.17,.89,.23,1)}
+.ladder-step{border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--card2)}
+.ladder-step.on{border-color:var(--acc);background:var(--acc-soft)}.ladder-step.lock{opacity:.35}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:80;background:var(--acc);color:var(--acc-ink);padding:10px 20px;border-radius:16px;font-weight:800;animation:pop .35s both}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(420px,92vw);z-index:70;background:var(--card);border-left:2px solid var(--line);overflow:auto;padding:18px}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(5,6,15,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.citycard{border-radius:18px;padding:18px;border:4px solid var(--edge);background:linear-gradient(135deg,var(--card),var(--card2));box-shadow:5px 5px 0 var(--edge)}
+#err{position:fixed;inset:auto 10px 10px 10px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 monospace;white-space:pre-wrap;display:none;max-height:40vh;overflow:auto;direction:ltr;text-align:left}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0d1020;color:#fff;z-index:9998}
+#boot .sp{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#FF66C4;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:720px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.qlog{max-width:170px;font-size:12px}.rpg .portrait{display:none}.h1{font-size:26px}.h2{font-size:20px}.bub,.story p,.story .dia{font-size:19px}.wrap{padding:12px}.hide-sm{display:none}}
+</style>
+</head>
+<body class="theme-girl">
+<div id="boot"><div class="sp"></div><div>جَارٍ تَحْمِيلُ الْمَدِينَةِ…</div></div>
+<div id="err"></div>
+<div id="root"></div>
+<script>
+(function(){
+  function show(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=(e.textContent?'\n':'')+m;var b=document.getElementById('boot');if(b)b.style.display='none';}
+  window.__showErr=show;
+  window.addEventListener('error',function(ev){show('Error: '+(ev.message||ev));});
+  setTimeout(function(){ if(!window.React||!window.ReactDOM||!window.Babel){ show('تعذّر تحميل المكتبات. تحقّق من الاتصال ثم أعد التحميل.'); } },9000);
+})();
+</script>
+<script>
+/* رسوم البكسل — منقولة من مدينة المستوى الأول */
+const PX = {};
+(function () {
+  const KID_D = ["...oooooo...","..ohhhhhho..",".ohhhhhhhho.",".ohhhhhhhho.",".ohssssssho.",".ossessesso.",".osssmmssso.","..osssssso..","..oTttttTo..",".oTttttttTo.","osTttttttTso","osTttttttTso",".oppppppppo.","..oppooppo..","..offooffo..","...oo..oo..."];
+  const KID_D_B = KID_D.slice(0, 13).concat(["..oppooppo..", "..oppooffo..", "..offo.oo..."]);
+  const KID_U = KID_D.slice(0, 4).concat([".ohhhhhhhho.", ".ohhhhhhhho.", ".ohhhhhhhho.", "..ohhhhhho.."], KID_D.slice(8));
+  const KID_U_B = KID_U.slice(0, 13).concat(KID_D_B.slice(13));
+  const KID_S = ["...ooooo....","..ohhhhho...",".ohhhhhhho..",".ohhhhhhho..",".ohhhsssso..",".ohhssseso..",".ohssssssso.","..ossssmso..","...oTttTo...","..oTttttTo..","..oTttttTo..","..oTtttsso..","..oppppppo..","...oppppo...","...offfffo..","...oooooo..."];
+  const KID_S_B = KID_S.slice(0, 12).concat(["..oppppppo..", "..oppo.oppo.", ".offo...offo", "..oo.....oo."]);
+  const setC = (rows, r, c, ch) => { if (!rows[r]) return; const a = rows[r].split(''); if (c >= 0 && c < a.length) a[c] = ch; rows[r] = a.join(''); };
+  function styleRows(base, dir, style, adult) {
+    let rows = base.slice();
+    if (style === 'long') {
+      for (let r = 4; r <= 9; r++) {
+        if (dir === 's') { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); if (r >= 8) setC(rows, r, 2, 'h'); }
+        else { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir !== 'u') { setC(rows, 1, dir === 's' ? 3 : 8, 'b'); setC(rows, 1, dir === 's' ? 4 : 9, 'b'); setC(rows, 0, dir === 's' ? 3 : 9, 'b'); }
+    }
+    if (style === 'hijab') {
+      for (let r = 4; r <= 7; r++) {
+        if (dir === 's') { setC(rows, r, 1, 'h'); setC(rows, r, 0, 'o'); }
+        else { setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 0, 'o'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir === 'd') { rows[7] = ".ohsssssshho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 'u') { rows[7] = ".ohhhhhhhhho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 's') { rows[7] = ".ohhssssmso."; rows[8] = ".ohhhhhhhho."; }
+    }
+    if (style === 'cap') {
+      for (let r = 0; r <= 2; r++) rows[r] = rows[r].replace(/h/g, 'c');
+      if (dir === 'd') rows[3] = "occcccccccco";
+      if (dir === 's') rows[3] = ".occcccccccc";
+      if (dir === 'u') rows[3] = ".occcccccco.";
+    }
+    if (adult) {
+      if (adult === 'm' && dir === 'd') { setC(rows, 6, 4, 'h'); setC(rows, 6, 5, 'h'); setC(rows, 6, 6, 'h'); setC(rows, 6, 7, 'h'); }
+      if (adult === 'm' && dir === 's') { setC(rows, 7, 6, 'h'); setC(rows, 7, 7, 'h'); }
+      rows = rows.slice(0, 10).concat([rows[9], rows[9]], rows.slice(10, 14), [rows[13], rows[13]], rows.slice(14));
+    }
+    return rows;
+  }
+  PX.charRows = function (def, dir, frame) {
+    const base = dir === 'u' ? (frame ? KID_U_B : KID_U) : dir === 's' ? (frame ? KID_S_B : KID_S) : (frame ? KID_D_B : KID_D);
+    return styleRows(base, dir, def.style, def.adult);
+  };
+  PX.charPal = function (def) {
+    return Object.assign({ o: '#2a1d24', e: '#1b1420', w: '#ffffff', m: '#b4434f', s: '#f1c39b', h: '#3b2416', t: '#4f9ad8', T: '#3576b0', p: '#3b4466', f: '#2b2b33', b: '#ff5fa2', c: '#2e3b8f' }, def.pal || {});
+  };
+  const I = {};
+  const P = (pal, rows) => ({ pal: Object.assign({ o: '#2a1d24', w: '#ffffff', k: '#1b1b1b' }, pal), rows });
+  I.book = P({ r: '#d64545', R: '#a83232', y: '#f6d365' }, ["............",".ooooooooo..",".oRrrrrrrro.",".oRrrrrrrro.",".oRryyyyyro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRwwwwwwwo.","..ooooooooo.","............"]);
+  I.house = P({ r: '#d9534f', R: '#a83a37', y: '#f6e2b3', d: '#8a5a2e', b: '#8fd0ff' }, [".....oo.....","....oRRo....","...oRrrRo...","..oRrrrrRo..",".oRrrrrrrRo.","oooooooooooo",".oyyyyyyyyo.",".oybboyyyyo.",".oybboyoddo.",".oyyyyyoddo.",".oyyyyyoddo.",".oooooooooo."]);
+  I.ball = P({ k: '#222222', g: '#cfd6de' }, ["...oooooo...","..owwwkwwo..",".owwwkkkwwo.","owkwwkkwwkwo","okkwwwwwwkko","owkwwwwwwkwo","owwwkwwkwwwo","owwkkkkkkwgo",".owwkkkkwgo.","..owwwwwgo..","...oooooo...","............"]);
+  I.palette = P({ b: '#e0b07a', r: '#e2483d', y: '#f2b632', g: '#2f9e44', u: '#3a7bd5', B: '#b0844f' }, ["...ooooo....","..obbbbboo..",".obrrbbbbbo.","obbrrbyybbbo","obbbbbyybbBo","obuubbbbbBo.","obuubbbbo...","obbbbbbbbo..",".obggbbbbbo.","..obggbbBBo.","...ooBBBoo..",".....ooo...."]);
+  I.cat = P({ c: '#f0a04b', C: '#c47a2c', p: '#ff9db0', e: '#2f9e44' }, [".o......o...",".oo....oo...",".ocooooco...",".occccccco..","occecccecco.","occccpccccoo",".occcccccco.","..oCcccccCo.",".occcccccccoo",".occcccccco.",".oCCooooCCo.","..oo....oo.."]);
+  I.stories = P({ r: '#d64545', b: '#3a7bd5', g: '#2f9e44', y: '#f6d365' }, ["............","..oooooooo..","..orrrrrro..","..oyyyyyyo..",".ooooooooo..",".obbbbbbbo..",".oyyyyyyyo..","oooooooooo..","ogggggggggo.","oyyyyyyyyyo.","oooooooooooo","............"]);
+  I.swim = P({ b: '#3a8fd9', l: '#9fd8ff', s: '#f1c39b', h: '#3b2416', r: '#e2483d' }, ["............","....ooo.....","...ohhho....","...osssoo...","..osssso....","oosrrrsoo...","lllllllllll.","bbbbbbbbbbbb","blllbbblllbb","bbbbbbbbbbbb","bbllbbbbllbb","bbbbbbbbbbbb"]);
+  I.car = P({ r: '#e2483d', R: '#a83232', b: '#9fd8ff', k: '#2b2b33', g: '#bfc6cf', y: '#f6d365' }, ["............","............","...oooooo...","..orbbbbro..",".orrbbbbrro.","orrrrrrrrrro","oyrrrrrrrrgo","oRRRRRRRRRRo","oookkooookko","...okko.okko","....oo...oo.","............"]);
+  I.pan = P({ g: '#4b4f5c', G: '#2f323b', y: '#f6d365', w: '#ffffff', b: '#8a5a2e' }, ["............","...oooooo...","..oGggggGo..",".oGgwwwwgGo.",".oGwwyywgGo.",".oGwwyywgGo.",".oGgwwwwgGo.","..oGggggGoooo","...oooooobbbo","..........ooo","............","............"]);
+  I.camera = P({ g: '#4b4f5c', G: '#2f323b', b: '#5fb8ff', r: '#e2483d' }, ["............","....oooo....","...oggggo...","oooooooooooo","ogggggggggro","oggooooogggo","oggobbbogggo","oggobwbogggo","oggobbbogggo","oggooooogggo","oGGGGGGGGGGo","oooooooooooo"]);
+  I.openbook = P({ l: '#b9d7f2', b: '#3a7bd5' }, ["............","............",".oooo..oooo.","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","obbbbbbbbbbo",".oooooooooo.","............"]);
+  I.laptop = P({ g: '#9aa3b5', G: '#6b7487', s: '#5fb8ff', S: '#3d8fd6' }, ["............","..oooooooo..","..oggggggo..","..ogssSSgo..","..ogsssSgo..","..ogSsssgo..","..oggggggo..","..oooooooo..",".oGGGGGGGGo.","oGgGgGgGgGGo","oooooooooooo","............"]);
+  I.globe = P({ b: '#4aa3ff', B: '#2f7ccf', g: '#3fae4f' }, ["...oooooo...","..obbggbbo..",".obgggbbbbo.","obbgggbbggbo","obbbggbbggbo","obbbbbbbgbbo","obggbbbbbbbo","obgggbbbbbBo",".obgggbbbBo.","..obbbbbBo..","...oooooo...","............"]);
+  I.mic = P({ g: '#9aa3b5', G: '#5b6378', k: '#2f323b' }, ["....oooo....","...ogGgGo...","...oGgGgo...","...ogGgGo...","...oGgGgo...","..oooooooo..","..o.oooo.o..","...o.oo.o...","....oooo....",".....oo.....","...oooooo...","............"]);
+  I.heart = P({ r: '#ff4d6d', R: '#c9184a', l: '#ffb3c1' }, ["............",".ooo...ooo..","orllo.orrRo.","orlrrorrrRo.","orrrrrrrrRo.",".orrrrrrRo..","..orrrrRo...","...orrRo....","....oRo.....",".....o......","............","............"]);
+  I.cake = P({ p: '#ff9db0', w: '#fff4e6', b: '#b07a45', y: '#f6d365', r: '#e2483d' }, ["...y..y..y..","...r..r..r..","...o..o..o..",".oooooooooo.",".opppppppppo",".owpwpwpwpwo",".obbbbbbbbbo",".owwwwwwwwwo",".obbbbbbbbbo",".oooooooooo.","............","............"]);
+  I.tag = P({ y: '#f6d365', Y: '#d9ad2a' }, ["............","....oooooooo","...oyyyyyyyo","..oyyyyyyyyo",".oyowyyyyyyo",".oyooyyyyyyo","..oyyyyyyyyo","...oyyyyyyYo","....oooooooo","............","............","............"]);
+  I.hand = P({ s: '#f1c39b', S: '#d39a6e' }, ["...o.o.o....","..osososo...","..osososo.o.","..osososooso","..ososososo.","..ossssssso.","..osssssSo..","..osssssSo..","...osssSo...","...osssSo...","...ooooo....","............"]);
+  I.question = P({ b: '#7a5cff', B: '#5338d6' }, ["...oooooo...","..obbbbbbo..",".obbooobbbo.",".oboo.obbbo.","..o...obbbo.",".....obbbo..","....obbbo...","....obbo....","....oooo....","....obbo....","....obbo....","....oooo...."]);
+  I.star = P({ y: '#f6d365', Y: '#d9ad2a' }, [".....oo.....",".....oyo....","....oyyo....","ooooyyyyoooo","oyyyyyyyyyYo",".oyyyyyyyYo.","..oyyyyyYo..","..oyyooyYo..",".oyyo..oYYo.",".oyo....oYo.",".oo......oo.","............"]);
+  I.stethoscope = P({ r: '#e2483d', w: '#ffffff' }, ["............","....oooo....","...owwwwo...","..owwrrwwo..","..owrrrrwo..","..owwrrwwo..","...owwwwo...","....oooo....","............","............","............","............"]);
+  I.speaker = P({ g: '#5b6378', y: '#f6d365' }, ["............","......oo....",".....ogo..y.","....oggo.y..","oooogggo..y.","ogggggggo.y.","ogggggggo.y.","oooogggo..y.","....oggo.y..",".....ogo..y.","......oo....","............"]);
+  I.virus = P({ g: '#6bd36b', G: '#3e9e3e', r: '#ff4d6d', k: '#1b1b1b' }, [".o...o...o..","..o..o..o...","...oooooo...","o.oggggggo.o",".oggkggkggo.","ooggggggggoo",".oggrrrrggo.","o.oggggggo.o","...oooooo...","..o..o..o...",".o...o...o..","............"]);
+  I.paper = P({ l: '#b9d7f2', g: '#e6e6e6' }, ["..oooooooo..","..owwwwwwgo.","..owllllwwo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owlllllwo.","..owwwwwwwo.","..ooooooooo.","............"]);
+  PX.icons = I;
+  PX.draw = function (ctx, rows, pal, x, y, flip) {
+    for (let r = 0; r < rows.length; r++) { const row = rows[r];
+      for (let c = 0; c < row.length; c++) { const ch = row[c]; if (ch === '.' || ch === ' ') continue; const col = pal[ch]; if (!col) continue;
+        ctx.fillStyle = col; ctx.fillRect(flip ? x + (row.length - 1 - c) : x + c, y + r, 1, 1); } }
+  };
+  PX.drawChar = function (ctx, def, dir, frame, x, y) {
+    const d = dir === 'l' || dir === 'r' ? 's' : dir;
+    PX.draw(ctx, PX.charRows(def, d, frame), PX.charPal(def), x, y, dir === 'l');
+  };
+  const cache = {};
+  PX.url = function (name) {
+    if (cache[name]) return cache[name];
+    const ic = I[name]; if (!ic) return '';
+    const w = Math.max(...ic.rows.map(r => r.length)), h = ic.rows.length;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    PX.draw(c.getContext('2d'), ic.rows, ic.pal, 0, 0, false);
+    return (cache[name] = c.toDataURL());
+  };
+  PX.charUrl = function (def, key) {
+    if (cache['ch:' + key]) return cache['ch:' + key];
+    const rows = PX.charRows(def, 'd', 0);
+    const c = document.createElement('canvas'); c.width = 12; c.height = rows.length;
+    PX.draw(c.getContext('2d'), rows, PX.charPal(def), 0, 0, false);
+    return (cache['ch:' + key] = c.toDataURL());
+  };
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo } = React;
+/* لعبة «أَيُّ مَكَانٍ؟» — سؤال وجواب بالفصحى عن مكان سرّي، أو وصفه كاملًا */
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+/* الصفات: كل صفة لها قالب سؤال وقالب جواب (نعم / لا) — الضمير يعود على «الْمَكَانِ» */
+const AT = [
+  { k: 'view', t: 'يُطِلُّ عَلَى', v: ['الْبَحْرِ', 'جَبَلٍ', 'الشَّارِعِ', 'حَدِيقَةٍ'], q: x => `هَلْ يُطِلُّ الْمَكَانُ عَلَى ${x}؟`, yes: x => `نَعَمْ، يُطِلُّ عَلَى ${x}.`, no: x => `لَا، لَا يُطِلُّ عَلَى ${x}.`, d: x => `يُطِلُّ الْمَكَانُ عَلَى ${x}` },
+  { k: 'door', t: 'عِنْدَ مَدْخَلِهِ بَابٌ', v: ['أَزْرَقُ', 'أَحْمَرُ', 'بُنِّيٌّ', 'أَخْضَرُ'], q: x => `هَلْ عِنْدَ مَدْخَلِهِ بَابٌ ${x}؟`, yes: x => `نَعَمْ، عِنْدَ مَدْخَلِهِ بَابٌ ${x}.`, no: x => `لَا، لَيْسَ عِنْدَ مَدْخَلِهِ بَابٌ ${x}.`, d: x => `عِنْدَ مَدْخَلِهِ بَابٌ ${x}` },
+  { k: 'mid', t: 'فِي وَسَطِهِ', v: ['نَافُورَةٌ', 'طَاوِلَةٌ مُسْتَدِيرَةٌ', 'سَجَّادَةٌ مُلَوَّنَةٌ', 'شَجَرَةٌ صَغِيرَةٌ'], q: x => `هَلْ فِي وَسَطِهِ ${x}؟`, yes: x => `نَعَمْ، فِي وَسَطِهِ ${x}.`, no: x => `لَا، لَيْسَ فِي وَسَطِهِ ${x}.`, d: x => `فِي وَسَطِهِ ${x}` },
+  { k: 'rt', t: 'عَلَى يَمِينِهِ', v: ['سَرِيرٌ', 'أَرِيكَةٌ', 'رُفُوفُ كُتُبٍ', 'خِزَانَةٌ'], q: x => `هَلْ عَلَى يَمِينِهِ ${x}؟`, yes: x => `نَعَمْ، عَلَى يَمِينِهِ ${x}.`, no: x => `لَا، لَيْسَ عَلَى يَمِينِهِ ${x}.`, d: x => `عَلَى يَمِينِهِ ${x}` },
+  { k: 'lf', t: 'عَلَى يَسَارِهِ', v: ['مَكْتَبٌ', 'تِلْفَازٌ', 'سَاعَةٌ كَبِيرَةٌ', 'مِدْفَأَةٌ'], q: x => `هَلْ عَلَى يَسَارِهِ ${x}؟`, yes: x => `نَعَمْ، عَلَى يَسَارِهِ ${x}.`, no: x => `لَا، لَيْسَ عَلَى يَسَارِهِ ${x}.`, d: x => `عَلَى يَسَارِهِ ${x}` },
+  { k: 'top', t: 'فِي سَقْفِهِ', v: ['ثُرَيَّا', 'مِصْبَاحٌ', 'مِرْوَحَةٌ'], q: x => `هَلْ فِي سَقْفِهِ ${x}؟`, yes: x => `نَعَمْ، فِي سَقْفِهِ ${x}.`, no: x => `لَا، لَيْسَ فِي سَقْفِهِ ${x}.`, d: x => `فِي سَقْفِهِ ${x}` },
+];
+/* ٢٠ مكانًا: كل قيمة تتكرر بالتساوي، ولا يتطابق مكانان إلا في صفات قليلة — فلا يُعرف المكان من سؤالين */
+const RAW = [[3, 3, 2, 3, 3, 1], [1, 0, 1, 0, 1, 0], [1, 1, 0, 3, 2, 2], [2, 2, 2, 2, 0, 0], [1, 1, 1, 1, 3, 2], [0, 3, 1, 0, 1, 1], [0, 1, 2, 0, 2, 2], [0, 3, 0, 3, 1, 0], [2, 0, 3, 0, 0, 2], [0, 0, 0, 1, 1, 1], [3, 3, 2, 0, 3, 0], [2, 0, 1, 2, 0, 0], [2, 2, 3, 1, 0, 1], [3, 1, 3, 2, 1, 0], [3, 0, 0, 1, 2, 2], [0, 3, 0, 3, 2, 1], [1, 2, 3, 1, 3, 2], [2, 2, 1, 2, 0, 1], [1, 2, 3, 3, 3, 0], [3, 1, 2, 2, 2, 1]];
+const PL = RAW.map((r, k) => ({ id: k + 1, view: r[0], door: r[1], mid: r[2], rt: r[3], lf: r[4], top: r[5] }));
+const DOORC = ['#2563eb', '#dc2626', '#8b5a2b', '#16a34a'];
+function Place({ p }) {
+  const V = [
+    <g key="v"><rect x="40" y="18" width="40" height="30" fill="#bae6fd" /><rect x="40" y="35" width="40" height="13" fill="#2563eb" /><circle cx="70" cy="26" r="4" fill="#fde047" /><path d="M46 36 l6 -4 l6 4 Z" fill="#fff" /></g>,
+    <g key="v"><rect x="40" y="18" width="40" height="30" fill="#bae6fd" /><path d="M40 48 L54 26 L66 40 L72 30 L80 42 L80 48 Z" fill="#4d7c0f" /><path d="M51 31 L54 26 L57 31 Z" fill="#fff" /></g>,
+    <g key="v"><rect x="40" y="18" width="40" height="30" fill="#bae6fd" /><rect x="40" y="20" width="9" height="20" fill="#cbd5e1" /><rect x="70" y="23" width="10" height="17" fill="#94a3b8" /><rect x="40" y="38" width="40" height="10" fill="#4b5563" /><rect x="52" y="42" width="5" height="1.4" fill="#fff" /><rect x="62" y="42" width="5" height="1.4" fill="#fff" /><rect x="44" y="38" width="10" height="5" rx="1.5" fill="#ef4444" /></g>,
+    <g key="v"><rect x="40" y="18" width="40" height="30" fill="#bae6fd" /><rect x="40" y="38" width="40" height="10" fill="#4ade80" /><circle cx="48" cy="34" r="5" fill="#16a34a" /><rect x="47" y="37" width="2" height="5" fill="#6b4423" /><circle cx="70" cy="32" r="6" fill="#15803d" /><rect x="69" y="36" width="2" height="6" fill="#6b4423" /><circle cx="58" cy="44" r="1.5" fill="#f472b6" /><circle cx="62" cy="45" r="1.5" fill="#fde047" /></g>,
+  ][p.view];
+  const MID = [
+    <g key="m"><ellipse cx="60" cy="88" rx="15" ry="5" fill="#d1d5db" /><ellipse cx="60" cy="86" rx="12" ry="3.5" fill="#60a5fa" /><rect x="58.8" y="74" width="2.4" height="12" fill="#d1d5db" /><path d="M60 74 Q54 70 52 78 M60 74 Q66 70 68 78" stroke="#60a5fa" strokeWidth="1.4" fill="none" /></g>,
+    <g key="m"><ellipse cx="60" cy="80" rx="14" ry="4" fill="#a16207" /><rect x="58.5" y="80" width="3" height="11" fill="#78350f" /><ellipse cx="60" cy="91" rx="6" ry="1.6" fill="#78350f" /><circle cx="56" cy="78.5" r="2" fill="#fff" /></g>,
+    <g key="m"><path d="M44 94 L50 84 L76 84 L70 94 Z" fill="#dc2626" /><path d="M47 89 L73 89" stroke="#fde047" strokeWidth="1.6" /><path d="M49 86.5 L74.5 86.5 M45.5 91.5 L71.5 91.5" stroke="#2563eb" strokeWidth="1" /></g>,
+    <g key="m"><path d="M54 92 L66 92 L64 84 L56 84 Z" fill="#c2410c" /><rect x="59" y="74" width="2" height="10" fill="#6b4423" /><circle cx="60" cy="70" r="8" fill="#16a34a" /><circle cx="56" cy="74" r="5" fill="#22c55e" /></g>,
+  ][p.mid];
+  const RT = [
+    <g key="r"><rect x="78" y="78" width="24" height="12" rx="1.5" fill="#8b5a2b" /><rect x="79" y="74" width="22" height="6" fill="#f8fafc" /><rect x="88" y="74" width="13" height="6" fill="#60a5fa" /><rect x="78" y="68" width="3" height="22" fill="#8b5a2b" /><rect x="81" y="72" width="6" height="3" rx="1" fill="#fff" /></g>,
+    <g key="r"><rect x="78" y="78" width="24" height="11" rx="2" fill="#7c3aed" /><rect x="78" y="70" width="24" height="9" rx="2" fill="#6d28d9" /><rect x="76" y="74" width="4" height="15" rx="1.5" fill="#6d28d9" /><rect x="100" y="74" width="4" height="15" rx="1.5" fill="#6d28d9" /></g>,
+    <g key="r"><rect x="80" y="50" width="20" height="40" fill="#92400e" />{[54, 66, 78].map((y, r) => <g key={y}>{[0, 1, 2, 3, 4].map(k => <rect key={k} x={81.5 + k * 3.6} y={y} width="3" height="9" fill={['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7'][(k + r) % 5]} />)}<rect x="80" y={y + 9} width="20" height="1.6" fill="#78350f" /></g>)}</g>,
+    <g key="r"><rect x="80" y="48" width="20" height="42" fill="#b45309" /><line x1="90" y1="50" x2="90" y2="88" stroke="#7c2d12" strokeWidth="1" /><circle cx="88" cy="70" r="1" fill="#fcd34d" /><circle cx="92" cy="70" r="1" fill="#fcd34d" /></g>,
+  ][p.rt];
+  const LF = [
+    <g key="l"><rect x="6" y="74" width="28" height="3" fill="#a0522d" /><rect x="8" y="77" width="2.5" height="13" fill="#7a3e1d" /><rect x="30" y="77" width="2.5" height="13" fill="#7a3e1d" /><rect x="14" y="66" width="12" height="8" fill="#111827" /><rect x="15" y="67" width="10" height="6" fill="#38bdf8" /></g>,
+    <g key="l"><rect x="8" y="80" width="24" height="10" fill="#78350f" /><rect x="9" y="60" width="22" height="16" rx="1" fill="#111827" /><rect x="10.5" y="61.5" width="19" height="13" fill="#0ea5e9" /><rect x="18" y="76" width="4" height="4" fill="#374151" /></g>,
+    <g key="l"><rect x="13" y="56" width="14" height="34" rx="2" fill="#92400e" /><circle cx="20" cy="63" r="5.5" fill="#fef3c7" stroke="#78350f" /><line x1="20" y1="63" x2="20" y2="59.5" stroke="#111" strokeWidth="1" /><line x1="20" y1="63" x2="22.5" y2="64" stroke="#111" strokeWidth="1" /><line x1="20" y1="70" x2="20" y2="82" stroke="#fcd34d" strokeWidth="1.2" /><circle cx="20" cy="83" r="2" fill="#fcd34d" /></g>,
+    <g key="l"><rect x="6" y="62" width="28" height="28" fill="#b91c1c" /><path d="M6 68 H34 M6 75 H34 M6 82 H34 M13 62 V68 M27 62 V68 M20 68 V75 M13 75 V82 M27 75 V82" stroke="#7f1d1d" strokeWidth=".8" /><rect x="12" y="74" width="16" height="16" fill="#1c1917" /><path d="M16 90 Q15 82 20 77 Q25 82 24 90 Z" fill="#f97316" /><path d="M18 90 Q18 85 20 82 Q22 85 22 90 Z" fill="#fde047" /><rect x="4" y="60" width="32" height="3" fill="#7f1d1d" /></g>,
+  ][p.lf];
+  const TOP = [
+    <g key="t"><line x1="60" y1="0" x2="60" y2="6" stroke="#a3a3a3" /><path d="M50 8 L70 8 L66 13 L54 13 Z" fill="#fbbf24" />{[48, 54, 60, 66, 72].map(x => <circle key={x} cx={x} cy="14.5" r="1.6" fill="#fef9c3" stroke="#f59e0b" strokeWidth=".5" />)}</g>,
+    <g key="t"><line x1="60" y1="0" x2="60" y2="8" stroke="#525252" /><path d="M54 14 L66 14 L63 8 L57 8 Z" fill="#facc15" /><circle cx="60" cy="15" r="1.8" fill="#fffbeb" /></g>,
+    <g key="t"><line x1="60" y1="0" x2="60" y2="7" stroke="#525252" /><ellipse cx="60" cy="8" rx="3" ry="1.6" fill="#374151" /><ellipse cx="50" cy="8.5" rx="8" ry="1.4" fill="#9ca3af" /><ellipse cx="70" cy="8.5" rx="8" ry="1.4" fill="#9ca3af" /></g>,
+  ][p.top];
+  return <svg viewBox="0 0 120 100" style={{ width: '100%', height: '100%', display: 'block' }}>
+    <rect x="0" y="0" width="120" height="100" fill="#fdf6ec" /><rect x="0" y="0" width="120" height="4" fill="#e7e5e4" />
+    <rect x="0" y="66" width="120" height="34" fill="#e7c9a0" /><path d="M0 66 H120" stroke="#c8a27a" />
+    {V}<rect x="38.5" y="16.5" width="43" height="33" fill="none" stroke="#fff" strokeWidth="3" /><line x1="60" y1="18" x2="60" y2="48" stroke="#fff" strokeWidth="1.6" />
+    <rect x="104" y="40" width="14" height="52" fill={DOORC[p.door]} stroke="#1f2937" strokeWidth="1" /><circle cx="107" cy="68" r="1.3" fill="#fcd34d" /><rect x="104" y="92" width="14" height="2" fill="#78716c" />
+    {TOP}{LF}{MID}{RT}
+  </svg>;
+}
+const WORDS = [
+  ['السُّؤَالُ (بِالتَّرْتِيبِ مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ)', 'هَلْ يُطِلُّ الْمَكَانُ عَلَى…؟ · هَلْ عِنْدَ مَدْخَلِهِ بَابٌ…؟ · هَلْ فِي وَسَطِهِ…؟ · هَلْ عَلَى يَمِينِهِ…؟ · هَلْ عَلَى يَسَارِهِ…؟ · هَلْ فِي سَقْفِهِ…؟'],
+  ['الْجَوَابُ جُمْلَةٌ كَامِلَةٌ، لَا «نَعَمْ» وَحْدَهَا', 'نَعَمْ، فِي وَسَطِهِ نَافُورَةٌ. · لَا، لَيْسَ فِي وَسَطِهِ نَافُورَةٌ. · لَا، لَا يُطِلُّ عَلَى الْبَحْرِ.'],
+  ['يُطِلُّ عَلَى', 'الْبَحْرِ · جَبَلٍ · الشَّارِعِ · حَدِيقَةٍ'],
+  ['لَوْنُ الْبَابِ', 'بَابٌ أَزْرَقُ · أَحْمَرُ · بُنِّيٌّ · أَخْضَرُ'],
+  ['فِي وَسَطِهِ', 'نَافُورَةٌ · طَاوِلَةٌ مُسْتَدِيرَةٌ · سَجَّادَةٌ مُلَوَّنَةٌ · شَجَرَةٌ صَغِيرَةٌ'],
+  ['عَلَى يَمِينِهِ', 'سَرِيرٌ · أَرِيكَةٌ · رُفُوفُ كُتُبٍ · خِزَانَةٌ'],
+  ['عَلَى يَسَارِهِ', 'مَكْتَبٌ · تِلْفَازٌ · سَاعَةٌ كَبِيرَةٌ · مِدْفَأَةٌ'],
+  ['فِي سَقْفِهِ', 'ثُرَيَّا · مِصْبَاحٌ · مِرْوَحَةٌ'],
+  ['أُشِيرُ إِلَى الْمَكَانِ بِالْكَلَامِ (لَا أَرْقَامَ)', 'أَظُنُّ أَنَّهُ الْمَكَانُ الَّذِي يُطِلُّ عَلَى الْبَحْرِ، وَفِي وَسَطِهِ نَافُورَةٌ. · عَرَفْتُهُ! إِنَّهُ الْمَكَانُ الَّذِي عِنْدَ مَدْخَلِهِ بَابٌ أَحْمَرُ، وَعَلَى يَمِينِهِ سَرِيرٌ.'],
+];
+const WORDS_D = [['الْوَصْفُ الْكَامِلُ بِالتَّرْتِيبِ', 'يُطِلُّ الْمَكَانُ عَلَى… ← عِنْدَ مَدْخَلِهِ بَابٌ… ← فِي وَسَطِهِ… ← عَلَى يَمِينِهِ…، وَعَلَى يَسَارِهِ… ← وَفِي سَقْفِهِ…']].concat(WORDS.slice(2));
+function App() {
+  const [names, setNames] = useState(['الْمُعَلِّمُ', 'الطَّالِبُ']), [turn, setTurn] = useState(0), [score, setScore] = useState([0, 0]), [round, setRound] = useState(1);
+  const [order, setOrder] = useState(() => shuffle(PL.map(p => p.id))), [phase, setPhase] = useState('ready'), [secret, setSecret] = useState(null), [peek, setPeek] = useState(false);
+  const [game, setGame] = useState('qa'), [mode, setMode] = useState('card'), [out, setOut] = useState([]), [tool, setTool] = useState('cross'), [guess, setGuess] = useState(null), [msg, setMsg] = useState(''), [help, setHelp] = useState(true), [wg, setWg] = useState(0);
+  const [qa, setQa] = useState(0), [qAt, setQAt] = useState(null), [qV, setQV] = useState(null), [log, setLog] = useState([]);
+  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('twADV:gender') || 'girl'; } catch (e) { return 'girl'; } });
+  useEffect(() => { document.body.className = theme === 'boy' ? 'theme-boy' : 'theme-girl'; try { localStorage.setItem('twADV:gender', theme); } catch (e) { } }, [theme]);
+  useEffect(() => { const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
+  const holder = turn, asker = 1 - turn; // صاحب المكان السري يجيب أو يصف، والآخر يسأل أو يخمّن
+  const QA = game === 'qa';
+  const start = () => { setOrder(shuffle(PL.map(p => p.id))); setOut([]); setGuess(null); setMsg(''); setWg(0); setQa(0); setQAt(null); setQV(null); setLog([]); setTool(QA ? 'cross' : 'guess'); setSecret(mode === 'card' ? PL[Math.floor(Math.random() * PL.length)].id : null); setPeek(false); setPhase(mode === 'card' ? 'secret' : 'play'); };
+  const pts = () => QA ? (qa <= 4 ? 3 : qa <= 6 ? 2 : 1) : (wg === 0 ? 3 : wg === 1 ? 2 : 1);
+  const win = () => { const p = pts(); setScore(sc => { const n = [...sc]; n[asker] += p; n[holder] += p; return n; }); setMsg(QA ? `أَحْسَنْتُمَا! عَرَفَهُ ${names[asker]} · عَدَدُ الْأَسْئِلَةِ: ${qa} · +${p} لِكِلَيْكُمَا` : `أَحْسَنْتُمَا! عَرَفَهُ ${names[asker]} ${wg === 0 ? 'مِنَ الْمُحَاوَلَةِ الْأُولَى' : 'بَعْدَ ' + (wg + 1) + ' مُحَاوَلَاتٍ'}: +${p} لِكِلَيْكُمَا`); setPhase('done'); };
+  const minus = who => { setScore(sc => { const n = [...sc]; n[who] -= 1; return n; }); setMsg(`عَامِّيَّةٌ أَوْ جُمْلَةٌ نَاقِصَةٌ: −١ لِـ${names[who]}… أَعِدْهَا جُمْلَةً فَصِيحَةً كَامِلَةً`); };
+  const tap = id => {
+    if (phase !== 'play') return;
+    if (tool === 'cross') { setOut(o => o.includes(id) ? o.filter(x => x !== id) : [...o, id]); return; }
+    if (mode === 'card') { if (id === secret) win(); else { setOut(o => [...o, id]); if (QA) setQa(q => q + 2); else setWg(w => w + 1); setMsg(QA ? 'لَيْسَ هُوَ… التَّخْمِينُ الْخَاطِئُ يُحْسَبُ سُؤَالَيْنِ.' : 'لَيْسَ هُوَ… اسْتَمِعْ إِلَى الْوَصْفِ مَرَّةً أُخْرَى.'); } }
+    else setGuess(id);
+  };
+  const answer = yes => { const A = AT[qAt], x = A.v[qV]; const keep = p => (p[A.k] === qV) === yes; const sp = mode === 'card' ? PL.find(p => p.id === secret) : null;
+    if (sp && !keep(sp)) { setMsg(`انْتَبِهْ يَا ${names[holder]}: الْجَوَابُ غَيْرُ صَحِيحٍ! انْظُرْ إِلَى مَكَانِكَ ثُمَّ قُلْ: «${(sp[A.k] === qV ? A.yes : A.no)(x)}»`); return; }
+    setOut(o => [...new Set([...o, ...PL.filter(p => !keep(p)).map(p => p.id)])]); setQa(q => q + 1);
+    setLog(l => [{ q: A.q(x), a: yes ? A.yes(x) : A.no(x) }, ...l]); setMsg('');
+    setQAt(null); setQV(null); };
+  const next = () => { setTurn(1 - turn); setRound(r => r + 1); setPhase('ready'); setMsg(''); };
+  const left = PL.length - out.length;
+  return <div className="wrap" style={{ maxWidth: 1250, paddingBottom: 30 }}>
+    <div className="row between wrapf" style={{ marginTop: 8 }}>
+      <div><b className="h1" style={{ fontSize: 30 }}>أَيُّ مَكَانٍ؟</b><div className="small mute">{QA ? 'اسْأَلْ بِالْفُصْحَى عَنِ الْمَكَانِ السِّرِّيِّ، وَصَاحِبُهُ يُجِيبُ بِجُمْلَةٍ كَامِلَةٍ… بِأَقَلِّ عَدَدٍ مِنَ الْأَسْئِلَةِ' : 'صِفِ الْمَكَانَ بِالتَّرْتِيبِ، وَالْآخَرُ يَعْرِفُهُ بِسُرْعَةٍ'}</div></div>
+      <div className="row wrapf" style={{ gap: 8 }}><div className="col" style={{ gap: 4 }}>{[['boy', 'وَلَدٌ'], ['girl', 'بِنْتٌ']].map(([k, t]) => <button key={k} data-gender={k} className={'chip' + (theme === k ? ' on' : '')} onClick={() => setTheme(k)}>{t}</button>)}</div>{[0, 1].map(i => <div key={i} className="card col center" style={{ padding: '6px 14px', borderColor: turn === i ? 'var(--acc)' : undefined, borderWidth: turn === i ? 4 : 2 }}>
+        <input value={names[i]} onChange={e => setNames(n => { const m = [...n]; m[i] = e.target.value; return m; })} style={{ width: 110, textAlign: 'center', border: 0, background: 'transparent', fontWeight: 800, fontSize: 16, color: 'var(--ink)' }} />
+        <b style={{ fontSize: 26 }}>{score[i]}</b><span className="small">{turn === i ? (QA ? 'يُجِيبُ' : 'يَصِفُ') : (QA ? 'يَسْأَلُ' : 'يُخَمِّنُ')}</span></div>)}</div></div>
+
+    <div className="card row between wrapf" style={{ marginTop: 10, gap: 8, background: 'var(--acc-soft)' }}>
+      <b>الْجَوْلَةُ {round}: {names[holder]} {QA ? 'يُجِيبُ' : 'يَصِفُ'}، وَ{names[asker]} {QA ? 'يَسْأَلُ' : 'يَعْرِفُ'}</b>
+      {phase === 'ready' && <div className="row wrapf" style={{ gap: 6 }}>
+        <button data-game="qa" className={'chip' + (QA ? ' on' : '')} onClick={() => setGame('qa')}>سُؤَالٌ وَجَوَابٌ</button>
+        <button data-game="d" className={'chip' + (!QA ? ' on' : '')} onClick={() => setGame('d')}>وَصْفٌ كَامِلٌ</button>
+        <span style={{ width: 10 }} />
+        <button className={'chip' + (mode === 'card' ? ' on' : '')} onClick={() => setMode('card')}>بِطَاقَةٌ سِرِّيَّةٌ</button>
+        <button className={'chip' + (mode === 'head' ? ' on' : '')} onClick={() => setMode('head')}>{QA ? 'الْمُجِيبُ' : 'الْوَاصِفُ'} يَخْتَارُ فِي رَأْسِهِ</button>
+        <button id="startR" className="btn" onClick={start}>ابْدَأِ الْجَوْلَةَ</button></div>}
+      {phase === 'play' && <div className="row wrapf" style={{ gap: 6 }}>{QA && <span className="pill" style={{ fontSize: 18 }}>الْأَسْئِلَةُ: {qa}</span>}<span className="pill">نِقَاطُ الْجَوْلَةِ الْآنَ: {pts()}</span><span className="pill">بَقِيَ {left}</span>
+        <button data-tool="guess" className={'chip' + (tool === 'guess' ? ' on' : '')} onClick={() => setTool('guess')}>أُخَمِّنُ (بِالْكَلَامِ ثُمَّ النَّقْرِ)</button><button data-tool="cross" className={'chip' + (tool === 'cross' ? ' on' : '')} onClick={() => setTool('cross')}>أَشْطُبُ</button>
+        {[asker, holder].map(w => <button key={w} className="tb w" onClick={() => minus(w)}>عَامِّيَّةٌ / نَاقِصَةٌ: {names[w]} (−١)</button>)}</div>}
+    </div>
+    {msg && <div className={'note ' + (phase === 'done' ? 'ok' : 'warn')} style={{ marginTop: 6, fontSize: 18 }}>{msg}</div>}
+
+    {phase === 'secret' && <div className="card col center" style={{ marginTop: 10, gap: 8 }}>
+      <b>{names[asker]}: {'أَبْعِدْ عَيْنَيْكَ عَنِ الشَّاشَةِ!'}</b>
+      <div style={{ width: 300, height: 250, border: '4px solid var(--edge)', borderRadius: 12, overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{peek ? <Place p={PL.find(p => p.id === secret)} /> : <b style={{ fontSize: 70, color: '#999' }}>؟</b>}</div>
+      <button className="btn" onMouseDown={() => setPeek(true)} onMouseUp={() => setPeek(false)} onMouseLeave={() => setPeek(false)} onTouchStart={() => setPeek(true)} onTouchEnd={() => setPeek(false)}>{names[holder]}: اضْغَطْ مُطَوَّلًا لِتَرَى مَكَانَكَ</button>
+      <button id="goPlay" className="btn lg" onClick={() => { setPeek(false); setPhase('play'); }}>حَفِظْتُهُ… {QA ? 'ابْدَأِ الْأَسْئِلَةَ' : 'ابْدَأِ الْوَصْفَ'}</button></div>}
+
+    {guess != null && phase === 'play' && <div className="card row center wrapf" style={{ marginTop: 8, gap: 10 }}>
+      <b className="naskh" style={{ fontSize: 19 }}>{names[asker]}: {'أَشِرْ إِلَى الْمَكَانِ بِالْكَلَامِ — «أَظُنُّ أَنَّهُ الْمَكَانُ الَّذِي…»'}. {names[holder]}: {'هَلْ هُوَ؟'}</b>
+      <button id="yes" className="tb g" onClick={() => { setGuess(null); win(); }}>نَعَمْ، هُوَ!</button>
+      <button className="tb w" onClick={() => { setOut(o => [...o, guess]); setGuess(null); if (QA) setQa(q => q + 2); else setWg(w => w + 1); setMsg(QA ? 'لَا… التَّخْمِينُ الْخَاطِئُ يُحْسَبُ سُؤَالَيْنِ.' : 'لَا… صِفْ أَكْثَرَ'); }}>لَا</button></div>}
+
+    {QA && phase === 'play' && <div className="card col" style={{ marginTop: 8, gap: 8 }}>
+      <b>{names[asker]} {'سَأَلَ بِلِسَانِهِ'}… {'وَ'}{names[holder]} {'أَجَابَ بِجُمْلَةٍ كَامِلَةٍ'}. {'سَجِّلِ السُّؤَالَ لِيُشْطَبَ مَا لَا يُنَاسِبُ:'}</b>
+      <div className="row wrapf" style={{ gap: 6 }}>{AT.map((A, i) => <button key={A.k} data-at={i} className={'chip naskh' + (qAt === i ? ' on' : '')} onClick={() => { setQAt(i); setQV(null); }}>{A.t}…</button>)}</div>
+      {qAt != null && <div className="row wrapf" style={{ gap: 6 }}>{AT[qAt].v.map((x, j) => <button key={j} data-qv={j} className={'chip naskh' + (qV === j ? ' on' : '')} onClick={() => setQV(j)}>{x}</button>)}</div>}
+      {qAt != null && qV != null && <div className="row wrapf center" style={{ gap: 10 }}><b className="naskh" style={{ fontSize: 22 }}>«{AT[qAt].q(AT[qAt].v[qV])}»</b><span>الْجَوَابُ كَانَ:</span>
+        <button data-ans="y" className="tb g" onClick={() => answer(true)}>نَعَمْ</button><button data-ans="n" className="tb w" onClick={() => answer(false)}>لَا</button></div>}
+      {log.length > 0 && <div className="col" style={{ gap: 2, maxHeight: 150, overflow: 'auto' }}>{log.map((l, k) => <div key={k} className="naskh small" style={{ fontSize: 16 }}><b>س:</b> {l.q} — <b>ج:</b> {l.a}</div>)}</div>}
+    </div>}
+
+    <div className="row" style={{ alignItems: 'flex-start', gap: 12, marginTop: 10, flexWrap: 'wrap' }}>
+      <div style={{ flex: '3 1 640px', display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', gap: 8 }}>
+        {order.map((id, k) => { const p = PL.find(x => x.id === id), o = out.includes(id), won = phase === 'done' && mode === 'card' && id === secret;
+          return <button key={id} data-pl={id} data-sec={id === secret ? 1 : 0} onClick={() => tap(id)} style={{ position: 'relative', aspectRatio: '120/100', border: won ? '4px solid var(--good)' : guess === id ? '4px solid var(--acc)' : '2px solid var(--edge)', borderRadius: 10, padding: 0, overflow: 'hidden', background: '#fff', opacity: o ? .25 : 1, filter: o ? 'grayscale(1)' : 'none', transition: 'all .25s', cursor: 'pointer' }}>
+            <Place p={p} />
+            {o && <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 50, color: '#ef4444', fontWeight: 900 }}>✗</div>}
+          </button>; })}
+      </div>
+      <div className="card col" style={{ flex: '1 1 260px', gap: 6 }}>
+        <div className="row between"><b>{QA ? 'كَلِمَاتٌ تُسَاعِدُ السَّائِلَ وَالْمُجِيبَ' : 'كَلِمَاتٌ تُسَاعِدُ الْوَاصِفَ'}</b><button className="btn ghost sm" onClick={() => setHelp(!help)}>{help ? 'أَخْفِ' : 'أَظْهِرْ'}</button></div>
+        {help && (QA ? WORDS : WORDS_D).map(([h, w]) => <div key={h}><b className="small" style={{ color: 'var(--acc)' }}>{h}</b><div className="naskh" style={{ fontSize: 16, lineHeight: 1.9 }}>{w}</div></div>)}
+        <div className="note small">{QA ? <>قَوَاعِدُ اللَّعِبِ:<br />١. السُّؤَالُ بِالْفُصْحَى، وَجَوَابُهُ «نَعَمْ / لَا» فَقَطْ… لَكِنْ يُقَالُ جُمْلَةً كَامِلَةً: «لَا، لَيْسَ فِي وَسَطِهِ نَافُورَةٌ».<br />٢. بَعْدَ كُلِّ جَوَابٍ سَجِّلِ السُّؤَالَ؛ فَتُشْطَبُ الْأَمَاكِنُ الَّتِي لَا تُنَاسِبُ.<br />٣. لَا أَرْقَامَ وَلَا إِشَارَةَ بِالْيَدِ: عِنْدَ التَّخْمِينِ صِفِ الْمَكَانَ الَّذِي تَقْصِدُهُ: «أَظُنُّ أَنَّهُ الْمَكَانُ الَّذِي يُطِلُّ عَلَى… وَفِي وَسَطِهِ…».<br />٤. أَقَلُّ أَسْئِلَةٍ = نِقَاطٌ أَكْثَرُ: ٤ فَأَقَلُّ (٣) · ٦ فَأَقَلُّ (٢) · أَكْثَرُ (١).<br />٥. الْعَامِّيَّةُ أَوِ الْجَوَابُ النَّاقِصُ («لَا» وَحْدَهَا) يُنْقِصُ نُقْطَةً.</> : <>قَوَاعِدُ اللَّعِبِ:<br />١. صِفْ بِالتَّرْتِيبِ: الْإِطْلَالَةُ ← الْمَدْخَلُ ← الْوَسَطُ ← الْيَمِينُ وَالْيَسَارُ ← السَّقْفُ.<br />٢. لَا أَرْقَامَ وَلَا إِشَارَةَ بِالْيَدِ: الْمُخَمِّنُ يَقُولُ «أَظُنُّ أَنَّهُ الْمَكَانُ الَّذِي…» ثُمَّ يَنْقُرُهُ.<br />٣. مِنَ الْمُحَاوَلَةِ الْأُولَى (٣) · الثَّانِيَةِ (٢) · بَعْدَهَا (١).<br />٤. الْعَامِّيَّةُ تُنْقِصُ نُقْطَةً.</>}</div>
+      </div>
+    </div>
+    {phase === 'done' && <div className="row center" style={{ marginTop: 12 }}><button id="nextR" className="btn lg" onClick={next}>الدَّوْرُ لِـ{names[asker]} ←</button></div>}
+  </div>;
+}
+class Boundary extends React.Component { constructor(p) { super(p); this.state = { e: null }; } static getDerivedStateFromError(e) { return { e }; } componentDidCatch(e) { window.__showErr && window.__showErr('React: ' + e.message); } render() { return this.state.e ? <div className="wrap card">حدث خطأ — أعد التحميل</div> : this.props.children; } }
+ReactDOM.createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>);
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل المتقدم</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070810;--card:#181b32;--card2:#1f2340;--ink:#eef2ff;--mute:#9aa3c7;--acc:#9EFF1F;--acc2:#FF66C4;--edge:#000;--line:rgba(158,255,31,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 600px at 85% -10%,rgba(158,255,31,.08),transparent 60%),var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:1150px;margin:0 auto;padding:16px}
+h1{font-size:34px;font-weight:800}h1 span{color:var(--acc)}
+.naskh{font-family:'Noto Naskh Arabic',serif}
+.mute{color:var(--mute)}.small{font-size:14px}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:12px;box-shadow:4px 4px 0 var(--edge);padding:14px}
+.lesson{margin-top:16px;border-color:#2b2f55}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:24px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#14001a}
+.lt{font-size:24px;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+a.tile,button.tile{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:16px;text-align:right;cursor:pointer;transition:transform .15s,border-color .15s}
+a.tile:hover,button.tile:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tile b{font-size:18px}.tile .tag{font-size:12px;font-weight:800;color:#14001a;background:var(--acc);border-radius:6px;padding:0 6px;align-self:flex-start}
+.tile .tag.g{background:var(--acc2)}.tile .tag.d{background:#facc15}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-weight:800;font-size:16px;background:var(--acc);color:#0b1200;border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge);cursor:pointer;font-family:inherit}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(5,6,15,.78);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.modal.on{display:flex}
+.panel{width:min(900px,100%);background:var(--card);border:4px solid var(--acc);border-radius:14px;padding:18px}
+.topic{font-family:'Noto Naskh Arabic',serif;font-size:30px;font-weight:700;text-align:center;padding:18px;border-radius:12px;background:var(--card2);margin:10px 0;min-height:110px;display:flex;align-items:center;justify-content:center}
+.topic.spin{animation:sp .1s infinite}@keyframes sp{50%{opacity:.4}}
+.step{display:none;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--card2);margin-top:6px;font-family:'Noto Naskh Arabic',serif;font-size:20px}
+.step.on{display:flex}.step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--acc2);color:#14001a;display:grid;place-items:center;font-weight:800;font-family:'Baloo Bhaijaan 2'}
+.step .k{color:var(--acc);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{padding:4px 10px;border-radius:8px;border:2px solid var(--line);background:var(--card2);font-family:'Noto Naskh Arabic',serif;font-size:17px}
+.note{border:2px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:15px;margin-top:8px}
+.score{display:flex;gap:8px;align-items:center}.score button{font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div><h1>تَوَاصُل <span>الْمُتَقَدِّمُ</span></h1><div class="mute">الدُّرُوسُ ← أَلْعَابُ كُلِّ دَرْسٍ ← حِوَارٌ مُجَرَّدٌ مُوَجَّهٌ</div></div>
+    <div class="row"><a class="btn" href="../hiwar/">حِوَارُ الْحَيَاةِ (مُرَاجَعَةٌ شَامِلَةٌ)</a><a class="btn ghost" href="../uktub/">اكْتُبْ وَافْتَحِ اللُّعْبَةَ</a></div>
+  </div>
+  <div class="note">كُلُّ دَرْسٍ لَهُ ثَلَاثَةُ أَبْوَابٍ: <b style="color:var(--acc)">الدَّرْسُ</b> (الْمَحَطَّاتُ الْعَشْرُ)، وَ<b style="color:var(--acc2)">أَلْعَابُهُ</b>، وَ<b style="color:#facc15">حِوَارٌ مُجَرَّدٌ</b>: قَضِيَّةٌ لِلنِّقَاشِ يُوَجِّهُ فِيهَا الْمُعَلِّمُ الطَّالِبَ خُطْوَةً خُطْوَةً بِأَدَوَاتِ الدَّرْسِ. الْمُعَلِّمُ يَخْتَارُ مَا يَشَاءُ وَبِأَيِّ تَرْتِيبٍ.</div>
+  <div id="lessons"></div>
+</div>
+
+<div class="modal" id="m"><div class="panel">
+  <div class="row" style="justify-content:space-between"><b id="mt" style="font-size:22px"></b><button class="btn ghost" onclick="closeM()">✕ إِغْلَاقٌ</button></div>
+  <div class="topic" id="topic">اضْغَطْ «اخْتَرْ قَضِيَّةً»</div>
+  <div class="row" style="justify-content:center"><button class="btn" id="spinB" onclick="spin()">اخْتَرْ قَضِيَّةً</button><select id="pick" class="btn ghost" onchange="setTopic(+this.value)"></select></div>
+  <div class="note naskh" style="font-size:17px">التَّوْجِيهُ: الْمُعَلِّمُ يَكْشِفُ سُؤَالًا مُوَجِّهًا وَاحِدًا كُلَّ مَرَّةٍ، وَالطَّالِبُ يُجِيبُ بِجُمْلَةٍ كَامِلَةٍ بِالْأَدَاةِ الْخَضْرَاءِ… حَتَّى يَصِيرَ لَدَيْهِ رَأْيٌ مُتَكَامِلٌ.</div>
+  <div id="steps"></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="nextS" onclick="nextStep()">السُّؤَالُ الْمُوَجِّهُ التَّالِي ←</button><button class="btn ghost" onclick="toggleT()">أَدَوَاتُ الدَّرْسِ</button></div>
+  <div id="tools" class="chips" style="display:none"></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><span class="mute small">تَقْيِيمُ الْمُعَلِّمِ:</span><div class="score"><button class="btn ghost" onclick="rate(1)">بِتَوْجِيهٍ كَثِيرٍ</button><button class="btn ghost" onclick="rate(2)">بِتَوْجِيهٍ قَلِيلٍ</button><button class="btn" onclick="rate(3)">وَحْدَهُ!</button></div><b id="rt" style="color:#facc15;font-size:22px"></b></div>
+</div></div>
+
+<script>
+/* أسئلة التوجيه ثابتة البنية لكل قضية: افتتاح الرأي ← السبب ← مثال من الحياة ← الرأي الآخر ← ربط بالدرس ← الخلاصة */
+const GUIDE = [
+  ['مَا رَأْيُكَ؟ ابْدَأْ بِـ', 'أَرَى أَنَّ…'],
+  ['لِمَاذَا؟ أَعْطِنَا سَبَبًا', 'لِأَنَّ… / وَالسَّبَبُ أَنَّ…'],
+  ['اذْكُرْ مِثَالًا مِنْ حَيَاتِكَ', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّنِي…'],
+  ['بَعْضُ النَّاسِ يَرَوْنَ عَكْسَ ذَلِكَ… مَاذَا تَقُولُ لَهُمْ؟', 'صَحِيحٌ أَنَّ… لَكِنَّ…'],
+  null, /* سؤال خاص بالدرس */
+  ['اخْتِمْ رَأْيَكَ فِي جُمْلَةٍ وَاحِدَةٍ', 'لِذَلِكَ أَرَى أَنَّ…'],
+];
+const L = [
+  { n:'١', t:'مَنْ أَنَا؟', s:'التَّعْرِيفُ بِالنَّفْسِ وَتَقْدِيمُ شَخْصٍ آخَرَ', lesson:'durus/#1',
+    games:[['ذَاكِرَةُ الْهِوَايَاتِ','../uktub/','مِنْ «اكْتُبْ وَافْتَحِ اللُّعْبَةَ»'],['الْمُقَابَلَةُ: إِذَاعَةُ الْمَدْرَسَةِ','../hiwar/#p=1','حِوَارٌ عَفْوِيٌّ'],['اخْتَرْ قَضِيَّةً وَعَرِّفْ نَفْسَكَ بِهَا','#','لُعْبَةُ الْحِوَارِ أَدْنَاهُ']],
+    topics:['مَا الَّذِي يَجْعَلُ الْإِنْسَانَ مُمَيَّزًا؟','هَلِ الشَّغَفُ يُولَدُ مَعَنَا أَمْ نَصْنَعُهُ؟','هَلْ يَجِبُ أَنْ تَصِيرَ هِوَايَتُكَ مِهْنَتَكَ؟','مَا الَّذِي يُعَرِّفُكَ أَكْثَرَ: اسْمُكَ أَمْ أَفْعَالُكَ؟','هَلْ نَحْتَاجُ إِلَى أَنْ يَعْرِفَنَا النَّاسُ؟'],
+    q5:['مَاذَا يُمَيِّزُكَ أَنْتَ؟','وَمَا يُمَيِّزُنِي أَنَّنِي…'], tools:['أَنَا شَغُوفٌ بِـ','مُنْذُ','وَالسَّبَبُ أَنَّنِي','مَا يُمَيِّزُنِي أَنَّنِي','أَطْمَحُ إِلَى أَنْ']},
+  { n:'٢', t:'يَوْمِي', s:'سَرْدُ الْيَوْمِ بِالْوَقْتِ وَالْمُدَّةِ وَالتَّكْرَارِ · خُطَّةُ الْغَدِ', lesson:'durus/#2',
+    games:[['سَاعَةُ يَوْمِي','../hiwar/#g=clock','الْمُعَلِّمُ يُدِيرُ السَّاعَةَ'],['إِكْس-أُو','../uktub/','مِنْ «اكْتُبْ وَافْتَحِ اللُّعْبَةَ»'],['عِنْدَ الطَّبِيبِ','../hiwar/#p=1','مَوْقِفٌ عَفْوِيٌّ']],
+    topics:['هَلِ الْوَقْتُ مَالٌ؟','هَلِ التَّخْطِيطُ يَقْتُلُ الْمُتْعَةَ؟','الصَّبَاحُ أَمِ اللَّيْلُ: أَيُّهُمَا أَفْضَلُ لِلدِّرَاسَةِ؟','هَلِ الرُّوتِينُ مُمِلٌّ أَمْ ضَرُورِيٌّ؟','أَيْنَ يَذْهَبُ وَقْتُ الشَّبَابِ الْيَوْمَ؟'],
+    q5:['صِفْ يَوْمًا مِنْ أَيَّامِكَ يُثْبِتُ رَأْيَكَ','أَسْتَيْقِظُ فِي… وَقَبْلَ أَنْ… وَبَعْدَ أَنْ…'], tools:['قَبْلَ أَنْ','بَعْدَ أَنْ','دَائِمًا / غَالِبًا / أَحْيَانًا / نَادِرًا','يَسْتَغْرِقُ','حَتَّى']},
+  { n:'٣', t:'يَوْمٌ لَا يُنْسَى', s:'السَّرْدُ: الْخَلْفِيَّةُ وَالْحَدَثُ · الْحِوَارُ دَاخِلَ الْقِصَّةِ', lesson:'durus/#3',
+    games:[['نَرْدُ الْحِكَايَاتِ','../hiwar/#g=dice','ثَلَاثَةُ أَحْجَارِ نَرْدٍ'],['ذَاكِرَةُ الْأَلْوَانِ','../uktub/','مِنْ «اكْتُبْ وَافْتَحِ اللُّعْبَةَ»'],['صُورَةٌ فِي هَاتِفِكَ','../hiwar/#p=1','مَوْقِفٌ عَفْوِيٌّ']],
+    topics:['لِمَاذَا نَنْسَى بَعْضَ الْأَيَّامِ وَنَتَذَكَّرُ غَيْرَهَا؟','هَلْ تَحْفَظُ الصُّورَةُ الذِّكْرَى أَمْ تُضْعِفُهَا؟','هَلْ تُعَلِّمُنَا التَّجَارِبُ الصَّعْبَةُ أَكْثَرَ مِنَ السَّهْلَةِ؟','لَوِ اسْتَطَعْتَ أَنْ تُعِيدَ يَوْمًا وَاحِدًا… فَأَيَّ يَوْمٍ تَخْتَارُ؟','هَلِ الْمُفَاجَآتُ جَمِيلَةٌ دَائِمًا؟'],
+    q5:['احْكِ قِصَّةً قَصِيرَةً تُثْبِتُ رَأْيَكَ','لَنْ أَنْسَى يَوْمَ… كُنَّا… وَفَجْأَةً…'], tools:['لَنْ أَنْسَى يَوْمَ','كُنَّا + فِعْلٌ مُضَارِعٌ','وَفَجْأَةً','شَعَرْتُ بِـ','قَالَ لِي: «…»']},
+  { n:'٤', t:'وَصْفُ شَخْصٍ', s:'الْوَصْفُ الْخَلْقِيُّ وَالْخُلُقِيُّ · الدَّلِيلُ بِالْمَوْقِفِ · الْمُقَارَنَةُ', lesson:'wasf/',
+    games:[['مَنْ هُوَ؟','man-huwa/','صِفْ شَخْصًا وَالْآخَرُ يَعْرِفُهُ'],['قَارِنْ بَيْنَهُمَا','../hiwar/#g=compare','وَجْهَانِ وَمُقَارَنَةٌ'],['اصْطَدِ الصِّفَةَ الْخُلُقِيَّةَ','../uktub/','مِنْ «اكْتُبْ وَافْتَحِ اللُّعْبَةَ»'],['لَا تَقُلْهَا! (أَشْخَاصٌ)','../hiwar/#g=taboo','وَصْفٌ بِلَا كَلِمَاتٍ مَمْنُوعَةٍ']],
+    topics:['هَلِ الْجَمَالُ فِي الشَّكْلِ أَمْ فِي الْأَخْلَاقِ؟','هَلْ نَحْكُمُ عَلَى النَّاسِ مِنْ أَوَّلِ لِقَاءٍ؟','مَا صِفَاتُ الصَّدِيقِ الْحَقِيقِيِّ؟','هَلْ يَتَغَيَّرُ الْإِنْسَانُ؟','مَنْ هُوَ الْقُدْوَةُ؟ وَهَلْ نَحْتَاجُ إِلَيْهِ؟'],
+    q5:['صِفْ شَخْصًا تَعْرِفُهُ يُثْبِتُ رَأْيَكَ: شَكْلَهُ ثُمَّ خُلُقَهُ بِمَوْقِفٍ','هُوَ… وَشَعْرُهُ… وَهُوَ كَرِيمٌ؛ فَقَدْ…'], tools:['شَعْرُهُ / عَيْنَاهُ','هُوَ كَرِيمٌ؛ فَقَدْ…','أَمَّا… فَـ','بَيْنَمَا','كِلَاهُمَا']},
+  { n:'٥', t:'مَكَانٌ أُحِبُّهُ', s:'وَصْفُ مَكَانٍ مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ · الْإِرْشَادُ إِلَى الطَّرِيقِ', lesson:'durus/#5',
+    games:[['أَيُّ مَكَانٍ؟','makan/','سُؤَالٌ وَجَوَابٌ عَنْ مَكَانٍ سِرِّيٍّ'],['دُلَّنِي','../hiwar/#g=guide','الطَّالِبُ يُرْشِدُ وَالْمُعَلِّمُ يُنَفِّذُ'],['لَا تَقُلْهَا! (أَمَاكِنُ)','../hiwar/#g=taboo','وَصْفٌ بِلَا كَلِمَاتٍ مَمْنُوعَةٍ'],['صَيْدُ النُّجُومِ','../uktub/','مِنْ «اكْتُبْ وَافْتَحِ اللُّعْبَةَ»']],
+    topics:['هَلْ يَصْنَعُ الْمَكَانُ الْإِنْسَانَ؟','مَا الَّذِي يَجْعَلُ الْمَكَانَ بَيْتًا؟','الْقَرْيَةُ أَمِ الْمَدِينَةُ؟','لَوْ صَمَّمْتَ مَدِينَةَ أَحْلَامِكَ… مَاذَا تَضَعُ فِي وَسَطِهَا؟','هَلْ نَحِنُّ إِلَى الْأَمَاكِنِ أَمْ إِلَى النَّاسِ الَّذِينَ كَانُوا فِيهَا؟'],
+    q5:['صِفْ مَكَانًا تَعْرِفُهُ يُثْبِتُ رَأْيَكَ، مِنَ الْبَعِيدِ إِلَى الْقَرِيبِ','يَقَعُ فِي… وَيُطِلُّ عَلَى… وَفِي وَسَطِهِ…'], tools:['يَقَعُ فِي','يُطِلُّ عَلَى','فِي وَسَطِهِ','عَلَى الْيَمِينِ / الْيَسَارِ','أَجْمَلُ مَا فِيهِ','أَشْعُرُ فِيهِ بِـ']},
+  { n:'٦', t:'رَأْيِي وَأَسْبَابِي', s:'الْغَرَضُ الْجَدِيدُ: أَرَى أَنَّ… لِأَنَّ… وَالدَّلِيلُ… صَحِيحٌ أَنَّ… لَكِنَّ… لِذَلِكَ', lesson:'../hiwar/#p=3',
+    games:[['مَعَ أَمْ ضِدَّ؟','../hiwar/#p=3','عَشْرُ قَضَايَا'],['حِوَارُ الْحَيَاةِ','../hiwar/#p=1','ثَمَانِيَةُ مَوَاقِفَ']],
+    topics:['هَلِ الْهَاتِفُ صَدِيقٌ أَمْ عَدُوٌّ؟','هَلِ الْوَاجِبُ الْمَنْزِلِيُّ ضَرُورِيٌّ؟','هَلْ يَجِبُ أَنْ يَتَعَلَّمَ كُلُّ إِنْسَانٍ لُغَةَ أَجْدَادِهِ؟','هَلِ النَّجَاحُ مَوْهِبَةٌ أَمْ تَعَبٌ؟','هَلْ نَتَعَلَّمُ مِنَ الْأَلْعَابِ؟'],
+    q5:['هَاتِ سَبَبًا ثَانِيًا أَقْوَى مِنَ الْأَوَّلِ','وَالْأَهَمُّ مِنْ ذَلِكَ أَنَّ…'], tools:['أَرَى أَنَّ','لِأَنَّ','وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّ','صَحِيحٌ أَنَّ… لَكِنَّ','لِذَلِكَ','وَالْأَهَمُّ مِنْ ذَلِكَ']},
+];
+const box = document.getElementById('lessons');
+L.forEach((l, i) => {
+  const d = document.createElement('div'); d.className = 'card lesson';
+  d.innerHTML = `<div class="lhead"><div class="num">${l.n}</div><div><div class="lt naskh">${l.t}</div><div class="mute small naskh">${l.s}</div></div></div>
+  <div class="grid">
+    <a class="tile" href="${l.lesson}"><span class="tag">الدَّرْسُ</span><b class="naskh">${l.t}</b><span class="small mute">${l.lesson.startsWith('durus') ? 'الْمَحَطَّاتُ الْعَشْرُ' : 'افْتَحِ الدَّرْسَ'}</span></a>
+    ${l.games.filter(g => g[1] !== '#').map(g => `<a class="tile" href="${g[1]}"><span class="tag g">لُعْبَةٌ</span><b class="naskh">${g[0]}</b><span class="small mute">${g[2]}</span></a>`).join('')}
+    <button class="tile" data-dlg="${i}" onclick="openM(${i})"><span class="tag d">حِوَارٌ مُجَرَّدٌ</span><b class="naskh">${l.topics.length} قَضَايَا لِلنِّقَاشِ</b><span class="small mute">بِتَوْجِيهِ الْمُعَلِّمِ خُطْوَةً خُطْوَةً</span></button>
+  </div>`;
+  box.appendChild(d);
+});
+let cur = 0, ti = 0, st = 0;
+function openM(i) { cur = i; document.getElementById('mt').textContent = 'حِوَارٌ مُجَرَّدٌ · الدَّرْسُ ' + L[i].n + ': ' + L[i].t;
+  const sel = document.getElementById('pick'); sel.innerHTML = '<option value="-1">أَوِ اخْتَرْ بِنَفْسِكَ…</option>' + L[i].topics.map((t, k) => `<option value="${k}">${t}</option>`).join('');
+  document.getElementById('tools').innerHTML = L[i].tools.map(t => `<span class="chip">${t}</span>`).join('');
+  document.getElementById('topic').textContent = 'اضْغَطْ «اخْتَرْ قَضِيَّةً»'; document.getElementById('steps').innerHTML = ''; document.getElementById('rt').textContent = '';
+  document.getElementById('m').classList.add('on'); }
+function closeM() { document.getElementById('m').classList.remove('on'); }
+function setTopic(k) { if (k < 0) return; ti = k; st = 0; const l = L[cur]; const tp = document.getElementById('topic'); tp.classList.remove('spin'); tp.textContent = '«' + l.topics[k] + '»';
+  const G = GUIDE.map(g => g || l.q5);
+  document.getElementById('steps').innerHTML = G.map((g, n) => `<div class="step" data-st="${n}"><span class="n">${n + 1}</span><div><div>${g[0]}</div><div class="k">${g[1]}</div></div></div>`).join('');
+  document.getElementById('rt').textContent = ''; document.getElementById('nextS').disabled = false; }
+function spin() { const tp = document.getElementById('topic'), l = L[cur]; tp.classList.add('spin'); let n = 0; const iv = setInterval(() => { tp.textContent = l.topics[Math.floor(Math.random() * l.topics.length)]; if (++n > 12) { clearInterval(iv); setTopic(Math.floor(Math.random() * l.topics.length)); } }, 70); }
+function nextStep() { const s = document.querySelector(`.step[data-st="${st}"]`); if (s) { s.classList.add('on'); st++; } }
+function toggleT() { const t = document.getElementById('tools'); t.style.display = t.style.display === 'none' ? 'flex' : 'none'; }
+function rate(n) { document.getElementById('rt').textContent = '★'.repeat(n) + '☆'.repeat(3 - n); }
+</script>
+</body>
+</html>

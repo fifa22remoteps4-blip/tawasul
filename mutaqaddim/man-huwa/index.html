@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>من هو؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#fdf2f8;--card:#ffffff;--card2:#fff7fb;--line:rgba(219,39,119,.2);--ink:#3b0a24;--mute:#9d4f74;--acc:#db2777;--acc-ink:#ffffff;--acc-soft:rgba(219,39,119,.10);--acc2:#f472b6;--edge:#5b1238;--good:#16a34a;--warn:#ea580c;--pause:#2563eb;--me:#b45309;--me-bg:rgba(245,158,11,.16);--tpl:#047857;--tpl-bg:rgba(16,185,129,.14)}
+body.theme-boy{--bg:#070810;--card:#181b32;--card2:#1f2340;--line:rgba(158,255,31,.18);--ink:#eef2ff;--mute:#9aa3c7;--acc:#9EFF1F;--acc-ink:#0b1200;--acc-soft:rgba(158,255,31,.10);--acc2:#FF66C4;--edge:#000000;--me:#fbbf24;--me-bg:rgba(251,191,36,.14);--tpl:#4ade80;--tpl-bg:rgba(74,222,128,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body.theme-girl{background:radial-gradient(1200px 600px at 90% -10%,#fbcfe8 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#fce7f3 0,transparent 60%),var(--bg)}
+body.theme-boy{background:radial-gradient(1000px 600px at 85% -10%,rgba(158,255,31,.08) 0,transparent 60%),var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:'Noto Naskh Arabic',serif}
+.naskh,.tt{font-family:'Noto Naskh Arabic',serif}
+.tt{line-height:2.1}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrapf{flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center;align-items:center;text-align:center}.grow{flex:1}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);padding:16px}
+body.theme-girl .card{background:rgba(255,255,255,.86)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line)}
+body.theme-girl .pill{color:#be185d}
+.h1{font-size:34px;font-weight:800;line-height:1.25}.h2{font-size:24px;font-weight:800;line-height:1.3}.h3{font-size:19px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:8px;font-weight:800;font-size:17px;background:var(--acc);color:var(--acc-ink);border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn.lg{padding:12px 26px;font-size:20px}
+.chip{padding:7px 13px;border-radius:8px;border:2px solid var(--line);background:var(--card2);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+body.theme-girl .chip.on{color:#be185d}
+.grid{display:grid;gap:12px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s ease both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.slot{color:var(--me);background:var(--me-bg);border-radius:8px;padding:0 4px;font-weight:700}
+.tpl{color:var(--tpl);background:var(--tpl-bg);border-radius:6px;padding:0 3px;font-weight:700}
+.px{image-rendering:pixelated;display:inline-block;vertical-align:middle}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;background:linear-gradient(135deg,#FF66C4,#9EFF1F);color:#14001a}
+.harvest{position:fixed;bottom:0;left:0;right:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1.5px solid var(--line);padding:8px 12px}
+.hv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hslot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:1.5px dashed var(--line);opacity:.45;font-size:14px;font-weight:700;white-space:nowrap}
+.hslot.on{opacity:1;border-style:solid;border-color:var(--acc);background:var(--acc-soft)}
+.game{position:fixed;left:0;right:0;top:56px;bottom:52px;background:#1d2b1a;overflow:hidden}
+.game canvas{position:absolute;inset:0;image-rendering:pixelated}
+.qlog{background:rgba(255,253,245,.95);color:#2a1d24;border:3px solid #2a1d24;border-radius:8px;box-shadow:3px 3px 0 #2a1d24;padding:8px 12px;font-size:14px;max-width:270px}
+.qlog .qi{display:flex;gap:6px;line-height:1.5}.qlog .qi.done{opacity:.45;text-decoration:line-through}.qlog .qi.next{font-weight:800;color:#b5179e}
+.placebar{position:absolute;top:10px;left:10px;background:#2a1d24;color:#fff;border-radius:8px;padding:6px 12px;font-weight:800}
+.dpad{position:absolute;bottom:14px;left:14px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;direction:ltr}
+.dpad button{background:rgba(255,253,245,.9);border:3px solid #2a1d24;border-radius:10px;font-size:20px;font-weight:900;color:#2a1d24;touch-action:none;user-select:none}
+.talk{position:absolute;bottom:20px;left:0;right:0;margin:0 auto;width:max-content;animation:floaty 1.4s infinite}
+.rpg{position:fixed;left:0;right:0;bottom:52px;z-index:41;padding:10px;display:flex;justify-content:center}
+.rpg .box{width:min(900px,100%);background:#fffdf5;color:#2a1d24;border:4px solid #2a1d24;border-radius:10px;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;max-height:70vh;overflow:auto}
+body.theme-boy .rpg .box{background:#181b32;color:#eef2ff;border-color:#9EFF1F}
+.rpg .portrait{flex:0 0 auto;background:#cfe8ff;border:3px solid #2a1d24;border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;align-items:center}
+body.theme-boy .rpg .portrait{background:#0d1020}
+.panel-bg{position:fixed;inset:0;z-index:60;background:rgba(8,6,20,.62);display:flex;align-items:flex-start;justify-content:center;padding:66px 12px 70px;overflow:auto}
+.panel{width:min(1040px,100%);background:var(--card);border:4px solid var(--edge);border-radius:12px;box-shadow:6px 6px 0 var(--edge);padding:16px}
+body.theme-girl .panel{background:#fffafd}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lobby-av{background:linear-gradient(#bfe3ff,#d8f5c9);border:4px solid var(--edge);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;height:190px}
+.bub{max-width:88%;padding:10px 16px;border-radius:20px;font-size:22px;border:1.5px solid var(--line)}
+.bub.them{background:var(--card2);align-self:flex-start}
+.bub.me{background:var(--acc-soft);align-self:flex-end;border-color:var(--acc)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
+.tbar .lbl{font-size:13px;font-weight:800;color:var(--mute)}
+.tb{padding:7px 12px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;border:2px solid rgba(0,0,0,.45);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.tb.g{background:var(--good)}.tb.w{background:var(--warn)}.tb.p{background:var(--pause)}
+.story p{font-size:23px;line-height:2.2;margin:6px 0}
+.story .dia{display:block;background:var(--card2);border-right:5px solid var(--acc);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:23px;line-height:2.1}
+.story .who{font-family:'Baloo Bhaijaan 2';font-size:14px;font-weight:800;color:var(--mute)}
+.story .dia.dl{border-right-color:#c2410c}
+.gl{display:block;font-size:17px;color:var(--mute);border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.opt{display:block;width:100%;text-align:right;padding:10px 14px;border-radius:10px;border:2.5px solid var(--line);background:var(--card2);font-size:20px;font-family:'Noto Naskh Arabic',serif}
+.opt.right{border-color:var(--good);background:rgba(22,163,74,.12)}.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.note{border-radius:10px;padding:8px 12px;font-size:15px;border:2px dashed var(--line);background:var(--acc-soft)}
+.note.ok{border-color:var(--good);background:rgba(22,163,74,.1)}.note.warn{border-color:var(--warn);background:rgba(234,88,12,.08)}
+.vfield{position:relative;height:300px;border-radius:16px;overflow:hidden;background:var(--card2);border:1.5px solid var(--line)}
+.virus{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;animation:drift 6s ease-in-out infinite}
+.virus .vl{font-weight:800;background:#ef4444;color:#fff;border-radius:10px;padding:0 8px;font-size:15px}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-14px)}66%{transform:translate(-14px,10px)}}
+.wheel{transition:transform 3.2s cubic-bezier(.17,.89,.23,1)}
+.ladder-step{border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--card2)}
+.ladder-step.on{border-color:var(--acc);background:var(--acc-soft)}.ladder-step.lock{opacity:.35}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:80;background:var(--acc);color:var(--acc-ink);padding:10px 20px;border-radius:16px;font-weight:800;animation:pop .35s both}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(420px,92vw);z-index:70;background:var(--card);border-left:2px solid var(--line);overflow:auto;padding:18px}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(5,6,15,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.citycard{border-radius:18px;padding:18px;border:4px solid var(--edge);background:linear-gradient(135deg,var(--card),var(--card2));box-shadow:5px 5px 0 var(--edge)}
+#err{position:fixed;inset:auto 10px 10px 10px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 monospace;white-space:pre-wrap;display:none;max-height:40vh;overflow:auto;direction:ltr;text-align:left}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0d1020;color:#fff;z-index:9998}
+#boot .sp{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#FF66C4;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:720px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.qlog{max-width:170px;font-size:12px}.rpg .portrait{display:none}.h1{font-size:26px}.h2{font-size:20px}.bub,.story p,.story .dia{font-size:19px}.wrap{padding:12px}.hide-sm{display:none}}
+</style>
+</head>
+<body class="theme-girl">
+<div id="boot"><div class="sp"></div><div>جَارٍ تَحْمِيلُ الْمَدِينَةِ…</div></div>
+<div id="err"></div>
+<div id="root"></div>
+<script>
+(function(){
+  function show(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=(e.textContent?'\n':'')+m;var b=document.getElementById('boot');if(b)b.style.display='none';}
+  window.__showErr=show;
+  window.addEventListener('error',function(ev){show('Error: '+(ev.message||ev));});
+  setTimeout(function(){ if(!window.React||!window.ReactDOM||!window.Babel){ show('تعذّر تحميل المكتبات. تحقّق من الاتصال ثم أعد التحميل.'); } },9000);
+})();
+</script>
+<script>
+/* رسوم البكسل — منقولة من مدينة المستوى الأول */
+const PX = {};
+(function () {
+  const KID_D = ["...oooooo...","..ohhhhhho..",".ohhhhhhhho.",".ohhhhhhhho.",".ohssssssho.",".ossessesso.",".osssmmssso.","..osssssso..","..oTttttTo..",".oTttttttTo.","osTttttttTso","osTttttttTso",".oppppppppo.","..oppooppo..","..offooffo..","...oo..oo..."];
+  const KID_D_B = KID_D.slice(0, 13).concat(["..oppooppo..", "..oppooffo..", "..offo.oo..."]);
+  const KID_U = KID_D.slice(0, 4).concat([".ohhhhhhhho.", ".ohhhhhhhho.", ".ohhhhhhhho.", "..ohhhhhho.."], KID_D.slice(8));
+  const KID_U_B = KID_U.slice(0, 13).concat(KID_D_B.slice(13));
+  const KID_S = ["...ooooo....","..ohhhhho...",".ohhhhhhho..",".ohhhhhhho..",".ohhhsssso..",".ohhssseso..",".ohssssssso.","..ossssmso..","...oTttTo...","..oTttttTo..","..oTttttTo..","..oTtttsso..","..oppppppo..","...oppppo...","...offfffo..","...oooooo..."];
+  const KID_S_B = KID_S.slice(0, 12).concat(["..oppppppo..", "..oppo.oppo.", ".offo...offo", "..oo.....oo."]);
+  const setC = (rows, r, c, ch) => { if (!rows[r]) return; const a = rows[r].split(''); if (c >= 0 && c < a.length) a[c] = ch; rows[r] = a.join(''); };
+  function styleRows(base, dir, style, adult) {
+    let rows = base.slice();
+    if (style === 'long') {
+      for (let r = 4; r <= 9; r++) {
+        if (dir === 's') { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); if (r >= 8) setC(rows, r, 2, 'h'); }
+        else { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir !== 'u') { setC(rows, 1, dir === 's' ? 3 : 8, 'b'); setC(rows, 1, dir === 's' ? 4 : 9, 'b'); setC(rows, 0, dir === 's' ? 3 : 9, 'b'); }
+    }
+    if (style === 'hijab') {
+      for (let r = 4; r <= 7; r++) {
+        if (dir === 's') { setC(rows, r, 1, 'h'); setC(rows, r, 0, 'o'); }
+        else { setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 0, 'o'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir === 'd') { rows[7] = ".ohsssssshho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 'u') { rows[7] = ".ohhhhhhhhho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 's') { rows[7] = ".ohhssssmso."; rows[8] = ".ohhhhhhhho."; }
+    }
+    if (style === 'cap') {
+      for (let r = 0; r <= 2; r++) rows[r] = rows[r].replace(/h/g, 'c');
+      if (dir === 'd') rows[3] = "occcccccccco";
+      if (dir === 's') rows[3] = ".occcccccccc";
+      if (dir === 'u') rows[3] = ".occcccccco.";
+    }
+    if (adult) {
+      if (adult === 'm' && dir === 'd') { setC(rows, 6, 4, 'h'); setC(rows, 6, 5, 'h'); setC(rows, 6, 6, 'h'); setC(rows, 6, 7, 'h'); }
+      if (adult === 'm' && dir === 's') { setC(rows, 7, 6, 'h'); setC(rows, 7, 7, 'h'); }
+      rows = rows.slice(0, 10).concat([rows[9], rows[9]], rows.slice(10, 14), [rows[13], rows[13]], rows.slice(14));
+    }
+    return rows;
+  }
+  PX.charRows = function (def, dir, frame) {
+    const base = dir === 'u' ? (frame ? KID_U_B : KID_U) : dir === 's' ? (frame ? KID_S_B : KID_S) : (frame ? KID_D_B : KID_D);
+    return styleRows(base, dir, def.style, def.adult);
+  };
+  PX.charPal = function (def) {
+    return Object.assign({ o: '#2a1d24', e: '#1b1420', w: '#ffffff', m: '#b4434f', s: '#f1c39b', h: '#3b2416', t: '#4f9ad8', T: '#3576b0', p: '#3b4466', f: '#2b2b33', b: '#ff5fa2', c: '#2e3b8f' }, def.pal || {});
+  };
+  const I = {};
+  const P = (pal, rows) => ({ pal: Object.assign({ o: '#2a1d24', w: '#ffffff', k: '#1b1b1b' }, pal), rows });
+  I.book = P({ r: '#d64545', R: '#a83232', y: '#f6d365' }, ["............",".ooooooooo..",".oRrrrrrrro.",".oRrrrrrrro.",".oRryyyyyro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRwwwwwwwo.","..ooooooooo.","............"]);
+  I.house = P({ r: '#d9534f', R: '#a83a37', y: '#f6e2b3', d: '#8a5a2e', b: '#8fd0ff' }, [".....oo.....","....oRRo....","...oRrrRo...","..oRrrrrRo..",".oRrrrrrrRo.","oooooooooooo",".oyyyyyyyyo.",".oybboyyyyo.",".oybboyoddo.",".oyyyyyoddo.",".oyyyyyoddo.",".oooooooooo."]);
+  I.ball = P({ k: '#222222', g: '#cfd6de' }, ["...oooooo...","..owwwkwwo..",".owwwkkkwwo.","owkwwkkwwkwo","okkwwwwwwkko","owkwwwwwwkwo","owwwkwwkwwwo","owwkkkkkkwgo",".owwkkkkwgo.","..owwwwwgo..","...oooooo...","............"]);
+  I.palette = P({ b: '#e0b07a', r: '#e2483d', y: '#f2b632', g: '#2f9e44', u: '#3a7bd5', B: '#b0844f' }, ["...ooooo....","..obbbbboo..",".obrrbbbbbo.","obbrrbyybbbo","obbbbbyybbBo","obuubbbbbBo.","obuubbbbo...","obbbbbbbbo..",".obggbbbbbo.","..obggbbBBo.","...ooBBBoo..",".....ooo...."]);
+  I.cat = P({ c: '#f0a04b', C: '#c47a2c', p: '#ff9db0', e: '#2f9e44' }, [".o......o...",".oo....oo...",".ocooooco...",".occccccco..","occecccecco.","occccpccccoo",".occcccccco.","..oCcccccCo.",".occcccccccoo",".occcccccco.",".oCCooooCCo.","..oo....oo.."]);
+  I.stories = P({ r: '#d64545', b: '#3a7bd5', g: '#2f9e44', y: '#f6d365' }, ["............","..oooooooo..","..orrrrrro..","..oyyyyyyo..",".ooooooooo..",".obbbbbbbo..",".oyyyyyyyo..","oooooooooo..","ogggggggggo.","oyyyyyyyyyo.","oooooooooooo","............"]);
+  I.swim = P({ b: '#3a8fd9', l: '#9fd8ff', s: '#f1c39b', h: '#3b2416', r: '#e2483d' }, ["............","....ooo.....","...ohhho....","...osssoo...","..osssso....","oosrrrsoo...","lllllllllll.","bbbbbbbbbbbb","blllbbblllbb","bbbbbbbbbbbb","bbllbbbbllbb","bbbbbbbbbbbb"]);
+  I.car = P({ r: '#e2483d', R: '#a83232', b: '#9fd8ff', k: '#2b2b33', g: '#bfc6cf', y: '#f6d365' }, ["............","............","...oooooo...","..orbbbbro..",".orrbbbbrro.","orrrrrrrrrro","oyrrrrrrrrgo","oRRRRRRRRRRo","oookkooookko","...okko.okko","....oo...oo.","............"]);
+  I.pan = P({ g: '#4b4f5c', G: '#2f323b', y: '#f6d365', w: '#ffffff', b: '#8a5a2e' }, ["............","...oooooo...","..oGggggGo..",".oGgwwwwgGo.",".oGwwyywgGo.",".oGwwyywgGo.",".oGgwwwwgGo.","..oGggggGoooo","...oooooobbbo","..........ooo","............","............"]);
+  I.camera = P({ g: '#4b4f5c', G: '#2f323b', b: '#5fb8ff', r: '#e2483d' }, ["............","....oooo....","...oggggo...","oooooooooooo","ogggggggggro","oggooooogggo","oggobbbogggo","oggobwbogggo","oggobbbogggo","oggooooogggo","oGGGGGGGGGGo","oooooooooooo"]);
+  I.openbook = P({ l: '#b9d7f2', b: '#3a7bd5' }, ["............","............",".oooo..oooo.","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","obbbbbbbbbbo",".oooooooooo.","............"]);
+  I.laptop = P({ g: '#9aa3b5', G: '#6b7487', s: '#5fb8ff', S: '#3d8fd6' }, ["............","..oooooooo..","..oggggggo..","..ogssSSgo..","..ogsssSgo..","..ogSsssgo..","..oggggggo..","..oooooooo..",".oGGGGGGGGo.","oGgGgGgGgGGo","oooooooooooo","............"]);
+  I.globe = P({ b: '#4aa3ff', B: '#2f7ccf', g: '#3fae4f' }, ["...oooooo...","..obbggbbo..",".obgggbbbbo.","obbgggbbggbo","obbbggbbggbo","obbbbbbbgbbo","obggbbbbbbbo","obgggbbbbbBo",".obgggbbbBo.","..obbbbbBo..","...oooooo...","............"]);
+  I.mic = P({ g: '#9aa3b5', G: '#5b6378', k: '#2f323b' }, ["....oooo....","...ogGgGo...","...oGgGgo...","...ogGgGo...","...oGgGgo...","..oooooooo..","..o.oooo.o..","...o.oo.o...","....oooo....",".....oo.....","...oooooo...","............"]);
+  I.heart = P({ r: '#ff4d6d', R: '#c9184a', l: '#ffb3c1' }, ["............",".ooo...ooo..","orllo.orrRo.","orlrrorrrRo.","orrrrrrrrRo.",".orrrrrrRo..","..orrrrRo...","...orrRo....","....oRo.....",".....o......","............","............"]);
+  I.cake = P({ p: '#ff9db0', w: '#fff4e6', b: '#b07a45', y: '#f6d365', r: '#e2483d' }, ["...y..y..y..","...r..r..r..","...o..o..o..",".oooooooooo.",".opppppppppo",".owpwpwpwpwo",".obbbbbbbbbo",".owwwwwwwwwo",".obbbbbbbbbo",".oooooooooo.","............","............"]);
+  I.tag = P({ y: '#f6d365', Y: '#d9ad2a' }, ["............","....oooooooo","...oyyyyyyyo","..oyyyyyyyyo",".oyowyyyyyyo",".oyooyyyyyyo","..oyyyyyyyyo","...oyyyyyyYo","....oooooooo","............","............","............"]);
+  I.hand = P({ s: '#f1c39b', S: '#d39a6e' }, ["...o.o.o....","..osososo...","..osososo.o.","..osososooso","..ososososo.","..ossssssso.","..osssssSo..","..osssssSo..","...osssSo...","...osssSo...","...ooooo....","............"]);
+  I.question = P({ b: '#7a5cff', B: '#5338d6' }, ["...oooooo...","..obbbbbbo..",".obbooobbbo.",".oboo.obbbo.","..o...obbbo.",".....obbbo..","....obbbo...","....obbo....","....oooo....","....obbo....","....obbo....","....oooo...."]);
+  I.star = P({ y: '#f6d365', Y: '#d9ad2a' }, [".....oo.....",".....oyo....","....oyyo....","ooooyyyyoooo","oyyyyyyyyyYo",".oyyyyyyyYo.","..oyyyyyYo..","..oyyooyYo..",".oyyo..oYYo.",".oyo....oYo.",".oo......oo.","............"]);
+  I.stethoscope = P({ r: '#e2483d', w: '#ffffff' }, ["............","....oooo....","...owwwwo...","..owwrrwwo..","..owrrrrwo..","..owwrrwwo..","...owwwwo...","....oooo....","............","............","............","............"]);
+  I.speaker = P({ g: '#5b6378', y: '#f6d365' }, ["............","......oo....",".....ogo..y.","....oggo.y..","oooogggo..y.","ogggggggo.y.","ogggggggo.y.","oooogggo..y.","....oggo.y..",".....ogo..y.","......oo....","............"]);
+  I.virus = P({ g: '#6bd36b', G: '#3e9e3e', r: '#ff4d6d', k: '#1b1b1b' }, [".o...o...o..","..o..o..o...","...oooooo...","o.oggggggo.o",".oggkggkggo.","ooggggggggoo",".oggrrrrggo.","o.oggggggo.o","...oooooo...","..o..o..o...",".o...o...o..","............"]);
+  I.paper = P({ l: '#b9d7f2', g: '#e6e6e6' }, ["..oooooooo..","..owwwwwwgo.","..owllllwwo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owlllllwo.","..owwwwwwwo.","..ooooooooo.","............"]);
+  PX.icons = I;
+  PX.draw = function (ctx, rows, pal, x, y, flip) {
+    for (let r = 0; r < rows.length; r++) { const row = rows[r];
+      for (let c = 0; c < row.length; c++) { const ch = row[c]; if (ch === '.' || ch === ' ') continue; const col = pal[ch]; if (!col) continue;
+        ctx.fillStyle = col; ctx.fillRect(flip ? x + (row.length - 1 - c) : x + c, y + r, 1, 1); } }
+  };
+  PX.drawChar = function (ctx, def, dir, frame, x, y) {
+    const d = dir === 'l' || dir === 'r' ? 's' : dir;
+    PX.draw(ctx, PX.charRows(def, d, frame), PX.charPal(def), x, y, dir === 'l');
+  };
+  const cache = {};
+  PX.url = function (name) {
+    if (cache[name]) return cache[name];
+    const ic = I[name]; if (!ic) return '';
+    const w = Math.max(...ic.rows.map(r => r.length)), h = ic.rows.length;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    PX.draw(c.getContext('2d'), ic.rows, ic.pal, 0, 0, false);
+    return (cache[name] = c.toDataURL());
+  };
+  PX.charUrl = function (def, key) {
+    if (cache['ch:' + key]) return cache['ch:' + key];
+    const rows = PX.charRows(def, 'd', 0);
+    const c = document.createElement('canvas'); c.width = 12; c.height = rows.length;
+    PX.draw(c.getContext('2d'), rows, PX.charPal(def), 0, 0, false);
+    return (cache['ch:' + key] = c.toDataURL());
+  };
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+/* لعبة «مَنْ هُوَ؟» — صِفْ شخصًا بالفصحى، والآخر يعرفه بسرعة */
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function Icon({ n, s = 2 }) { const u = PX.url(n); return u ? <img className="px" src={u} alt="" style={{ width: 12 * s, height: 12 * s }} /> : null; }
+/* f: أنثى · hair: short|long|curly|bald|hijab|bun|pony · old · glasses · beard · mus · smile · cap · fre(نمش) · ear(أقراط) */
+const P = [
+  { id: 1, skin: '#e8b98f', hair: 'short', hc: '#1b1b1b', eye: '#4b2e1a', glasses: 1, beard: 1, smile: 0, shirt: '#2563eb', item: 'book' },
+  { id: 2, f: 1, skin: '#f1c9a5', hair: 'hijab', hc: '#ec4899', eye: '#4b2e1a', smile: 1, shirt: '#f9a8d4', item: 'palette' },
+  { id: 3, old: 1, skin: '#d9a57a', hair: 'bald', hc: '#e5e7eb', eye: '#4b2e1a', mus: 1, smile: 1, shirt: '#78716c', item: 'cat' },
+  { id: 4, f: 1, skin: '#fde2c8', hair: 'long', hc: '#facc15', eye: '#2563eb', fre: 1, smile: 1, shirt: '#ef4444', item: 'ball' },
+  { id: 5, skin: '#c68e5f', hair: 'curly', hc: '#6b3f1d', eye: '#4b2e1a', cap: '#dc2626', smile: 1, shirt: '#16a34a', item: 'ball' },
+  { id: 6, f: 1, skin: '#e8b98f', hair: 'long', hc: '#1b1b1b', eye: '#4b2e1a', glasses: 1, ear: 1, smile: 0, shirt: '#7c3aed', item: 'book' },
+  { id: 7, f: 1, old: 1, skin: '#f1c9a5', hair: 'bun', hc: '#f3f4f6', eye: '#4b2e1a', glasses: 1, smile: 1, shirt: '#0d9488', item: 'pan' },
+  { id: 8, skin: '#f1c9a5', hair: 'short', hc: '#7c4a1e', eye: '#16a34a', mus: 1, cap: '#1d4ed8', smile: 1, shirt: '#f97316', item: 'camera' },
+  { id: 9, f: 1, skin: '#c68e5f', hair: 'hijab', hc: '#1d4ed8', eye: '#4b2e1a', glasses: 1, smile: 0, shirt: '#93c5fd', item: 'book' },
+  { id: 10, skin: '#e8b98f', hair: 'short', hc: '#1b1b1b', eye: '#4b2e1a', glasses: 1, smile: 1, shirt: '#facc15', item: 'laptop' },
+  { id: 11, skin: '#d9a57a', hair: 'long', hc: '#6b3f1d', eye: '#16a34a', beard: 1, smile: 0, shirt: '#15803d', item: 'camera' },
+  { id: 12, f: 1, skin: '#fde2c8', hair: 'curly', hc: '#c2410c', eye: '#16a34a', ear: 1, smile: 1, shirt: '#a3e635', item: 'palette' },
+  { id: 13, skin: '#fde2c8', hair: 'short', hc: '#facc15', eye: '#2563eb', fre: 1, smile: 0, shirt: '#1d4ed8', item: 'cat' },
+  { id: 14, f: 1, skin: '#a8734a', hair: 'hijab', hc: '#1b1b1b', eye: '#4b2e1a', smile: 1, shirt: '#22c55e', item: 'pan' },
+  { id: 15, old: 1, skin: '#e8b98f', hair: 'short', hc: '#e5e7eb', eye: '#4b2e1a', glasses: 1, beard: 1, smile: 0, shirt: '#475569', item: 'book' },
+  { id: 16, f: 1, skin: '#d9a57a', hair: 'pony', hc: '#1b1b1b', eye: '#4b2e1a', cap: '#e11d48', smile: 1, shirt: '#fbbf24', item: 'ball' },
+];
+function Face({ p }) {
+  const back = p.hair === 'long' ? <path d="M26 46 Q26 20 50 18 Q74 20 74 46 L78 92 L22 92 Z" fill={p.hc} /> : p.hair === 'pony' ? <path d="M70 34 Q90 44 80 78 Q74 60 68 44 Z" fill={p.hc} /> : null;
+  const top = { short: <path d="M27 44 Q27 18 50 17 Q73 18 73 44 Q66 30 50 29 Q34 30 27 44 Z" fill={p.hc} />, long: <path d="M27 46 Q26 18 50 17 Q74 18 73 46 Q64 28 50 28 Q36 28 27 46 Z" fill={p.hc} />,
+    pony: <path d="M27 44 Q27 18 50 17 Q73 18 73 44 Q66 28 50 28 Q34 28 27 44 Z" fill={p.hc} />, curly: <g fill={p.hc}>{[[30, 34], [36, 24], [46, 19], [56, 19], [65, 24], [71, 34], [28, 44], [72, 44]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="8" />)}</g>,
+    bun: <g fill={p.hc}><circle cx="50" cy="14" r="9" /><path d="M27 44 Q27 20 50 19 Q73 20 73 44 Q66 30 50 30 Q34 30 27 44 Z" /></g>, bald: <g fill={p.hc}><path d="M26 42 Q26 50 29 54 L31 42 Z" /><path d="M74 42 Q74 50 71 54 L69 42 Z" /></g>, hijab: null }[p.hair];
+  const hijab = p.hair === 'hijab';
+  return <svg viewBox="0 0 100 112" style={{ width: '100%', height: '100%' }}>
+    <rect x="0" y="0" width="100" height="112" rx="10" fill="#fdf6ec" />
+    {hijab && <path d="M20 96 Q18 40 50 14 Q82 40 80 96 Z" fill={p.hc} />}
+    {back}
+    <path d="M18 112 Q20 86 50 84 Q80 86 82 112 Z" fill={p.shirt} />
+    <rect x="44" y="70" width="12" height="14" fill={p.skin} />
+    <ellipse cx="50" cy="50" rx="22" ry="25" fill={p.skin} />
+    {hijab && <path d="M27 40 Q28 20 50 19 Q72 20 73 40 Q70 30 50 28 Q30 30 27 40 Z" fill={p.hc} />}
+    {top}
+    {p.cap && <g><path d="M27 34 Q28 15 50 14 Q72 15 73 34 Z" fill={p.cap} /><rect x="22" y="31" width="38" height="6" rx="3" fill={p.cap} /></g>}
+    <path d={p.old ? 'M35 39 L44 40 M56 40 L65 39' : 'M35 38 L44 37 M56 37 L65 38'} stroke={p.old ? '#9ca3af' : '#3f2a1d'} strokeWidth={p.beard || p.old ? 2.6 : 1.8} strokeLinecap="round" />
+    <circle cx="40" cy="47" r="3.6" fill="#fff" /><circle cx="60" cy="47" r="3.6" fill="#fff" /><circle cx="40" cy="47.4" r="2.3" fill={p.eye} /><circle cx="60" cy="47.4" r="2.3" fill={p.eye} />
+    {p.glasses && <g fill="none" stroke="#111" strokeWidth="1.8"><circle cx="40" cy="47" r="7" /><circle cx="60" cy="47" r="7" /><path d="M47 47 L53 47" /></g>}
+    {p.fre && <g fill="#b45309" opacity=".7">{[[36, 56], [40, 58], [33, 58], [64, 56], [60, 58], [67, 58]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1" />)}</g>}
+    {p.old && <g stroke="#a16207" strokeWidth="1" opacity=".5" fill="none"><path d="M33 55 Q35 57 33 59" /><path d="M67 55 Q65 57 67 59" /><path d="M42 31 Q50 29 58 31" /></g>}
+    <path d="M48 53 Q50 58 52 53" stroke="#a0522d" strokeWidth="1.4" fill="none" />
+    {p.beard && <path d="M29 56 Q32 78 50 80 Q68 78 71 56 Q64 70 50 70 Q36 70 29 56 Z" fill={p.hc} />}
+    {(p.mus || p.beard) && <path d="M41 62 Q50 58 59 62 Q50 64 41 62 Z" fill={p.hc} />}
+    {p.smile ? <path d="M42 65 Q50 72 58 65" stroke="#7f1d1d" strokeWidth="2.2" fill="none" strokeLinecap="round" /> : <path d="M43 66 L57 66" stroke="#7f1d1d" strokeWidth="2.2" strokeLinecap="round" />}
+    {p.ear && <g fill="#f59e0b"><circle cx="27" cy="58" r="2.4" /><circle cx="73" cy="58" r="2.4" /></g>}
+  </svg>;
+}
+/* كلمات الوصف المساعدة */
+const WORDS = [
+  ['هُوَ / هِيَ', 'رَجُلٌ · امْرَأَةٌ · وَلَدٌ · بِنْتٌ · عَجُوزٌ · شَابٌّ'],
+  ['الشَّعْرُ', 'شَعْرُهُ قَصِيرٌ · شَعْرُهَا طَوِيلٌ · مُجَعَّدٌ · أَسْوَدُ · أَشْقَرُ · بُنِّيٌّ · أَحْمَرُ · أَبْيَضُ · أَصْلَعُ · تَلْبَسُ حِجَابًا · شَعْرُهَا مَرْبُوطٌ'],
+  ['الْوَجْهُ', 'يَلْبَسُ نَظَّارَةً · لَهُ لِحْيَةٌ · لَهُ شَارِبٌ · عَلَى وَجْهِهِ نَمَشٌ · تَلْبَسُ أَقْرَاطًا · يَبْتَسِمُ · يَبْدُو جَادًّا'],
+  ['الْعَيْنَانِ', 'عَيْنَاهُ بُنِّيَّتَانِ · زَرْقَاوَانِ · خَضْرَاوَانِ'],
+  ['اللِّبَاسُ', 'يَلْبَسُ قُبَّعَةً · قَمِيصُهُ أَحْمَرُ · أَزْرَقُ · أَخْضَرُ · أَصْفَرُ · بُرْتُقَالِيٌّ · بَنَفْسَجِيٌّ · وَرْدِيٌّ · رَمَادِيٌّ'],
+  ['الطَّبْعُ (مِمَّا يَحْمِلُ)', 'يُحِبُّ الْقِرَاءَةَ · رِيَاضِيٌّ · يُحِبُّ التَّصْوِيرَ · فَنَّانٌ · يُحِبُّ الطَّبْخَ · يُحِبُّ الْقِطَطَ · يُحِبُّ الْحَاسُوبَ'],
+];
+function App() {
+  const [names, setNames] = useState(['الْمُعَلِّمُ', 'الطَّالِبُ']), [turn, setTurn] = useState(0), [score, setScore] = useState([0, 0]), [round, setRound] = useState(1);
+  const [order, setOrder] = useState(() => shuffle(P.map(p => p.id))), [phase, setPhase] = useState('ready'), [secret, setSecret] = useState(null), [peek, setPeek] = useState(false);
+  const [mode, setMode] = useState('head'), [out, setOut] = useState([]), [tool, setTool] = useState('guess'), [t, setT] = useState(0), [guess, setGuess] = useState(null), [msg, setMsg] = useState(''), [help, setHelp] = useState(true), [amm, setAmm] = useState(0);
+  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('twADV:gender') || 'girl'; } catch (e) { return 'girl'; } });
+  useEffect(() => { document.body.className = theme === 'boy' ? 'theme-boy' : 'theme-girl'; try { localStorage.setItem('twADV:gender', theme); } catch (e) { } }, [theme]);
+  useEffect(() => { const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
+  useEffect(() => { if (phase !== 'play') return; const t0 = Date.now(); const iv = setInterval(() => setT(Math.floor((Date.now() - t0) / 1000)), 250); return () => clearInterval(iv); }, [phase]);
+  const describer = turn, guesser = 1 - turn;
+  const start = () => { setOrder(shuffle(P.map(p => p.id))); setOut([]); setGuess(null); setMsg(''); setT(0); setAmm(0); setSecret(mode === 'card' ? P[Math.floor(Math.random() * P.length)].id : null); setPeek(false); setPhase(mode === 'card' ? 'secret' : 'play'); };
+  const pts = s => s <= 15 ? 3 : s <= 35 ? 2 : 1;
+  const win = () => { const p = pts(t); setScore(sc => { const n = [...sc]; n[guesser] += p; n[describer] += p; return n; }); setMsg(`أَحْسَنْتُمَا! عَرَفَهُ ${names[guesser]} فِي ${t} ثَانِيَةً: +${p} لِكِلَيْكُمَا`); setPhase('done'); };
+  const tap = id => {
+    if (phase !== 'play') return;
+    if (tool === 'cross') { setOut(o => o.includes(id) ? o.filter(x => x !== id) : [...o, id]); return; }
+    if (mode === 'card') { if (id === secret) win(); else { setOut(o => [...o, id]); setMsg('لَيْسَ هُوَ… اسْتَمِعْ إِلَى الْوَصْفِ مَرَّةً أُخْرَى'); } }
+    else setGuess(id);
+  };
+  const next = () => { setTurn(1 - turn); setRound(r => r + 1); setPhase('ready'); setMsg(''); };
+  return <div className="wrap" style={{ maxWidth: 1250, paddingBottom: 30 }}>
+    <div className="row between wrapf" style={{ marginTop: 8 }}>
+      <div><b className="h1" style={{ fontSize: 30 }}>مَنْ هُوَ؟</b><div className="small mute">{'صِفِ الشَّخْصَ بِالْفُصْحَى: شَكْلَهُ وَلِبَاسَهُ وَمَا يُحِبُّهُ… وَالْآخَرُ يَعْرِفُهُ بِسُرْعَةٍ'}</div></div>
+      <div className="row wrapf" style={{ gap: 8 }}><div className="col" style={{ gap: 4 }}>{[['boy', 'وَلَدٌ'], ['girl', 'بِنْتٌ']].map(([k, t]) => <button key={k} data-gender={k} className={'chip' + (theme === k ? ' on' : '')} onClick={() => setTheme(k)}>{t}</button>)}</div>{[0, 1].map(i => <div key={i} className="card col center" style={{ padding: '6px 14px', borderColor: turn === i ? 'var(--acc)' : undefined, borderWidth: turn === i ? 4 : 2 }}>
+        <input value={names[i]} onChange={e => setNames(n => { const m = [...n]; m[i] = e.target.value; return m; })} style={{ width: 110, textAlign: 'center', border: 0, background: 'transparent', fontWeight: 800, fontSize: 16, color: 'var(--ink)' }} />
+        <b style={{ fontSize: 26 }}>{score[i]}</b><span className="small">{turn === i ? 'يَصِفُ الْآنَ' : 'يُخَمِّنُ'}</span></div>)}</div></div>
+
+    <div className="card row between wrapf" style={{ marginTop: 10, gap: 8, background: 'var(--acc-soft)' }}>
+      <b>الْجَوْلَةُ {round}: {names[describer]} {'يَصِفُ'}، وَ{names[guesser]} {'يَعْرِفُ'}</b>
+      {phase === 'ready' && <div className="row wrapf" style={{ gap: 6 }}>
+        <button className={'chip' + (mode === 'head' ? ' on' : '')} onClick={() => setMode('head')}>الْوَاصِفُ يَخْتَارُ فِي رَأْسِهِ</button>
+        <button className={'chip' + (mode === 'card' ? ' on' : '')} onClick={() => setMode('card')}>بِطَاقَةٌ سِرِّيَّةٌ</button>
+        <button id="startR" className="btn" onClick={start}>ابْدَأِ الْجَوْلَةَ</button></div>}
+      {phase === 'play' && <div className="row wrapf" style={{ gap: 6 }}><span className="pill" style={{ fontSize: 20 }}>{t} ث</span><span className="pill">نِقَاطُ الْجَوْلَةِ الْآنَ: {pts(t)}</span>
+        <button className={'chip' + (tool === 'guess' ? ' on' : '')} onClick={() => setTool('guess')}>أُخَمِّنُ</button><button className={'chip' + (tool === 'cross' ? ' on' : '')} onClick={() => setTool('cross')}>أَشْطُبُ</button>
+        <button className="tb w" onClick={() => { setAmm(a => a + 1); setScore(sc => { const n = [...sc]; n[describer] -= 1; return n; }); setMsg(`عَامِّيَّةٌ! −١ لِـ${names[describer]}… أَعِدِ الْجُمْلَةَ بِالْفُصْحَى`); }}>عَامِّيَّةٌ! (−١)</button></div>}
+    </div>
+    {msg && <div className={'note ' + (phase === 'done' ? 'ok' : 'warn')} style={{ marginTop: 6, fontSize: 18 }}>{msg}</div>}
+
+    {phase === 'secret' && <div className="card col center" style={{ marginTop: 10, gap: 8 }}>
+      <b>{names[guesser]}: {'أَبْعِدْ عَيْنَيْكَ عَنِ الشَّاشَةِ!'}</b>
+      <div style={{ width: 170, height: 190, border: '4px solid var(--edge)', borderRadius: 12, overflow: 'hidden', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{peek ? <Face p={P.find(p => p.id === secret)} /> : <b style={{ fontSize: 60, color: '#999' }}>؟</b>}</div>
+      <button className="btn" onMouseDown={() => setPeek(true)} onMouseUp={() => setPeek(false)} onMouseLeave={() => setPeek(false)} onTouchStart={() => setPeek(true)} onTouchEnd={() => setPeek(false)}>{names[describer]}: اضْغَطْ مُطَوَّلًا لِتَرَى بِطَاقَتَكَ</button>
+      <button id="goPlay" className="btn lg" onClick={() => { setPeek(false); setPhase('play'); }}>حَفِظْتُهُ… ابْدَأِ الْوَصْفَ</button></div>}
+
+    {guess != null && phase === 'play' && <div className="card row center wrapf" style={{ marginTop: 8, gap: 10 }}>
+      <b>{names[guesser]} {'اخْتَارَ'} رَقْمَ {order.indexOf(guess) + 1}. {names[describer]}: {'هَلْ هُوَ؟'}</b>
+      <button id="yes" className="tb g" onClick={() => { setGuess(null); win(); }}>نَعَمْ، هُوَ!</button>
+      <button className="tb w" onClick={() => { setOut(o => [...o, guess]); setGuess(null); setMsg('لَا… صِفْ أَكْثَرَ'); }}>لَا</button></div>}
+
+    <div className="row" style={{ alignItems: 'flex-start', gap: 12, marginTop: 10, flexWrap: 'wrap' }}>
+      <div style={{ flex: '3 1 640px', display: 'grid', gridTemplateColumns: 'repeat(8,1fr)', gap: 8 }}>
+        {order.map((id, k) => { const p = P.find(x => x.id === id), o = out.includes(id), won = phase === 'done' && (mode === 'card' ? id === secret : false);
+          return <button key={id} data-face={id} onClick={() => tap(id)} style={{ position: 'relative', aspectRatio: '100/130', border: won ? '4px solid var(--good)' : guess === id ? '4px solid var(--acc)' : '2px solid var(--edge)', borderRadius: 10, padding: 0, overflow: 'hidden', background: '#fff', opacity: o ? .28 : 1, filter: o ? 'grayscale(1)' : 'none', transition: 'all .2s', cursor: 'pointer' }}>
+            <div style={{ height: '86%' }}><Face p={p} /></div>
+            <div style={{ position: 'absolute', top: 3, right: 5, fontWeight: 900, fontSize: 13, color: '#334155' }}>{k + 1}</div>
+            <div style={{ position: 'absolute', bottom: 2, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}><Icon n={p.item} s={1.6} /></div>
+            {o && <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 50, color: '#ef4444', fontWeight: 900 }}>✗</div>}
+          </button>; })}
+      </div>
+      <div className="card col" style={{ flex: '1 1 260px', gap: 6 }}>
+        <div className="row between"><b>كَلِمَاتٌ تُسَاعِدُ الْوَاصِفَ</b><button className="btn ghost sm" onClick={() => setHelp(!help)}>{help ? 'أَخْفِ' : 'أَظْهِرْ'}</button></div>
+        {help && WORDS.map(([h, w]) => <div key={h}><b className="small" style={{ color: 'var(--acc)' }}>{h}</b><div className="naskh" style={{ fontSize: 16, lineHeight: 1.9 }}>{w}</div></div>)}
+        <div className="note small">قَوَاعِدُ اللَّعِبِ: <br />١. الْوَصْفُ بِالْفُصْحَى فَقَطْ، وَبِجُمَلٍ كَامِلَةٍ: «هُوَ رَجُلٌ عَجُوزٌ، شَعْرُهُ أَبْيَضُ…».<br />٢. لَا تُشِرْ وَلَا تَقُلِ الرَّقْمَ.<br />٣. كُلَّمَا عَرَفَهُ أَسْرَعَ، رَبِحْتُمَا نِقَاطًا أَكْثَرَ (٣ / ٢ / ١).<br />٤. الْعَامِّيَّةُ تُنْقِصُ نُقْطَةً مِنَ الْوَاصِفِ.</div>
+      </div>
+    </div>
+    {phase === 'done' && <div className="row center" style={{ marginTop: 12 }}><button id="nextR" className="btn lg" onClick={next}>الدَّوْرُ لِـ{names[guesser]} ←</button></div>}
+  </div>;
+}
+class Boundary extends React.Component { constructor(p) { super(p); this.state = { e: null }; } static getDerivedStateFromError(e) { return { e }; } componentDidCatch(e) { window.__showErr && window.__showErr('React: ' + e.message); } render() { return this.state.e ? <div className="wrap card">حدث خطأ — أعد التحميل</div> : this.props.children; } }
+ReactDOM.createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>);
+</script>
+</body>
+</html>

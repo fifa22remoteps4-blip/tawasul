@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>أتعلّم الصلاة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Noto+Naskh+Arabic:wght@500;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#04262F;--teal:#07839A;--paper:#FFFBF8;--yellow:#FFC529;--peach:#FDECE5;--mute:#4c757f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ea;font-family:'Tajawal',system-ui,sans-serif;color:var(--navy);touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin:0;line-height:1.4}
+.hidden{display:none!important}
+.btn{font-family:'Tajawal',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);background:var(--yellow);border:2.5px solid var(--navy);border-radius:999px;padding:.35em 1.4em;box-shadow:0 4px 0 var(--navy);cursor:pointer;line-height:1.6;touch-action:manipulation}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--navy)}
+.btn.plain{background:var(--paper)}
+.btn[disabled]{opacity:.45}
+.card{background:var(--paper);border-top:8px solid var(--teal);border-radius:22px;box-shadow:0 12px 34px rgba(4,38,47,.35);color:var(--navy)}
+.chip{background:var(--paper);border:2.5px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy);padding:.1em .9em;font-weight:700;display:inline-flex;align-items:center;gap:.4em}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hudTop{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#objective{font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;max-width:60vw}
+#stickBase{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid rgba(4,38,47,.55);background:rgba(255,251,248,.35);transform:translate(-50%,-50%);left:calc(96px + env(safe-area-inset-left));top:calc(100% - 96px - env(safe-area-inset-bottom))}
+#stick{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:var(--yellow);border:3px solid var(--navy);transform:translate(-50%,-50%)}
+.overlay{position:fixed;inset:0;background:rgba(4,38,47,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:10px}
+.overlay .card{width:min(640px,94vw);max-height:94vh;overflow:auto;padding:12px 22px 16px;text-align:center}
+.overlay h1{font-size:1.9rem;color:var(--teal)}
+.overlay p{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;line-height:1.9;margin:.2em 0 .6em}
+.howto{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:.2em 0 .7em}
+.howto span{background:#eef7f8;border-radius:14px;padding:.15em .8em;font-size:.95rem;font-weight:700}
+#panel{position:fixed;z-index:30;top:calc(8px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));right:calc(8px + env(safe-area-inset-right));width:46vw;padding:8px 16px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto;pointer-events:auto}
+#pStep{align-self:flex-start;background:var(--teal);color:var(--paper);border-radius:999px;padding:0 1em;font-weight:700;font-size:.95rem}
+#pName{font-size:1.55rem;color:var(--teal)}
+#pDo{font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;line-height:1.8;margin:0}
+#pSayBox{background:var(--peach);border-radius:16px;padding:.25em .8em;margin:2px 0}
+#pSayBox small{color:var(--mute);font-weight:700}
+#pSay{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:1.35rem;line-height:1.9;margin:0}
+#pTimes{display:inline-block;background:var(--yellow);border-radius:999px;padding:0 .7em;font-weight:700;font-size:.9rem}
+#pTip{font-family:'Noto Naskh Arabic',serif;font-size:1rem;line-height:1.7;background:#eef7f8;border-radius:12px;padding:.1em .7em;margin:0}
+#pQ{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:1.3rem;line-height:1.8;margin:0}
+#pOpts{display:flex;flex-direction:column;gap:8px}
+#pOpts .btn{font-family:'Noto Naskh Arabic',serif;font-size:1.15rem;text-align:right;border-radius:16px;background:var(--paper);padding:.2em .9em;line-height:1.8}
+#pOpts .btn.right{background:#bff0c8}
+#pOpts .btn.wrong{background:#ffd9d0;text-decoration:line-through}
+#pHint{font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;background:#fff1c2;border-radius:12px;padding:.1em .7em}
+#pNav{margin-top:auto;display:flex;gap:10px;justify-content:space-between;padding-top:4px}
+#report{text-align:right;font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;line-height:1.8;background:#eef7f8;border-radius:14px;padding:.3em .9em;margin:.3em 0 .7em}
+#rotate{position:fixed;inset:0;z-index:99;background:var(--navy);color:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;text-align:center;padding:20px}
+#rotate .ph{font-size:4rem;animation:rot 2s ease-in-out infinite}
+@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (max-width:700px){#rotate{display:flex}}
+@media (max-height:430px){
+  .overlay h1{font-size:1.45rem}.overlay p{font-size:1.02rem;line-height:1.75}.howto span{font-size:.82rem}
+  #pName{font-size:1.25rem}#pDo{font-size:.98rem;line-height:1.65}#pSay{font-size:1.15rem;line-height:1.75}#pTip{font-size:.9rem}#pQ{font-size:1.1rem}#pOpts .btn{font-size:1.02rem}.btn{font-size:.98rem}
+  #objective{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="hidden">
+  <div id="hudTop"><div id="stars" class="chip"></div><div id="objective" class="chip"></div></div>
+  <div id="stickBase"><div id="stick"></div></div>
+</div>
+
+<div id="panel" class="card hidden">
+  <span id="pStep"></span>
+  <h2 id="pName"></h2>
+  <p id="pDo"></p>
+  <div id="pSayBox"><small>مَاذَا أَقُولُ؟</small> <span id="pTimes"></span><p id="pSay"></p></div>
+  <p id="pTip"></p>
+  <p id="pQ"></p>
+  <div id="pOpts"></div>
+  <div id="pHint" class="hidden"></div>
+  <div id="pNav"><button id="pNext" class="btn">التَّالِي ←</button><button id="pPrev" class="btn plain">→ السَّابِقُ</button></div>
+</div>
+
+<div id="start" class="overlay"><div class="card">
+  <h1>أَتَعَلَّمُ الصَّلَاةَ</h1>
+  <p>سَيَتَعَلَّمُ عَبْدُ الرَّحْمٰنِ خُطُوَاتِ الصَّلَاةِ فِي سَاحَةِ الْمَسْجِدِ،<br>ثُمَّ يُصَلِّي وَحْدَهُ، ثُمَّ يُعَلِّمُ أَصْدِقَاءَهُ.</p>
+  <div class="howto"><span>١ تَعَلَّمْ</span><span>٢ اِخْتَرْ مَا تَقُولُ</span><span>٣ عَلِّمْ أَصْدِقَاءَكَ</span></div>
+  <button id="startBtn" class="btn" disabled>اِبْدَأْ</button>
+  <div id="loadMsg" style="margin-top:6px;color:#4c757f">جارٍ التجهيز…</div>
+</div></div>
+<div id="msg" class="overlay hidden"><div class="card"><h1 id="msgTitle"></h1><p id="msgText"></p><div id="report" class="hidden"></div><button id="msgBtn" class="btn"></button></div></div>
+<div id="rotate"><div class="ph">📱</div><div>أَدِرِ الْهَاتِفَ بِالْعَرْضِ لِتَلْعَبَ</div></div>
+
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   المحتوى: أذكار الصلاة (ركعة للتعلّم ثم التشهّد والتسليم)
+   ===================================================================== */
+const SAY={
+ A:'اللهُ أَكْبَرُ',
+ F:'سُورَةُ الْفَاتِحَةِ',
+ M:'آمِينَ، ثُمَّ سُورَةٌ قَصِيرَةٌ',
+ R:'سُبْحَانَ رَبِّيَ الْعَظِيمِ',
+ I:'سَمِعَ اللهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ',
+ S:'سُبْحَانَ رَبِّيَ الْأَعْلَى',
+ J:'رَبِّ اغْفِرْ لِي',
+ T:'التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ…',
+ L:'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ'
+};
+const TASHAHHUD='التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.';
+const TAKBIR_TIP='عِنْدَ الِانْتِقَالِ نَقُولُ: «اللهُ أَكْبَرُ».';
+const STEPS=[
+ {id:'takbir',pose:'takbir',name:'تَكْبِيرَةُ الْإِحْرَامِ',do:'قِفْ نَحْوَ الْقِبْلَةِ، وَارْفَعْ يَدَيْكَ.',opt:'A',bad:['R','L'],
+  qq:'تَبْدَأُ الصَّلَاةَ. مَاذَا تَقُولُ؟',kq:'كَيْفَ أَبْدَأُ صَلَاتِي؟ مَاذَا أَقُولُ؟'},
+ {id:'fatiha',pose:'qiyam',name:'الْقِيَامُ',do:'ضَعْ يَدَكَ الْيُمْنَى عَلَى الْيُسْرَى عَلَى صَدْرِكَ، وَانْظُرْ إِلَى مَوْضِعِ السُّجُودِ.',say:'تَقْرَأُ سُورَةَ الْفَاتِحَةِ',opt:'F',bad:['T','S'],
+  qq:'أَنْتَ وَاقِفٌ بَعْدَ التَّكْبِيرِ. مَاذَا تَقْرَأُ؟',kq:'كَبَّرْتُ وَوَقَفْتُ. مَاذَا أَقْرَأُ؟'},
+ {id:'after',pose:'qiyam',name:'بَعْدَ الْفَاتِحَةِ',do:'وَأَنْتَ وَاقِفٌ فِي مَكَانِكَ.',say:'آمِينَ، ثُمَّ تَقْرَأُ سُورَةً قَصِيرَةً',opt:'M',bad:['J','L'],
+  qq:'اِنْتَهَيْتَ مِنَ الْفَاتِحَةِ. مَاذَا تَقُولُ؟',kq:'قَرَأْتُ الْفَاتِحَةَ. مَاذَا أَقُولُ بَعْدَهَا؟'},
+ {id:'ruku',pose:'ruku',name:'الرُّكُوعُ',do:'اِنْحَنِ وَضَعْ يَدَيْكَ عَلَى رُكْبَتَيْكَ، وَاجْعَلْ ظَهْرَكَ مُسْتَوِيًا.',opt:'R',bad:['S','L'],times:3,tip:TAKBIR_TIP,
+  qq:'أَنْتَ رَاكِعٌ. مَاذَا تَقُولُ؟',kq:'أَنَا رَاكِعٌ. مَاذَا أَقُولُ؟'},
+ {id:'itidal',pose:'stand',name:'الرَّفْعُ مِنَ الرُّكُوعِ',do:'اِرْفَعْ ظَهْرَكَ وَقِفْ مُعْتَدِلًا.',opt:'I',bad:['R','M'],
+  qq:'رَفَعْتَ مِنَ الرُّكُوعِ. مَاذَا تَقُولُ؟',kq:'رَفَعْتُ مِنَ الرُّكُوعِ. مَاذَا أَقُولُ؟'},
+ {id:'sujud1',pose:'sujud',name:'السُّجُودُ',do:'اُسْجُدْ عَلَى سَبْعَةٍ: الْجَبْهَةِ مَعَ الْأَنْفِ، وَالْكَفَّيْنِ، وَالرُّكْبَتَيْنِ، وَأَطْرَافِ الْقَدَمَيْنِ.',opt:'S',bad:['R','J'],times:3,tip:TAKBIR_TIP,
+  qq:'أَنْتَ سَاجِدٌ. مَاذَا تَقُولُ؟',kq:'أَنَا سَاجِدٌ. مَاذَا أَقُولُ؟'},
+ {id:'jalsa',pose:'sit',name:'الْجُلُوسُ بَيْنَ السَّجْدَتَيْنِ',do:'اِجْلِسْ وَضَعْ يَدَيْكَ عَلَى فَخِذَيْكَ.',opt:'J',bad:['S','I'],tip:TAKBIR_TIP,
+  qq:'جَلَسْتَ بَيْنَ السَّجْدَتَيْنِ. مَاذَا تَقُولُ؟',kq:'جَلَسْتُ بَيْنَ السَّجْدَتَيْنِ. مَاذَا أَقُولُ؟'},
+ {id:'sujud2',pose:'sujud',name:'السَّجْدَةُ الثَّانِيَةُ',do:'اُسْجُدْ مَرَّةً ثَانِيَةً كَالْأُولَى.',opt:'S',bad:['R','T'],times:3,tip:'ثُمَّ نَقُومُ لِلرَّكْعَةِ الثَّانِيَةِ وَنَفْعَلُ مِثْلَ الْأُولَى.',
+  qq:'سَجَدْتَ السَّجْدَةَ الثَّانِيَةَ. مَاذَا تَقُولُ؟',kq:'سَجَدْتُ مَرَّةً ثَانِيَةً. مَاذَا أَقُولُ؟'},
+ {id:'tashahhud',pose:'tashahhud',name:'التَّشَهُّدُ',do:'بَعْدَ الرَّكْعَةِ الثَّانِيَةِ اِجْلِسْ، وَأَشِرْ بِسَبَّابَةِ يَدِكَ الْيُمْنَى.',say:TASHAHHUD,opt:'T',bad:['J','M'],tip:'ثُمَّ نُصَلِّي عَلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ.',
+  qq:'جَلَسْتَ فِي آخِرِ الصَّلَاةِ. مَاذَا تَقْرَأُ؟',kq:'جَلَسْتُ فِي آخِرِ الصَّلَاةِ. مَاذَا أَقْرَأُ؟'},
+ {id:'taslim',pose:'taslim',name:'التَّسْلِيمُ',do:'اِلْتَفِتْ إِلَى الْيَمِينِ ثُمَّ إِلَى الْيَسَارِ.',opt:'L',bad:['I','T'],tip:'تَقُولُهَا مَرَّةً عَنِ الْيَمِينِ وَمَرَّةً عَنِ الْيَسَارِ.',
+  qq:'كَيْفَ تُنْهِي صَلَاتَكَ؟ مَاذَا تَقُولُ؟',kq:'كَيْفَ أُنْهِي صَلَاتِي؟ مَاذَا أَقُولُ؟'}
+];
+const KIDS=[
+ {name:'مَازِن',x:-9,z:3,robe:0x9fd3c7,cap:0x2E6F5E,qs:[0,2,3]},
+ {name:'وَسِيم',x:9,z:2,robe:0xf3d9a4,cap:0xB5532F,qs:[4,5,6]},
+ {name:'رَامِي',x:0,z:8,robe:0xc9d6f2,cap:0x4A5A78,qs:[8,9]}
+];
+const LEARN={x:0,z:-4.5};
+const TXT={
+ obj1:'اِذْهَبْ إِلَى السَّجَّادَةِ الْمُضِيئَةِ لِتَتَعَلَّمَ',obj3:'اِذْهَبْ إِلَى أَصْدِقَائِكَ وَعَلِّمْهُمْ',
+ learn:'تَعَلَّمْ',quiz:'صَلِّ أَنْتَ',teach:n=>'عَلِّمْ '+n,
+ quizT:'أَحْسَنْتَ! عَرَفْتَ الْخُطُوَاتِ',quizM:'الْآنَ صَلِّ أَنْتَ: اِخْتَرْ مَا تَقُولُهُ فِي كُلِّ خُطْوَةٍ.',go:'هَيَّا',
+ teachT:'مَا شَاءَ اللهُ!',teachM:'صَلَّيْتَ صَلَاةً صَحِيحَةً. أَصْدِقَاؤُكَ فِي السَّاحَةِ يُرِيدُونَ أَنْ يَتَعَلَّمُوا. اِذْهَبْ إِلَيْهِمْ وَعَلِّمْهُمْ.',
+ kidDone:n=>'شُكْرًا يَا عَبْدَ الرَّحْمٰنِ! — '+n,
+ winT:'بَارَكَ اللهُ فِيكَ يَا عَبْدَ الرَّحْمٰنِ!',winM:'تَعَلَّمْتَ الصَّلَاةَ وَعَلَّمْتَهَا أَصْدِقَاءَكَ. «خَيْرُكُمْ مَنْ تَعَلَّمَ وَعَلَّمَ».',replay:'اِلْعَبْ مِنْ جَدِيدٍ',
+ hint:'لَيْسَ هٰذَا. فَكِّرْ وَحَاوِلْ مَرَّةً أُخْرَى.',next:'التَّالِي ←',prev:'→ السَّابِقُ',startQuiz:'صَلِّ أَنْتَ ←',
+ repOk:'كُلُّ الْإِجَابَاتِ صَحِيحَةٌ مِنْ أَوَّلِ مَرَّةٍ ⭐',repHead:'يَحْتَاجُ مُرَاجَعَةً:'
+};
+window.__data={SAY,STEPS,KIDS,TXT,TASHAHHUD};
+
+/* =====================================================================
+   وضعيات الجسم: إحداثيات المفاصل (الشخص يتّجه نحو +z، يمينه عند -x)
+   L = الجهة اليسرى (x موجب)، واليمنى مرآة لها إلا إذا حُدّدت في R
+   ===================================================================== */
+const LEG_STAND={K:[.1,.47,0],A:[.1,.06,0],T:[.1,.03,.17]};
+const LEG_SIT_L={K:[.1,.07,.3],A:[.1,.07,-.12],T:[.13,.04,-.3]};          // القدم اليسرى مفروشة
+const LEG_SIT_R={K:[-.1,.07,.3],A:[-.12,.17,-.14],T:[-.12,.02,-.09]};     // القدم اليمنى منصوبة
+const ARM_SIT={E:[.25,.44,.02],W:[.11,.21,.2]};
+const SIT={P:[0,.25,-.05],N:[0,.75,0],Hd:[0,.94,.02],hp:.3,S:[.2,.7,0],L:Object.assign({},LEG_SIT_L,ARM_SIT),R:Object.assign({},LEG_SIT_R,{E:[-.25,.44,.02],W:[-.11,.21,.2]})};
+const POSES={
+ stand:{P:[0,.88,0],N:[0,1.38,0],Hd:[0,1.57,0],hp:.22,S:[.2,1.32,0],L:Object.assign({E:[.25,1.05,-.02],W:[.26,.8,.04]},LEG_STAND)},
+ takbir:{P:[0,.88,0],N:[0,1.38,0],Hd:[0,1.57,0],hp:.12,S:[.2,1.32,0],L:Object.assign({E:[.31,1.17,.1],W:[.25,1.43,.17]},LEG_STAND)},
+ qiyam:{P:[0,.88,0],N:[0,1.38,0],Hd:[0,1.57,0],hp:.3,S:[.2,1.32,0],L:Object.assign({E:[.27,1.06,.05],W:[-.03,1.11,.17]},LEG_STAND),R:Object.assign({E:[-.27,1.06,.05],W:[.04,1.15,.2]},{K:[-.1,.47,0],A:[-.1,.06,0],T:[-.1,.03,.17]})},
+ ruku:{P:[0,.88,-.1],N:[0,.9,.4],Hd:[0,.9,.59],hp:1.3,S:[.2,.88,.36],L:{K:[.1,.47,-.05],A:[.1,.06,0],T:[.1,.03,.17],E:[.17,.7,.19],W:[.12,.52,.02]}},
+ sujud:{P:[0,.47,-.03],N:[0,.24,.42],Hd:[0,.135,.58],hp:1.95,S:[.2,.26,.38],L:{K:[.1,.06,0],A:[.1,.13,-.4],T:[.1,.02,-.35],E:[.43,.19,.4],W:[.22,.03,.52]}},
+ sit:SIT,
+ tashahhud:Object.assign({},SIT,{finger:1}),
+ taslimR:Object.assign({},SIT,{hy:-1.25,hp:.1}),
+ taslimL:Object.assign({},SIT,{hy:1.25,hp:.1})
+};
+window.__poses=POSES;
+
+/* =====================================================================
+   الحالة
+   ===================================================================== */
+const TEST=/[?&]test=1/.test(location.search);
+const G=window.__game={phase:'start',ready:false,stage:1,mode:'walk',step:0,
+  player:{x:0,z:9,yaw:Math.PI,moving:false},
+  mistakes:STEPS.map(()=>0),learned:false,quizDone:false,
+  kids:KIDS.map(()=>({done:false,q:0})),kid:-1,taught:0,won:false,pose:'stand'};
+const $=id=>document.getElementById(id);
+const arNum=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const Snd={ctx:null,init(){ if(this.ctx)return; try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; this.ctx=new AC(); this.g=this.ctx.createGain(); this.g.gain.value=.6; this.g.connect(this.ctx.destination) }catch(e){this.ctx=null} },
+  tone(f,d,v,dl,type){ if(!this.ctx)return; const c=this.ctx,t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain(); o.type=type||'triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(this.g); o.start(t); o.stop(t+d+.05) },
+  good(){ this.tone(660,.2,.14); this.tone(880,.25,.14,.12); this.tone(1320,.4,.1,.26) }, bad(){ this.tone(260,.25,.1,0,'sine') }, tap(){ this.tone(520,.07,.07) } };
+
+const CDNS=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'];
+function loadThree(i){ if(window.THREE)return Promise.resolve(); return new Promise((res,rej)=>{ if(i>=CDNS.length)return rej(new Error('cdn')); const s=document.createElement('script'); s.src=CDNS[i]; s.onload=()=>res(); s.onerror=()=>{s.remove();loadThree(i+1).then(res,rej)}; document.head.appendChild(s) }) }
+const fontsReady=Promise.race([(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('800 40px "Baloo Bhaijaan 2"','صلاة')]):Promise.resolve()).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+Promise.all([loadThree(0),fontsReady]).then(()=>{ try{boot()}catch(e){$('loadMsg').textContent='تعذّر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز.';throw e} },()=>{$('loadMsg').textContent='تعذّر تحميل اللعبة. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة.'});
+
+function boot(){
+const THREE=window.THREE, canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(TEST?1:Math.min(window.devicePixelRatio||1,2));
+const camera=new THREE.PerspectiveCamera(42,1,.1,300);
+function resize(){ renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; viewOff(); camera.updateProjectionMatrix() }
+function viewOff(){ if(G.mode==='walk')camera.clearViewOffset(); else camera.setViewOffset(innerWidth,innerHeight,innerWidth*.23,0,innerWidth,innerHeight) }
+addEventListener('resize',resize); addEventListener('orientationchange',()=>setTimeout(resize,250));
+const mc={}; const M=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:c}));
+const S=new THREE.Scene(); S.background=new THREE.Color(0xbfe3ea); S.fog=new THREE.Fog(0xcfe9ee,40,110);
+const mesh=(g,m,x,y,z,p)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);(p||S).add(o);return o};
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl=(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s||10);
+S.add(new THREE.HemisphereLight(0xffffff,0xc9b48f,.62)); const sun=new THREE.DirectionalLight(0xfff1d6,.45); sun.position.set(8,20,10); S.add(sun);
+
+/* ساحة المسجد */
+const W=15, D=12;
+{ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); x.fillStyle='#e9dcc3'; x.fillRect(0,0,128,128); x.fillStyle='#dccaa8'; x.fillRect(0,0,64,64); x.fillRect(64,64,64,64); x.strokeStyle='#d8c6a6'; x.lineWidth=2; x.strokeRect(0,0,64,64); x.strokeRect(64,64,64,64);
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(10,8);
+  const f=mesh(new THREE.PlaneGeometry(W*2+2,D*2+2),new THREE.MeshLambertMaterial({map:t}),0,0,0); f.rotation.x=-Math.PI/2;
+  mesh(new THREE.PlaneGeometry(160,140),M(0xd9c7a8),0,-.05,0).rotation.x=-Math.PI/2 }
+function wall(x,z,w,d){ mesh(box(w,4.2,d),M(0xf6efe2),x,2.1,z); mesh(box(w+.3,.35,d+.3),M(0x07839A),x,4.3,z) }
+wall(0,-D-.6,W*2+2.4,1.2); wall(-W-.6,0,1.2,D*2); wall(W+.6,0,1.2,D*2);
+for(let i=-6;i<=6;i++){ if(i===0)continue; const x=i*2.3; mesh(box(1.3,2.4,.1),M(0xe2d3b8),x,1.3,-D+.03); mesh(cyl(.65,.65,.1,16),M(0xe2d3b8),x,2.5,-D+.03).rotation.x=Math.PI/2 }
+for(let i=-4;i<=4;i++){ for(const sx of [-1,1]){ mesh(box(.1,2.4,1.3),M(0xe2d3b8),sx*(W-.03),1.3,i*2.5); const a=mesh(cyl(.65,.65,.1,16),M(0xe2d3b8),sx*(W-.03),2.5,i*2.5); a.rotation.z=Math.PI/2 } }
+// المحراب (جهة القبلة)
+{ mesh(box(2.6,3.4,.16),M(0x07839A),0,1.7,-D+.05); mesh(cyl(1.3,1.3,.16,20),M(0x07839A),0,3.4,-D+.05).rotation.x=Math.PI/2; mesh(box(1.9,2.9,.18),M(0xFFFBF8),0,1.45,-D+.08); mesh(cyl(.95,.95,.18,20),M(0xFFFBF8),0,2.9,-D+.08).rotation.x=Math.PI/2;
+  mesh(cyl(.9,1.1,9,10),M(0xf6efe2),-11,4.5,-D-3); mesh(cyl(1.25,1.25,.4,10),M(0x07839A),-11,8.2,-D-3); mesh(new THREE.ConeGeometry(.95,2.2,10),M(0x07839A),-11,10.1,-D-3);
+  mesh(new THREE.SphereGeometry(4,18,12,0,6.3,0,1.57),M(0x07839A),6,4.3,-D-4) }
+function palm(x,z){ const g=new THREE.Group(); g.position.set(x,0,z); S.add(g); mesh(cyl(.7,.8,.5,10),M(0xe2d3b8),0,.25,0,g); for(let i=0;i<5;i++)mesh(cyl(.18-.015*i,.22-.015*i,1,6),M(0x8a6238),0,.9+i*.95,0,g);
+  for(let i=0;i<7;i++){ const q=new THREE.Group(); q.position.set(0,5.3,0); q.rotation.y=i/7*6.283; g.add(q); const f=mesh(new THREE.ConeGeometry(.3,2.4,3),M(i%2?0x2E6F3F:0x3F8F4F),1.1,-.25,0,q); f.scale.z=.15; f.rotation.z=-Math.PI/2-.4 } }
+palm(-12.5,-9.5); palm(12.5,-9.5); palm(-12.5,10); palm(12.5,10);
+function rug(x,z,col){ const g=new THREE.Group(); g.position.set(x,.02,z); S.add(g); const a=mesh(new THREE.PlaneGeometry(1.5,2.5),M(0xFFFBF8),0,0,0,g); a.rotation.x=-Math.PI/2; const b=mesh(new THREE.PlaneGeometry(1.3,2.3),M(col),0,.01,0,g); b.rotation.x=-Math.PI/2;
+  const d=mesh(new THREE.PlaneGeometry(.7,.9),M(0xFFFBF8),0,.02,-.55,g); d.rotation.x=-Math.PI/2; const e=mesh(new THREE.CircleGeometry(.35,16),M(0xFFFBF8),0,.02,-1,g); e.rotation.x=-Math.PI/2; return g }
+function ring(x,z,color,r){ const m=new THREE.Mesh(new THREE.RingGeometry(r-.2,r,28),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false})); m.rotation.x=-Math.PI/2; m.position.set(x,.06,z); S.add(m); return m }
+rug(LEARN.x,LEARN.z-.2,0x07839A); const learnRing=ring(LEARN.x,LEARN.z,0xFFC529,1.7);
+function label(text,bg){ const c=document.createElement('canvas'); let x=c.getContext('2d'); const f='800 46px "Baloo Bhaijaan 2","Tajawal",sans-serif'; x.font=f; const w=Math.ceil(x.measureText(text).width)+44,h=84; c.width=w;c.height=h; x=c.getContext('2d');
+  x.fillStyle=bg||'#FFFBF8'; x.strokeStyle='#04262F'; x.lineWidth=6; const r=34; x.beginPath(); x.moveTo(r+3,3); x.arcTo(w-3,3,w-3,h-3,r); x.arcTo(w-3,h-3,3,h-3,r); x.arcTo(3,h-3,3,3,r); x.arcTo(3,3,w-3,3,r); x.closePath(); x.fill(); x.stroke();
+  x.font=f; x.direction='rtl'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#04262F'; x.fillText(text,w/2,h/2+4);
+  const t=new THREE.CanvasTexture(c); t.minFilter=THREE.LinearFilter; t.generateMipmaps=false; const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,fog:false})); s.scale.set(w*.009,h*.009,1); s.renderOrder=20; return s }
+
+/* =====================================================================
+   الشخصية المفصلية: عظام تُمدّ بين المفاصل
+   ===================================================================== */
+const UP=new THREE.Vector3(0,1,0), va=new THREE.Vector3(), vb=new THREE.Vector3(), vd=new THREE.Vector3();
+function boneGeo(r0,r1){ const g=new THREE.CylinderGeometry(r1,r0,1,10); g.translate(0,.5,0); return g }
+function side(p,sgn){ return {K:[p.K[0]*sgn,p.K[1],p.K[2]],A:[p.A[0]*sgn,p.A[1],p.A[2]],T:[p.T[0]*sgn,p.T[1],p.T[2]],E:[p.E[0]*sgn,p.E[1],p.E[2]],W:[p.W[0]*sgn,p.W[1],p.W[2]]} }
+function flat(name){ const p=POSES[name], L=p.L, R=p.R||side(p.L,-1); return {P:p.P,N:p.N,Hd:p.Hd,hp:[p.hp||0,p.hy||0,p.finger||0],SL:p.S,SR:[-p.S[0],p.S[1],p.S[2]],HL:[.1,p.P[1],p.P[2]],HR:[-.1,p.P[1],p.P[2]],
+  KL:L.K,AL:L.A,TL:L.T,EL:L.E,WL:L.W,KR:R.K,AR:R.A,TR:R.T,ER:R.E,WR:R.W} }
+function makeFig(o){ const g=new THREE.Group(), robe=M(o.robe), skin=M(0xD9A57C), B={};
+  const bone=(k,r0,r1,m)=>{ B[k]=mesh(boneGeo(r0,r1),m,0,0,0,g) }, ball=(k,r,m)=>{ B[k]=mesh(new THREE.SphereGeometry(r,12,10),m,0,0,0,g) };
+  bone('torso',.17,.15,robe); ball('pelvis',.17,robe); ball('chest',.15,robe);
+  ['L','R'].forEach(s=>{ bone('th'+s,.085,.075,robe); bone('sh'+s,.075,.06,robe); bone('ft'+s,.045,.04,skin); ball('kn'+s,.075,robe); ball('an'+s,.05,skin);
+    bone('ua'+s,.065,.055,robe); bone('fa'+s,.055,.045,robe); ball('el'+s,.055,robe); ball('hd'+s,.055,skin); ball('so'+s,.07,robe) });
+  B.finger=mesh(boneGeo(.014,.012),skin,0,0,0,g);
+  const head=new THREE.Group(); g.add(head); mesh(new THREE.SphereGeometry(.135,16,12),skin,0,0,0,head); mesh(cyl(.115,.13,.09,14),M(o.cap),0,.1,-.01,head);
+  mesh(new THREE.SphereGeometry(.018,6,5),M(0x1a1410),.05,.015,.123,head); mesh(new THREE.SphereGeometry(.018,6,5),M(0x1a1410),-.05,.015,.123,head);
+  const cur=flat('stand'), J={}; for(const k in cur)J[k]=cur[k].slice();
+  const f={g,J,target:'stand',head,
+    set(name,snap){ f.target=name; if(snap){ const t=flat(name); for(const k in t)J[k]=t[k].slice(); f.apply() } },
+    update(dt){ const t=flat(f.target), a=1-Math.exp(-dt*4.5); for(const k in t)for(let i=0;i<3;i++)J[k][i]+=(t[k][i]-J[k][i])*a; f.apply() },
+    apply(){ const st=(k,a,b)=>{ va.fromArray(J[a]); vb.fromArray(J[b]); vd.subVectors(vb,va); const L=vd.length()||.001; B[k].position.copy(va); B[k].scale.set(1,L,1); B[k].quaternion.setFromUnitVectors(UP,vd.divideScalar(L)) }, at=(k,a)=>B[k].position.fromArray(J[a]);
+      st('torso','P','N'); at('pelvis','P'); at('chest','N');
+      ['L','R'].forEach(s=>{ st('th'+s,'H'+s,'K'+s); st('sh'+s,'K'+s,'A'+s); st('ft'+s,'A'+s,'T'+s); at('kn'+s,'K'+s); at('an'+s,'A'+s); st('ua'+s,'S'+s,'E'+s); st('fa'+s,'E'+s,'W'+s); at('el'+s,'E'+s); at('hd'+s,'W'+s); at('so'+s,'S'+s) });
+      head.position.fromArray(J.Hd); head.rotation.set(J.hp[0],J.hp[1],0,'YXZ');
+      const fl=J.hp[2]; B.finger.visible=fl>.05; B.finger.position.fromArray(J.WR); B.finger.scale.set(1,.11*fl+.001,1); B.finger.quaternion.setFromUnitVectors(UP,vd.set(0,.25,1).normalize()) } };
+  g.scale.setScalar(o.scale||1); f.apply(); S.add(g); return f }
+const me=makeFig({robe:0xFFFBF8,cap:0x07839A,scale:.92});
+const meRing=ring(0,0,0xFFC529,.6);
+const kidObjs=KIDS.map(k=>{ rug(k.x,k.z-.2,0xB5532F); const f=makeFig({robe:k.robe,cap:k.cap,scale:.86}); f.g.position.set(k.x,0,k.z); const lb=label(k.name); lb.position.y=2.15; f.g.add(lb); const st=label('⭐','#bff0c8'); st.position.y=2.75; st.visible=false; f.g.add(st);
+  const r=ring(k.x,k.z,0xFFC529,1.7); r.visible=false; return {f,ring:r,star:st,lb} });
+window.__figs={me,kids:kidObjs.map(k=>k.f)};
+
+/* =====================================================================
+   التحكم
+   ===================================================================== */
+const inp={x:0,z:0,keys:{}}; let stickId=null, sx0=0, sy0=0; const base=$('stickBase'), knob=$('stick');
+function stickMove(cx,cy){ let dx=cx-sx0, dy=cy-sy0; const L=Math.hypot(dx,dy), m=48; if(L>m){dx*=m/L;dy*=m/L} knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'; inp.x=dx/m; inp.z=dy/m }
+function stickReset(){ stickId=null; inp.x=inp.z=0; knob.style.transform='translate(-50%,-50%)' }
+canvas.addEventListener('pointerdown',e=>{ if(G.phase!=='play'||G.mode!=='walk')return; if(stickId===null){ stickId=e.pointerId; sx0=e.clientX; sy0=e.clientY; base.style.left=sx0+'px'; base.style.top=sy0+'px'; stickMove(sx0,sy0); try{canvas.setPointerCapture(e.pointerId)}catch(_){} } e.preventDefault() });
+canvas.addEventListener('pointermove',e=>{ if(e.pointerId===stickId){ stickMove(e.clientX,e.clientY); e.preventDefault() } });
+const stickEnd=e=>{ if(e.pointerId===stickId)stickReset() }; canvas.addEventListener('pointerup',stickEnd); canvas.addEventListener('pointercancel',stickEnd);
+document.addEventListener('touchmove',e=>{ if(!e.target.closest('.card'))e.preventDefault() },{passive:false}); document.addEventListener('gesturestart',e=>e.preventDefault());
+addEventListener('keydown',e=>{ inp.keys[e.code]=true; if(e.code.startsWith('Arrow'))e.preventDefault() }); addEventListener('keyup',e=>{inp.keys[e.code]=false}); addEventListener('blur',()=>{inp.keys={}});
+
+/* =====================================================================
+   اللوحة: تعلّم / اختبار / تعليم
+   ===================================================================== */
+let actor=me, taslimT=0;
+function setPose(fig,name){ G.pose=name; if(name==='taslim'){ taslimT=0; fig.set('taslimR') } else fig.set(name) }
+function show(id,on){ $(id).classList.toggle('hidden',!on) }
+function hud(){ $('stars').textContent=(G.stage===1?'١ ':G.stage===2?'٢ ':'٣ ')+(G.stage===1?TXT.learn:G.stage===2?TXT.quiz:'⭐'.repeat(G.taught)+'☆'.repeat(KIDS.length-G.taught)); $('objective').textContent=G.stage===3?TXT.obj3:TXT.obj1 }
+function enter(mode){ G.mode=mode; stickReset(); show('panel',mode!=='walk'); show('hud',mode==='walk'); viewOff(); camera.updateProjectionMatrix(); camSnap=true }
+function showMsg(title,text,btn,cb,report){ $('msgTitle').textContent=title; $('msgText').textContent=text; $('msgBtn').textContent=btn; const r=$('report'); r.classList.toggle('hidden',!report); if(report)r.textContent=report; show('msg',true); G.phase='msg'; $('msgBtn').onclick=()=>{ show('msg',false); Snd.tap(); G.phase='play'; cb() } }
+function startLearn(){ G.player.x=LEARN.x; G.player.z=LEARN.z; G.player.yaw=Math.PI; actor=me; G.step=0; enter('learn'); renderLearn() }
+function renderLearn(){ const s=STEPS[G.step]; setPose(me,s.pose);
+  $('pStep').textContent=TXT.learn+': '+arNum(G.step+1)+' مِنْ '+arNum(STEPS.length); $('pName').textContent=s.name; $('pDo').textContent=s.do; $('pSay').textContent=s.say||('«'+SAY[s.opt]+'»');
+  $('pTimes').textContent=s.times?arNum(s.times)+' مَرَّاتٍ':''; show('pTimes',!!s.times); $('pTip').textContent=s.tip||''; show('pTip',!!s.tip);
+  show('pDo',true); show('pSayBox',true); show('pQ',false); show('pOpts',false); show('pHint',false); show('pNav',true);
+  $('pPrev').disabled=G.step===0; $('pNext').textContent=G.step===STEPS.length-1?TXT.startQuiz:TXT.next; $('panel').scrollTop=0 }
+$('pNext').addEventListener('click',()=>{ if(G.mode!=='learn')return; Snd.tap(); if(G.step<STEPS.length-1){ G.step++; renderLearn() } else { G.learned=true; G.stage=2; me.set('stand'); showMsg(TXT.quizT,TXT.quizM,TXT.go,startQuiz) } });
+$('pPrev').addEventListener('click',()=>{ if(G.mode!=='learn'||G.step===0)return; Snd.tap(); G.step--; renderLearn() });
+function startQuiz(){ actor=me; G.step=0; enter('quiz'); renderQ() }
+function curStep(){ return G.mode==='teach'?KIDS[G.kid].qs[G.kids[G.kid].q]:G.step }
+function renderQ(){ const si=curStep(), s=STEPS[si], teach=G.mode==='teach'; setPose(actor,s.pose);
+  $('pStep').textContent=teach?TXT.teach(KIDS[G.kid].name)+': '+arNum(G.kids[G.kid].q+1)+' مِنْ '+arNum(KIDS[G.kid].qs.length):TXT.quiz+': '+arNum(G.step+1)+' مِنْ '+arNum(STEPS.length);
+  $('pName').textContent=teach?KIDS[G.kid].name+' يَسْأَلُ:':s.name; $('pQ').textContent=teach?s.kq:s.qq;
+  show('pDo',false); show('pSayBox',false); show('pTip',false); show('pQ',true); show('pOpts',true); show('pHint',false); show('pNav',false);
+  const ids=[s.opt].concat(s.bad), rot=(si+G.mistakes[si]+(teach?1:0))%3, order=ids.slice(rot).concat(ids.slice(0,rot)), boxEl=$('pOpts'); boxEl.innerHTML='';
+  order.forEach(id=>{ const b=document.createElement('button'); b.className='btn'; b.dataset.k=id===s.opt?'good':'bad'; b.textContent=SAY[id]; b.addEventListener('click',()=>answer(b,si)); boxEl.appendChild(b) }); $('panel').scrollTop=0 }
+let lock=false;
+function answer(b,si){ if(lock||b.disabled)return; if(b.dataset.k==='bad'){ G.mistakes[si]++; b.disabled=true; b.classList.add('wrong'); $('pHint').textContent=TXT.hint; show('pHint',true); Snd.bad(); return }
+  b.classList.add('right'); show('pHint',false); Snd.good(); lock=true; setTimeout(()=>{ lock=false; advance() },TEST?60:900) }
+function advance(){ if(G.mode==='quiz'){ if(G.step<STEPS.length-1){ G.step++; renderQ() } else { G.quizDone=true; G.stage=3; me.set('stand'); kidObjs.forEach(k=>k.ring.visible=true); learnRing.visible=false; enter('walk'); hud(); showMsg(TXT.teachT,TXT.teachM,TXT.go,()=>{}) } }
+  else if(G.mode==='teach'){ const k=G.kids[G.kid]; if(k.q<KIDS[G.kid].qs.length-1){ k.q++; renderQ() } else { k.done=true; G.taught++; const o=kidObjs[G.kid]; o.f.set('stand'); o.ring.visible=false; o.star.visible=true; const name=KIDS[G.kid].name; G.kid=-1; actor=me; enter('walk'); hud();
+      if(G.taught===KIDS.length)win(); } } }
+function startTeach(i){ G.kid=i; actor=kidObjs[i].f; const k=KIDS[i]; G.player.x=k.x-1.7; G.player.z=k.z+1.3; G.player.yaw=2.2; enter('teach'); renderQ() }
+function win(){ G.won=true; const bad=STEPS.filter((s,i)=>G.mistakes[i]>0).map((s,i)=>'• '+s.name+' ('+arNum(G.mistakes[STEPS.indexOf(s)])+')'); showMsg(TXT.winT,TXT.winM,TXT.replay,()=>location.reload(),bad.length?TXT.repHead+' '+bad.join('  '):TXT.repOk) }
+
+/* =====================================================================
+   التحديث
+   ===================================================================== */
+let camSnap=true, T=0, walk=0; const camPos=new THREE.Vector3(), camLook=new THREE.Vector3(), lookCur=new THREE.Vector3();
+function update(dt){ T+=dt; const p=G.player;
+  if(G.phase==='play'&&G.mode==='walk'){ let ix=inp.x+((inp.keys.KeyD||inp.keys.ArrowRight)?1:0)-((inp.keys.KeyA||inp.keys.ArrowLeft)?1:0), iz=inp.z+((inp.keys.KeyS||inp.keys.ArrowDown)?1:0)-((inp.keys.KeyW||inp.keys.ArrowUp)?1:0); const L=Math.hypot(ix,iz);
+    p.moving=L>.15; if(p.moving){ const s=4.6*Math.min(1,L); ix/=L; iz/=L; p.x=clamp(p.x+ix*s*dt,-W+.6,W-.6); p.z=clamp(p.z+iz*s*dt,-D+.8,D-.6); p.yaw=Math.atan2(ix,iz); walk+=dt*9 }
+    if(G.stage===1&&Math.hypot(p.x-LEARN.x,p.z-LEARN.z)<1.5)startLearn();
+    else if(G.stage===3){ const i=KIDS.findIndex((k,j)=>!G.kids[j].done&&Math.hypot(p.x-k.x,p.z-k.z)<1.6); if(i>=0)startTeach(i) } } else p.moving=false;
+  if(G.pose==='taslim'){ taslimT+=dt; const ph=taslimT%4.4; actor.set(ph<1.9?'taslimR':ph<2.4?'sit':ph<4.1?'taslimL':'sit') }
+  me.g.position.set(p.x,p.moving?Math.abs(Math.sin(walk))*.05:0,p.z); me.g.rotation.y=p.yaw; me.update(dt); kidObjs.forEach(k=>{ k.f.g.rotation.y=Math.PI; k.f.update(dt) });
+  meRing.position.set(p.x,.07,p.z); meRing.visible=G.mode==='walk'; learnRing.scale.setScalar(1+.08*Math.sin(T*3)); kidObjs.forEach((k,i)=>k.ring.scale.setScalar(1+.08*Math.sin(T*3+i)));
+  if(G.mode==='walk'){ camPos.set(p.x*.9,9.5,p.z+6.8); camLook.set(p.x*.9,0,p.z-1) }
+  else { const a=actor.g.position, s=actor.g.scale.x; camPos.set(a.x+2.9*s,1.25*s,a.z-1.9*s); camLook.set(a.x,.62*s,a.z-.12) }
+  if(camSnap){ camera.position.copy(camPos); lookCur.copy(camLook); camSnap=false } else { const k=1-Math.exp(-dt*4); camera.position.lerp(camPos,k); lookCur.lerp(camLook,k) } camera.lookAt(lookCur) }
+let last=performance.now();
+function frame(now){ requestAnimationFrame(frame); const dt=Math.min(.05,(now-last)/1000); last=now; update(dt); renderer.render(S,camera) }
+resize(); hud(); requestAnimationFrame(frame);
+G.ready=true; $('loadMsg').textContent=''; const sb=$('startBtn'); sb.disabled=false;
+sb.addEventListener('click',()=>{ Snd.init(); Snd.tap(); show('start',false); show('hud',true); G.phase='play'; hud() });
+if(TEST)window.__test={ put(x,z){ G.player.x=x; G.player.z=z; camSnap=true }, pose(n){ G.pose=n; me.set(n,true) }, view(on){ G.mode=on?'learn':'walk'; show('panel',false); show('hud',false); viewOff(); camera.clearViewOffset(); camera.updateProjectionMatrix(); camSnap=true } };
+}
+})();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 :root{--navy:#04262F;--teal:#07839A;--paper:#FFFBF8;--yellow:#FFC529;--peach:#FDECE5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#f0c98a;font-family:'Tajawal',system-ui,sans-serif;color:var(--navy);touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin:0;line-height:1.4}
 .hidden{display:none!important}
 .btn{font-family:'Tajawal',sans-serif;font-weight:700;font-size:1.1rem;color:var(--navy);background:var(--yellow);border:2.5px solid var(--navy);border-radius:999px;padding:.4em 1.5em;box-shadow:0 4px 0 var(--navy);cursor:pointer;line-height:1.6;touch-action:manipulation}
@@ -21,7 +21,7 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
 .btn[disabled]{opacity:.45}
 .card{background:var(--paper);border-top:8px solid var(--teal);border-radius:22px;box-shadow:0 14px 40px rgba(4,38,47,.4);color:var(--navy)}
 .chip{background:var(--paper);border:2.5px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy);padding:.1em .9em;font-weight:700;display:inline-flex;align-items:center;gap:.4em;font-size:1.1rem}
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:10}
 #hudTop{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));left:calc(12px + env(safe-area-inset-left));display:flex;align-items:center;gap:10px}
 #bar{flex:1;height:16px;background:rgba(255,251,248,.8);border:2.5px solid var(--navy);border-radius:999px;position:relative;margin:0 14px}
 #barFill{position:absolute;top:0;bottom:0;right:0;width:0;background:var(--teal);border-radius:999px}
@@ -33,13 +33,13 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
 #jump .ic{font-size:2rem;line-height:1}
 #stickBase{position:absolute;width:170px;height:76px;border-radius:999px;border:3px solid rgba(4,38,47,.6);background:rgba(255,251,248,.4);transform:translate(-50%,-50%);left:calc(120px + env(safe-area-inset-left));top:calc(100% - 70px - env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:1.5rem;color:var(--navy);font-weight:700}
 #stick{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;background:var(--yellow);border:3px solid var(--navy);transform:translate(-50%,-50%)}
-.overlay{position:fixed;inset:0;background:rgba(4,38,47,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:10px}
+.overlay{position:absolute;inset:0;background:rgba(4,38,47,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:10px}
 .overlay .card{width:min(660px,94vw);max-height:94vh;overflow:auto;padding:12px 22px 16px;text-align:center}
 .overlay h1{font-size:1.9rem;color:var(--teal)}
 .overlay p{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;line-height:1.9;margin:.2em 0 .6em}
 .howto{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:.2em 0 .7em}
 .howto span{background:#eef7f8;border-radius:14px;padding:.15em .8em;font-size:.95rem;font-weight:700}
-#talk{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(700px,94vw);z-index:30;padding:8px 18px 14px;pointer-events:auto}
+#talk{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(700px,94vw);z-index:30;padding:8px 18px 14px;pointer-events:auto}
 #talkWho{display:inline-block;background:var(--teal);color:var(--paper);border-radius:999px;padding:0 1em;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800}
 #talkText{font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;line-height:1.8;font-weight:700;margin:.1em 0 .3em}
 #talkOpts{display:flex;gap:10px}
@@ -48,13 +48,25 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
 #talkOpts .btn.go{background:var(--yellow)}
 #talkHint{font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;background:#fff1c2;border-radius:12px;padding:.1em .8em;margin-top:6px}
 #stats{display:flex;gap:10px;justify-content:center;margin:.2em 0 .8em;flex-wrap:wrap}
-#rotate{position:fixed;inset:0;z-index:99;background:var(--navy);color:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;text-align:center;padding:20px}
+#rotate{position:absolute;inset:0;z-index:99;background:var(--navy);color:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;text-align:center;padding:20px}
 #rotate .ph{font-size:4rem;animation:rot 2s ease-in-out infinite}
 @keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (max-width:700px){#rotate{display:flex}}
 @media (max-height:430px){
   .overlay h1{font-size:1.45rem}.overlay p{font-size:1.02rem;line-height:1.75}.howto span{font-size:.82rem}
   #talkText{font-size:1.25rem}#talkOpts .btn{font-size:1.08rem}.chip{font-size:1rem}#jump{width:100px;height:100px}
+}
+
+/* ملاءمة الشاشة: الجسم يأخذ مقاس الجزء المرئي فعلًا (آيفون سفاري) وكل العناصر داخله */
+body{position:fixed;top:0;left:0;width:100%;height:100%}
+#stickBase{left:calc(92px + env(safe-area-inset-left))!important;top:calc(100% - 84px - env(safe-area-inset-bottom))!important}
+@media (max-height:400px){
+  #stickBase{transform:translate(-50%,-50%) scale(.85)}
+  #jump,#act,#mount.big{width:84px!important;height:84px!important;font-size:1rem!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;right:calc(18px + env(safe-area-inset-right))!important}
+  #mount:not(.big){width:68px!important;height:68px!important;font-size:.85rem!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;right:calc(112px + env(safe-area-inset-right))!important}
+  .ic{font-size:1.4rem!important}
+  #hudTop{top:calc(4px + env(safe-area-inset-top))!important}
+  #talk{bottom:calc(4px + env(safe-area-inset-bottom))!important;padding:6px 14px 8px!important}
 }
 </style>
 </head>
@@ -82,6 +94,10 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
 <div id="win" class="overlay hidden"><div class="card"><h1 id="winT"></h1><p id="winM"></p><div id="stats"></div><button id="winBtn" class="btn"></button></div></div>
 <div id="rotate"><div class="ph">📱</div><div>أَدِرِ الْهَاتِفَ بِالْعَرْضِ لِتَلْعَبَ</div></div>
 
+<script>
+(function(){ function fit(){ var v=window.visualViewport, w=v?v.width:window.innerWidth, h=v?v.height:window.innerHeight, b=document.body.style; b.width=Math.round(w)+'px'; b.height=Math.round(h)+'px'; b.top=(v?v.offsetTop:0)+'px'; b.left=(v?v.offsetLeft:0)+'px'; window.dispatchEvent(new Event('fitted')) }
+  window.__fit=fit; fit(); window.addEventListener('resize',fit); window.addEventListener('orientationchange',function(){ setTimeout(fit,300); setTimeout(fit,800) }); if(window.visualViewport){ visualViewport.addEventListener('resize',fit); visualViewport.addEventListener('scroll',fit) } setTimeout(fit,500) })();
+</script>
 <script>
 (function(){
 'use strict';
@@ -123,8 +139,8 @@ const THREE=window.THREE, canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(TEST?1:Math.min(window.devicePixelRatio||1,2));
 const camera=new THREE.PerspectiveCamera(62,1,.1,600);
-function resize(){ renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix() }
-addEventListener('resize',resize); addEventListener('orientationchange',()=>setTimeout(resize,250));
+function resize(){ renderer.setSize(document.body.clientWidth,document.body.clientHeight,false); camera.aspect=document.body.clientWidth/document.body.clientHeight; camera.updateProjectionMatrix() }
+addEventListener('resize',resize); addEventListener('fitted',resize); addEventListener('orientationchange',()=>setTimeout(resize,250));
 const mc={}; const M=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:c}));
 const S=new THREE.Scene(); S.fog=new THREE.Fog(0xf3d6a4,70,260);
 const mesh=(g,m,x,y,z,p)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);(p||S).add(o);return o};
@@ -220,7 +236,7 @@ function puff(x,y,z,s){ const d=dust[dustI=(dustI+1)%dust.length]; d.m.position.
 const inp={x:0,keys:{}}; let stickId=null, sx0=0; const base=$('stickBase'), knob=$('stick');
 function stickMove(cx){ const m=56, dx=clamp(cx-sx0,-m,m); knob.style.transform='translate(calc(-50% + '+dx+'px),-50%)'; inp.x=dx/m }
 function stickReset(){ stickId=null; inp.x=0; knob.style.transform='translate(-50%,-50%)' }
-canvas.addEventListener('pointerdown',e=>{ if(G.phase!=='run')return; if(e.clientX>innerWidth*.6){ jump() } else if(stickId===null){ stickId=e.pointerId; sx0=e.clientX; base.style.left=sx0+'px'; stickMove(sx0); try{canvas.setPointerCapture(e.pointerId)}catch(_){} } e.preventDefault() });
+canvas.addEventListener('pointerdown',e=>{ if(G.phase!=='run')return; if(e.clientX>document.body.clientWidth*.6){ jump() } else if(stickId===null){ stickId=e.pointerId; sx0=e.clientX; base.style.left=sx0+'px'; stickMove(sx0); try{canvas.setPointerCapture(e.pointerId)}catch(_){} } e.preventDefault() });
 canvas.addEventListener('pointermove',e=>{ if(e.pointerId===stickId){ stickMove(e.clientX); e.preventDefault() } });
 const stickEnd=e=>{ if(e.pointerId===stickId)stickReset() }; canvas.addEventListener('pointerup',stickEnd); canvas.addEventListener('pointercancel',stickEnd);
 document.addEventListener('touchmove',e=>{ if(!e.target.closest('.card'))e.preventDefault() },{passive:false}); document.addEventListener('gesturestart',e=>e.preventDefault());

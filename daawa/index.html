@@ -13,7 +13,7 @@
 :root{--navy:#04262F;--teal:#07839A;--paper:#FFFBF8;--yellow:#FFC529}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0b1626;font-family:'Tajawal',system-ui,sans-serif;color:var(--navy);touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin:0;line-height:1.4}
 .hidden{display:none!important}
 .read{font-family:'Noto Naskh Arabic','Amiri',serif}
@@ -23,32 +23,32 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
 .btn[disabled]{opacity:.5}
 .card{background:var(--paper);border-top:8px solid var(--teal);border-radius:22px;box-shadow:0 16px 44px rgba(0,0,0,.5);color:var(--navy)}
 .chip{background:var(--paper);border:2.5px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy);padding:.15em .9em;font-weight:700;display:inline-flex;align-items:center;gap:.4em}
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:10;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #hudTop{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));left:calc(12px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #stars{font-size:1.15rem;letter-spacing:.05em}#stars b{font-family:'Baloo Bhaijaan 2',sans-serif;color:var(--teal);margin-inline-start:.3em}
 #objective{font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;max-width:52vw}
 #muteBtn{pointer-events:auto;width:40px;height:40px;border-radius:50%;padding:0;font-size:1.1rem;background:var(--paper)}
 #alert{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#C8553D;color:#fff;border-color:#fff;font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;white-space:nowrap}
 #hiddenChip{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#bff0c8;font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;white-space:nowrap}
-#vig{position:fixed;inset:0;pointer-events:none;z-index:9;box-shadow:inset 0 0 120px 30px rgba(200,60,40,0);transition:box-shadow .3s}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:9;box-shadow:inset 0 0 120px 30px rgba(200,60,40,0);transition:box-shadow .3s}
 #vig.on{box-shadow:inset 0 0 120px 30px rgba(200,60,40,.55)}
 #act{position:absolute;right:calc(26px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));pointer-events:auto;width:108px;height:108px;border-radius:50%;padding:0;font-size:1.15rem;font-family:'Noto Naskh Arabic',serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
 #act .ic{font-size:1.9rem;line-height:1}
 #stickBase{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,251,248,.75);background:rgba(255,251,248,.14);transform:translate(-50%,-50%);left:calc(96px + env(safe-area-inset-left));bottom:auto;top:calc(100% - 96px - env(safe-area-inset-bottom))}
 #stick{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:var(--yellow);border:3px solid var(--navy);transform:translate(-50%,-50%)}
-.overlay{position:fixed;inset:0;background:rgba(4,20,36,.62);z-index:40;display:flex;align-items:center;justify-content:center;padding:12px}
+.overlay{position:absolute;inset:0;background:rgba(4,20,36,.62);z-index:40;display:flex;align-items:center;justify-content:center;padding:12px}
 .overlay .card{width:min(620px,92vw);max-height:92vh;overflow:auto;padding:16px 24px 18px;text-align:center}
 .overlay h1{font-size:2rem;color:var(--teal)}
 .overlay p{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.25rem;line-height:2;margin:.25em 0 .6em}
 .howto{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:.2em 0 .8em}
 .howto span{background:#eef7f8;border-radius:14px;padding:.2em .8em;font-size:.95rem;font-weight:700}
-#talk{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,94vw);z-index:30;padding:10px 18px 14px;pointer-events:auto}
+#talk{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,94vw);z-index:30;padding:10px 18px 14px;pointer-events:auto}
 #talkWho{display:inline-block;background:var(--teal);color:var(--paper);border-radius:999px;padding:0 1em;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800}
 #talkText{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.45rem;line-height:1.9;font-weight:700;margin:.15em 0 .3em}
 #talkOpts{display:flex;flex-direction:column;gap:8px}
 #talkOpts .btn{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;text-align:right;border-radius:18px;background:var(--paper);padding:.25em 1em}
 #talkHint{font-family:'Noto Naskh Arabic',serif;font-size:1.1rem;background:#fff1c2;border-radius:12px;padding:.1em .8em;margin-top:6px}
-#rotate{position:fixed;inset:0;z-index:99;background:#0b1626;color:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;text-align:center;padding:20px}
+#rotate{position:absolute;inset:0;z-index:99;background:#0b1626;color:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;text-align:center;padding:20px}
 #rotate .ph{font-size:4rem;animation:rot 2s ease-in-out infinite}
 @keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (max-width:700px){#rotate{display:flex}}
@@ -56,6 +56,18 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
   .overlay h1{font-size:1.5rem}.overlay p{font-size:1.05rem;line-height:1.8}.overlay .card{padding:10px 18px 12px}.howto span{font-size:.82rem}
   #talkText{font-size:1.2rem;line-height:1.7}#talkOpts .btn{font-size:1.05rem}#objective{font-size:.92rem}#stars{font-size:1rem}
   #act{width:96px;height:96px}
+}
+
+/* ملاءمة الشاشة: الجسم يأخذ مقاس الجزء المرئي فعلًا (آيفون سفاري) وكل العناصر داخله */
+body{position:fixed;top:0;left:0;width:100%;height:100%}
+#stickBase{left:calc(92px + env(safe-area-inset-left))!important;top:calc(100% - 84px - env(safe-area-inset-bottom))!important}
+@media (max-height:400px){
+  #stickBase{transform:translate(-50%,-50%) scale(.85)}
+  #jump,#act,#mount.big{width:84px!important;height:84px!important;font-size:1rem!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;right:calc(18px + env(safe-area-inset-right))!important}
+  #mount:not(.big){width:68px!important;height:68px!important;font-size:.85rem!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;right:calc(112px + env(safe-area-inset-right))!important}
+  .ic{font-size:1.4rem!important}
+  #hudTop{top:calc(4px + env(safe-area-inset-top))!important}
+  #talk{bottom:calc(4px + env(safe-area-inset-bottom))!important;padding:6px 14px 8px!important}
 }
 </style>
 </head>
@@ -89,6 +101,10 @@ h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',sans-serif;font-weight:800;margin
 <div id="msg" class="overlay hidden"><div class="card"><h1 id="msgTitle"></h1><p id="msgText"></p><button id="msgBtn" class="btn"></button></div></div>
 <div id="rotate"><div class="ph">📱</div><div>أَدِرِ الْهَاتِفَ بِالْعَرْضِ لِتَلْعَبَ</div></div>
 
+<script>
+(function(){ function fit(){ var v=window.visualViewport, w=v?v.width:window.innerWidth, h=v?v.height:window.innerHeight, b=document.body.style; b.width=Math.round(w)+'px'; b.height=Math.round(h)+'px'; b.top=(v?v.offsetTop:0)+'px'; b.left=(v?v.offsetLeft:0)+'px'; window.dispatchEvent(new Event('fitted')) }
+  window.__fit=fit; fit(); window.addEventListener('resize',fit); window.addEventListener('orientationchange',function(){ setTimeout(fit,300); setTimeout(fit,800) }); if(window.visualViewport){ visualViewport.addEventListener('resize',fit); visualViewport.addEventListener('scroll',fit) } setTimeout(fit,500) })();
+</script>
 <script>
 (function(){
 'use strict';
@@ -179,8 +195,8 @@ const THREE=window.THREE, canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(TEST?.8:Math.min(window.devicePixelRatio||1,2));
 const camera=new THREE.PerspectiveCamera(46,1,.1,400), camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix() }
-addEventListener('resize',resize); addEventListener('orientationchange',()=>setTimeout(resize,250));
+function resize(){ const w=document.body.clientWidth,h=document.body.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix() }
+addEventListener('resize',resize); addEventListener('fitted',resize); addEventListener('orientationchange',()=>setTimeout(resize,250));
 const mc={}; const M=(c,o)=>o?new THREE.MeshLambertMaterial(Object.assign({color:c},o)):(mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:c})));
 const mesh=(g,m,x,y,z,p)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);(p||S).add(o);return o};
 const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl=(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s||7);
@@ -247,7 +263,7 @@ const guardObjs=GUARDS.map((d,i)=>{ const g=person({robe:d.robe,turban:d.turban,
 const inp={x:0,z:0,keys:{}}; let stickId=null, sx0=0, sy0=0;
 const base=$('stickBase'), knob=$('stick');
 function stickMove(cx,cy){ let dx=cx-sx0, dy=cy-sy0; const L=Math.hypot(dx,dy), m=48; if(L>m){dx*=m/L;dy*=m/L} knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))'; inp.x=dx/m; inp.z=dy/m }
-canvas.addEventListener('pointerdown',e=>{ if(G.phase!=='play'||G.talk)return; if(stickId===null&&e.clientX<innerWidth*.6){ stickId=e.pointerId; sx0=e.clientX; sy0=e.clientY; base.style.left=sx0+'px'; base.style.top=sy0+'px'; stickMove(sx0,sy0); try{canvas.setPointerCapture(e.pointerId)}catch(_){} } e.preventDefault() });
+canvas.addEventListener('pointerdown',e=>{ if(G.phase!=='play'||G.talk)return; if(stickId===null&&e.clientX<document.body.clientWidth*.6){ stickId=e.pointerId; sx0=e.clientX; sy0=e.clientY; base.style.left=sx0+'px'; base.style.top=sy0+'px'; stickMove(sx0,sy0); try{canvas.setPointerCapture(e.pointerId)}catch(_){} } e.preventDefault() });
 canvas.addEventListener('pointermove',e=>{ if(e.pointerId===stickId){ stickMove(e.clientX,e.clientY); e.preventDefault() } });
 const stickEnd=e=>{ if(e.pointerId===stickId){ stickId=null; inp.x=inp.z=0; knob.style.transform='translate(-50%,-50%)' } };
 canvas.addEventListener('pointerup',stickEnd); canvas.addEventListener('pointercancel',stickEnd);

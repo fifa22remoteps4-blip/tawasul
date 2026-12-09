@@ -271,7 +271,7 @@ const TOPICS = [
 ];
 const PHRASES = ['أَرَى أَنَّ…', 'مِنْ وُجْهَةِ نَظَرِي…', 'لِأَنَّ…', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّ…', 'صَحِيحٌ أَنَّ… لَكِنَّ…', 'أَتَّفِقُ مَعَ… فِي…', 'أَخْتَلِفُ مَعَ… لِأَنَّ…', 'لِذَلِكَ…'];
 const FLUENT = ['فِي الْحَقِيقَةِ…', 'دَعْنِي أُفَكِّرُ…', 'بِعِبَارَةٍ أُخْرَى…', 'مِنْ نَاحِيَةٍ… وَمِنْ نَاحِيَةٍ أُخْرَى…', 'الْمُهِمُّ أَنَّ…', 'مَثَلًا…'];
-const STEPS = [['read', 'أَقْرَأُ', 'openbook', 8], ['gram', 'قَاعِدَةُ الْمَجْلِسِ', 'question', 7], ['talk', 'أَتَحَاوَرُ', 'mic', 10], ['rounds', 'ثَلَاثُ جَوْلَاتٍ ٤/٣/٢', 'star', 10], ['write', 'أَكْتُبُ', 'paper', 7], ['review', 'الْمُرَاجَعَةُ', 'heart', 3]];
+const STEPS = [['read', 'أَقْرَأُ', 'openbook', 8], ['gram', 'قَاعِدَةُ الْمَجْلِسِ', 'question', 7], ['talk', 'أَتَحَاوَرُ', 'mic', 10], ['rounds', 'ثَلَاثُ جَوْلَاتٍ ٤/٣/٢', 'star', 10], ['write', 'أَكْتُبُ', 'paper', 7], ['review', 'الْمُرَاجَعَةُ', 'heart', 3], ['game', 'لُعْبَةُ الْخِتَامِ', 'ball', 5]];
 const CATS = ['عَامِّيَّةٌ', 'آخِرُ الِاسْمِ بَعْدَ أَنَّ', 'آخِرُ الْفِعْلِ بَعْدَ أَنْ/لَنْ', 'بَعْدَ كَانَ/صَارَ/لَيْسَ', 'تَذْكِيرٌ وَتَأْنِيثٌ', 'كَلِمَةٌ نَاقِصَةٌ', 'أُخْرَى'];
 const RATES = ['فَصِيحٌ طَلِقٌ', 'فَصِيحٌ مُتَقَطِّعٌ', 'تَوَقُّفٌ-بَحْثٌ'];
 
@@ -358,6 +358,39 @@ function Review({ T, st }) {
     <div className="card center naskh" style={{ fontSize: 24, background: 'var(--acc-soft)' }}>{'الْخِتَامُ: قُلْ رَأْيَكَ فِي «'}{T.t}{'» مَرَّةً أَخِيرَةً… دُونَ أَنْ تَنْظُرَ إِلَى شَيْءٍ.'}</div>
   </div>;
 }
+
+/* ===== لعبة الختام: لكل قضية لعبتها، والمعلم يحكم ===== */
+const GAMES = {
+  phone: { t: 'صَدِيقٌ أَمْ لِصٌّ؟', ic: 'laptop', vis: 'battery', how: 'تَظْهَرُ بِطَاقَةٌ فِيهَا اسْتِعْمَالٌ لِلْهَاتِفِ. يَخْتَارُ الطَّالِبُ: صَدِيقٌ أَمْ لِصٌّ؟ ثُمَّ يُعَلِّلُ بِجُمْلَةٍ فِيهَا «أَنَّ» أَوْ «لِأَنَّ». كُلُّ جُمْلَةٍ صَحِيحَةٍ تَشْحَنُ الْبَطَّارِيَّةَ.', cats: ['صَدِيقٌ', 'لِصُّ وَقْتٍ'], start: 'أَرَى أَنَّ… لِأَنَّ…',
+    deck: ['تَعَلَّمْتُ الْبَرْمَجَةَ مِنْ فِيدْيُو', 'شَاهَدْتُ مَقَاطِعَ قَصِيرَةً سَاعَتَيْنِ', 'كَلَّمْتُ جَدِّي فِي بَلَدٍ آخَرَ', 'سَهِرْتُ أَلْعَبُ حَتَّى الْفَجْرِ', 'بَحَثْتُ عَنْ مَعْلُومَةٍ لِلْوَاجِبِ', 'أَمْسَكْتُهُ وَقْتَ الْعَشَاءِ مَعَ الْعَائِلَةِ', 'اسْتَعْمَلْتُ الْخَرِيطَةَ حِينَ ضِعْتُ', 'قَارَنْتُ نَفْسِي بِالْمَشَاهِيرِ', 'تَعَلَّمْتُ كَلِمَاتٍ إِنْجِلِيزِيَّةً', 'رَدَدْتُ عَلَى الرَّسَائِلِ فِي الصَّفِّ'] },
+  games: { t: 'مُسْتَوًى بَعْدَ مُسْتَوًى', ic: 'ball', vis: 'level', how: 'كُلُّ بِطَاقَةٍ مَوْقِفٌ مِنْ عَالَمِ الْأَلْعَابِ. يُكْمِلُ الطَّالِبُ بِـ«أُرِيدُ أَنْ…» أَوْ «لَنْ…» وَفِعْلٍ آخِرُهُ فَتْحَةٌ. كُلُّ جُمْلَةٍ صَحِيحَةٍ تَرْفَعُ الْبَطَلَ مُسْتَوًى… وَفِي الْمُسْتَوَى الْخَامِسِ «الزَّعِيمُ»: ثَلَاثُ جُمَلٍ بِلَا تَوَقُّفٍ!', cats: ['أُرِيدُ أَنْ…', 'لَنْ…'], start: 'أُرِيدُ أَنْ أَ…َ · لَنْ أَ…َ',
+    deck: ['خَسِرْتَ الْمُبَارَاةَ الْأَخِيرَةَ', 'أَبُوكَ يَقُولُ: «يَكْفِي لَعِبًا!»', 'صَدِيقُكَ يَغُشُّ فِي اللُّعْبَةِ', 'غَدًا امْتِحَانٌ، وَاللَّيْلَةَ بُطُولَةٌ', 'لُعْبَةٌ جَدِيدَةٌ غَالِيَةُ الثَّمَنِ', 'فَرِيقُكَ يَحْتَاجُ قَائِدًا', 'لَاعِبٌ غَرِيبٌ يَطْلُبُ رَقْمَ هَاتِفِكَ', 'لَعِبْتَ أَرْبَعَ سَاعَاتٍ وَرَأْسُكَ يُؤْلِمُكَ', 'أَخُوكَ الصَّغِيرُ يُرِيدُ أَنْ يَلْعَبَ مَعَكَ', 'تُرِيدُ أَنْ تَصِيرَ لَاعِبًا مُحْتَرِفًا'] },
+  fame: { t: 'مَنْ يَسْتَحِقُّ أَكْثَرَ؟', ic: 'star', vis: 'coins', how: 'تَظْهَرُ مِهْنَةٌ. يَقُولُ الطَّالِبُ: هَلْ تَسْتَحِقُّ رَاتِبًا أَكْبَرَ أَمْ أَصْغَرَ؟ وَيُعَلِّلُ بِـ«كَانَ / صَارَ / لَيْسَ» وَصِفَةٍ مَنْصُوبَةٍ. كُلُّ جُمْلَةٍ صَحِيحَةٍ تَرْبَحُ عُمْلَةً ذَهَبِيَّةً.', cats: ['يَسْتَحِقُّ أَكْثَرَ', 'يَسْتَحِقُّ أَقَلَّ'], start: 'لَيْسَ عَادِلًا أَنْ… · صَارَ عَمَلُهُ مُهِمًّا لِأَنَّ…',
+    deck: ['الطَّبِيبُ', 'لَاعِبُ الْكُرَةِ', 'الْمُمَرِّضَةُ', 'الْيُوتْيُوبَرُ', 'الْمُعَلِّمُ', 'رَجُلُ الْإِطْفَاءِ', 'الْمُغَنِّي', 'الْفَلَّاحُ', 'الْمُبَرْمِجُ', 'عَامِلُ النَّظَافَةِ'] },
+  friend: { t: 'مِقْيَاسُ الصَّدَاقَةِ', ic: 'heart', vis: 'meter', how: 'كُلُّ بِطَاقَةٍ تَصَرُّفٌ مِنْ صَدِيقٍ. يَحْكُمُ الطَّالِبُ: صَدِيقٌ حَقِيقِيٌّ أَمْ لَا؟ ثُمَّ يَقُولُ جُمْلَةً يُطَابِقُ فِيهَا الْفِعْلُ صَاحِبَهُ (هُوَ يَفْهَمُ · هِيَ تَفْهَمُ · هُمْ يَفْهَمُونَ). كُلُّ جُمْلَةٍ صَحِيحَةٍ تَرْفَعُ الْمِقْيَاسَ.', cats: ['صَدِيقٌ حَقِيقِيٌّ', 'لَيْسَ صَدِيقًا'], start: 'الْأَصْدِقَاءُ الْحَقِيقِيُّونَ يَ…ونَ · هُوَ يَ… · هِيَ تَ…',
+    deck: ['نَسِيَ عِيدَ مِيلَادِكَ', 'جَاءَ إِلَيْكَ حِينَ مَرِضْتَ', 'أَخْبَرَ النَّاسَ سِرَّكَ', 'قَالَ لَكَ الْحَقِيقَةَ وَإِنْ كَانَتْ صَعْبَةً', 'لَا يُكَلِّمُكَ إِلَّا حِينَ يَحْتَاجُ شَيْئًا', 'دَافَعَ عَنْكَ أَمَامَ الْآخَرِينَ', 'يَضْحَكُ عَلَيْكَ حِينَ تُخْطِئُ', 'سَاعَدَكَ فِي الدَّرْسِ قَبْلَ الِامْتِحَانِ', 'غَضِبَ مِنْكَ ثُمَّ اعْتَذَرَ', 'يَطْلُبُ مِنْكَ أَنْ تَتْرُكَ أَصْدِقَاءَكَ الْآخَرِينَ'] },
+};
+function EndGame({ T }) {
+  const G = GAMES[T.id]; const [deck, setDeck] = useState(() => [...G.deck].sort(() => Math.random() - .5)), [i, setI] = useState(0), [flip, setFlip] = useState(false), [pick, setPick] = useState(null), [pts, setPts] = useState(0), [res, setRes] = useState(null), [hint, setHint] = useState(false);
+  const card = deck[i % deck.length], MAX = 8, pct = Math.min(100, pts / MAX * 100), lvl = Math.min(5, 1 + Math.floor(pts / 2));
+  const next = () => { setI(i + 1); setFlip(false); setPick(null); setRes(null); };
+  const vis = G.vis === 'battery' ? <div className="row center" style={{ gap: 6 }}><div style={{ width: 200, height: 56, border: '5px solid var(--ink)', borderRadius: 10, padding: 4, position: 'relative' }}><div style={{ width: pct + '%', height: '100%', background: pct > 60 ? '#22c55e' : pct > 30 ? '#facc15' : '#ef4444', borderRadius: 4, transition: 'width .5s' }} /></div><div style={{ width: 10, height: 22, background: 'var(--ink)', borderRadius: 3 }} /><b style={{ fontSize: 22 }}>{Math.round(pct)}٪</b></div>
+    : G.vis === 'level' ? <div className="col center" style={{ gap: 4 }}><div className="row" style={{ gap: 6 }}>{[1, 2, 3, 4, 5].map(k => <div key={k} style={{ width: 54, height: 54, borderRadius: 10, display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: 20, background: k < lvl ? '#22c55e' : k === lvl ? 'var(--acc)' : 'var(--card2)', color: k <= lvl ? '#0b1200' : 'var(--mute)', border: '3px solid var(--edge)', transform: k === lvl ? 'scale(1.15)' : 'none', transition: 'all .3s' }}>{k === 5 ? '★' : k}</div>)}</div><b>{lvl === 5 ? 'الزَّعِيمُ: ثَلَاثُ جُمَلٍ بِلَا تَوَقُّفٍ!' : 'الْمُسْتَوَى ' + lvl}</b></div>
+    : G.vis === 'coins' ? <div className="row center wrapf" style={{ gap: 4, minHeight: 50 }}>{Array.from({ length: pts }, (_, k) => <span key={k} className="pop" style={{ width: 40, height: 40, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%,#fff7c2,#facc15 55%,#b45309)', border: '3px solid #92400e', display: 'grid', placeItems: 'center', fontWeight: 900, color: '#78350f' }}>$</span>)}{!pts && <span className="mute">لَا عُمُلَاتٍ بَعْدُ</span>}</div>
+    : <div className="col center" style={{ gap: 4 }}><div style={{ width: 'min(420px,90%)', height: 26, borderRadius: 13, background: 'linear-gradient(90deg,#ef4444,#facc15,#22c55e)', position: 'relative', border: '3px solid var(--edge)' }}><div style={{ position: 'absolute', top: -14, left: `calc(${pct}% - 14px)`, transition: 'left .5s' }}><Icon n="heart" s={2.6} /></div></div><b>{pct >= 100 ? 'صَدِيقٌ مِنْ ذَهَبٍ!' : 'مِقْيَاسُ الصَّدَاقَةِ'}</b></div>;
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="card col" style={{ gap: 6, background: 'var(--acc-soft)' }}><b className="h2 row" style={{ gap: 8 }}><Icon n={G.ic} s={3} /> {G.t}</b><div className="naskh" style={{ fontSize: 19 }}>{G.how}</div></div>
+    {vis}
+    <div className="row center"><div className={'card col center' + (flip ? ' pop' : '')} style={{ width: 'min(520px,100%)', minHeight: 170, gap: 10, background: flip ? 'var(--card)' : 'linear-gradient(135deg,#7c3aed,var(--acc2))' }}>
+      {flip ? <><b className="naskh" style={{ fontSize: 28, textAlign: 'center' }}>{card}</b>
+        <div className="row wrapf center" style={{ gap: 8 }}>{G.cats.map((c, k) => <button key={k} data-gc={k} className={'chip naskh' + (pick === k ? ' on' : '')} style={{ fontSize: 19 }} onClick={() => setPick(k)}>{c}</button>)}</div></>
+        : <button data-gflip className="btn lg" onClick={() => setFlip(true)}>اكْشِفِ الْبِطَاقَةَ</button>}</div></div>
+    {flip && pick !== null && !res && <div className="col center" style={{ gap: 8 }}><span className="note">{'الْآنَ: عَلِّلْ بِجُمْلَةٍ كَامِلَةٍ بِقَاعِدَةِ الْمَجْلِسِ.'} <button className="btn ghost sm" onClick={() => setHint(!hint)}>{hint ? 'أَخْفِ' : 'مِفْتَاحٌ'}</button>{hint && <b className="naskh" style={{ marginRight: 8 }}>{G.start}</b>}</span>
+      <div className="row wrapf center" style={{ gap: 8 }}><button data-gok className="tb g" onClick={() => { setPts(p => p + 1); setRes('ok'); }}>✓ جُمْلَةٌ صَحِيحَةٌ (+١)</button><button className="tb w" onClick={() => setRes('no')}>✗ أَعِدْهَا بِالْقَاعِدَةِ</button></div></div>}
+    {res && <div className="row center" style={{ gap: 8 }}>{res === 'no' && <button className="btn ghost" onClick={() => setRes(null)}>مُحَاوَلَةٌ أُخْرَى</button>}<button data-gnext className="btn" onClick={next}>الْبِطَاقَةُ التَّالِيَةُ ←</button></div>}
+    <div className="row center" style={{ gap: 8 }}><span className="pill" style={{ fontSize: 17 }}>النِّقَاطُ: {pts}</span><button className="btn ghost sm" onClick={() => { setPts(0); setI(0); setFlip(false); setPick(null); setRes(null); setDeck([...G.deck].sort(() => Math.random() - .5)); }}>↺ مِنْ جَدِيدٍ</button></div>
+  </div>;
+}
 function Log({ st, set, close }) {
   const [c, setC] = useState(CATS[0]), [w, setW] = useState(''), [r, setR] = useState('');
   const inp = { fontSize: 19, padding: '6px 10px', borderRadius: 8, border: '2px solid var(--edge)', fontFamily: 'Noto Naskh Arabic', flex: '1 1 200px' };
@@ -375,7 +408,7 @@ function App() {
   useEffect(() => store.set('st', st), [st]);
   useEffect(() => { document.body.className = 'theme-boy'; const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
   const T = TOPICS.find(t => t.id === (view || st.topic));
-  const S = { read: Read, gram: Gram, talk: Talk, rounds: Rounds, write: Write, review: Review }[step];
+  const S = { read: Read, gram: Gram, talk: Talk, rounds: Rounds, write: Write, review: Review, game: EndGame }[step];
   return <div className="wrap" style={{ maxWidth: 1050, paddingBottom: 40 }}>
     <div className="row between wrapf" style={{ marginTop: 8 }}><div><b className="h1" style={{ fontSize: 30 }}>مَجْلِسُ <span style={{ color: 'var(--acc)' }}>الْحِوَارِ</span></b><div className="small mute">{'قَضِيَّةٌ مِنْ حَيَاتِكَ ← نَقْرَأُ ← قَاعِدَةٌ وَاحِدَةٌ ← نَتَحَاوَرُ ← نَتَكَلَّمُ بِطَلَاقَةٍ ← نَكْتُبُ'}</div></div>
       <div className="row" style={{ gap: 6 }}><button data-log className="btn" onClick={() => setLg(true)}>سِجِلُّ الْمُعَلِّمِ ({(st.log || []).length})</button>{sure ? <><button className="btn" onClick={() => { setSt({}); setSure(false); setView(null); }}>امْسَحْ كُلَّ شَيْءٍ</button><button className="btn ghost" onClick={() => setSure(false)}>تَرَاجُعٌ</button></> : <button className="btn ghost" onClick={() => setSure(true)}>مَجْلِسٌ جَدِيدٌ</button>}</div></div>

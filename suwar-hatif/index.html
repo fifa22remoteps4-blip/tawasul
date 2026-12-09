@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>مَاذَا تَرَى؟ — الْهَاتِفُ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--ink:#2a2233;--card:#fffaf2;--acc:#c2410c;--mute:#7a6f80;--edge:#e4d9c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:26px}
+.nums{display:flex;gap:6px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:2px solid var(--edge);background:var(--card);font:700 20px 'Noto Naskh Arabic',serif;color:var(--ink);cursor:pointer}
+.nums button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:0 16px 24px}
+.stage{background:#111;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0003}
+.stage svg{display:block;width:100%;height:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:700 20px 'Noto Naskh Arabic',serif;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--edge)}
+.q{margin-top:14px;background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:16px 20px;font-size:28px;font-weight:700;line-height:1.8;text-align:center;display:none}
+.q.show{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.cap{color:var(--mute);font-size:17px}
+</style></head><body>
+<header><h1>مَاذَا تَرَى؟</h1><div class="nums" id="nums"></div></header>
+<main>
+<div class="stage" id="stage"></div>
+<div class="bar"><button class="btn ghost" id="prev">→ السَّابِقَةُ</button><span class="cap">تَأَمَّلِ الصُّورَةَ جَيِّدًا قَبْلَ أَنْ تَتَكَلَّمَ</span><button class="btn" id="ask">اعْرِضِ السُّؤَالَ</button><button class="btn ghost" id="next">التَّالِيَةُ ←</button></div>
+<div class="q" id="q"></div>
+</main>
+<script>
+const SK='#e8b98f',SK2='#d9a375';
+const DEFS=`<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".75"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="cone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".95"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".08"/></linearGradient>
+<linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset=".45" stop-color="#e0567a"/><stop offset=".75" stop-color="#ffb36b"/><stop offset="1" stop-color="#ffd59a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a6c"/><stop offset="1" stop-color="#5b3a6e"/></linearGradient>
+</defs>`;
+/* شخص: x,y = أعلى الجذع */
+function fig(x,y,o={}){const s=o.s||1,c=o.c||'#4a6fa5',bow=o.bow,hy=bow?-12:-22,hx=bow?4:0;
+ let g=`<g transform="translate(${x},${y}) scale(${s})">`;
+ if(o.phone&&bow)g+=`<circle cx="0" cy="20" r="62" fill="url(#glow)"/>`;
+ g+=`<path d="M-40,95 Q-42,22 0,14 Q42,22 40,95 Z" fill="${c}"/>`;
+ if(o.scarf)g+=`<path d="M-27,${hy+4} Q0,${hy-40} 27,${hy+4} L30,${hy+30} Q0,${hy+40} -30,${hy+30} Z" fill="${o.scarf}"/>`;
+ g+=`<circle cx="${hx}" cy="${hy}" r="22" fill="${o.skin||SK}"/>`;
+ if(o.hair)g+=`<path d="M${hx-22},${hy-2} Q${hx-20},${hy-28} ${hx},${hy-26} Q${hx+22},${hy-26} ${hx+22},${hy-4} Q${hx+8},${hy-16} ${hx-22},${hy-2}Z" fill="${o.hair}"/>`;
+ if(o.scarf)g+=`<path d="M${hx-23},${hy} Q${hx},${hy-34} ${hx+23},${hy} Q${hx+20},${hy-14} ${hx},${hy-16} Q${hx-20},${hy-14} ${hx-23},${hy}Z" fill="${o.scarf}"/>`;
+ if(bow){g+=`<path d="M${hx-10},${hy+2} q4,3 8,0 M${hx+4},${hy+2} q4,3 8,0" stroke="#3a2a22" stroke-width="2" fill="none"/>`}
+ else{g+=`<circle cx="${hx-8}" cy="${hy-2}" r="2.6" fill="#3a2a22"/><circle cx="${hx+8}" cy="${hy-2}" r="2.6" fill="#3a2a22"/>`;
+  g+=o.mood==='sad'?`<path d="M${hx-7},${hy+12} q7,-6 14,0" stroke="#3a2a22" stroke-width="2.4" fill="none"/>`:o.mood==='happy'?`<path d="M${hx-8},${hy+8} q8,8 16,0" stroke="#3a2a22" stroke-width="2.4" fill="none"/>`:`<path d="M${hx-6},${hy+10} h12" stroke="#3a2a22" stroke-width="2.4"/>`}
+ if(o.phone){g+=`<path d="M-30,32 Q-22,60 -6,58 M30,32 Q22,60 6,58" stroke="${o.skin||SK}" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="-10" y="42" width="20" height="30" rx="3" fill="#bfe6ff" stroke="#223" stroke-width="2"/>`}
+ return g+'</g>';}
+function chain(pts){let g='';for(let i=0;i<pts.length;i++){const[x,y,a]=pts[i];g+=`<ellipse cx="${x}" cy="${y}" rx="${i%2?9:13}" ry="${i%2?13:9}" transform="rotate(${a} ${x} ${y})" fill="none" stroke="#8a8f98" stroke-width="4.5"/>`}return g;}
+function along(x0,y0,cx,cy,x1,y1,n){const r=[];for(let i=0;i<=n;i++){const t=i/n,x=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1,dx=2*(1-t)*(cx-x0)+2*t*(x1-cx),dy=2*(1-t)*(cy-y0)+2*t*(y1-cy);r.push([x,y,Math.atan2(dy,dx)*57.3])}return r;}
+const steam=(x,y)=>`<path d="M${x-14},${y} q-6,-10 0,-20 M${x},${y-4} q-6,-10 0,-20 M${x+14},${y} q-6,-10 0,-20" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+const IMGS=[
+/* ١ المائدة */
+()=>`<rect width="800" height="500" fill="#221d33"/>
+<rect x="60" y="40" width="110" height="130" rx="6" fill="#16122a" stroke="#3a3354" stroke-width="6"/><circle cx="130" cy="85" r="18" fill="#f5edc8"/>
+<path d="M400,0 v60" stroke="#4a4363" stroke-width="3"/><path d="M370,60 h60 l-12,24 h-36z" fill="#4a4363"/>
+${fig(400,215,{c:'#7b5a8c',scarf:'#5f4570',mood:'sad'})}
+${fig(150,250,{c:'#3f7ab0',bow:1,phone:1,hair:'#3b2a20'})}${fig(265,250,{c:'#c0504d',bow:1,phone:1,hair:'#2a1d16',s:.85})}
+${fig(535,250,{c:'#4f9a6a',bow:1,phone:1,scarf:'#2f6a49'})}${fig(650,250,{c:'#d08a2a',bow:1,phone:1,hair:'#1f1410',s:.8})}
+<rect x="70" y="330" width="660" height="26" rx="6" fill="#8a5a3a"/><rect x="70" y="352" width="660" height="10" fill="#6d452c"/>
+<rect x="100" y="362" width="16" height="130" fill="#6d452c"/><rect x="684" y="362" width="16" height="130" fill="#6d452c"/>
+<ellipse cx="400" cy="328" rx="78" ry="14" fill="#f4f1ea"/><ellipse cx="400" cy="318" rx="52" ry="20" fill="#e0a040"/><circle cx="385" cy="306" r="7" fill="#c0502d"/><circle cx="412" cy="308" r="6" fill="#5c9a3a"/>
+${steam(400,292)}
+${[170,290,510,630].map(x=>`<ellipse cx="${x}" cy="330" rx="34" ry="7" fill="#f4f1ea"/><ellipse cx="${x}" cy="327" rx="20" ry="6" fill="#d8b070"/>`).join('')}`,
+/* ٢ القيد */
+()=>`<rect width="800" height="500" fill="#2a2a35"/><rect y="400" width="800" height="100" fill="#22222b"/>
+<rect x="560" y="70" width="170" height="330" fill="#9fd4ff"/><rect x="560" y="250" width="170" height="150" fill="#7cc26a"/><circle cx="680" cy="130" r="32" fill="#ffe27a"/>
+<path d="M560,300 q60,-40 170,-20 v120 h-170z" fill="#5aa64c"/>
+${fig(610,300,{c:'#e05a4a',mood:'happy',hair:'#2a1d16',s:.45})}${fig(670,295,{c:'#4a7fd0',mood:'happy',scarf:'#d0a040',s:.45})}<circle cx="642" cy="338" r="9" fill="#fff" stroke="#333" stroke-width="2"/>
+<path d="M560,70 l-50,-20 v370 l50,-20z" fill="#6b4a30"/>
+<path d="M560,400 L730,400 L800,500 L470,500Z" fill="#ffe9a8" opacity=".35"/>
+${fig(230,250,{c:'#5a5f7a',bow:1,phone:1,hair:'#1f1410',s:1.25})}
+<rect x="170" y="370" width="120" height="30" rx="10" fill="#4a4f68"/>
+${chain(along(232,333,330,420,300,470,12))}
+<rect x="270" y="455" width="70" height="40" rx="6" fill="#55595f"/><circle cx="305" cy="455" r="12" fill="none" stroke="#55595f" stroke-width="6"/>`,
+/* ٣ البوابة */
+()=>`<rect width="800" height="500" fill="#1b1830"/><rect y="410" width="800" height="90" fill="#141225"/>
+<polygon points="380,330 420,330 760,10 40,10" fill="url(#cone)"/>
+<circle cx="230" cy="120" r="50" fill="#3d8be0"/><path d="M200,95 q20,-10 30,10 q-5,20 15,25 q-10,20 -30,10 q-20,-15 -15,-45z M245,150 q15,-5 25,-25" fill="#5cb85c"/><ellipse cx="230" cy="120" rx="50" ry="18" fill="none" stroke="#fff" stroke-opacity=".5"/>
+<g transform="translate(470,60)"><rect width="140" height="100" rx="10" fill="#fff8e8" stroke="#c9b48a" stroke-width="4"/>${fig(70,62,{c:'#8a6a50',mood:'happy',hair:'#ddd',s:.55})}<path d="M100,40 l14,-18" stroke="${SK}" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(330,170)"><path d="M0,40 Q35,20 70,40 L70,0 Q35,-20 0,0Z" fill="#fff" stroke="#c94" stroke-width="3"/><path d="M70,40 Q105,20 140,40 L140,0 Q105,-20 70,0Z" fill="#fff" stroke="#c94" stroke-width="3"/><path d="M12,10 h44 M12,20 h44 M84,10 h44 M84,20 h44" stroke="#999" stroke-width="2"/></g>
+<path d="M600,210 l40,-12 l-6,12 l6,12z M612,206 l10,-14 M612,218 l10,14" stroke="#fff" stroke-width="5" fill="#fff"/>
+${[[120,40],[680,30],[300,30],[520,190],[180,210]].map(([x,y])=>`<path d="M${x},${y-8} l3,6 l6,2 l-6,2 l-3,6 l-3,-6 l-6,-2 l6,-2z" fill="#fff6c0"/>`).join('')}
+<rect x="250" y="390" width="300" height="40" rx="10" fill="#3a3560"/><rect x="250" y="410" width="300" height="60" fill="#2e2a4d"/>
+${fig(400,305,{c:'#d07a3a',bow:1,phone:1,hair:'#2a1d16'})}`,
+/* ٤ الوجهان */
+()=>`<rect width="800" height="500" fill="#3a3f4a"/>
+<g opacity=".5">${[60,140,220,700,760].map((x,i)=>`<path d="M${x},${i*30} l-20,60" stroke="#8fa0b8" stroke-width="2"/>`).join('')}</g>
+${fig(560,230,{c:'#5c6170',mood:'sad',hair:'#1f1410',s:1.6,skin:'#c9ad94'})}
+<path d="M535,192 q4,10 0,16" stroke="#7aa8d8" stroke-width="4" fill="none"/><ellipse cx="535" cy="212" rx="3" ry="5" fill="#7aa8d8"/>
+<path d="M522,188 q8,5 16,0 M548,188 q8,5 16,0" stroke="#8a6a5a" stroke-width="2" fill="none"/>
+<path d="M510,300 Q420,300 330,290" stroke="#c9ad94" stroke-width="18" fill="none" stroke-linecap="round"/>
+<rect x="190" y="90" width="180" height="330" rx="22" fill="#111"/><rect x="200" y="110" width="160" height="290" rx="12" fill="#ffd6e0"/>
+<circle cx="280" cy="190" r="60" fill="#fff3c4"/>${fig(280,215,{c:'#ff7a9a',mood:'happy',hair:'#3b2a20',s:1.5})}
+<path d="M246,183 q6,-5 12,0 M302,183 q6,-5 12,0" stroke="#3a2a22" stroke-width="2.5" fill="none"/>
+${[[215,130],[340,140],[230,300]].map(([x,y])=>`<path d="M${x},${y-7} l2.5,5 l5,2 l-5,2 l-2.5,5 l-2.5,-5 l-5,-2 l5,-2z" fill="#fff"/>`).join('')}
+<rect x="210" y="355" width="140" height="34" rx="17" fill="#fff"/><path d="M232,366 c-6,-8 -16,0 -8,8 l8,8 l8,-8 c8,-8 -2,-16 -8,-8z" fill="#e0245e"/>
+<text x="300" y="380" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="20" fill="#333">١٢٠٠٠</text>`,
+/* ٥ الشحن */
+()=>`<rect width="800" height="500" fill="#1d1b2c"/><rect x="560" y="50" width="160" height="140" rx="6" fill="#121022" stroke="#35304d" stroke-width="6"/><circle cx="620" cy="100" r="22" fill="#f5edc8"/><circle cx="632" cy="94" r="20" fill="#121022"/>
+<circle cx="120" cy="90" r="46" fill="#e8e2d0" stroke="#555" stroke-width="5"/><path d="M120,90 v-30 M120,90 h24" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+<rect x="150" y="300" width="420" height="120" rx="14" fill="#5a4a7a"/><rect x="150" y="250" width="70" height="80" rx="14" fill="#e8e2f0"/>
+${fig(300,250,{c:'#6b7a8a',mood:'sad',hair:'#1f1410',s:1.15,skin:'#c9ad94'})}
+<path d="M281,222 q6,4 12,0 M303,222 q6,4 12,0" stroke="#6a4a5a" stroke-width="2.5" fill="none"/>
+<path d="M150,330 h420 v80 h-420z" fill="#7a6aa0"/>
+<g transform="translate(262,120)"><rect width="76" height="36" rx="6" fill="none" stroke="#fff" stroke-width="4"/><rect x="76" y="11" width="7" height="14" fill="#fff"/><rect x="5" y="5" width="7" height="26" fill="#ef4444"/></g>
+<text x="300" y="112" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="20" fill="#ef4444">٥٪</text>
+<rect x="610" y="330" width="130" height="170" fill="#4a3a2a"/><path d="M675,300 q40,0 40,40 v160" stroke="#ddd" stroke-width="4" fill="none"/>
+<circle cx="672" cy="310" r="70" fill="url(#glow)"/><rect x="650" y="270" width="46" height="62" rx="6" fill="#111"/><rect x="654" y="275" width="38" height="52" rx="3" fill="#163"/>
+<g transform="translate(659,292)"><rect width="24" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><rect x="2" y="2" width="20" height="10" fill="#22c55e"/></g>
+<text x="673" y="322" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="11" fill="#fff">١٠٠٪</text>`,
+/* ٦ الغروب */
+()=>`<rect width="800" height="500" fill="url(#sunset)"/>
+<path d="M0,250 L120,170 L230,240 L320,195 L380,300 L0,300Z M800,240 L690,160 L590,230 L500,200 L420,300 L800,300Z" fill="#6a3d6e"/>
+<circle cx="400" cy="300" r="140" fill="url(#warm)"/><circle cx="400" cy="300" r="70" fill="#fff1b8"/>
+<rect y="300" width="800" height="200" fill="url(#sea)"/><path d="M340,320 h120 M360,345 h80 M375,370 h50" stroke="#fff1b8" stroke-width="5" opacity=".7"/>
+${[[110,1],[230,1.1],[560,1.05],[680,.95],[790,1]].map(([x,s])=>`<g transform="translate(${x},400) scale(${s})"><path d="M-40,100 Q-42,22 0,14 Q42,22 40,100Z" fill="#241a33"/><circle cx="0" cy="-12" r="22" fill="#241a33"/><path d="M-28,30 L-20,-30 M28,30 L20,-30" stroke="#241a33" stroke-width="11" stroke-linecap="round"/><rect x="-24" y="-66" width="48" height="36" rx="4" fill="#241a33"/><rect x="-20" y="-62" width="40" height="28" fill="#ff9a6b"/><circle cx="0" cy="-46" r="6" fill="#fff1b8"/></g>`).join('')}
+<g transform="translate(400,440) scale(.6)"><path d="M-40,100 Q-42,22 0,14 Q42,22 40,100Z" fill="#241a33"/><circle cx="0" cy="-12" r="22" fill="#241a33"/><path d="M-30,30 L-75,-25 M30,30 L75,-25" stroke="#241a33" stroke-width="12" stroke-linecap="round"/></g>`
+];
+const QS=[
+'الطَّعَامُ سَاخِنٌ، وَالْجَدَّةُ تَنْتَظِرُ… مَاذَا يَحْدُثُ عَلَى هٰذِهِ الْمَائِدَةِ؟',
+'الْبَابُ مَفْتُوحٌ، وَأَصْدِقَاؤُهُ يَلْعَبُونَ فِي الْخَارِجِ… فَلِمَاذَا لَا يَخْرُجُ؟',
+'إِلَى أَيْنَ تَأْخُذُ هٰذِهِ الشَّاشَةُ صَاحِبَهَا؟',
+'أَيُّ الْوَجْهَيْنِ هُوَ الْوَجْهُ الْحَقِيقِيُّ؟',
+'السَّاعَةُ الثَّالِثَةُ لَيْلًا… مَنِ الَّذِي يَحْتَاجُ إِلَى شَحْنٍ حَقًّا؟',
+'الْجَمِيعُ هُنَا أَمَامَ الْغُرُوبِ… فَمَنْ رَآهُ حَقًّا؟'
+];
+let i=0;const $=id=>document.getElementById(id);
+$('nums').innerHTML=IMGS.map((_,k)=>`<button data-k="${k}">${'١٢٣٤٥٦'[k]}</button>`).join('');
+function show(k){i=(k+IMGS.length)%IMGS.length;$('stage').innerHTML=`<svg viewBox="0 0 800 500" role="img">${DEFS}${IMGS[i]()}</svg>`;
+ $('q').className='q';$('q').textContent=QS[i];$('ask').textContent='اعْرِضِ السُّؤَالَ';
+ document.querySelectorAll('#nums button').forEach((b,k)=>b.classList.toggle('on',k===i));}
+$('nums').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);
+$('ask').onclick=()=>{const s=$('q').classList.toggle('show');$('ask').textContent=s?'أَخْفِ السُّؤَالَ':'اعْرِضِ السُّؤَالَ'};
+show(0);
+</script></body></html>

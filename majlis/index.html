@@ -354,14 +354,38 @@ function Model({ T }) {
       {M.map(([h, c, , t], k) => <div key={k} className="row wrapf" style={{ gap: 6 }}><span style={{ color: c, fontWeight: 900, minWidth: 80 }}>{h}</span>{[...new Set(t.match(/⟪[^⟫]*⟫/g).map(x => x.slice(1, -1)))].map((x, i) => <span key={i} className="chip naskh" style={{ fontSize: 18 }}>{x}…</span>)}</div>)}</div>}
   </div>;
 }
+
+/* ===== إطار التقليد: نفس القوالب، موضوع قريب، الفراغات بين ⟦ ⟧ ===== */
+const FRAME = { phone: { t: 'وَسَائِلُ التَّوَاصُلِ الِاجْتِمَاعِيِّ: جِسْرٌ أَمْ جِدَارٌ؟',
+  parts: [
+    ['الْمُقَدِّمَةُ', '#38bdf8', '⟪فِي عَصْرِنَا هٰذَا⟫، ⟪لَا يَكَادُ يَخْلُو⟫ ⟦مَنْ؟⟧ مِنْ حِسَابٍ فِي وَسَائِلِ التَّوَاصُلِ، ⟪بَلْ⟫ ⟦مَا الْأَكْثَرُ مِنْ ذٰلِكَ؟⟧. ⟪يَرَاهَا بَعْضُ النَّاسِ⟫ جِسْرًا ⟦يَفْعَلُ مَاذَا؟⟧، ⟪وَيَرَاهَا آخَرُونَ⟫ جِدَارًا ⟦يَفْعَلُ مَاذَا؟⟧. ⟪فَأَيُّهُمَا هِيَ حَقًّا؟⟫'],
+    ['الْعَرْضُ', '#a3e635', '⟪لَا شَكَّ أَنَّ⟫ وَسَائِلَ التَّوَاصُلِ ⟦صِفَةٌ جَمِيلَةٌ⟧؛ ⟪فَهِيَ⟫ ⟦فَائِدَةٌ أُولَى⟧، ⟪إِذْ⟫ ⟦مِثَالٌ مِنْ حَيَاتِكَ⟧. ⟪وَمِنْ نَاحِيَةٍ أُخْرَى⟫، تَتَحَوَّلُ إِلَى جِدَارٍ ⟪حِينَ⟫ ⟦مَتَى؟⟧؛ ⟪فَكَمْ مِنْ⟫ ⟦شَيْءٍ ضَاعَ أَوْ تَغَيَّرَ⟧! ⟪وَالدَّلِيلُ عَلَى ذٰلِكَ أَنَّنَا⟫ ⟦دَلِيلٌ تَرَاهُ بِعَيْنِكَ⟧.'],
+    ['الْخَاتِمَةُ', '#f59e0b', '⟪وَخُلَاصَةُ الْقَوْلِ أَنَّ⟫ وَسَائِلَ التَّوَاصُلِ ⟪لَيْسَتْ⟫ جِسْرًا ⟪وَلَا⟫ جِدَارًا فِي ذَاتِهَا، ⟪بَلْ هِيَ كَـ⟫⟦تَشْبِيهٌ: شَيْءٌ لَهُ وَجْهَانِ⟧. ⟪لِذٰلِكَ أَرَى أَنَّ⟫ ⟦نَصِيحَتُكَ⟧.']],
+  notes: ['«وَسَائِلُ» جَمْعٌ مُؤَنَّثٌ ← هِيَ · يَرَاهَا · لَيْسَتْ · فِي ذَاتِهَا', 'بَعْدَ «أَنَّ» اسْمٌ مَنْصُوبٌ ← لَا شَكَّ أَنَّ وَسَائِلَ…', 'بَعْدَ «أَنَّنَا» فِعْلٌ مَعَ «نَحْنُ» ← نَقْضِي · نَنْسَى · نُقَارِنُ'],
+  ideas: [['جِسْرٌ', 'أُكَلِّمُ أَصْدِقَائِي الْقُدَامَى · أَتَعَلَّمُ مِنَ الْمُبْدِعِينَ · أَعْرِفُ أَخْبَارَ الْعَالَمِ · أُشَارِكُ مَوْهِبَتِي'], ['جِدَارٌ', 'نُكَلِّمُ الْبَعِيدَ وَنَنْسَى الْقَرِيبَ · نُقَارِنُ أَنْفُسَنَا بِغَيْرِنَا · صُوَرٌ غَيْرُ حَقِيقِيَّةٍ · نَنْتَظِرُ الْإِعْجَابَاتِ'], ['تَشْبِيهٌ', 'كَالْمَاءِ: يَسْقِي وَيُغْرِقُ · كَالنَّارِ: تُدْفِئُ وَتُحْرِقُ · كَالْمِرْآةِ: تُرِيكَ وَجْهَكَ أَوْ وَجْهًا لَيْسَ لَكَ']] } };
+function Frame({ T }) {
+  const F = FRAME[T.id], [id, setId] = useState(false);
+  const parts = t => t.split(/(⟪[^⟫]*⟫|⟦[^⟧]*⟧)/).map((x, i) => x.startsWith('⟪') ? <b key={i} style={{ color: 'var(--acc)' }}>{x.slice(1, -1)}</b>
+    : x.startsWith('⟦') ? <span key={i} style={{ display: 'inline-block', minWidth: 130, border: '2px dashed var(--mute)', borderRadius: 8, padding: '0 8px', margin: '0 3px', fontSize: 15, color: 'var(--mute)', lineHeight: 1.9, textAlign: 'center' }}>{x.slice(1, -1)}</span> : <span key={i}>{x}</span>);
+  return <div data-frame className="card col" style={{ gap: 10, border: '3px solid var(--acc)' }}>
+    <div className="col" style={{ gap: 2 }}><b className="h2">{'دَوْرُكَ: قَلِّدِ النَّمُوذَجَ فِي دَفْتَرِكَ'}</b><span className="naskh" style={{ fontSize: 21 }}>{'الْمَوْضُوعُ: '}<b>«{F.t}»</b></span>
+      <span className="small mute">{'الْقَوَالِبُ الْمُلَوَّنَةُ كَمَا هِيَ، وَالْفَرَاغَاتُ أَفْكَارُكَ أَنْتَ.'}</span></div>
+    {F.parts.map(([h, c, t], k) => <div key={k} className="col" style={{ gap: 4, borderRight: '6px solid ' + c, paddingRight: 12 }}><b style={{ color: c, fontSize: 21 }}>{h}</b><div className="naskh" style={{ fontSize: 21, lineHeight: 2.3 }}>{parts(t)}</div></div>)}
+    <div className="note col" style={{ gap: 4 }}><b>{'انْتَبِهْ:'}</b>{F.notes.map((n, i) => <span key={i} className="naskh" style={{ fontSize: 18 }}>• {n}</span>)}</div>
+    <button data-ideas className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => setId(!id)}>{id ? 'أَخْفِ الْأَفْكَارَ' : 'مِفْتَاحُ أَفْكَارٍ (إِنِ احْتَاجَ)'}</button>
+    {id && F.ideas.map(([h, x], i) => <div key={i} className="naskh" style={{ fontSize: 18 }}><b>{h}:</b> {x}</div>)}
+  </div>;
+}
 function Write({ T, st, set }) {
-  const [sc, setSc] = useState(true), [md, setMd] = useState(false); const w = st.write || {};
+  const [sc, setSc] = useState(true), [md, setMd] = useState(false), [fr, setFr] = useState(false); const w = st.write || {};
   const SC = ['أَرَى أَنَّ…', 'لِأَنَّ…', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّنِي…', 'صَحِيحٌ أَنَّ… لَكِنَّ…', 'لِذَلِكَ…'];
   const ta = { fontSize: 21, padding: 10, borderRadius: 10, border: '3px solid var(--edge)', fontFamily: 'Noto Naskh Arabic', background: 'var(--card2)', color: 'var(--ink)', width: '100%' };
   return <div className="col" style={{ gap: 10 }}>
     <div className="row between wrapf"><b>{'فِقْرَةٌ مِنْ خَمْسِ جُمَلٍ عَنْ:'} <span className="naskh">«{T.t}»</span></b><button className="btn ghost sm" onClick={() => setSc(!sc)}>{sc ? 'أَخْفِ الْهَيْكَلَ' : 'أَظْهِرِ الْهَيْكَلَ'}</button></div>
     {MODEL[T.id] && <button data-model className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => setMd(!md)}>{md ? 'أَخْفِ النَّمُوذَجَ' : 'نَمُوذَجٌ: مُقَدِّمَةٌ · عَرْضٌ · خَاتِمَةٌ'}</button>}
     {md && <Model T={T} />}
+    {FRAME[T.id] && <button data-frbtn className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => setFr(!fr)}>{fr ? 'أَخْفِ الْإِطَارَ' : 'دَوْرُكَ: قَلِّدِ النَّمُوذَجَ'}</button>}
+    {fr && <Frame T={T} />}
     {sc && <div className="row wrapf" style={{ gap: 6 }}>{SC.map((x, i) => <span key={i} className="chip naskh" style={{ fontSize: 18 }}>{i + 1}. {x}</span>)}</div>}
     <b className="small">{'١) فِقْرَةُ الطَّالِبِ (يَكْتُبُهَا وَحْدَهُ، ثُمَّ يَقْرَؤُهَا بِصَوْتٍ عَالٍ)'}</b>
     <textarea data-w1 dir="rtl" rows={6} style={ta} value={w.a || ''} onChange={e => set(s => ({ ...s, write: { ...(s.write || {}), a: e.target.value } }))} />

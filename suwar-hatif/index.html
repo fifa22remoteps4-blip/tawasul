@@ -135,7 +135,7 @@ const QS=[
 ];
 let i=0;const $=id=>document.getElementById(id);
 $('nums').innerHTML=IMGS.map((_,k)=>`<button data-k="${k}">${'١٢٣٤٥٦'[k]}</button>`).join('');
-function show(k){i=(k+IMGS.length)%IMGS.length;$('stage').innerHTML=`<svg viewBox="0 0 800 500" role="img">${DEFS}${IMGS[i]()}</svg>`;
+function show(k){i=(k+IMGS.length)%IMGS.length;$('stage').innerHTML=`<img src="img/${i+1}.jpg?v=2" alt="" style="display:block;width:100%;height:auto">`;
  $('q').className='q';$('q').textContent=QS[i];$('ask').textContent='اعْرِضِ السُّؤَالَ';
  document.querySelectorAll('#nums button').forEach((b,k)=>b.classList.toggle('on',k===i));}
 $('nums').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};

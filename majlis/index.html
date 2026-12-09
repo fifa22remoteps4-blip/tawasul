@@ -333,12 +333,35 @@ function Rounds({ T, st, set }) {
     <Rate st={st} set={set} k="rounds" />
   </div>;
 }
+
+/* ===== نموذج كتابة: مقدمة · عرض · خاتمة — القوالب بين ⟪ ⟫ ===== */
+const MODEL = { phone: [
+  ['الْمُقَدِّمَةُ', '#38bdf8', 'تُدْخِلُ الْقَارِئَ إِلَى الْقَضِيَّةِ وَتَطْرَحُ السُّؤَالَ',
+   '⟪فِي عَصْرِنَا هٰذَا⟫، ⟪لَا يَكَادُ يَخْلُو⟫ بَيْتٌ مِنْ هَاتِفٍ ذَكِيٍّ، ⟪بَلْ⟫ لَا تَكَادُ تَخْلُو يَدٌ مِنْهُ. ⟪يَرَاهُ بَعْضُ النَّاسِ⟫ صَدِيقًا وَفِيًّا، ⟪وَيَرَاهُ آخَرُونَ⟫ لِصًّا يَسْرِقُ أَوْقَاتَنَا. ⟪فَأَيُّهُمَا هُوَ حَقًّا؟⟫'],
+  ['الْعَرْضُ', '#a3e635', 'وَجْهَانِ لِلْقَضِيَّةِ، وَلِكُلِّ وَجْهٍ مِثَالٌ وَدَلِيلٌ',
+   '⟪لَا شَكَّ أَنَّ⟫ الْهَاتِفَ نِعْمَةٌ كَبِيرَةٌ؛ ⟪فَهُوَ⟫ يُقَرِّبُ الْبَعِيدَ، ⟪إِذْ⟫ أُكَلِّمُ بِهِ جَدِّي فِي بَلَدٍ آخَرَ، وَيَفْتَحُ لِي أَبْوَابَ الْعِلْمِ، ⟪إِذْ⟫ أَتَعَلَّمُ مِنْهُ مَا لَا أَجِدُهُ فِي كُتُبِي. ⟪وَمِنْ نَاحِيَةٍ أُخْرَى⟫، يَتَحَوَّلُ الْهَاتِفُ إِلَى لِصٍّ ⟪حِينَ⟫ نُسْلِمُهُ وَقْتَنَا بِلَا حِسَابٍ؛ ⟪فَكَمْ مِنْ⟫ سَاعَةٍ ضَاعَتْ فِي مَقَاطِعَ قَصِيرَةٍ لَا نَذْكُرُ مِنْهَا شَيْئًا! ⟪وَكَمْ مِنْ⟫ عَائِلَةٍ تَجْلِسُ عَلَى مَائِدَةٍ وَاحِدَةٍ، وَكُلُّ فَرْدٍ فِيهَا فِي عَالَمٍ آخَرَ! ⟪وَالدَّلِيلُ عَلَى ذٰلِكَ أَنَّنَا⟫ نَسْهَرُ أَمَامَ الشَّاشَةِ، ثُمَّ نَسْتَيْقِظُ مُتْعَبِينَ.'],
+  ['الْخَاتِمَةُ', '#f59e0b', 'رَأْيٌ وَاضِحٌ وَصُورَةٌ تَبْقَى فِي الذِّهْنِ',
+   '⟪وَخُلَاصَةُ الْقَوْلِ أَنَّ⟫ الْهَاتِفَ ⟪لَيْسَ⟫ صَدِيقًا ⟪وَلَا⟫ لِصًّا فِي ذَاتِهِ، ⟪بَلْ هُوَ كَـ⟫السِّكِّينِ: تَقْطَعُ بِهَا الْخُبْزَ أَوْ تَجْرَحُ بِهَا يَدَكَ. ⟪لِذٰلِكَ أَرَى أَنَّ⟫ عَلَيْنَا أَنْ نَكُونَ نَحْنُ أَصْحَابَ الْقَرَارِ، فَنَسْتَعْمِلَهُ ⟪وَلَا نَدَعَهُ⟫ يَسْتَعْمِلُنَا.']] };
+function Model({ T }) {
+  const M = MODEL[T.id], [tp, setTp] = useState(true);
+  const parts = t => t.split(/(⟪[^⟫]*⟫)/).map((x, i) => x.startsWith('⟪') ? (tp ? <b key={i} style={{ color: 'var(--acc)', borderBottom: '2px solid var(--acc)' }}>{x.slice(1, -1)}</b> : <span key={i}>{x.slice(1, -1)}</span>) : <span key={i}>{x}</span>);
+  return <div className="card col" style={{ gap: 10 }}>
+    <div className="row between wrapf"><b className="h2">{'نَمُوذَجٌ: كَيْفَ نَكْتُبُ؟'}</b><button data-tp className="btn ghost sm" onClick={() => setTp(!tp)}>{tp ? 'أَخْفِ تَلْوِينَ الْقَوَالِبِ' : 'لَوِّنِ الْقَوَالِبَ'}</button></div>
+    {M.map(([h, c, d, t], k) => <div key={k} className="col" style={{ gap: 4, borderRight: '6px solid ' + c, paddingRight: 12 }}>
+      <div className="row wrapf" style={{ gap: 8 }}><b style={{ color: c, fontSize: 22 }}>{h}</b><span className="small mute">{d}</span></div>
+      <div className="naskh" style={{ fontSize: 22, lineHeight: 2 }}>{parts(t)}</div></div>)}
+    {tp && <div className="col" style={{ gap: 6 }}><b>{'قَوَالِبُ تَسْتَعْمِلُهَا فِي أَيِّ مَوْضُوعٍ:'}</b>
+      {M.map(([h, c, , t], k) => <div key={k} className="row wrapf" style={{ gap: 6 }}><span style={{ color: c, fontWeight: 900, minWidth: 80 }}>{h}</span>{[...new Set(t.match(/⟪[^⟫]*⟫/g).map(x => x.slice(1, -1)))].map((x, i) => <span key={i} className="chip naskh" style={{ fontSize: 18 }}>{x}…</span>)}</div>)}</div>}
+  </div>;
+}
 function Write({ T, st, set }) {
-  const [sc, setSc] = useState(true); const w = st.write || {};
+  const [sc, setSc] = useState(true), [md, setMd] = useState(false); const w = st.write || {};
   const SC = ['أَرَى أَنَّ…', 'لِأَنَّ…', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّنِي…', 'صَحِيحٌ أَنَّ… لَكِنَّ…', 'لِذَلِكَ…'];
   const ta = { fontSize: 21, padding: 10, borderRadius: 10, border: '3px solid var(--edge)', fontFamily: 'Noto Naskh Arabic', background: 'var(--card2)', color: 'var(--ink)', width: '100%' };
   return <div className="col" style={{ gap: 10 }}>
     <div className="row between wrapf"><b>{'فِقْرَةٌ مِنْ خَمْسِ جُمَلٍ عَنْ:'} <span className="naskh">«{T.t}»</span></b><button className="btn ghost sm" onClick={() => setSc(!sc)}>{sc ? 'أَخْفِ الْهَيْكَلَ' : 'أَظْهِرِ الْهَيْكَلَ'}</button></div>
+    {MODEL[T.id] && <button data-model className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => setMd(!md)}>{md ? 'أَخْفِ النَّمُوذَجَ' : 'نَمُوذَجٌ: مُقَدِّمَةٌ · عَرْضٌ · خَاتِمَةٌ'}</button>}
+    {md && <Model T={T} />}
     {sc && <div className="row wrapf" style={{ gap: 6 }}>{SC.map((x, i) => <span key={i} className="chip naskh" style={{ fontSize: 18 }}>{i + 1}. {x}</span>)}</div>}
     <b className="small">{'١) فِقْرَةُ الطَّالِبِ (يَكْتُبُهَا وَحْدَهُ، ثُمَّ يَقْرَؤُهَا بِصَوْتٍ عَالٍ)'}</b>
     <textarea data-w1 dir="rtl" rows={6} style={ta} value={w.a || ''} onChange={e => set(s => ({ ...s, write: { ...(s.write || {}), a: e.target.value } }))} />

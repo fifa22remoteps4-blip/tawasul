@@ -271,7 +271,7 @@ const TOPICS = [
 ];
 const PHRASES = ['أَرَى أَنَّ…', 'مِنْ وُجْهَةِ نَظَرِي…', 'لِأَنَّ…', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّ…', 'صَحِيحٌ أَنَّ… لَكِنَّ…', 'أَتَّفِقُ مَعَ… فِي…', 'أَخْتَلِفُ مَعَ… لِأَنَّ…', 'لِذَلِكَ…'];
 const FLUENT = ['فِي الْحَقِيقَةِ…', 'دَعْنِي أُفَكِّرُ…', 'بِعِبَارَةٍ أُخْرَى…', 'مِنْ نَاحِيَةٍ… وَمِنْ نَاحِيَةٍ أُخْرَى…', 'الْمُهِمُّ أَنَّ…', 'مَثَلًا…'];
-const STEPS = [['read', 'أَقْرَأُ', 'openbook', 8], ['gram', 'قَاعِدَةُ الْمَجْلِسِ', 'question', 7], ['talk', 'أَتَحَاوَرُ', 'mic', 10], ['rounds', 'ثَلَاثُ جَوْلَاتٍ ٤/٣/٢', 'star', 10], ['write', 'أَكْتُبُ', 'paper', 7], ['review', 'الْمُرَاجَعَةُ', 'heart', 3], ['game', 'لُعْبَةُ الْخِتَامِ', 'ball', 5]];
+const STEPS = [['see', 'مَاذَا تَرَى؟', 'star', 6], ['read', 'أَقْرَأُ', 'openbook', 8], ['gram', 'قَاعِدَةُ الْمَجْلِسِ', 'question', 7], ['talk', 'أَتَحَاوَرُ', 'mic', 10], ['rounds', 'ثَلَاثُ جَوْلَاتٍ ٤/٣/٢', 'star', 10], ['write', 'أَكْتُبُ', 'paper', 7], ['review', 'الْمُرَاجَعَةُ', 'heart', 3], ['game', 'لُعْبَةُ الْخِتَامِ', 'ball', 5]];
 const CATS = ['عَامِّيَّةٌ', 'آخِرُ الِاسْمِ بَعْدَ أَنَّ', 'آخِرُ الْفِعْلِ بَعْدَ أَنْ/لَنْ', 'بَعْدَ كَانَ/صَارَ/لَيْسَ', 'تَذْكِيرٌ وَتَأْنِيثٌ', 'كَلِمَةٌ نَاقِصَةٌ', 'أُخْرَى'];
 const RATES = ['فَصِيحٌ طَلِقٌ', 'فَصِيحٌ مُتَقَطِّعٌ', 'تَوَقُّفٌ-بَحْثٌ'];
 
@@ -391,6 +391,27 @@ function EndGame({ T }) {
     <div className="row center" style={{ gap: 8 }}><span className="pill" style={{ fontSize: 17 }}>النِّقَاطُ: {pts}</span><button className="btn ghost sm" onClick={() => { setPts(0); setI(0); setFlip(false); setPick(null); setRes(null); setDeck([...G.deck].sort(() => Math.random() - .5)); }}>↺ مِنْ جَدِيدٍ</button></div>
   </div>;
 }
+
+/* ===== مَاذَا تَرَى؟ صور تأملية قبل القراءة ===== */
+const SEE = { phone: [
+  ['../suwar-hatif/img/1.jpg', 'الطَّعَامُ سَاخِنٌ، وَالْجَدَّةُ تَنْتَظِرُ… مَاذَا يَحْدُثُ عَلَى هٰذِهِ الْمَائِدَةِ؟'],
+  ['../suwar-hatif/img/2.jpg', 'الْبَابُ مَفْتُوحٌ، وَأَصْدِقَاؤُهُ يَلْعَبُونَ فِي الْخَارِجِ… فَلِمَاذَا لَا يَخْرُجُ؟'],
+  ['../suwar-hatif/img/3.jpg', 'إِلَى أَيْنَ تَأْخُذُ هٰذِهِ الشَّاشَةُ صَاحِبَهَا؟'],
+  ['../suwar-hatif/img/4.jpg', 'أَيُّ الْوَجْهَيْنِ هُوَ الْوَجْهُ الْحَقِيقِيُّ؟'],
+  ['../suwar-hatif/img/5.jpg', 'السَّاعَةُ الثَّالِثَةُ لَيْلًا… مَنِ الَّذِي يَحْتَاجُ إِلَى شَحْنٍ حَقًّا؟'],
+  ['../suwar-hatif/img/6.jpg', 'الْجَمِيعُ هُنَا أَمَامَ الْغُرُوبِ… فَمَنْ رَآهُ حَقًّا؟']] };
+function See({ T }) {
+  const L = SEE[T.id], [i, setI] = useState(0), [q, setQ] = useState(false), go = k => { setI((k + L.length) % L.length); setQ(false); };
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="row between wrapf" style={{ gap: 8 }}><span className="note">{'تَأَمَّلِ الصُّورَةَ جَيِّدًا قَبْلَ أَنْ تَتَكَلَّمَ.'}</span>
+      <div className="row wrapf" style={{ gap: 6 }}>{L.map((_, k) => <button key={k} data-see={k} className={'chip' + (k === i ? ' on' : '')} style={{ fontSize: 18, minWidth: 44 }} onClick={() => go(k)}>{'١٢٣٤٥٦٧٨'[k]}</button>)}</div></div>
+    <img src={L[i][0]} alt="" style={{ width: '100%', borderRadius: 16, display: 'block', boxShadow: '0 8px 24px #0004' }} />
+    <div className="row between wrapf" style={{ gap: 8 }}><button className="btn ghost" onClick={() => go(i - 1)}>→ السَّابِقَةُ</button>
+      <button data-seeq className="btn" onClick={() => setQ(!q)}>{q ? 'أَخْفِ السُّؤَالَ' : 'اعْرِضِ السُّؤَالَ'}</button>
+      <button className="btn ghost" onClick={() => go(i + 1)}>التَّالِيَةُ ←</button></div>
+    {q && <div className="card naskh pop" style={{ fontSize: 26, fontWeight: 700, textAlign: 'center', lineHeight: 1.8 }}>{L[i][1]}</div>}
+  </div>;
+}
 function Log({ st, set, close }) {
   const [c, setC] = useState(CATS[0]), [w, setW] = useState(''), [r, setR] = useState('');
   const inp = { fontSize: 19, padding: '6px 10px', borderRadius: 8, border: '2px solid var(--edge)', fontFamily: 'Noto Naskh Arabic', flex: '1 1 200px' };
@@ -408,15 +429,15 @@ function App() {
   useEffect(() => store.set('st', st), [st]);
   useEffect(() => { document.body.className = 'theme-boy'; const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
   const T = TOPICS.find(t => t.id === (view || st.topic));
-  const S = { read: Read, gram: Gram, talk: Talk, rounds: Rounds, write: Write, review: Review, game: EndGame }[step];
+  const S = { read: Read, gram: Gram, talk: Talk, rounds: Rounds, write: Write, review: Review, game: EndGame, see: See }[step];
   return <div className="wrap" style={{ maxWidth: 1050, paddingBottom: 40 }}>
     <div className="row between wrapf" style={{ marginTop: 8 }}><div><b className="h1" style={{ fontSize: 30 }}>مَجْلِسُ <span style={{ color: 'var(--acc)' }}>الْحِوَارِ</span></b><div className="small mute">{'قَضِيَّةٌ مِنْ حَيَاتِكَ ← نَقْرَأُ ← قَاعِدَةٌ وَاحِدَةٌ ← نَتَحَاوَرُ ← نَتَكَلَّمُ بِطَلَاقَةٍ ← نَكْتُبُ'}</div></div>
       <div className="row" style={{ gap: 6 }}><button data-log className="btn" onClick={() => setLg(true)}>سِجِلُّ الْمُعَلِّمِ ({(st.log || []).length})</button>{sure ? <><button className="btn" onClick={() => { setSt({}); setSure(false); setView(null); }}>امْسَحْ كُلَّ شَيْءٍ</button><button className="btn ghost" onClick={() => setSure(false)}>تَرَاجُعٌ</button></> : <button className="btn ghost" onClick={() => setSure(true)}>مَجْلِسٌ جَدِيدٌ</button>}</div></div>
     {!T ? <div className="col" style={{ gap: 10, marginTop: 14 }}><div className="note">{'الطَّالِبُ يَخْتَارُ الْقَضِيَّةَ.'}</div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 12 }}>{TOPICS.map(t => <button key={t.id} data-topic={t.id} className="card col center" style={{ gap: 8, minHeight: 150 }} onClick={() => { setView(t.id); setSt(s => ({ ...s, topic: t.id })); setStep('read'); }}><Icon n={t.ic} s={4} /><b className="naskh" style={{ fontSize: 21 }}>{t.t}</b><span className="small mute">{t.gram.t}</span></button>)}</div></div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 12 }}>{TOPICS.map(t => <button key={t.id} data-topic={t.id} className="card col center" style={{ gap: 8, minHeight: 150 }} onClick={() => { setView(t.id); setSt(s => ({ ...s, topic: t.id })); setStep(SEE[t.id] ? 'see' : 'read'); }}><Icon n={t.ic} s={4} /><b className="naskh" style={{ fontSize: 21 }}>{t.t}</b><span className="small mute">{t.gram.t}</span></button>)}</div></div>
       : <div className="col" style={{ gap: 10, marginTop: 12 }}>
         <div className="row between wrapf"><b className="h2 naskh row" style={{ gap: 8 }}><Icon n={T.ic} s={3} /> {T.t}</b><button className="btn ghost sm" onClick={() => { setView(null); setSt(s => ({ ...s, topic: null })); }}>← الْقَضَايَا</button></div>
-        <div className="row wrapf" style={{ gap: 6 }}>{STEPS.map(([k, t, ic, m], i) => <button key={k} data-step={k} className={'chip' + (step === k ? ' on' : '')} style={{ fontSize: 16 }} onClick={() => setStep(k)}><Icon n={ic} s={1.8} /> {i + 1}. {t} <span className="small mute">{m}د</span></button>)}</div>
+        <div className="row wrapf" style={{ gap: 6 }}>{STEPS.filter(x => x[0] !== 'see' || SEE[T.id]).map(([k, t, ic, m], i) => <button key={k} data-step={k} className={'chip' + (step === k ? ' on' : '')} style={{ fontSize: 16 }} onClick={() => setStep(k)}><Icon n={ic} s={1.8} /> {i + 1}. {t} <span className="small mute">{m}د</span></button>)}</div>
         <S T={T} st={st} set={setSt} key={T.id + step} />
       </div>}
     {lg && <Log st={st} set={setSt} close={() => setLg(false)} />}

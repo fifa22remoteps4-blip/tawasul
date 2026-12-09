@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مجلس الحوار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#fdf2f8;--card:#ffffff;--card2:#fff7fb;--line:rgba(219,39,119,.2);--ink:#3b0a24;--mute:#9d4f74;--acc:#db2777;--acc-ink:#ffffff;--acc-soft:rgba(219,39,119,.10);--acc2:#f472b6;--edge:#5b1238;--good:#16a34a;--warn:#ea580c;--pause:#2563eb;--me:#b45309;--me-bg:rgba(245,158,11,.16);--tpl:#047857;--tpl-bg:rgba(16,185,129,.14)}
+body.theme-boy{--bg:#070810;--card:#181b32;--card2:#1f2340;--line:rgba(158,255,31,.18);--ink:#eef2ff;--mute:#9aa3c7;--acc:#9EFF1F;--acc-ink:#0b1200;--acc-soft:rgba(158,255,31,.10);--acc2:#FF66C4;--edge:#000000;--me:#fbbf24;--me-bg:rgba(251,191,36,.14);--tpl:#4ade80;--tpl-bg:rgba(74,222,128,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body.theme-girl{background:radial-gradient(1200px 600px at 90% -10%,#fbcfe8 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#fce7f3 0,transparent 60%),var(--bg)}
+body.theme-boy{background:radial-gradient(1000px 600px at 85% -10%,rgba(158,255,31,.08) 0,transparent 60%),var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:'Noto Naskh Arabic',serif}
+.naskh,.tt{font-family:'Noto Naskh Arabic',serif}
+.tt{line-height:2.1}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrapf{flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center;align-items:center;text-align:center}.grow{flex:1}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);padding:16px}
+body.theme-girl .card{background:rgba(255,255,255,.86)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line)}
+body.theme-girl .pill{color:#be185d}
+.h1{font-size:34px;font-weight:800;line-height:1.25}.h2{font-size:24px;font-weight:800;line-height:1.3}.h3{font-size:19px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:8px;font-weight:800;font-size:17px;background:var(--acc);color:var(--acc-ink);border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn.lg{padding:12px 26px;font-size:20px}
+.chip{padding:7px 13px;border-radius:8px;border:2px solid var(--line);background:var(--card2);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+body.theme-girl .chip.on{color:#be185d}
+.grid{display:grid;gap:12px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s ease both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.slot{color:var(--me);background:var(--me-bg);border-radius:8px;padding:0 4px;font-weight:700}
+.tpl{color:var(--tpl);background:var(--tpl-bg);border-radius:6px;padding:0 3px;font-weight:700}
+.px{image-rendering:pixelated;display:inline-block;vertical-align:middle}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;background:linear-gradient(135deg,#FF66C4,#9EFF1F);color:#14001a}
+.harvest{position:fixed;bottom:0;left:0;right:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1.5px solid var(--line);padding:8px 12px}
+.hv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hslot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:1.5px dashed var(--line);opacity:.45;font-size:14px;font-weight:700;white-space:nowrap}
+.hslot.on{opacity:1;border-style:solid;border-color:var(--acc);background:var(--acc-soft)}
+.game{position:fixed;left:0;right:0;top:56px;bottom:52px;background:#1d2b1a;overflow:hidden}
+.game canvas{position:absolute;inset:0;image-rendering:pixelated}
+.qlog{background:rgba(255,253,245,.95);color:#2a1d24;border:3px solid #2a1d24;border-radius:8px;box-shadow:3px 3px 0 #2a1d24;padding:8px 12px;font-size:14px;max-width:270px}
+.qlog .qi{display:flex;gap:6px;line-height:1.5}.qlog .qi.done{opacity:.45;text-decoration:line-through}.qlog .qi.next{font-weight:800;color:#b5179e}
+.placebar{position:absolute;top:10px;left:10px;background:#2a1d24;color:#fff;border-radius:8px;padding:6px 12px;font-weight:800}
+.dpad{position:absolute;bottom:14px;left:14px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;direction:ltr}
+.dpad button{background:rgba(255,253,245,.9);border:3px solid #2a1d24;border-radius:10px;font-size:20px;font-weight:900;color:#2a1d24;touch-action:none;user-select:none}
+.talk{position:absolute;bottom:20px;left:0;right:0;margin:0 auto;width:max-content;animation:floaty 1.4s infinite}
+.rpg{position:fixed;left:0;right:0;bottom:52px;z-index:41;padding:10px;display:flex;justify-content:center}
+.rpg .box{width:min(900px,100%);background:#fffdf5;color:#2a1d24;border:4px solid #2a1d24;border-radius:10px;box-shadow:5px 5px 0 rgba(0,0,0,.45);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;max-height:70vh;overflow:auto}
+body.theme-boy .rpg .box{background:#181b32;color:#eef2ff;border-color:#9EFF1F}
+.rpg .portrait{flex:0 0 auto;background:#cfe8ff;border:3px solid #2a1d24;border-radius:8px;padding:4px 10px;display:flex;flex-direction:column;align-items:center}
+body.theme-boy .rpg .portrait{background:#0d1020}
+.panel-bg{position:fixed;inset:0;z-index:60;background:rgba(8,6,20,.62);display:flex;align-items:flex-start;justify-content:center;padding:66px 12px 70px;overflow:auto}
+.panel{width:min(1040px,100%);background:var(--card);border:4px solid var(--edge);border-radius:12px;box-shadow:6px 6px 0 var(--edge);padding:16px}
+body.theme-girl .panel{background:#fffafd}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lobby-av{background:linear-gradient(#bfe3ff,#d8f5c9);border:4px solid var(--edge);border-radius:12px;display:flex;align-items:flex-end;justify-content:center;height:190px}
+.bub{max-width:88%;padding:10px 16px;border-radius:20px;font-size:22px;border:1.5px solid var(--line)}
+.bub.them{background:var(--card2);align-self:flex-start}
+.bub.me{background:var(--acc-soft);align-self:flex-end;border-color:var(--acc)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line)}
+.tbar .lbl{font-size:13px;font-weight:800;color:var(--mute)}
+.tb{padding:7px 12px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;border:2px solid rgba(0,0,0,.45);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.tb.g{background:var(--good)}.tb.w{background:var(--warn)}.tb.p{background:var(--pause)}
+.story p{font-size:23px;line-height:2.2;margin:6px 0}
+.story .dia{display:block;background:var(--card2);border-right:5px solid var(--acc);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:23px;line-height:2.1}
+.story .who{font-family:'Baloo Bhaijaan 2';font-size:14px;font-weight:800;color:var(--mute)}
+.story .dia.dl{border-right-color:#c2410c}
+.gl{display:block;font-size:17px;color:var(--mute);border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.opt{display:block;width:100%;text-align:right;padding:10px 14px;border-radius:10px;border:2.5px solid var(--line);background:var(--card2);font-size:20px;font-family:'Noto Naskh Arabic',serif}
+.opt.right{border-color:var(--good);background:rgba(22,163,74,.12)}.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.note{border-radius:10px;padding:8px 12px;font-size:15px;border:2px dashed var(--line);background:var(--acc-soft)}
+.note.ok{border-color:var(--good);background:rgba(22,163,74,.1)}.note.warn{border-color:var(--warn);background:rgba(234,88,12,.08)}
+.vfield{position:relative;height:300px;border-radius:16px;overflow:hidden;background:var(--card2);border:1.5px solid var(--line)}
+.virus{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;animation:drift 6s ease-in-out infinite}
+.virus .vl{font-weight:800;background:#ef4444;color:#fff;border-radius:10px;padding:0 8px;font-size:15px}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-14px)}66%{transform:translate(-14px,10px)}}
+.wheel{transition:transform 3.2s cubic-bezier(.17,.89,.23,1)}
+.ladder-step{border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--card2)}
+.ladder-step.on{border-color:var(--acc);background:var(--acc-soft)}.ladder-step.lock{opacity:.35}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:80;background:var(--acc);color:var(--acc-ink);padding:10px 20px;border-radius:16px;font-weight:800;animation:pop .35s both}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(420px,92vw);z-index:70;background:var(--card);border-left:2px solid var(--line);overflow:auto;padding:18px}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(5,6,15,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.citycard{border-radius:18px;padding:18px;border:4px solid var(--edge);background:linear-gradient(135deg,var(--card),var(--card2));box-shadow:5px 5px 0 var(--edge)}
+#err{position:fixed;inset:auto 10px 10px 10px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 monospace;white-space:pre-wrap;display:none;max-height:40vh;overflow:auto;direction:ltr;text-align:left}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0d1020;color:#fff;z-index:9998}
+#boot .sp{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#FF66C4;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:720px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.qlog{max-width:170px;font-size:12px}.rpg .portrait{display:none}.h1{font-size:26px}.h2{font-size:20px}.bub,.story p,.story .dia{font-size:19px}.wrap{padding:12px}.hide-sm{display:none}}
+</style>
+</head>
+<body class="theme-girl">
+<div id="boot"><div class="sp"></div><div>جَارٍ تَحْمِيلُ الْمَدِينَةِ…</div></div>
+<div id="err"></div>
+<div id="root"></div>
+<script>
+(function(){
+  function show(m){var e=document.getElementById('err');e.style.display='block';e.textContent+=(e.textContent?'\n':'')+m;var b=document.getElementById('boot');if(b)b.style.display='none';}
+  window.__showErr=show;
+  window.addEventListener('error',function(ev){show('Error: '+(ev.message||ev));});
+  setTimeout(function(){ if(!window.React||!window.ReactDOM||!window.Babel){ show('تعذّر تحميل المكتبات. تحقّق من الاتصال ثم أعد التحميل.'); } },9000);
+})();
+</script>
+<script>
+/* رسوم البكسل — منقولة من مدينة المستوى الأول */
+const PX = {};
+(function () {
+  const KID_D = ["...oooooo...","..ohhhhhho..",".ohhhhhhhho.",".ohhhhhhhho.",".ohssssssho.",".ossessesso.",".osssmmssso.","..osssssso..","..oTttttTo..",".oTttttttTo.","osTttttttTso","osTttttttTso",".oppppppppo.","..oppooppo..","..offooffo..","...oo..oo..."];
+  const KID_D_B = KID_D.slice(0, 13).concat(["..oppooppo..", "..oppooffo..", "..offo.oo..."]);
+  const KID_U = KID_D.slice(0, 4).concat([".ohhhhhhhho.", ".ohhhhhhhho.", ".ohhhhhhhho.", "..ohhhhhho.."], KID_D.slice(8));
+  const KID_U_B = KID_U.slice(0, 13).concat(KID_D_B.slice(13));
+  const KID_S = ["...ooooo....","..ohhhhho...",".ohhhhhhho..",".ohhhhhhho..",".ohhhsssso..",".ohhssseso..",".ohssssssso.","..ossssmso..","...oTttTo...","..oTttttTo..","..oTttttTo..","..oTtttsso..","..oppppppo..","...oppppo...","...offfffo..","...oooooo..."];
+  const KID_S_B = KID_S.slice(0, 12).concat(["..oppppppo..", "..oppo.oppo.", ".offo...offo", "..oo.....oo."]);
+  const setC = (rows, r, c, ch) => { if (!rows[r]) return; const a = rows[r].split(''); if (c >= 0 && c < a.length) a[c] = ch; rows[r] = a.join(''); };
+  function styleRows(base, dir, style, adult) {
+    let rows = base.slice();
+    if (style === 'long') {
+      for (let r = 4; r <= 9; r++) {
+        if (dir === 's') { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); if (r >= 8) setC(rows, r, 2, 'h'); }
+        else { setC(rows, r, 0, 'o'); setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir !== 'u') { setC(rows, 1, dir === 's' ? 3 : 8, 'b'); setC(rows, 1, dir === 's' ? 4 : 9, 'b'); setC(rows, 0, dir === 's' ? 3 : 9, 'b'); }
+    }
+    if (style === 'hijab') {
+      for (let r = 4; r <= 7; r++) {
+        if (dir === 's') { setC(rows, r, 1, 'h'); setC(rows, r, 0, 'o'); }
+        else { setC(rows, r, 1, 'h'); setC(rows, r, 10, 'h'); setC(rows, r, 0, 'o'); setC(rows, r, 11, 'o'); }
+      }
+      if (dir === 'd') { rows[7] = ".ohsssssshho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 'u') { rows[7] = ".ohhhhhhhhho"; rows[8] = ".ohhhhhhhhho"; }
+      if (dir === 's') { rows[7] = ".ohhssssmso."; rows[8] = ".ohhhhhhhho."; }
+    }
+    if (style === 'cap') {
+      for (let r = 0; r <= 2; r++) rows[r] = rows[r].replace(/h/g, 'c');
+      if (dir === 'd') rows[3] = "occcccccccco";
+      if (dir === 's') rows[3] = ".occcccccccc";
+      if (dir === 'u') rows[3] = ".occcccccco.";
+    }
+    if (adult) {
+      if (adult === 'm' && dir === 'd') { setC(rows, 6, 4, 'h'); setC(rows, 6, 5, 'h'); setC(rows, 6, 6, 'h'); setC(rows, 6, 7, 'h'); }
+      if (adult === 'm' && dir === 's') { setC(rows, 7, 6, 'h'); setC(rows, 7, 7, 'h'); }
+      rows = rows.slice(0, 10).concat([rows[9], rows[9]], rows.slice(10, 14), [rows[13], rows[13]], rows.slice(14));
+    }
+    return rows;
+  }
+  PX.charRows = function (def, dir, frame) {
+    const base = dir === 'u' ? (frame ? KID_U_B : KID_U) : dir === 's' ? (frame ? KID_S_B : KID_S) : (frame ? KID_D_B : KID_D);
+    return styleRows(base, dir, def.style, def.adult);
+  };
+  PX.charPal = function (def) {
+    return Object.assign({ o: '#2a1d24', e: '#1b1420', w: '#ffffff', m: '#b4434f', s: '#f1c39b', h: '#3b2416', t: '#4f9ad8', T: '#3576b0', p: '#3b4466', f: '#2b2b33', b: '#ff5fa2', c: '#2e3b8f' }, def.pal || {});
+  };
+  const I = {};
+  const P = (pal, rows) => ({ pal: Object.assign({ o: '#2a1d24', w: '#ffffff', k: '#1b1b1b' }, pal), rows });
+  I.book = P({ r: '#d64545', R: '#a83232', y: '#f6d365' }, ["............",".ooooooooo..",".oRrrrrrrro.",".oRrrrrrrro.",".oRryyyyyro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRrrrrrrro.",".oRwwwwwwwo.","..ooooooooo.","............"]);
+  I.house = P({ r: '#d9534f', R: '#a83a37', y: '#f6e2b3', d: '#8a5a2e', b: '#8fd0ff' }, [".....oo.....","....oRRo....","...oRrrRo...","..oRrrrrRo..",".oRrrrrrrRo.","oooooooooooo",".oyyyyyyyyo.",".oybboyyyyo.",".oybboyoddo.",".oyyyyyoddo.",".oyyyyyoddo.",".oooooooooo."]);
+  I.ball = P({ k: '#222222', g: '#cfd6de' }, ["...oooooo...","..owwwkwwo..",".owwwkkkwwo.","owkwwkkwwkwo","okkwwwwwwkko","owkwwwwwwkwo","owwwkwwkwwwo","owwkkkkkkwgo",".owwkkkkwgo.","..owwwwwgo..","...oooooo...","............"]);
+  I.palette = P({ b: '#e0b07a', r: '#e2483d', y: '#f2b632', g: '#2f9e44', u: '#3a7bd5', B: '#b0844f' }, ["...ooooo....","..obbbbboo..",".obrrbbbbbo.","obbrrbyybbbo","obbbbbyybbBo","obuubbbbbBo.","obuubbbbo...","obbbbbbbbo..",".obggbbbbbo.","..obggbbBBo.","...ooBBBoo..",".....ooo...."]);
+  I.cat = P({ c: '#f0a04b', C: '#c47a2c', p: '#ff9db0', e: '#2f9e44' }, [".o......o...",".oo....oo...",".ocooooco...",".occccccco..","occecccecco.","occccpccccoo",".occcccccco.","..oCcccccCo.",".occcccccccoo",".occcccccco.",".oCCooooCCo.","..oo....oo.."]);
+  I.stories = P({ r: '#d64545', b: '#3a7bd5', g: '#2f9e44', y: '#f6d365' }, ["............","..oooooooo..","..orrrrrro..","..oyyyyyyo..",".ooooooooo..",".obbbbbbbo..",".oyyyyyyyo..","oooooooooo..","ogggggggggo.","oyyyyyyyyyo.","oooooooooooo","............"]);
+  I.swim = P({ b: '#3a8fd9', l: '#9fd8ff', s: '#f1c39b', h: '#3b2416', r: '#e2483d' }, ["............","....ooo.....","...ohhho....","...osssoo...","..osssso....","oosrrrsoo...","lllllllllll.","bbbbbbbbbbbb","blllbbblllbb","bbbbbbbbbbbb","bbllbbbbllbb","bbbbbbbbbbbb"]);
+  I.car = P({ r: '#e2483d', R: '#a83232', b: '#9fd8ff', k: '#2b2b33', g: '#bfc6cf', y: '#f6d365' }, ["............","............","...oooooo...","..orbbbbro..",".orrbbbbrro.","orrrrrrrrrro","oyrrrrrrrrgo","oRRRRRRRRRRo","oookkooookko","...okko.okko","....oo...oo.","............"]);
+  I.pan = P({ g: '#4b4f5c', G: '#2f323b', y: '#f6d365', w: '#ffffff', b: '#8a5a2e' }, ["............","...oooooo...","..oGggggGo..",".oGgwwwwgGo.",".oGwwyywgGo.",".oGwwyywgGo.",".oGgwwwwgGo.","..oGggggGoooo","...oooooobbbo","..........ooo","............","............"]);
+  I.camera = P({ g: '#4b4f5c', G: '#2f323b', b: '#5fb8ff', r: '#e2483d' }, ["............","....oooo....","...oggggo...","oooooooooooo","ogggggggggro","oggooooogggo","oggobbbogggo","oggobwbogggo","oggobbbogggo","oggooooogggo","oGGGGGGGGGGo","oooooooooooo"]);
+  I.openbook = P({ l: '#b9d7f2', b: '#3a7bd5' }, ["............","............",".oooo..oooo.","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","owwwwoowwwwo","owllwoowllwo","obbbbbbbbbbo",".oooooooooo.","............"]);
+  I.laptop = P({ g: '#9aa3b5', G: '#6b7487', s: '#5fb8ff', S: '#3d8fd6' }, ["............","..oooooooo..","..oggggggo..","..ogssSSgo..","..ogsssSgo..","..ogSsssgo..","..oggggggo..","..oooooooo..",".oGGGGGGGGo.","oGgGgGgGgGGo","oooooooooooo","............"]);
+  I.globe = P({ b: '#4aa3ff', B: '#2f7ccf', g: '#3fae4f' }, ["...oooooo...","..obbggbbo..",".obgggbbbbo.","obbgggbbggbo","obbbggbbggbo","obbbbbbbgbbo","obggbbbbbbbo","obgggbbbbbBo",".obgggbbbBo.","..obbbbbBo..","...oooooo...","............"]);
+  I.mic = P({ g: '#9aa3b5', G: '#5b6378', k: '#2f323b' }, ["....oooo....","...ogGgGo...","...oGgGgo...","...ogGgGo...","...oGgGgo...","..oooooooo..","..o.oooo.o..","...o.oo.o...","....oooo....",".....oo.....","...oooooo...","............"]);
+  I.heart = P({ r: '#ff4d6d', R: '#c9184a', l: '#ffb3c1' }, ["............",".ooo...ooo..","orllo.orrRo.","orlrrorrrRo.","orrrrrrrrRo.",".orrrrrrRo..","..orrrrRo...","...orrRo....","....oRo.....",".....o......","............","............"]);
+  I.cake = P({ p: '#ff9db0', w: '#fff4e6', b: '#b07a45', y: '#f6d365', r: '#e2483d' }, ["...y..y..y..","...r..r..r..","...o..o..o..",".oooooooooo.",".opppppppppo",".owpwpwpwpwo",".obbbbbbbbbo",".owwwwwwwwwo",".obbbbbbbbbo",".oooooooooo.","............","............"]);
+  I.tag = P({ y: '#f6d365', Y: '#d9ad2a' }, ["............","....oooooooo","...oyyyyyyyo","..oyyyyyyyyo",".oyowyyyyyyo",".oyooyyyyyyo","..oyyyyyyyyo","...oyyyyyyYo","....oooooooo","............","............","............"]);
+  I.hand = P({ s: '#f1c39b', S: '#d39a6e' }, ["...o.o.o....","..osososo...","..osososo.o.","..osososooso","..ososososo.","..ossssssso.","..osssssSo..","..osssssSo..","...osssSo...","...osssSo...","...ooooo....","............"]);
+  I.question = P({ b: '#7a5cff', B: '#5338d6' }, ["...oooooo...","..obbbbbbo..",".obbooobbbo.",".oboo.obbbo.","..o...obbbo.",".....obbbo..","....obbbo...","....obbo....","....oooo....","....obbo....","....obbo....","....oooo...."]);
+  I.star = P({ y: '#f6d365', Y: '#d9ad2a' }, [".....oo.....",".....oyo....","....oyyo....","ooooyyyyoooo","oyyyyyyyyyYo",".oyyyyyyyYo.","..oyyyyyYo..","..oyyooyYo..",".oyyo..oYYo.",".oyo....oYo.",".oo......oo.","............"]);
+  I.stethoscope = P({ r: '#e2483d', w: '#ffffff' }, ["............","....oooo....","...owwwwo...","..owwrrwwo..","..owrrrrwo..","..owwrrwwo..","...owwwwo...","....oooo....","............","............","............","............"]);
+  I.speaker = P({ g: '#5b6378', y: '#f6d365' }, ["............","......oo....",".....ogo..y.","....oggo.y..","oooogggo..y.","ogggggggo.y.","ogggggggo.y.","oooogggo..y.","....oggo.y..",".....ogo..y.","......oo....","............"]);
+  I.virus = P({ g: '#6bd36b', G: '#3e9e3e', r: '#ff4d6d', k: '#1b1b1b' }, [".o...o...o..","..o..o..o...","...oooooo...","o.oggggggo.o",".oggkggkggo.","ooggggggggoo",".oggrrrrggo.","o.oggggggo.o","...oooooo...","..o..o..o...",".o...o...o..","............"]);
+  I.paper = P({ l: '#b9d7f2', g: '#e6e6e6' }, ["..oooooooo..","..owwwwwwgo.","..owllllwwo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owllllllo.","..owwwwwwwo.","..owlllllwo.","..owwwwwwwo.","..ooooooooo.","............"]);
+  PX.icons = I;
+  PX.draw = function (ctx, rows, pal, x, y, flip) {
+    for (let r = 0; r < rows.length; r++) { const row = rows[r];
+      for (let c = 0; c < row.length; c++) { const ch = row[c]; if (ch === '.' || ch === ' ') continue; const col = pal[ch]; if (!col) continue;
+        ctx.fillStyle = col; ctx.fillRect(flip ? x + (row.length - 1 - c) : x + c, y + r, 1, 1); } }
+  };
+  PX.drawChar = function (ctx, def, dir, frame, x, y) {
+    const d = dir === 'l' || dir === 'r' ? 's' : dir;
+    PX.draw(ctx, PX.charRows(def, d, frame), PX.charPal(def), x, y, dir === 'l');
+  };
+  const cache = {};
+  PX.url = function (name) {
+    if (cache[name]) return cache[name];
+    const ic = I[name]; if (!ic) return '';
+    const w = Math.max(...ic.rows.map(r => r.length)), h = ic.rows.length;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    PX.draw(c.getContext('2d'), ic.rows, ic.pal, 0, 0, false);
+    return (cache[name] = c.toDataURL());
+  };
+  PX.charUrl = function (def, key) {
+    if (cache['ch:' + key]) return cache['ch:' + key];
+    const rows = PX.charRows(def, 'd', 0);
+    const c = document.createElement('canvas'); c.width = 12; c.height = rows.length;
+    PX.draw(c.getContext('2d'), rows, PX.charPal(def), 0, 0, false);
+    return (cache['ch:' + key] = c.toDataURL());
+  };
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+/* «مجلس الحوار» — نسخة الشباب (١٤ سنة): كلامه جيد، ويحتاج طلاقة وقواعد */
+const store = { get(k, d) { try { const v = localStorage.getItem('twMJ:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('twMJ:' + k, JSON.stringify(v)); } catch (e) { } } };
+function Icon({ n, s = 2 }) { const u = PX.url(n); return u ? <img className="px" src={u} alt="" style={{ width: 12 * s, height: 12 * s }} /> : null; }
+
+const TOPICS = [
+  { id: 'phone', ic: 'laptop', t: 'الْهَاتِفُ: صَدِيقٌ أَمْ لِصُّ وَقْتٍ؟',
+    text: ['يَقُولُ يَزَنُ: «هَاتِفِي نَافِذَتِي عَلَى الْعَالَمِ؛ أَتَعَلَّمُ مِنْهُ، وَأُكَلِّمُ أَصْدِقَائِي، وَأُنَظِّمُ دُرُوسِي».', 'وَتَقُولُ أُخْتُهُ سَلْمَى: «لَكِنَّكَ تُمْسِكُهُ أَرْبَعَ سَاعَاتٍ كُلَّ يَوْمٍ، وَلَا تَتَذَكَّرُ شَيْئًا مِمَّا شَاهَدْتَهُ!».', 'سَكَتَ يَزَنُ قَلِيلًا، ثُمَّ قَالَ: «الْمُشْكِلَةُ لَيْسَتْ فِي الْهَاتِفِ… بَلْ فِي الْيَدِ الَّتِي تُمْسِكُهُ».'],
+    words: [['نَافِذَةٌ عَلَى الْعَالَمِ', 'طَرِيقٌ أَرَى مِنْهُ الْعَالَمَ'], ['أُنَظِّمُ', 'أُرَتِّبُ'], ['تُمْسِكُهُ', 'تَحْمِلُهُ بِيَدِكَ']],
+    qs: ['مَاذَا يَفْعَلُ يَزَنُ بِهَاتِفِهِ؟', 'مَا الْمُشْكِلَةُ عِنْدَ سَلْمَى؟', 'مَاذَا قَصَدَ يَزَنُ بِـ«الْيَدِ الَّتِي تُمْسِكُهُ»؟'],
+    big: 'هَلِ الْهَاتِفُ صَدِيقٌ أَمْ لِصُّ وَقْتٍ؟ وَأَيْنَ أَنْتَ بَيْنَ يَزَنَ وَسَلْمَى؟',
+    follow: ['كَمْ سَاعَةً تَقْضِي عَلَى هَاتِفِكَ؟ وَفِي مَاذَا؟', 'مَا أَنْفَعُ شَيْءٍ تَعَلَّمْتَهُ مِنْهُ؟', 'لَوْ أَخَذُوا هَاتِفَكَ أُسْبُوعًا، مَاذَا سَتَفْعَلُ؟', 'هَلْ يَجِبُ أَنْ يُمْنَعَ الْهَاتِفُ فِي الْمَدْرَسَةِ؟ لِمَاذَا؟', 'مَا الْقَاعِدَةُ الَّتِي سَتَضَعُهَا لِأَوْلَادِكَ فِي الْمُسْتَقْبَلِ؟'],
+    gram: { t: 'أَنَّ / لِأَنَّ ← بَعْدَهَا اسْمٌ مَنْصُوبٌ', trick: 'بَعْدَ «أَنَّ» وَ«لِأَنَّ» يَتَغَيَّرُ آخِرُ الِاسْمِ إِلَى فَتْحَةٍ: الْهَاتِفُ ← أَنَّ الْهَاتِفَ · الْوَقْتُ ← لِأَنَّ الْوَقْتَ · وَمَعَ الضَّمِيرِ: أَنَّهُ · أَنَّهَا · أَنَّنِي', ex: ['أَرَى أَنَّ الْهَاتِفَ مُفِيدٌ.', 'لِأَنَّ الْوَقْتَ ثَمِينٌ.', 'أَظُنُّ أَنَّنِي أُبَالِغُ أَحْيَانًا.'],
+      drill: [['أَرَى أَنَّ ___ مُفِيدٌ.', 'الْهَاتِفَ', 'الْهَاتِفُ'], ['لِأَنَّ ___ يَضِيعُ بِسُرْعَةٍ.', 'الْوَقْتَ', 'الْوَقْتُ'], ['أَعْتَقِدُ أَنَّ ___ نَافِعَةٌ.', 'الْأَلْعَابَ', 'الْأَلْعَابُ'], ['أَعْرِفُ أَنَّ ___ يُحِبُّونَ هَوَاتِفَهُمْ.', 'الشَّبَابَ', 'الشَّبَابُ'], ['قَالَتْ سَلْمَى إِنَّ ___ طَوِيلٌ.', 'وَقْتَهُ', 'وَقْتُهُ']] } },
+  { id: 'games', ic: 'ball', t: 'الْأَلْعَابُ الْإِلِكْتُرُونِيَّةُ: تُعَلِّمُ أَمْ تُضَيِّعُ؟',
+    text: ['فَازَ سَامِي فِي مُسَابَقَةِ أَلْعَابٍ عَلَى مُسْتَوَى الْمَدِينَةِ، فَقَالَ لِأَبِيهِ: «أَرَأَيْتَ؟ الْأَلْعَابُ عَلَّمَتْنِي التَّخْطِيطَ وَالْعَمَلَ مَعَ الْفَرِيقِ».', 'ابْتَسَمَ الْأَبُ وَقَالَ: «مَبْرُوكٌ… لَكِنْ مَتَى قَرَأْتَ آخِرَ كِتَابٍ؟ وَمَتَى لَعِبْتَ مَعَ أَصْدِقَائِكَ فِي الْحَدِيقَةِ؟».', 'فَكَّرَ سَامِي طَوِيلًا، ثُمَّ قَالَ: «أُرِيدُ أَنْ أَلْعَبَ… وَلَكِنْ بِقَاعِدَةٍ: سَاعَةٌ لِلشَّاشَةِ، وَسَاعَةٌ لِلْحَيَاةِ».'],
+    words: [['مُسَابَقَةٌ', 'تَنَافُسٌ بَيْنَ لَاعِبِينَ'], ['التَّخْطِيطُ', 'تَرْتِيبُ الْخُطُوَاتِ قَبْلَ الْعَمَلِ'], ['قَاعِدَةٌ', 'نِظَامٌ نَلْتَزِمُ بِهِ']],
+    qs: ['مَاذَا تَعَلَّمَ سَامِي مِنَ الْأَلْعَابِ؟', 'لِمَاذَا سَأَلَهُ أَبُوهُ عَنِ الْكِتَابِ وَالْحَدِيقَةِ؟', 'مَا الْقَاعِدَةُ الَّتِي وَضَعَهَا سَامِي؟'],
+    big: 'هَلِ الْأَلْعَابُ الْإِلِكْتُرُونِيَّةُ تُعَلِّمُنَا أَمْ تُضَيِّعُ وَقْتَنَا؟',
+    follow: ['مَا لُعْبَتُكَ الْمُفَضَّلَةُ؟ صِفْهَا لِمَنْ لَا يَعْرِفُهَا.', 'مَاذَا تَعَلَّمْتَ مِنْهَا حَقًّا؟', 'هَلْ تُغْضِبُكَ لُعْبَةٌ أَحْيَانًا؟ لِمَاذَا؟', 'هَلِ اللَّعِبُ مَعَ أَصْدِقَاءَ عَلَى الْإِنْتَرْنِتْ صَدَاقَةٌ حَقِيقِيَّةٌ؟', 'لَوْ صَمَّمْتَ لُعْبَةً، مَاذَا سَتُعَلِّمُ اللَّاعِبِينَ؟'],
+    gram: { t: 'أَنْ / لَنْ ← بَعْدَهُمَا فِعْلٌ آخِرُهُ فَتْحَةٌ', trick: 'الْفِعْلُ يَنْتَهِي بِضَمَّةٍ: أَلْعَبُ. فَإِذَا جَاءَ قَبْلَهُ «أَنْ» أَوْ «لَنْ» صَارَ آخِرُهُ فَتْحَةً: أُرِيدُ أَنْ أَلْعَبَ · لَنْ أَسْهَرَ · يَجِبُ أَنْ نَتَعَلَّمَ', ex: ['أُرِيدُ أَنْ أَلْعَبَ سَاعَةً.', 'لَنْ أَتْرُكَ دُرُوسِي.', 'يَجِبُ أَنْ نُنَظِّمَ وَقْتَنَا.'],
+      drill: [['أُرِيدُ أَنْ ___ سَاعَةً فَقَطْ.', 'أَلْعَبَ', 'أَلْعَبُ'], ['لَنْ ___ اللَّيْلَةَ.', 'أَسْهَرَ', 'أَسْهَرُ'], ['يَجِبُ أَنْ ___ الْوَقْتَ.', 'نُنَظِّمَ', 'نُنَظِّمُ'], ['أَبِي لَا يُرِيدُ أَنْ ___ كَثِيرًا.', 'أَلْعَبَ', 'أَلْعَبُ'], ['أُحِبُّ أَنْ ___ مَعَ فَرِيقِي.', 'أَفُوزَ', 'أَفُوزُ']] } },
+  { id: 'fame', ic: 'star', t: 'الشُّهْرَةُ: هَلْ يَسْتَحِقُّ الْمَشَاهِيرُ الْمَلَايِينَ؟',
+    text: ['قَرَأَ لُؤَيٌّ أَنَّ لَاعِبًا مَشْهُورًا يَرْبَحُ مِلْيُونَ دُولَارٍ كُلَّ أُسْبُوعٍ، فَقَالَ: «هَذَا عَدْلٌ! كَانَ فَقِيرًا، وَتَعِبَ سَنَوَاتٍ حَتَّى صَارَ نَجْمًا».', 'فَقَالَتْ أُمُّهُ، وَهِيَ مُمَرِّضَةٌ: «وَأَنَا أَعْمَلُ اللَّيْلَ كُلَّهُ لِأُنْقِذَ النَّاسَ… فَلِمَاذَا لَيْسَ لِي جُزْءٌ صَغِيرٌ مِنْ هَذَا الْمَالِ؟».', 'لَمْ يَعْرِفْ لُؤَيٌّ بِمَاذَا يُجِيبُ: هَلْ يَدْفَعُ النَّاسُ لِمَنْ يُفِيدُهُمْ… أَمْ لِمَنْ يُمْتِعُهُمْ؟'],
+    words: [['يَرْبَحُ', 'يَحْصُلُ عَلَى الْمَالِ'], ['نَجْمٌ', 'مَشْهُورٌ جِدًّا'], ['يُنْقِذُ', 'يُخَلِّصُ مِنَ الْخَطَرِ']],
+    qs: ['لِمَاذَا رَأَى لُؤَيٌّ أَنَّ الْأَمْرَ عَدْلٌ؟', 'بِمَاذَا رَدَّتْ أُمُّهُ؟', 'مَا السُّؤَالُ الَّذِي بَقِيَ فِي ذِهْنِهِ؟'],
+    big: 'هَلْ يَسْتَحِقُّ الْمَشَاهِيرُ مَا يَرْبَحُونَ؟ وَمَنْ يَسْتَحِقُّ أَكْثَرَ فِي رَأْيِكَ؟',
+    follow: ['مَنْ أَشْهَرُ شَخْصٍ تُتَابِعُهُ؟ صِفْهُ.', 'هَلْ تُرِيدُ أَنْ تَصِيرَ مَشْهُورًا؟ لِمَاذَا؟', 'مَا الْمِهْنَةُ الَّتِي تَسْتَحِقُّ أَكْبَرَ رَاتِبٍ؟', 'هَلْ لِلشُّهْرَةِ ثَمَنٌ؟ مَا هُوَ؟', 'لَوْ رَبِحْتَ مِلْيُونًا، مَاذَا تَفْعَلُ بِهِ؟'],
+    gram: { t: 'كَانَ / صَارَ / لَيْسَ ← الصِّفَةُ بَعْدَهَا آخِرُهَا فَتْحَةٌ', trick: 'نَقُولُ: اللَّاعِبُ فَقِيرٌ. فَإِذَا جَاءَتْ «كَانَ» أَوْ «صَارَ» أَوْ «لَيْسَ» تَصِيرُ الصِّفَةُ بِالْفَتْحِ: كَانَ اللَّاعِبُ فَقِيرًا · صَارَ نَجْمًا · لَيْسَ هَذَا عَادِلًا', ex: ['كَانَ اللَّاعِبُ فَقِيرًا.', 'صَارَ مَشْهُورًا بَعْدَ سَنَوَاتٍ.', 'لَيْسَ هَذَا عَادِلًا.'],
+      drill: [['صَارَ اللَّاعِبُ ___.', 'مَشْهُورًا', 'مَشْهُورٌ'], ['لَيْسَ هَذَا ___.', 'عَادِلًا', 'عَادِلٌ'], ['كَانَ عَمَلُ الْمُمَرِّضَةِ ___.', 'مُتْعِبًا', 'مُتْعِبٌ'], ['أَصْبَحَ الْيُوتْيُوبَرُ ___.', 'غَنِيًّا', 'غَنِيٌّ'], ['الطَّبِيبُ ___ مِنَ اللَّاعِبِ.', 'أَهَمُّ', 'أَهَمَّ']] } },
+  { id: 'friend', ic: 'heart', t: 'الصَّدَاقَةُ: هَلْ يَكْفِي صَدِيقٌ عَلَى الْإِنْتَرْنِتْ؟',
+    text: ['لِجَادٍ صَدِيقٌ فِي كَنَدَا اسْمُهُ مَازِنُ. يَلْعَبُ مَعَهُ كُلَّ مَسَاءٍ، وَيَحْكِي لَهُ كُلَّ شَيْءٍ، مَعَ أَنَّهُ لَمْ يَرَهُ أَبَدًا.', 'وَفِي يَوْمٍ مَرِضَ جَادٌ، وَبَقِيَ فِي الْبَيْتِ أُسْبُوعًا. أَرْسَلَ مَازِنُ رِسَالَةً: «سَلَامَتُكَ!»… أَمَّا جَارُهُ عِصَامٌ، فَجَاءَ كُلَّ يَوْمٍ بِالدُّرُوسِ وَبِكِيسٍ مِنَ الْبُرْتُقَالِ.', 'قَالَ جَادٌ لِنَفْسِهِ: «مَازِنُ يَفْهَمُنِي أَكْثَرَ… لَكِنَّ عِصَامًا كَانَ هُنَا». فَمَنْ هُوَ الصَّدِيقُ الْحَقِيقِيُّ؟'],
+    words: [['مَعَ أَنَّهُ', 'رَغْمَ أَنَّهُ'], ['سَلَامَتُكَ', 'أَتَمَنَّى لَكَ الشِّفَاءَ'], ['قَالَ لِنَفْسِهِ', 'فَكَّرَ فِي دَاخِلِهِ']],
+    qs: ['كَيْفَ كَانَتْ صَدَاقَةُ جَادٍ وَمَازِنَ؟', 'مَاذَا فَعَلَ عِصَامٌ حِينَ مَرِضَ جَادٌ؟', 'مَا الَّذِي حَيَّرَ جَادًا؟'],
+    big: 'هَلْ يُمْكِنُ أَنْ يَكُونَ صَدِيقُ الْإِنْتَرْنِتْ صَدِيقًا حَقِيقِيًّا؟',
+    follow: ['صِفْ أَقْرَبَ صَدِيقٍ لَكَ: كَيْفَ تَعَرَّفْتَ إِلَيْهِ؟', 'مَا الصِّفَةُ الَّتِي لَا تَقْبَلُهَا فِي صَدِيقٍ؟', 'هَلْ تَعَرَّفْتَ إِلَى أَحَدٍ فِي لُعْبَةٍ أَوْ تَطْبِيقٍ؟', 'مَا الْخَطَرُ فِي صَدَاقَاتِ الْإِنْتَرْنِتْ؟', 'كَيْفَ تَعْرِفُ أَنَّ صَدِيقَكَ صَادِقٌ؟'],
+    gram: { t: 'الْفِعْلُ يُطَابِقُ صَاحِبَهُ', trick: 'هُوَ يَفْهَمُ · هِيَ تَفْهَمُ · هُمْ يَفْهَمُونَ. وَجَمْعُ الْأَشْيَاءِ (الْأَلْعَابُ، الرَّسَائِلُ) نُعَامِلُهُ كَـ«هِيَ»: الْأَلْعَابُ تُضَيِّعُ · الرَّسَائِلُ تَصِلُ', ex: ['الْأَصْدِقَاءُ الْحَقِيقِيُّونَ يَظْهَرُونَ فِي الشِّدَّةِ.', 'صَدِيقَتِي تَحْفَظُ سِرِّي.', 'الرَّسَائِلُ لَا تَكْفِي.'],
+      drill: [['الْأَصْدِقَاءُ الْحَقِيقِيُّونَ ___ فِي الشِّدَّةِ.', 'يَظْهَرُونَ', 'يَظْهَرُ'], ['أُخْتِي ___ سِرِّي.', 'تَحْفَظُ', 'يَحْفَظُ'], ['الْأَلْعَابُ ___ الْوَقْتَ.', 'تُضَيِّعُ', 'يُضَيِّعُونَ'], ['النَّاسُ ___ إِنَّ الصَّدَاقَةَ كَنْزٌ.', 'يَقُولُونَ', 'تَقُولُ'], ['الرَّسَائِلُ ___ بِسُرْعَةٍ.', 'تَصِلُ', 'يَصِلُونَ']] } },
+];
+const PHRASES = ['أَرَى أَنَّ…', 'مِنْ وُجْهَةِ نَظَرِي…', 'لِأَنَّ…', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّ…', 'صَحِيحٌ أَنَّ… لَكِنَّ…', 'أَتَّفِقُ مَعَ… فِي…', 'أَخْتَلِفُ مَعَ… لِأَنَّ…', 'لِذَلِكَ…'];
+const FLUENT = ['فِي الْحَقِيقَةِ…', 'دَعْنِي أُفَكِّرُ…', 'بِعِبَارَةٍ أُخْرَى…', 'مِنْ نَاحِيَةٍ… وَمِنْ نَاحِيَةٍ أُخْرَى…', 'الْمُهِمُّ أَنَّ…', 'مَثَلًا…'];
+const STEPS = [['read', 'أَقْرَأُ', 'openbook', 8], ['gram', 'قَاعِدَةُ الْمَجْلِسِ', 'question', 7], ['talk', 'أَتَحَاوَرُ', 'mic', 10], ['rounds', 'ثَلَاثُ جَوْلَاتٍ ٤/٣/٢', 'star', 10], ['write', 'أَكْتُبُ', 'paper', 7], ['review', 'الْمُرَاجَعَةُ', 'heart', 3]];
+const CATS = ['عَامِّيَّةٌ', 'آخِرُ الِاسْمِ بَعْدَ أَنَّ', 'آخِرُ الْفِعْلِ بَعْدَ أَنْ/لَنْ', 'بَعْدَ كَانَ/صَارَ/لَيْسَ', 'تَذْكِيرٌ وَتَأْنِيثٌ', 'كَلِمَةٌ نَاقِصَةٌ', 'أُخْرَى'];
+const RATES = ['فَصِيحٌ طَلِقٌ', 'فَصِيحٌ مُتَقَطِّعٌ', 'تَوَقُّفٌ-بَحْثٌ'];
+
+function Rate({ st, set, k }) { const v = (st.rate || {})[k]; return <div className="row wrapf" style={{ gap: 6 }}><span className="small mute">تَقْيِيمُ الْمُعَلِّمِ:</span>{RATES.map((r, i) => <button key={i} className={'chip' + (v === i ? ' on' : '')} onClick={() => set(s => ({ ...s, rate: { ...(s.rate || {}), [k]: i } }))}>{r}</button>)}</div>; }
+
+function Read({ T }) {
+  const [hide, setHide] = useState(false);
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="card naskh" style={{ fontSize: 23, lineHeight: 2.2 }}>{T.text.map((p, i) => <p key={i} style={{ marginBottom: 8 }}>{p}</p>)}</div>
+    <div className="card col" style={{ gap: 6 }}><div className="row between"><b>كَلِمَاتٌ</b><button className="btn ghost sm" onClick={() => setHide(!hide)}>{hide ? 'أَظْهِرِ الْمَعَانِيَ' : 'أَخْفِ الْمَعَانِيَ: يَشْرَحُهَا الطَّالِبُ'}</button></div>
+      <div className="row wrapf" style={{ gap: 8 }}>{T.words.map(([w, m]) => <span key={w} className="chip naskh" style={{ fontSize: 19 }}><b>{w}</b>{hide ? '' : ' = ' + m}</span>)}</div></div>
+    <div className="card col" style={{ gap: 6 }}><b>أَسْئِلَةُ الْفَهْمِ (شَفَهِيًّا، بِجُمَلٍ كَامِلَةٍ)</b>{T.qs.map((q, i) => <div key={i} className="naskh" style={{ fontSize: 20 }}>{i + 1}. {q}</div>)}</div>
+  </div>;
+}
+function Gram({ T, st, set }) {
+  const G = T.gram; const [ans, setAns] = useState({}); const opts = React.useMemo(() => G.drill.map(d => Math.random() < .5 ? [d[1], d[2]] : [d[2], d[1]]), [T.id]);
+  const ok = Object.entries(ans).filter(([i, v]) => v === G.drill[i][1]).length;
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="card col" style={{ gap: 8, background: 'var(--acc-soft)' }}><b className="h2 naskh">{G.t}</b><div className="naskh" style={{ fontSize: 21, lineHeight: 2 }}>{G.trick}</div>
+      <div className="col" style={{ gap: 2 }}>{G.ex.map(e => <span key={e} className="naskh" style={{ fontSize: 20, color: 'var(--acc)' }}>{e}</span>)}</div></div>
+    <div className="card col" style={{ gap: 8 }}><b>تَمْرِينٌ سَرِيعٌ: اخْتَرِ الصَّحِيحَ، ثُمَّ اقْرَأِ الْجُمْلَةَ كَامِلَةً بِصَوْتٍ عَالٍ</b>
+      {G.drill.map((d, i) => <div key={i} className="row wrapf" style={{ gap: 8 }}><span className="naskh" style={{ fontSize: 21 }}>{ans[i] ? d[0].replace('___', ans[i]) : d[0]}</span>
+        {!ans[i] ? opts[i].map(o => <button key={o} data-gd={o === d[1] ? 'r' : 'w'} className="chip naskh" style={{ fontSize: 19 }} onClick={() => setAns(a => ({ ...a, [i]: o }))}>{o}</button>) : <b style={{ color: ans[i] === d[1] ? 'var(--good)' : '#ef4444' }}>{ans[i] === d[1] ? '✓' : '✗ الصَّوَابُ: ' + d[1]}</b>}</div>)}
+      {Object.keys(ans).length === G.drill.length && <div className="note ok">{ok} / {G.drill.length}</div>}
+    </div>
+    <div className="note">{'هَذِهِ الْقَاعِدَةُ هِيَ «عَيْنُ الْمُعَلِّمِ» فِي بَاقِي الْمَجْلِسِ: كُلَّمَا أَخْطَأَ فِيهَا الطَّالِبُ يُسَجِّلُهَا فِي السِّجِلِّ بِصَمْتٍ.'}</div>
+  </div>;
+}
+function Talk({ T, st, set }) {
+  const [n, setN] = useState(0), [fl, setFl] = useState(false); const used = st.used || {};
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="card center naskh" style={{ fontSize: 27, padding: 18 }}>{T.big}</div>
+    <div className="card col" style={{ gap: 6, background: '#fef9c3', color: '#1b1b1b' }}><b>لِلْمُعَلِّمِ: أَسْئِلَةُ مُتَابَعَةٍ (اخْتَرْ مَا يُنَاسِبُ جَوَابَهُ)</b>
+      {T.follow.slice(0, n).map((q, i) => <div key={i} className="naskh" style={{ fontSize: 20 }}>{i + 1}. {q}</div>)}
+      {n < T.follow.length && <button data-fol className="btn sm" style={{ alignSelf: 'flex-start' }} onClick={() => setN(n + 1)}>سُؤَالٌ آخَرُ ←</button>}
+      <span className="small">{'أَسْئِلَةٌ تُعَمِّقُ: «أَعْطِنِي مِثَالًا» · «مَاذَا تَقْصِدُ بِـ…؟» · «وَمَا رَأْيُكَ فِيمَنْ يَقُولُ الْعَكْسَ؟»'}</span></div>
+    <div className="card col" style={{ gap: 6 }}><b>{'عِبَارَاتُ الرَّأْيِ: يَنْقُرُهَا الْمُعَلِّمُ حِينَ يَسْتَعْمِلُهَا الطَّالِبُ'}</b>
+      <div className="row wrapf" style={{ gap: 6 }}>{PHRASES.map(p => <button key={p} className={'chip naskh' + (used[p] ? ' on' : '')} style={{ fontSize: 18 }} onClick={() => set(s => ({ ...s, used: { ...(s.used || {}), [p]: ((s.used || {})[p] || 0) + 1 } }))}>{p}{used[p] ? ' ×' + used[p] : ''}</button>)}</div>
+      <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => setFl(!fl)}>{fl ? 'أَخْفِ جُسُورَ الطَّلَاقَةِ' : 'جُسُورُ الطَّلَاقَةِ: بَدَلَ «يَعْنِي… إِمْ…»'}</button>
+      {fl && <div className="row wrapf" style={{ gap: 6 }}>{FLUENT.map(p => <span key={p} className="chip naskh" style={{ fontSize: 18 }}>{p}</span>)}</div>}</div>
+    <Rate st={st} set={set} k="talk" />
+  </div>;
+}
+function Rounds({ T, st, set }) {
+  const DUR = [240, 180, 120]; const [r, setR] = useState(0), [left, setLeft] = useState(DUR[0]), [on, setOn] = useState(false);
+  const cnt = st.rounds || [{ p: 0, a: 0 }, { p: 0, a: 0 }, { p: 0, a: 0 }];
+  useEffect(() => { if (!on) return; const iv = setInterval(() => setLeft(l => { if (l <= 1) { setOn(false); return 0; } return l - 1; }), 1000); return () => clearInterval(iv); }, [on]);
+  const bump = k => set(s => { const c = (s.rounds || [{ p: 0, a: 0 }, { p: 0, a: 0 }, { p: 0, a: 0 }]).map(x => ({ ...x })); c[r][k]++; return { ...s, rounds: c }; });
+  const mm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="note">{'الْفِكْرَةُ نَفْسُهَا ثَلَاثَ مَرَّاتٍ، وَالْوَقْتُ يَقِلُّ: ٤ دَقَائِقَ ← ٣ ← ٢. فِي كُلِّ مَرَّةٍ يَقُولُ رَأْيَهُ مَعَ قِصَّةٍ أَوْ مِثَالٍ مِنْ حَيَاتِهِ… وَيَزِيدُ الطَّلَاقَةَ وَيُقَلِّلُ التَّوَقُّفَ.'}</div>
+    <div className="row center" style={{ gap: 8 }}>{[0, 1, 2].map(k => <button key={k} className={'chip' + (r === k ? ' on' : '')} onClick={() => { setR(k); setLeft(DUR[k]); setOn(false); }}>الْجَوْلَةُ {k + 1} ({DUR[k] / 60} د)</button>)}</div>
+    <div className="card col center" style={{ gap: 8 }}><b style={{ fontSize: 64, color: left <= 20 && on ? '#ef4444' : 'var(--acc)', fontFamily: 'monospace' }}>{mm(left)}</b>
+      <div className="row" style={{ gap: 8 }}><button data-rgo className="btn lg" onClick={() => setOn(!on)}>{on ? 'إِيقَافٌ مُؤَقَّتٌ' : 'ابْدَأْ'}</button><button className="btn ghost" onClick={() => { setLeft(DUR[r]); setOn(false); }}>↺</button></div></div>
+    <div className="card col" style={{ gap: 8 }}><b>{'عَدَّادُ الْمُعَلِّمِ فِي هَذِهِ الْجَوْلَةِ (يَنْقُرُ بِصَمْتٍ)'}</b>
+      <div className="row wrapf" style={{ gap: 8 }}><button data-cnt="p" className="btn ghost" onClick={() => bump('p')}>تَوَقُّفٌ / «يَعْنِي» +١</button><button className="btn ghost" onClick={() => bump('a')}>عَامِّيَّةٌ / خَطَأُ قَاعِدَةٍ +١</button></div>
+      <div className="row wrapf" style={{ gap: 8 }}>{cnt.map((c, k) => <span key={k} className="pill" style={{ fontSize: 16 }}>جَوْلَةٌ {k + 1}: تَوَقُّفٌ {c.p} · أَخْطَاءٌ {c.a}</span>)}</div>
+      <span className="small mute">{'يَرَى الطَّالِبُ بِعَيْنِهِ أَنَّ الْأَرْقَامَ تَقِلُّ مِنْ جَوْلَةٍ إِلَى جَوْلَةٍ.'}</span></div>
+    <Rate st={st} set={set} k="rounds" />
+  </div>;
+}
+function Write({ T, st, set }) {
+  const [sc, setSc] = useState(true); const w = st.write || {};
+  const SC = ['أَرَى أَنَّ…', 'لِأَنَّ…', 'وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّنِي…', 'صَحِيحٌ أَنَّ… لَكِنَّ…', 'لِذَلِكَ…'];
+  const ta = { fontSize: 21, padding: 10, borderRadius: 10, border: '3px solid var(--edge)', fontFamily: 'Noto Naskh Arabic', background: 'var(--card2)', color: 'var(--ink)', width: '100%' };
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="row between wrapf"><b>{'فِقْرَةٌ مِنْ خَمْسِ جُمَلٍ عَنْ:'} <span className="naskh">«{T.t}»</span></b><button className="btn ghost sm" onClick={() => setSc(!sc)}>{sc ? 'أَخْفِ الْهَيْكَلَ' : 'أَظْهِرِ الْهَيْكَلَ'}</button></div>
+    {sc && <div className="row wrapf" style={{ gap: 6 }}>{SC.map((x, i) => <span key={i} className="chip naskh" style={{ fontSize: 18 }}>{i + 1}. {x}</span>)}</div>}
+    <b className="small">{'١) فِقْرَةُ الطَّالِبِ (يَكْتُبُهَا وَحْدَهُ، ثُمَّ يَقْرَؤُهَا بِصَوْتٍ عَالٍ)'}</b>
+    <textarea data-w1 dir="rtl" rows={6} style={ta} value={w.a || ''} onChange={e => set(s => ({ ...s, write: { ...(s.write || {}), a: e.target.value } }))} />
+    <b className="small">{'٢) النُّسْخَةُ الْأَفْصَحُ (يَكْتُبَانِهَا مَعًا: نَفْسُ الْأَفْكَارِ، قَوَاعِدُ صَحِيحَةٌ، كَلِمَاتٌ أَقْوَى)'}</b>
+    <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => set(s => ({ ...s, write: { ...(s.write || {}), b: (s.write || {}).a || '' } }))}>انْسَخِ الْفِقْرَةَ لِنُحَسِّنَهَا</button>
+    <textarea data-w2 dir="rtl" rows={6} style={ta} value={w.b || ''} onChange={e => set(s => ({ ...s, write: { ...(s.write || {}), b: e.target.value } }))} />
+    <div className="note">{'ثُمَّ يَقْرَأُ الطَّالِبُ النُّسْخَةَ الْأَفْصَحَ مَرَّتَيْنِ: مَرَّةً مِنَ الشَّاشَةِ، وَمَرَّةً دُونَ أَنْ يَنْظُرَ.'}</div>
+    <Rate st={st} set={set} k="write" />
+  </div>;
+}
+function Review({ T, st }) {
+  const log = st.log || []; const r = st.rounds || []; const used = Object.keys(st.used || {});
+  return <div className="col" style={{ gap: 10 }}>
+    <div className="card col" style={{ gap: 6 }}><b>{'أَخْطَاءُ الْمَجْلِسِ وَصَوَابُهَا'}</b>{log.length ? log.map((e, i) => <div key={i} className="row wrapf naskh" style={{ gap: 8, fontSize: 20 }}><span className="pill">{e.c}</span><s style={{ color: '#ef4444' }}>{e.w}</s><span>←</span><b style={{ color: 'var(--good)' }}>{e.r}</b></div>) : <span className="mute">{'لَمْ يُسَجَّلْ شَيْءٌ.'}</span>}</div>
+    {r.length > 0 && <div className="card row wrapf" style={{ gap: 8 }}><b>الطَّلَاقَةُ:</b>{r.map((c, k) => <span key={k} className="pill">جَوْلَةٌ {k + 1}: تَوَقُّفٌ {c.p} · أَخْطَاءٌ {c.a}</span>)}</div>}
+    {used.length > 0 && <div className="card row wrapf" style={{ gap: 6 }}><b>عِبَارَاتٌ اسْتَعْمَلَهَا:</b>{used.map(u => <span key={u} className="chip naskh">{u}</span>)}</div>}
+    <div className="card center naskh" style={{ fontSize: 24, background: 'var(--acc-soft)' }}>{'الْخِتَامُ: قُلْ رَأْيَكَ فِي «'}{T.t}{'» مَرَّةً أَخِيرَةً… دُونَ أَنْ تَنْظُرَ إِلَى شَيْءٍ.'}</div>
+  </div>;
+}
+function Log({ st, set, close }) {
+  const [c, setC] = useState(CATS[0]), [w, setW] = useState(''), [r, setR] = useState('');
+  const inp = { fontSize: 19, padding: '6px 10px', borderRadius: 8, border: '2px solid var(--edge)', fontFamily: 'Noto Naskh Arabic', flex: '1 1 200px' };
+  return <div style={{ position: 'fixed', inset: 0, background: 'rgba(5,6,15,.7)', zIndex: 60, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '40px 12px', overflow: 'auto' }} onClick={close}>
+    <div className="card col" style={{ width: 'min(760px,100%)', gap: 8 }} onClick={e => e.stopPropagation()}>
+      <div className="row between"><b className="h2">{'سِجِلُّ الْمُعَلِّمِ (بِصَمْتٍ)'}</b><button className="btn ghost sm" onClick={close}>✕</button></div>
+      <div className="row wrapf" style={{ gap: 6 }}>{CATS.map(x => <button key={x} className={'chip' + (c === x ? ' on' : '')} onClick={() => setC(x)}>{x}</button>)}</div>
+      <div className="row wrapf" style={{ gap: 6 }}><input data-lw style={inp} value={w} onChange={e => setW(e.target.value)} placeholder="مَا قَالَهُ" /><input data-lr style={inp} value={r} onChange={e => setR(e.target.value)} placeholder="الصَّوَابُ" />
+        <button data-ladd className="btn" disabled={!w.trim()} onClick={() => { set(s => ({ ...s, log: [...(s.log || []), { c, w: w.trim(), r: r.trim() }] })); setW(''); setR(''); }}>سَجِّلْ</button></div>
+      {(st.log || []).map((e, i) => <div key={i} className="row between naskh" style={{ fontSize: 18 }}><span><span className="pill">{e.c}</span> {e.w} ← <b>{e.r}</b></span><button className="btn ghost sm" onClick={() => set(s => ({ ...s, log: s.log.filter((_, k) => k !== i) }))}>✕</button></div>)}
+    </div></div>;
+}
+function App() {
+  const [st, setSt] = useState(() => store.get('st', {})), [view, setView] = useState(null), [step, setStep] = useState('read'), [lg, setLg] = useState(false), [sure, setSure] = useState(false);
+  useEffect(() => store.set('st', st), [st]);
+  useEffect(() => { document.body.className = 'theme-boy'; const b = document.getElementById('boot'); if (b) b.style.display = 'none'; }, []);
+  const T = TOPICS.find(t => t.id === (view || st.topic));
+  const S = { read: Read, gram: Gram, talk: Talk, rounds: Rounds, write: Write, review: Review }[step];
+  return <div className="wrap" style={{ maxWidth: 1050, paddingBottom: 40 }}>
+    <div className="row between wrapf" style={{ marginTop: 8 }}><div><b className="h1" style={{ fontSize: 30 }}>مَجْلِسُ <span style={{ color: 'var(--acc)' }}>الْحِوَارِ</span></b><div className="small mute">{'قَضِيَّةٌ مِنْ حَيَاتِكَ ← نَقْرَأُ ← قَاعِدَةٌ وَاحِدَةٌ ← نَتَحَاوَرُ ← نَتَكَلَّمُ بِطَلَاقَةٍ ← نَكْتُبُ'}</div></div>
+      <div className="row" style={{ gap: 6 }}><button data-log className="btn" onClick={() => setLg(true)}>سِجِلُّ الْمُعَلِّمِ ({(st.log || []).length})</button>{sure ? <><button className="btn" onClick={() => { setSt({}); setSure(false); setView(null); }}>امْسَحْ كُلَّ شَيْءٍ</button><button className="btn ghost" onClick={() => setSure(false)}>تَرَاجُعٌ</button></> : <button className="btn ghost" onClick={() => setSure(true)}>مَجْلِسٌ جَدِيدٌ</button>}</div></div>
+    {!T ? <div className="col" style={{ gap: 10, marginTop: 14 }}><div className="note">{'الطَّالِبُ يَخْتَارُ الْقَضِيَّةَ.'}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 12 }}>{TOPICS.map(t => <button key={t.id} data-topic={t.id} className="card col center" style={{ gap: 8, minHeight: 150 }} onClick={() => { setView(t.id); setSt(s => ({ ...s, topic: t.id })); setStep('read'); }}><Icon n={t.ic} s={4} /><b className="naskh" style={{ fontSize: 21 }}>{t.t}</b><span className="small mute">{t.gram.t}</span></button>)}</div></div>
+      : <div className="col" style={{ gap: 10, marginTop: 12 }}>
+        <div className="row between wrapf"><b className="h2 naskh row" style={{ gap: 8 }}><Icon n={T.ic} s={3} /> {T.t}</b><button className="btn ghost sm" onClick={() => { setView(null); setSt(s => ({ ...s, topic: null })); }}>← الْقَضَايَا</button></div>
+        <div className="row wrapf" style={{ gap: 6 }}>{STEPS.map(([k, t, ic, m], i) => <button key={k} data-step={k} className={'chip' + (step === k ? ' on' : '')} style={{ fontSize: 16 }} onClick={() => setStep(k)}><Icon n={ic} s={1.8} /> {i + 1}. {t} <span className="small mute">{m}د</span></button>)}</div>
+        <S T={T} st={st} set={setSt} key={T.id + step} />
+      </div>}
+    {lg && <Log st={st} set={setSt} close={() => setLg(false)} />}
+  </div>;
+}
+class Boundary extends React.Component { constructor(p) { super(p); this.state = { e: null }; } static getDerivedStateFromError(e) { return { e }; } componentDidCatch(e) { window.__showErr && window.__showErr('React: ' + e.message); } render() { return this.state.e ? <div className="wrap card">حدث خطأ — أعد التحميل</div> : this.props.children; } }
+ReactDOM.createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>);
+</script>
+</body>
+</html>

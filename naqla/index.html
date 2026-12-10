@@ -587,7 +587,7 @@ $('#v-money').addEventListener('click',e=>{const c=e.target.closest('[data-mc]')
   const r=e.target.closest('[data-m]');if(r){openMoney(S.money.find(m=>m.id===r.dataset.m))}});
 
 /* ---------- الحفظ على Google Drive (عبر Apps Script) ---------- */
-const SCRIPT_URL='';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbx0CMksd2E3LgcZUQvjlJXJj6yOvrCK3gAX_ewixjXRKJQw5wNRXWs_jUN0m4SfFY--/exec';
 let cfg={url:SCRIPT_URL,key:''};try{Object.assign(cfg,JSON.parse(localStorage.getItem('naqla-cfg')||'{}'));if(SCRIPT_URL)cfg.url=SCRIPT_URL}catch(e){}
 let base='',dirty=false,saving=false,stimer=null,raw={};
 const syncS=(st,t)=>{$('#syncb').className='syncb '+st;$('#syncT').textContent=t};

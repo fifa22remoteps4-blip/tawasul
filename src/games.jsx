@@ -576,7 +576,13 @@ function GameHub({
             fontSize: 20
           }}>{x.t}</span><span className="small" style={{
             opacity: .75
-          }}>{x.d}</span></button>)}</div>}
+          }}>{x.d}</span></button>)}{bank.dir && <a className="gh-pick naskh" href="https://fifa22remoteps4-blip.github.io/tawasul/sayyara/" target="_blank" rel="noopener" style={{
+          textDecoration: 'none'
+        }}><Icon n="car" s={5} /><span style={{
+            fontSize: 20
+          }}>سَيَّارَةُ الْحَيِّ</span><span className="small" style={{
+            opacity: .75
+          }}>ثُلَاثِيَّةُ الْأَبْعَادِ · رَابِطٌ لِلطَّالِبِ</span></a>}</div>}
         {!g && <div className="naskh small" style={{
         textAlign: 'center',
         opacity: .8

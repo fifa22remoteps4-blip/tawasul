@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>سيارة الحي · تواصل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF66C4;--lime:#9EFF1F;--ink:#1d1424;--card:#fffaf4;--edge:#2a1d24;--sky:#bfe6ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;color:var(--ink)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.naskh{font-family:"Noto Naskh Arabic","Baloo Bhaijaan 2",serif}
+.btn{font:inherit;font-weight:800;border:3px solid var(--edge);border-radius:14px;padding:10px 18px;background:var(--lime);color:var(--ink);box-shadow:3px 3px 0 var(--edge);cursor:pointer;font-size:18px}
+.btn.pink{background:var(--pink);color:#fff}.btn.ghost{background:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.btn:disabled{opacity:.45}
+.overlay{position:fixed;inset:0;background:rgba(29,20,36,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.panel{background:var(--card);border:4px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--edge);padding:18px;max-width:760px;width:100%;max-height:calc(100vh - 32px);overflow:auto}
+h1{margin:0 0 6px;font-size:30px}h2{margin:0 0 8px;font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center}
+.chip{font:inherit;font-weight:800;border:3px solid var(--edge);border-radius:999px;padding:6px 16px;background:#fff;cursor:pointer;font-size:18px}
+.chip.on{background:var(--pink);color:#fff}
+input.name{font:inherit;font-size:22px;padding:8px 12px;border:3px solid var(--edge);border-radius:12px;width:220px;text-align:center}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.mcard{border:3px solid var(--edge);border-radius:14px;background:#fff;padding:10px;cursor:pointer;text-align:center;font-weight:800;box-shadow:3px 3px 0 var(--edge)}
+.mcard .n{font-size:26px;color:var(--pink)}.mcard .stars{font-size:20px;color:#f59e0b;min-height:24px}
+.mcard .t{font-size:15px}
+#task{position:fixed;top:10px;right:10px;left:10px;z-index:10;display:flex;justify-content:center;pointer-events:none}
+#task .box{pointer-events:auto;background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:4px 4px 0 var(--edge);padding:8px 14px;max-width:720px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#task .instr{font-size:24px;line-height:1.7;flex:1 1 260px;min-width:0}
+#task .hidden{font-size:18px;opacity:.75}
+#hud{position:fixed;top:10px;left:12px;z-index:11;display:flex;gap:8px}
+#msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:15;background:var(--card);border:4px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);padding:16px 22px;font-size:26px;text-align:center;display:none;max-width:90vw}
+#pad{position:fixed;bottom:14px;left:0;right:0;z-index:10;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none;direction:ltr}
+#pad .grp{display:flex;gap:10px;pointer-events:auto}
+#pad button{width:74px;height:74px;border-radius:50%;border:4px solid var(--edge);background:rgba(255,255,255,.88);font-size:30px;font-weight:900;box-shadow:3px 3px 0 var(--edge);touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button.on{background:var(--lime)}
+#pad button.gas{background:rgba(158,255,31,.9)}
+.read-note{font-size:16px;opacity:.8;margin-top:6px}
+.big{font-size:28px;line-height:1.8}
+.stars-big{font-size:40px;color:#f59e0b;letter-spacing:4px}
+@media (max-width:640px){#task{top:8px;right:8px;left:8px}#task .box{width:100%}#hud{top:auto;bottom:104px;left:12px}#task .instr{font-size:19px}#pad button{width:64px;height:64px;font-size:26px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><button class="btn ghost" id="menuBtn" style="display:none">الْمَهَامُّ</button></div>
+<div id="task" style="display:none"><div class="box"></div></div>
+<div id="msg" class="naskh"></div>
+<div id="pad" style="display:none">
+  <div class="grp"><button id="bL" aria-label="يسار">◀</button><button id="bR" aria-label="يمين">▶</button></div>
+  <div class="grp"><button id="bB" aria-label="رجوع">▼</button><button id="bF" class="gas" aria-label="تقدم">▲</button></div>
+</div>
+<div class="overlay" id="ov"><div class="panel" id="pv"></div></div>
+
+<script>/*THREE*/</script>
+<script>
+(function(){
+'use strict';
+/* ---------- state ---------- */
+const LS='tawasul-car:';
+const ls={get(k,d){try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}};
+let ME=ls.get('me',{name:'',g:'m'});
+let STARS=ls.get('stars',{});
+const G=(m,f)=>ME.g==='f'?f:m;
+const FEM={'اذْهَبْ':'اذْهَبِي','تَقَدَّمْ':'تَقَدَّمِي','خُذِ':'خُذِي','ارْجِعْ':'ارْجِعِي','يَمِينِكَ':'يَمِينِكِ','يَسَارِكَ':'يَسَارِكِ','أَمَامَكَ':'أَمَامَكِ','جَدُّكَ':'جَدُّكِ','بَيْتِكَ':'بَيْتِكِ'};
+const gtext=t=>ME.g!=='f'?t:Object.keys(FEM).reduce((s,k)=>s.split(k).join(FEM[k]),t);
+
+/* ---------- places ---------- */
+// x: + is right of the car at start (car faces -z = north). ring = where to stop.
+const P={
+ home:{n:'الْبَيْتُ',gen:'الْبَيْتِ',dem:'هَذَا',f:0,ring:[0,8]},
+ bakery:{n:'الْمَخْبَزُ',gen:'الْمَخْبَزِ',dem:'هَذَا',f:0,ring:[5,-20]},
+ shop:{n:'الدُّكَّانُ',gen:'الدُّكَّانِ',dem:'هَذَا',f:0,ring:[-5,-26]},
+ hosp:{n:'الْمُسْتَشْفَى',gen:'الْمُسْتَشْفَى',dem:'هَذَا',f:0,ring:[-52,-45]},
+ mosque:{n:'الْمَسْجِدُ',gen:'الْمَسْجِدِ',dem:'هَذَا',f:0,ring:[52,-95]},
+ school:{n:'الْمَدْرَسَةُ',gen:'الْمَدْرَسَةِ',dem:'هَذِهِ',f:1,ring:[-52,-95]},
+ park:{n:'الْحَدِيقَةُ',gen:'الْحَدِيقَةِ',dem:'هَذِهِ',f:1,ring:[0,-148]}
+};
+const MISSIONS=[
+ {t:'الْمَخْبَزُ',legs:['bakery'],text:'اذْهَبْ إِلَى الْمَخْبَزِ. الْمَخْبَزُ قَرِيبٌ، عَلَى يَمِينِكَ.'},
+ {t:'الدُّكَّانُ',legs:['shop'],text:'اذْهَبْ إِلَى الدُّكَّانِ. الدُّكَّانُ قَرِيبٌ، عَلَى يَسَارِكَ.'},
+ {t:'الْحَدِيقَةُ',legs:['park'],text:'اذْهَبْ إِلَى الْحَدِيقَةِ. الْحَدِيقَةُ بَعِيدَةٌ، أَمَامَكَ.'},
+ {t:'الْمُسْتَشْفَى',legs:['hosp'],text:'اذْهَبْ إِلَى الْمُسْتَشْفَى. تَقَدَّمْ قَلِيلًا، ثُمَّ اذْهَبْ يَسَارًا. الْمُسْتَشْفَى بَعِيدٌ.'},
+ {t:'الْمَسْجِدُ',legs:['mosque'],text:'اذْهَبْ إِلَى الْمَسْجِدِ. تَقَدَّمْ كَثِيرًا، ثُمَّ اذْهَبْ يَمِينًا. الْمَسْجِدُ بَعِيدٌ.'},
+ {t:'الْمَدْرَسَةُ',legs:['school'],text:'اذْهَبْ إِلَى الْمَدْرَسَةِ. تَقَدَّمْ كَثِيرًا، ثُمَّ اذْهَبْ يَسَارًا. الْمَدْرَسَةُ بَعِيدَةٌ.'},
+ {t:'لُغْزٌ ١',legs:['shop'],text:'اذْهَبْ إِلَى الْمَكَانِ الْقَرِيبِ الَّذِي عَلَى يَسَارِكَ.'},
+ {t:'لُغْزٌ ٢',legs:['park'],text:'اذْهَبْ إِلَى الْمَكَانِ الْبَعِيدِ الَّذِي أَمَامَكَ.'},
+ {t:'خُبْزٌ لِلْبَيْتِ',legs:['bakery','home'],text:'خُذِ الْخُبْزَ مِنَ الْمَخْبَزِ، ثُمَّ ارْجِعْ إِلَى الْبَيْتِ.'},
+ {t:'مِشْوَارَانِ',legs:['shop','mosque'],text:'اذْهَبْ إِلَى الدُّكَّانِ، ثُمَّ اذْهَبْ إِلَى الْمَسْجِدِ.'},
+ {t:'دَوَاءٌ لِجَدِّي',legs:['hosp','home'],text:'جَدُّكَ يُرِيدُ دَوَاءً: اذْهَبْ إِلَى الْمُسْتَشْفَى، ثُمَّ ارْجِعْ إِلَى الْبَيْتِ.'},
+ {t:'جَوْلَةُ الْحَيِّ',legs:['school','park','home'],text:'اذْهَبْ إِلَى الْمَدْرَسَةِ، ثُمَّ إِلَى الْحَدِيقَةِ، ثُمَّ ارْجِعْ إِلَى بَيْتِكَ.'}
+];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ---------- three scene ---------- */
+const canvas=document.getElementById('c');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){document.getElementById('pv').innerHTML='<h2>جِهَازُكَ لَا يَعْرِضُ الْأَلْعَابَ ثُلَاثِيَّةَ الْأَبْعَادِ.</h2><p>جَرِّبْ مُتَصَفِّحَ «كُرُوم» عَلَى حَاسُوبٍ أَوْ هَاتِفٍ حَدِيثٍ.</p>';return;}
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xbfe6ff);
+scene.fog=new THREE.Fog(0xbfe6ff,90,240);
+const cam=new THREE.PerspectiveCamera(60,1,.5,500);
+scene.add(new THREE.HemisphereLight(0xffffff,0x88aa66,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(40,80,30);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,far:300});
+scene.add(sun);
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+const box=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m};
+// ground + roads
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,300),M(0x8fd16a));ground.rotation.x=-Math.PI/2;ground.position.z=-70;ground.receiveShadow=true;scene.add(ground);
+const road=(w,l,x,z,rot)=>{const r=new THREE.Mesh(new THREE.PlaneGeometry(w,l),M(0x4b5563));r.rotation.x=-Math.PI/2;r.rotation.z=rot||0;r.position.set(x,.02,z);r.receiveShadow=true;scene.add(r);
+  const n=Math.floor(l/8);for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.PlaneGeometry(.5,3.5),M(0xfff1a6));s.rotation.x=-Math.PI/2;s.rotation.z=rot||0;const o=-l/2+4+i*8;if(rot)s.position.set(x+o,.04,z);else s.position.set(x,.04,z+o);scene.add(s);}};
+road(12,200,0,-55);road(12,128,0,-45,Math.PI/2);road(12,128,0,-95,Math.PI/2);
+// sidewalks look
+box(1,.3,190,0xd6d3cc,-6.5,.15,-60);box(1,.3,190,0xd6d3cc,6.5,.15,-60);
+const SOLID=[];
+const solid=(x,z,w,d)=>SOLID.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});
+// label sprites (Arabic text on canvas)
+function label(text,x,y,z,bg){const cv=document.createElement('canvas');cv.width=512;cv.height=160;const g=cv.getContext('2d');
+  g.fillStyle=bg||'#ffffff';g.strokeStyle='#2a1d24';g.lineWidth=10;g.beginPath();if(g.roundRect)g.roundRect(6,6,500,148,30);else g.rect(6,6,500,148);g.fill();g.stroke();
+  g.fillStyle='#2a1d24';g.direction='rtl';g.textAlign='center';g.textBaseline='middle';g.font='bold 72px "Noto Naskh Arabic","Baloo Bhaijaan 2",Arial';g.fillText(text,256,88);
+  const tex=new THREE.CanvasTexture(cv);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:true}));sp.scale.set(10,3.1,1);sp.position.set(x,y,z);scene.add(sp);return {sp,cv,tex,g};}
+function tree(x,z,s){s=s||1;const t=new THREE.Mesh(new THREE.CylinderGeometry(.35*s,.45*s,2.2*s,6),M(0x7a4b2a));t.position.set(x,1.1*s,z);t.castShadow=true;scene.add(t);
+  const l=new THREE.Mesh(new THREE.ConeGeometry(2*s,4.2*s,7),M(0x2f9e44));l.position.set(x,4.2*s,z);l.castShadow=true;scene.add(l);solid(x,z,1.6*s,1.6*s);}
+// home (south, behind the car)
+box(12,7,9,0xffe1b0,0,3.5,30);solid(0,30,12,9);
+{const r=new THREE.Mesh(new THREE.ConeGeometry(9,4.5,4),M(0xd94848));r.position.set(0,9.2,30);r.rotation.y=Math.PI/4;r.castShadow=true;scene.add(r);}
+box(2.4,4,.4,0x7a4b2a,0,2,25.4);label('الْبَيْتُ',0,13.5,30,'#ffe1b0');
+// bakery (near, right)
+box(10,7,9,0xf6c177,16,3.5,-20);solid(16,-20,10,9);box(1.6,4,1.6,0x9c5b32,18,9,-22);box(.4,3,6,0xffffff,10.8,4,-20);label('الْمَخْبَزُ',16,10.5,-20,'#f6c177');
+// shop (near, left)
+box(10,6,9,0x7fc8f8,-16,3,-26);solid(-16,-26,10,9);
+for(let i=0;i<5;i++)box(.5,.4,8.8,i%2?0xffffff:0xe2483d,-10.6,5.2,-26-0+(i-2)*0);
+box(1.2,.5,9.2,0xe2483d,-10.8,5.6,-26);label('الدُّكَّانُ',-16,9.6,-26,'#7fc8f8');
+// hospital (first cross, far left)
+box(14,10,14,0xffffff,-66,5,-45);solid(-66,-45,14,14);box(.4,4,1.2,0xe2483d,-58.8,7,-45);box(.4,1.2,4,0xe2483d,-58.8,7,-45);label('الْمُسْتَشْفَى',-66,13,-45,'#ffd7d7');
+// mosque (second cross, far right)
+box(14,8,14,0xf3efe3,66,4,-95);solid(66,-95,14,14);
+{const d=new THREE.Mesh(new THREE.SphereGeometry(5,16,10,0,Math.PI*2,0,Math.PI/2),M(0x1a7f53));d.position.set(66,8,-95);d.castShadow=true;scene.add(d);
+ const mi=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.1,16,10),M(0xf3efe3));mi.position.set(60,8,-102);mi.castShadow=true;scene.add(mi);solid(60,-102,2.4,2.4);
+ const mt=new THREE.Mesh(new THREE.ConeGeometry(1.2,2.6,10),M(0x1a7f53));mt.position.set(60,17.3,-102);scene.add(mt);}
+label('الْمَسْجِدُ',66,16,-95,'#d8f5e4');
+// school (second cross, far left)
+box(16,8,12,0xffd166,-66,4,-95);solid(-66,-95,16,12);for(let i=0;i<4;i++)box(.3,2,2,0x3a7bd5,-57.9,5,-99.5+i*3);
+{const pole=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,12,6),M(0x999999));pole.position.set(-58,6,-104);scene.add(pole);box(3,1.8,.15,0x1a7f53,-56.5,11,-104);}
+label('الْمَدْرَسَةُ',-66,12.5,-95,'#ffe9a8');
+// park (north end, straight ahead)
+{const pk=new THREE.Mesh(new THREE.PlaneGeometry(40,26),M(0x5fb84a));pk.rotation.x=-Math.PI/2;pk.position.set(0,.03,-168);scene.add(pk);}
+tree(-12,-165);tree(12,-163);tree(-4,-175,1.2);tree(7,-174,.9);tree(-16,-176,.8);tree(16,-172,1.1);
+box(3,.6,1,0x9c5b32,-6,.6,-158);box(3,.6,1,0x9c5b32,6,.6,-158);
+label('الْحَدِيقَةُ',0,8,-158,'#c8f0b8');
+// decor trees along the roads (not near rings)
+[[-14,-5],[14,-2],[18,-60],[24,-75],[-20,-70],[-24,-80],[20,-120],[-20,-125],[30,-40],[36,-30],[-34,-110],[34,-112],[-14,-140],[14,-138]].forEach(t=>tree(t[0],t[1],.9));
+// world bounds
+const BX0=-72,BX1=72,BZ0=-156,BZ1=20;
+// parking rings
+const RINGS={};
+Object.keys(P).forEach(k=>{const [x,z]=P[k].ring;const r=new THREE.Mesh(new THREE.RingGeometry(3.4,4.2,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85}));r.rotation.x=-Math.PI/2;r.position.set(x,.06,z);scene.add(r);RINGS[k]=r;});
+
+/* ---------- car ---------- */
+const car=new THREE.Group();
+const bodyM=M(0xff66c4);
+const b1=new THREE.Mesh(new THREE.BoxGeometry(3.2,1.2,5.4),bodyM);b1.position.y=1.1;b1.castShadow=true;car.add(b1);
+const b2=new THREE.Mesh(new THREE.BoxGeometry(2.8,1.1,2.8),M(0xffffff));b2.position.set(0,2.2,.3);b2.castShadow=true;car.add(b2);
+const glass=new THREE.Mesh(new THREE.BoxGeometry(2.6,.8,.1),M(0x7dd3fc));glass.position.set(0,2.25,-1.12);car.add(glass);
+const wheels=[];[[-1.5,-1.7],[1.5,-1.7],[-1.5,1.7],[1.5,1.7]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.5,12),M(0x1b1b1b));w.rotation.z=Math.PI/2;w.position.set(x,.6,z);car.add(w);wheels.push(w);});
+const lampL=box(.6,.3,.1,0xfff3a0,0,0,0);car.add(lampL);lampL.position.set(-1,1.2,-2.72);const lampR=lampL.clone();lampR.position.x=1;car.add(lampR);
+scene.add(car);
+const S={x:0,z:2,h:0,v:0};// h=0 → facing -z (north)
+function resetCar(){S.x=0;S.z=2;S.h=0;S.v=0;}
+const keys={};
+addEventListener('keydown',e=>{keys[e.key]=1;if(e.key.startsWith('Arrow'))e.preventDefault();});
+addEventListener('keyup',e=>{keys[e.key]=0;});
+const pad={L:0,R:0,F:0,B:0};
+[['bL','L'],['bR','R'],['bF','F'],['bB','B']].forEach(([id,k])=>{const el=document.getElementById(id);
+ const on=e=>{e.preventDefault();pad[k]=1;el.classList.add('on')},off=e=>{e.preventDefault();pad[k]=0;el.classList.remove('on')};
+ el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);});
+const hit=(x,z)=>x<BX0||x>BX1||z<BZ0||z>BZ1||SOLID.some(s=>x>s.x0-1.8&&x<s.x1+1.8&&z>s.z0-1.8&&z<s.z1+1.8);
+
+/* ---------- game flow ---------- */
+let mission=null,leg=0,driving=false,shown=true,rereads=0,wrong=0,leftStart=false,cool=0,inside=null;
+const ov=document.getElementById('ov'),pv=document.getElementById('pv'),task=document.getElementById('task'),msgEl=document.getElementById('msg');
+function showMsg(html,ms){msgEl.innerHTML=html;msgEl.style.display='block';clearTimeout(showMsg.t);if(ms)showMsg.t=setTimeout(()=>msgEl.style.display='none',ms);}
+function setup(){
+ pv.innerHTML=`<h1>سَيَّارَةُ الْحَيِّ</h1>
+ <p class="naskh big" style="margin:4px 0 12px">اقْرَأِ التَّعْلِيمَةَ جَيِّدًا، ثُمَّ قُدِ السَّيَّارَةَ إِلَى الْمَكَانِ الصَّحِيحِ.</p>
+ <div class="row center"><input class="name naskh" id="nm" placeholder="اسْمُكَ" value="${ME.name.replace(/"/g,'')}"></div>
+ <div class="row center" style="margin:12px 0"><button class="chip ${ME.g==='m'?'on':''}" data-g="m">وَلَدٌ</button><button class="chip ${ME.g==='f'?'on':''}" data-g="f">بِنْتٌ</button></div>
+ <div class="row center naskh" style="font-size:18px;margin-bottom:12px">الْيَمِينُ وَالْيَسَارُ مِنْ جِهَةِ السَّيَّارَةِ وَهِيَ أَمَامَ الْبَيْتِ.</div>
+ <div class="row center"><button class="btn" id="go">ابْدَأْ</button></div>`;
+ ov.style.display='flex';
+ pv.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ME.g=b.dataset.g;pv.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));});
+ pv.querySelector('#go').onclick=()=>{ME.name=pv.querySelector('#nm').value.trim()||G('سَائِقُنَا','سَائِقَتُنَا');ls.set('me',ME);menu();};
+}
+function menu(){
+ driving=false;task.style.display='none';document.getElementById('pad').style.display='none';document.getElementById('menuBtn').style.display='none';
+ resetCar();
+ pv.innerHTML=`<h2>${G('اخْتَرْ مَهَمَّةً يَا ','اخْتَارِي مَهَمَّةً يَا ')}${esc(ME.name)}</h2>
+ <div class="naskh" style="font-size:17px;opacity:.8">${G('الْمُعَلِّمُ يَخْتَارُ لَكَ الْمَهَمَّةَ، أَوْ تَخْتَارُهَا أَنْتَ.','الْمُعَلِّمُ يَخْتَارُ لَكِ الْمَهَمَّةَ، أَوْ تَخْتَارِينَهَا أَنْتِ.')}</div>
+ <div class="mgrid">${MISSIONS.map((m,i)=>`<div class="mcard naskh" data-i="${i}"><div class="n">${AR(i+1)}</div><div class="t">${m.t}</div><div class="stars">${'★'.repeat(STARS[i]||0)}</div></div>`).join('')}</div>
+ <div class="row center" style="margin-top:12px"><button class="btn ghost" id="who">${G('تَغْيِيرُ السَّائِقِ','تَغْيِيرُ السَّائِقَةِ')}</button></div>`;
+ ov.style.display='flex';
+ pv.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>start(+c.dataset.i));
+ pv.querySelector('#who').onclick=setup;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function start(i){mission=i;leg=0;rereads=0;wrong=0;cool=0;inside=null;resetCar();leftStart=false;openCard(true);}
+function openCard(first){
+ driving=false;shown=true;ov.style.display='none';document.getElementById('pad').style.display='none';
+ const m=MISSIONS[mission];
+ task.style.display='flex';
+ task.firstElementChild.innerHTML=`<span class="instr naskh">${gtext(m.text)}</span>
+   <button class="btn" id="read">${G('قَرَأْتُهَا، انْطَلِقْ','قَرَأْتُهَا، انْطَلِقِي')}</button>`;
+ task.querySelector('#read').onclick=()=>{shown=false;driving=true;
+   task.firstElementChild.innerHTML=`<span class="hidden naskh">${G('التَّعْلِيمَةُ فِي رَأْسِكَ الْآنَ!','التَّعْلِيمَةُ فِي رَأْسِكِ الْآنَ!')}</span>
+   <button class="btn ghost" id="again">${G('اقْرَأْهَا مَرَّةً أُخْرَى','اقْرَئِيهَا مَرَّةً أُخْرَى')} (−★)</button>`;
+   task.querySelector('#again').onclick=()=>{rereads++;openCard(false);};
+   document.getElementById('pad').style.display='flex';document.getElementById('menuBtn').style.display='block';};
+ if(first)showMsg(G('اقْرَأِ التَّعْلِيمَةَ بِصَوْتٍ عَالٍ لِلْمُعَلِّمِ.','اقْرَئِي التَّعْلِيمَةَ بِصَوْتٍ عَالٍ لِلْمُعَلِّمِ.'),2600);
+}
+document.getElementById('menuBtn').onclick=menu;
+function arrive(k){
+ const m=MISSIONS[mission],want=m.legs[leg];
+ cool=1.2;inside=k;
+ if(k!==want){wrong++;S.v=0;
+   showMsg(`${P[k].dem} ${P[k].n}!<br><span style="font-size:20px">${G('لَيْسَ هُوَ الْمَكَانَ الصَّحِيحَ. اقْرَأِ التَّعْلِيمَةَ مَرَّةً أُخْرَى.','لَيْسَ هُوَ الْمَكَانَ الصَّحِيحَ. اقْرَئِي التَّعْلِيمَةَ مَرَّةً أُخْرَى.')}</span>`,2600);
+   setTimeout(()=>{if(mission!==null)openCard(false)},900);return;}
+ S.v=0;leg++;
+ if(leg<m.legs.length){showMsg(`${G('أَحْسَنْتَ! وَصَلْتَ إِلَى ','أَحْسَنْتِ! وَصَلْتِ إِلَى ')}${P[k].gen}.<br><span style="font-size:20px">${G('أَكْمِلِ الْمَهَمَّةَ.','أَكْمِلِي الْمَهَمَّةَ.')}</span>`,2200);return;}
+ driving=false;document.getElementById('pad').style.display='none';
+ const st=Math.max(1,3-rereads-wrong);STARS[mission]=Math.max(STARS[mission]||0,st);ls.set('stars',STARS);
+ task.style.display='none';
+ pv.innerHTML=`<div style="text-align:center"><div class="stars-big">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+ <h2 class="naskh">${G('أَحْسَنْتَ يَا ','أَحْسَنْتِ يَا ')}${esc(ME.name)}! ${G('وَصَلْتَ إِلَى ','وَصَلْتِ إِلَى ')}${P[k].gen}.</h2>
+ <p class="naskh" style="font-size:19px">${G('قُلْ لِلْمُعَلِّمِ أَيْنَ ذَهَبْتَ: «ذَهَبْتُ إِلَى ','قُولِي لِلْمُعَلِّمِ أَيْنَ ذَهَبْتِ: «ذَهَبْتُ إِلَى ')}${m.legs.map(x=>P[x].gen).join('، ثُمَّ إِلَى ')}.»</p>
+ <div class="row center"><button class="btn" id="nx">الْمَهَامُّ</button><button class="btn ghost" id="rp">${G('أَعِدِ الْمَهَمَّةَ','أَعِيدِي الْمَهَمَّةَ')}</button></div></div>`;
+ ov.style.display='flex';pv.querySelector('#nx').onclick=menu;pv.querySelector('#rp').onclick=()=>start(mission);
+}
+
+/* ---------- loop ---------- */
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+let last=performance.now(),camInit=false;
+function tick(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(driving){
+  const f=keys.ArrowUp||keys.w||keys.W||pad.F,bk=keys.ArrowDown||keys.s||keys.S||pad.B;
+  const l=keys.ArrowLeft||keys.a||keys.A||pad.L,r=keys.ArrowRight||keys.d||keys.D||pad.R;
+  if(f)S.v=Math.min(20,S.v+16*dt);else if(bk)S.v=Math.max(-7,S.v-(S.v>0?30:10)*dt);else S.v*=Math.pow(.25,dt);
+  if(Math.abs(S.v)<.05&&!f&&!bk)S.v=0;
+  const steer=(l?1:0)-(r?1:0);
+  S.h+=steer*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
+  const nx=S.x-Math.sin(S.h)*S.v*dt,nz=S.z-Math.cos(S.h)*S.v*dt;
+  if(!hit(nx,nz)){S.x=nx;S.z=nz;}else S.v=0;
+  wheels.forEach(w=>w.rotation.x-=S.v*dt/.6);
+  cool=Math.max(0,cool-dt);
+  if(!leftStart&&Math.hypot(S.x-P.home.ring[0],S.z-P.home.ring[1])>14)leftStart=true;
+  if(inside&&Math.hypot(S.x-P[inside].ring[0],S.z-P[inside].ring[1])>7)inside=null;
+  if(cool<=0&&Math.abs(S.v)<6){for(const k in P){const [x,z]=P[k].ring;if(Math.hypot(S.x-x,S.z-z)<4.2){if(k===inside||(k==='home'&&!leftStart))continue;arrive(k);break;}}}
+ }
+ car.position.set(S.x,0,S.z);car.rotation.y=S.h;
+ const t=now/400;Object.values(RINGS).forEach(r=>r.material.opacity=.55+.35*Math.sin(t));
+ const cx=S.x+Math.sin(S.h)*13,cz=S.z+Math.cos(S.h)*13;
+ if(!camInit){cam.position.set(cx,8,cz);camInit=true;}
+ cam.position.x+=(cx-cam.position.x)*Math.min(1,dt*4);cam.position.z+=(cz-cam.position.z)*Math.min(1,dt*4);cam.position.y+=(8-cam.position.y)*Math.min(1,dt*4);
+ cam.lookAt(S.x-Math.sin(S.h)*6,1.5,S.z-Math.cos(S.h)*6);
+ renderer.render(scene,cam);
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+if(ME.name)menu();else setup();
+window.__car={S,P,MISSIONS,start,arrive,menu,get mission(){return mission},get leg(){return leg},get driving(){return driving}};
+})();
+</script>
+</body>
+</html>

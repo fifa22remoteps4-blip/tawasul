@@ -792,6 +792,15 @@ button.coin:active{transform:translate(2px,2px);box-shadow:none}
 .crane .hook{animation:hookbob 1.6s ease-in-out infinite}
 @keyframes hookbob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .crane:not(.busy) .hook{display:none}
+.dg-map{direction:ltr;display:grid;grid-template-columns:repeat(7,min(66px,12.4vw));grid-auto-rows:min(66px,12.4vw);gap:3px;padding:6px;border-radius:12px;background:#9aa5b1;border:3px solid var(--edge)}
+.dg-cell{position:relative;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.dg-cell.dg-road{background:#d6d3cc!important}.dg-cell.dg-tree{background:#86c06c!important}.dg-cell.dg-bld{background:#fff7e6;border:2px solid #2a1d24}
+.dg-cell.pickable{cursor:pointer;outline:3px dashed var(--acc);outline-offset:-4px}
+.dg-cell.tgt{background:#fde68a;box-shadow:0 0 0 3px var(--acc) inset}
+.dg-lbl{font-size:min(11px,2.4vw);font-weight:800;color:#2a1d24;line-height:1.1;text-align:center}
+.dg-flag{position:absolute;top:1px;left:2px}
+.dg-walker{position:absolute;inset:8%;width:84%;height:84%;transition:transform .25s}
+.tb.s{background:#64748b;color:#fff}
 /*/X*/</style>
 </head>
 <body class="theme-girl">
@@ -6215,6 +6224,7 @@ function buildUnit(n, P, picks) {
       say: 'يَا جَدِّي، هَلْ بَيْتُكَ قَرِيبٌ؟',
       reply: G('نَعَمْ يَا حَبِيبِي، بَيْتِي قَرِيبٌ مِنَ الْمَسْجِدِ.', 'نَعَمْ يَا حَبِيبَتِي، بَيْتِي قَرِيبٌ مِنَ الْمَسْجِدِ.')
     };
+    U.dirGame = true;
     U.tower = [0, 2, 3, 4].map(i => U.lines[i]);
   }
   if (n === 11) {
@@ -13235,6 +13245,7 @@ function l1CityBank(U) {
     ans: l.t
   }));
   return {
+    dir: !!U.dirGame,
     cards: L1_SHUF(c),
     pairs: L1_SHUF(U.vocab.filter(v => v.ic || v.ch || v.scene)).slice(0, 6).map(v => ({
       v,
@@ -13260,6 +13271,7 @@ function l1ReviewBank(D) {
     ans: D.S[id].t
   }));
   return {
+    dir: D.rid === 'rD',
     cards: L1_SHUF(c),
     pairs: L1_SHUF(D.narr.map(id => D.S[id]).filter(s => s.key)).slice(0, 6).map(s => ({
       v: s,
@@ -13849,6 +13861,11 @@ function MemGame({
   })));
 }
 const GH_GAMES = [{
+  k: 'dir',
+  t: 'دُلَّنِي',
+  ic: 'street',
+  d: 'يَمِينٌ وَيَسَارٌ · قَرِيبٌ وَبَعِيدٌ'
+}, {
   k: 'xo',
   t: 'إِكْس أُو',
   ic: 'star',
@@ -13887,7 +13904,7 @@ function GameHub({
     ...s,
     tch: s.tch + 1
   } : s);
-  const games = GH_GAMES.filter(x => x.k !== 'mem' || bank.pairs.length >= 3);
+  const games = GH_GAMES.filter(x => (x.k !== 'mem' || bank.pairs.length >= 3) && (x.k !== 'dir' || bank.dir));
   const cur = GH_GAMES.find(x => x.k === g);
   return /*#__PURE__*/React.createElement("div", {
     className: "panel-bg"
@@ -13914,7 +13931,7 @@ function GameHub({
     style: {
       gap: 8
     }
-  }, /*#__PURE__*/React.createElement("span", {
+  }, g !== 'dir' && /*#__PURE__*/React.createElement("span", {
     className: "gh-score naskh"
   }, nm, " ", L1_AR(score.me), " : ", L1_AR(score.tch), " الْمُعَلِّمُ"), g && /*#__PURE__*/React.createElement("button", {
     className: "btn ghost sm",
@@ -13949,7 +13966,9 @@ function GameHub({
       textAlign: 'center',
       opacity: .8
     }
-  }, G('قَبْلَ كُلِّ حَرَكَةٍ سُؤَالٌ مِنَ الدَّرْسِ: إِنْ أَجَبْتَ صَحِيحًا لَعِبْتَ، وَإِلَّا صَارَ الدَّوْرُ لِلْمُعَلِّمِ.', 'قَبْلَ كُلِّ حَرَكَةٍ سُؤَالٌ مِنَ الدَّرْسِ: إِنْ أَجَبْتِ صَحِيحًا لَعِبْتِ، وَإِلَّا صَارَ الدَّوْرُ لِلْمُعَلِّمِ.')), g === 'xo' && /*#__PURE__*/React.createElement(XOGame, {
+  }, G('قَبْلَ كُلِّ حَرَكَةٍ سُؤَالٌ مِنَ الدَّرْسِ: إِنْ أَجَبْتَ صَحِيحًا لَعِبْتَ، وَإِلَّا صَارَ الدَّوْرُ لِلْمُعَلِّمِ.', 'قَبْلَ كُلِّ حَرَكَةٍ سُؤَالٌ مِنَ الدَّرْسِ: إِنْ أَجَبْتِ صَحِيحًا لَعِبْتِ، وَإِلَّا صَارَ الدَّوْرُ لِلْمُعَلِّمِ.')), g === 'dir' && /*#__PURE__*/React.createElement(DirGame, {
+    nm: nm
+  }), g === 'xo' && /*#__PURE__*/React.createElement(XOGame, {
     bank: bank,
     nm: nm,
     onWin: onWin
@@ -13966,6 +13985,532 @@ function GameHub({
     nm: nm,
     onWin: onWin
   })));
+}
+const DG_N = 7;
+const DG_PLACES = [{
+  k: 'home',
+  n: 'الْبَيْتُ',
+  ic: 'house',
+  at: [6, 3],
+  start: true
+}, {
+  k: 'mosque',
+  n: 'الْمَسْجِدُ',
+  ic: 'mosque',
+  at: [3, 1]
+}, {
+  k: 'shop',
+  n: 'الدُّكَّانُ',
+  ic: 'market',
+  at: [4, 5]
+}, {
+  k: 'school',
+  n: 'الْمَدْرَسَةُ',
+  ic: 'school',
+  at: [0, 1],
+  f: true
+}, {
+  k: 'park',
+  n: 'الْحَدِيقَةُ',
+  ic: 'park',
+  at: [0, 5],
+  f: true
+}, {
+  k: 'hosp',
+  n: 'الْمُسْتَشْفَى',
+  ic: 'hospital',
+  at: [1, 3]
+}, {
+  k: 'bakery',
+  n: 'الْمَخْبَزُ',
+  ic: 'bread',
+  at: [5, 0]
+}];
+const DG_TREES = [[2, 3], [4, 2], [2, 5], [5, 5]];
+const DG_START = {
+  r: 5,
+  c: 3,
+  h: 0
+};
+const DG_D = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+const dgBlocked = (r, c) => r < 0 || c < 0 || r >= DG_N || c >= DG_N || DG_PLACES.some(p => p.at[0] === r && p.at[1] === c) || DG_TREES.some(t => t[0] === r && t[1] === c);
+const dgNext = (r, c, t) => Math.abs(r - t.at[0]) + Math.abs(c - t.at[1]) === 1;
+function dgShortest(t) {
+  const key = (r, c, h) => r * 100 + c * 10 + h;
+  const seen = new Set([key(DG_START.r, DG_START.c, DG_START.h)]);
+  let q = [[DG_START.r, DG_START.c, DG_START.h, 0]];
+  while (q.length) {
+    const nq = [];
+    for (const [r, c, h, d] of q) {
+      if (dgNext(r, c, t)) return {
+        cmds: d,
+        steps: null
+      };
+      const opts = [[r, c, (h + 1) % 4], [r, c, (h + 3) % 4], [r + DG_D[h][0], c + DG_D[h][1], h]];
+      for (const [nr, nc, nh] of opts) {
+        if (dgBlocked(nr, nc)) continue;
+        const k = key(nr, nc, nh);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        nq.push([nr, nc, nh, d + 1]);
+      }
+    }
+    q = nq;
+  }
+  return {
+    cmds: 99
+  };
+}
+function dgWalkDist(t) {
+  const seen = new Set([DG_START.r * 10 + DG_START.c]);
+  let q = [[DG_START.r, DG_START.c]],
+    d = 0;
+  while (q.length) {
+    for (const [r, c] of q) if (dgNext(r, c, t)) return d;
+    const nq = [];
+    for (const [r, c] of q) for (const [dr, dc] of DG_D) {
+      const nr = r + dr,
+        nc = c + dc;
+      if (dgBlocked(nr, nc) || seen.has(nr * 10 + nc)) continue;
+      seen.add(nr * 10 + nc);
+      nq.push([nr, nc]);
+    }
+    q = nq;
+    d++;
+  }
+  return 99;
+}
+const dgNear = t => dgWalkDist(t) <= 3;
+function DirGame({
+  nm
+}) {
+  const [pl, setPl] = useState([{
+    name: plain(nm || ''),
+    g: GEN
+  }, {
+    name: '',
+    g: GEN
+  }]);
+  const [ready, setReady] = useState(false);
+  const [target, setTarget] = useState(null);
+  const [guide, setGuide] = useState(0);
+  const [firstGuide, setFirstGuide] = useState(0);
+  const [phase, setPhase] = useState('pick');
+  const [w, setW] = useState(DG_START);
+  const [cmds, setCmds] = useState(0);
+  const [res, setRes] = useState({});
+  const [score, setScore] = useState([0, 0]);
+  const [help, setHelp] = useState(true);
+  const [hint, setHint] = useState(false);
+  const [msg, setMsg] = useState('');
+  const asker = 1 - guide;
+  const gG = (i, m, f) => pl[i].g === 'f' ? f : m;
+  const T = target !== null ? DG_PLACES[target] : null;
+  const near = T ? dgNear(T) : null;
+  const adj = T ? dgNext(w.r, w.c, T) : false;
+  const tgtAdj = T ? T.f ? 'قَرِيبَةٌ' : 'قَرِيبٌ' : '';
+  const tgtFar = T ? T.f ? 'بَعِيدَةٌ' : 'بَعِيدٌ' : '';
+  const pr = T ? T.f ? 'هِيَ' : 'هُوَ' : '';
+  const cmd = kind => {
+    sfx.pop();
+    setCmds(n => n + 1);
+    setMsg('');
+    if (kind === 'R') setW(x => ({
+      ...x,
+      h: (x.h + 1) % 4
+    }));else if (kind === 'L') setW(x => ({
+      ...x,
+      h: (x.h + 3) % 4
+    }));else if (kind === 'F') {
+      const nr = w.r + DG_D[w.h][0],
+        nc = w.c + DG_D[w.h][1];
+      if (dgBlocked(nr, nc)) {
+        sfx.bad();
+        setMsg('اصْطَدَمَ! أَمَامَهُ مَبْنًى أَوْ شَجَرَةٌ أَوْ آخِرُ الْحَيِّ.');
+      } else setW(x => ({
+        ...x,
+        r: nr,
+        c: nc
+      }));
+    } else if (kind === 'X') {
+      sfx.bad();
+      setMsg('جُمْلَةٌ خَطَأٌ أَوْ عَامِّيَّةٌ: لَا يَتَحَرَّكُ، وَتُحْسَبُ عَلَيْهِ خُطْوَةٌ.');
+    }
+  };
+  const finishGuide = ok => {
+    ok ? sfx.win() : sfx.bad();
+    const nr = {
+      ...res,
+      [guide]: ok ? cmds : null
+    };
+    setRes(nr);
+    if (Object.keys(nr).length < 2) {
+      setGuide(1 - guide);
+      setW(DG_START);
+      setCmds(0);
+      setPhase('ask');
+      setMsg('');
+      return;
+    }
+    const a = nr[0],
+      b = nr[1];
+    let win = null;
+    if (a !== null && (b === null || a < b)) win = 0;else if (b !== null && (a === null || b < a)) win = 1;
+    if (win !== null) setScore(s => s.map((v, i) => i === win ? v + 1 : v));
+    setPhase('result');
+  };
+  const nextRound = () => {
+    const ng = 1 - firstGuide;
+    setFirstGuide(ng);
+    setGuide(ng);
+    setTarget(null);
+    setRes({});
+    setW(DG_START);
+    setCmds(0);
+    setPhase('pick');
+    setMsg('');
+  };
+  if (!ready) return /*#__PURE__*/React.createElement("div", {
+    className: "col center",
+    style: {
+      gap: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "naskh",
+    style: {
+      fontSize: 19,
+      textAlign: 'center',
+      maxWidth: 640
+    }
+  }, "لُعْبَةٌ بَيْنَ طَالِبَيْنِ: الْمُعَلِّمُ يَخْتَارُ مَكَانًا فِي الْحَيِّ، وَطَالِبٌ يَسْأَلُ عَنْهُ، وَالْآخَرُ يَدُلُّهُ بِالْفُصْحَى. الْمُعَلِّمُ يُحَرِّكُ الْمَاشِيَ بِحَسَبِ كَلَامِ الدَّلِيلِ فَقَطْ. مَنْ يُوصِلُهُ بِخُطُوَاتٍ أَقَلَّ يَرْبَحُ الْجَوْلَةَ، وَمَنْ لَا يُوصِلُهُ يَخْسَرُهَا."), /*#__PURE__*/React.createElement("div", {
+    className: "row wrapf center",
+    style: {
+      gap: 14
+    }
+  }, [0, 1].map(i => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: "gcard",
+    style: {
+      minWidth: 230
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    className: "naskh"
+  }, "الطَّالِبُ ", L1_AR(i + 1)), /*#__PURE__*/React.createElement("input", {
+    className: "inp naskh",
+    style: {
+      fontSize: 20,
+      padding: '6px 10px',
+      width: 200,
+      textAlign: 'center'
+    },
+    placeholder: "الِاسْمُ",
+    value: pl[i].name,
+    onChange: e => {
+      const v = e.target.value;
+      setPl(p => p.map((x, j) => j === i ? {
+        ...x,
+        name: v
+      } : x));
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      gap: 6
+    }
+  }, [['m', 'وَلَدٌ'], ['f', 'بِنْتٌ']].map(([g, t]) => /*#__PURE__*/React.createElement("button", {
+    key: g,
+    className: 'chip naskh' + (pl[i].g === g ? ' on' : ''),
+    onClick: () => setPl(p => p.map((x, j) => j === i ? {
+      ...x,
+      g
+    } : x))
+  }, t)))))), /*#__PURE__*/React.createElement("div", {
+    className: "row center",
+    style: {
+      gap: 18
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "col center"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    n: "arrowL",
+    s: 4
+  }), /*#__PURE__*/React.createElement("b", {
+    className: "naskh",
+    style: {
+      fontSize: 22
+    }
+  }, "يَسَارٌ")), /*#__PURE__*/React.createElement("div", {
+    className: "col center"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    n: "arrowR",
+    s: 4
+  }), /*#__PURE__*/React.createElement("b", {
+    className: "naskh",
+    style: {
+      fontSize: 22
+    }
+  }, "يَمِينٌ"))), /*#__PURE__*/React.createElement("div", {
+    className: "small naskh",
+    style: {
+      opacity: .8,
+      textAlign: 'center'
+    }
+  }, "الْيَمِينُ وَالْيَسَارُ مِنْ جِهَةِ الْمَاشِي، لَا مِنْ جِهَةِ الشَّاشَةِ: انْظُرُوا إِلَى السَّهْمِ."), /*#__PURE__*/React.createElement("button", {
+    className: "btn lg",
+    disabled: !pl[0].name.trim() || !pl[1].name.trim(),
+    onClick: () => {
+      sfx.pop();
+      setReady(true);
+    }
+  }, "ابْدَؤُوا"));
+  const say = (i, m, f) => gG(i, m, f);
+  const phrases = T ? [say(asker, 'تَقَدَّمْ.', 'تَقَدَّمِي.'), say(asker, 'اذْهَبْ يَمِينًا.', 'اذْهَبِي يَمِينًا.'), say(asker, 'اذْهَبْ يَسَارًا.', 'اذْهَبِي يَسَارًا.'), say(asker, 'تَقَدَّمْ خُطْوَتَيْنِ.', 'تَقَدَّمِي خُطْوَتَيْنِ.'), say(asker, `وَصَلْتَ! ${T.n} عَلَى يَمِينِكَ.`, `وَصَلْتِ! ${T.n} عَلَى يَمِينِكِ.`), say(asker, `وَصَلْتَ! ${T.n} عَلَى يَسَارِكَ.`, `وَصَلْتِ! ${T.n} عَلَى يَسَارِكِ.`), say(asker, `وَصَلْتَ! ${T.n} أَمَامَكَ.`, `وَصَلْتِ! ${T.n} أَمَامَكِ.`)] : [];
+  const grid = [];
+  for (let r = 0; r < DG_N; r++) for (let c = 0; c < DG_N; c++) {
+    const p = DG_PLACES.findIndex(x => x.at[0] === r && x.at[1] === c);
+    const tree = DG_TREES.some(t => t[0] === r && t[1] === c);
+    const isW = w.r === r && w.c === c && phase !== 'pick';
+    grid.push(/*#__PURE__*/React.createElement("div", {
+      key: r + '-' + c,
+      className: 'dg-cell' + (p >= 0 ? ' dg-bld' : tree ? ' dg-tree' : ' dg-road') + (p === target ? ' tgt' : '') + (phase === 'pick' && p >= 0 && !DG_PLACES[p].start ? ' pickable' : ''),
+      onClick: () => {
+        if (phase === 'pick' && p >= 0 && !DG_PLACES[p].start) {
+          sfx.pop();
+          setTarget(p);
+        }
+      }
+    }, p >= 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icon, {
+      n: DG_PLACES[p].ic,
+      s: 2.6
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "dg-lbl naskh"
+    }, plain(DG_PLACES[p].n))), tree && /*#__PURE__*/React.createElement(Icon, {
+      n: "tree",
+      s: 2.6
+    }), p === target && phase !== 'pick' && /*#__PURE__*/React.createElement("span", {
+      className: "dg-flag"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      n: "flag",
+      s: 1.6
+    })), isW && /*#__PURE__*/React.createElement("svg", {
+      className: "dg-walker",
+      viewBox: "0 0 40 40",
+      style: {
+        transform: 'rotate(' + w.h * 90 + 'deg)'
+      }
+    }, /*#__PURE__*/React.createElement("circle", {
+      cx: "20",
+      cy: "20",
+      r: "17",
+      fill: guide === 0 ? 'var(--acc)' : '#f59e0b',
+      stroke: "#2a1d24",
+      strokeWidth: "3"
+    }), /*#__PURE__*/React.createElement("path", {
+      d: "M20 6 L30 22 L23 22 L23 32 L17 32 L17 22 L10 22 Z",
+      fill: "#fff",
+      stroke: "#2a1d24",
+      strokeWidth: "2"
+    }))));
+  }
+  const head = /*#__PURE__*/React.createElement("div", {
+    className: "row wrapf between",
+    style: {
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gh-score naskh"
+  }, pl[0].name, " ", L1_AR(score[0]), " : ", L1_AR(score[1]), " ", pl[1].name), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: 'chip naskh' + (help ? ' on' : ''),
+    onClick: () => setHelp(!help)
+  }, "الْعِبَارَاتُ الْمُسَاعِدَةُ"), /*#__PURE__*/React.createElement("button", {
+    className: 'chip naskh' + (hint ? ' on' : ''),
+    onClick: () => setHint(!hint)
+  }, "لِلْمُعَلِّمِ: الْجَوَابُ")));
+  let side = null;
+  if (phase === 'pick') side = /*#__PURE__*/React.createElement("div", {
+    className: "gcard"
+  }, /*#__PURE__*/React.createElement("b", {
+    className: "naskh",
+    style: {
+      fontSize: 20,
+      textAlign: 'center'
+    }
+  }, "الْمُعَلِّمُ: اخْتَرْ مَكَانًا مِنَ الْحَيِّ، ثُمَّ ابْدَأْ."), T && /*#__PURE__*/React.createElement("div", {
+    className: "naskh",
+    style: {
+      fontSize: 20
+    }
+  }, "الْمَكَانُ: ", /*#__PURE__*/React.createElement("b", null, T.n)), /*#__PURE__*/React.createElement("button", {
+    className: "btn lg",
+    disabled: !T,
+    onClick: () => {
+      sfx.pop();
+      setW(DG_START);
+      setCmds(0);
+      setPhase('ask');
+    }
+  }, "ابْدَإِ الْجَوْلَةَ"));
+  if (phase === 'ask') side = /*#__PURE__*/React.createElement("div", {
+    className: "gcard"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "pill naskh"
+  }, pl[asker].name, " ", gG(asker, 'يَسْأَلُ', 'تَسْأَلُ')), help && /*#__PURE__*/React.createElement("div", {
+    className: "say-line sm"
+  }, /*#__PURE__*/React.createElement(TT, {
+    text: `أَيْنَ ${T.n}؟ هَلْ ${pr} ${tgtAdj} أَمْ ${tgtFar}؟`
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "tbar"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "lbl"
+  }, "رَأْيُ الْمُعَلِّمِ:"), /*#__PURE__*/React.createElement("button", {
+    className: "tb g",
+    onClick: () => {
+      sfx.ok();
+      setPhase('near');
+    }
+  }, "✓ سُؤَالٌ صَحِيحٌ"), /*#__PURE__*/React.createElement("button", {
+    className: "tb w",
+    onClick: () => {
+      sfx.bad();
+      setMsg('أَعِدِ السُّؤَالَ بِالْفُصْحَى.');
+    }
+  }, "✗ أَعِدْ")));
+  if (phase === 'near') side = /*#__PURE__*/React.createElement("div", {
+    className: "gcard"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "pill naskh"
+  }, pl[guide].name, " ", gG(guide, 'يُجِيبُ: قَرِيبٌ أَمْ بَعِيدٌ؟', 'تُجِيبُ: قَرِيبٌ أَمْ بَعِيدٌ؟')), help && /*#__PURE__*/React.createElement("div", {
+    className: "say-line sm"
+  }, /*#__PURE__*/React.createElement(TT, {
+    text: `${T.n} ${tgtAdj} …   ${T.n} ${tgtFar} …`
+  })), hint && /*#__PURE__*/React.createElement("div", {
+    className: "naskh small"
+  }, "الصَّحِيحُ: ", /*#__PURE__*/React.createElement("b", null, T.n, " ", near ? tgtAdj : tgtFar, "."), " (يَبْعُدُ ", L1_AR(dgWalkDist(T)), " ", dgWalkDist(T) <= 10 && dgWalkDist(T) > 2 ? 'خُطُوَاتٍ' : 'خُطْوَةً', ")"), /*#__PURE__*/React.createElement("div", {
+    className: "tbar"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "lbl"
+  }, "رَأْيُ الْمُعَلِّمِ:"), /*#__PURE__*/React.createElement("button", {
+    className: "tb g",
+    onClick: () => {
+      sfx.ok();
+      setPhase('walk');
+      setMsg('');
+    }
+  }, "✓ صَحِيحٌ، ", gG(guide, 'يَبْدَأُ', 'تَبْدَأُ'), " الدَّلَالَةَ"), /*#__PURE__*/React.createElement("button", {
+    className: "tb w",
+    onClick: () => {
+      sfx.bad();
+      setCmds(n => n + 1);
+      setMsg('خَطَأٌ: تُحْسَبُ عَلَيْهِ خُطْوَةٌ. انْظُرْ إِلَى الْمَسَافَةِ مَرَّةً أُخْرَى.');
+    }
+  }, "✗ خَطَأٌ (+١)")));
+  if (phase === 'walk') side = /*#__PURE__*/React.createElement("div", {
+    className: "gcard"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "pill naskh"
+  }, pl[guide].name, " ", gG(guide, 'يَدُلُّ', 'تَدُلُّ'), " ", pl[asker].name), /*#__PURE__*/React.createElement("div", {
+    className: "naskh",
+    style: {
+      fontSize: 22
+    }
+  }, "الْخُطُوَاتُ: ", /*#__PURE__*/React.createElement("b", null, L1_AR(cmds)), res[1 - guide] !== undefined && res[1 - guide] !== null && /*#__PURE__*/React.createElement("span", {
+    className: "small"
+  }, " · ", pl[1 - guide].name, ": ", L1_AR(res[1 - guide]))), hint && /*#__PURE__*/React.createElement("div", {
+    className: "naskh small"
+  }, "أَقْصَرُ طَرِيقٍ: ", L1_AR(dgShortest(T).cmds), " خُطُوَاتٍ"), help && /*#__PURE__*/React.createElement("div", {
+    className: "row wrapf center",
+    style: {
+      gap: 6
+    }
+  }, phrases.map(t => /*#__PURE__*/React.createElement("span", {
+    key: t,
+    className: "chip naskh"
+  }, t))), /*#__PURE__*/React.createElement("div", {
+    className: "small naskh",
+    style: {
+      opacity: .8
+    }
+  }, "الْمُعَلِّمُ يُحَرِّكُ بِحَسَبِ مَا يَقُولُهُ الدَّلِيلُ فَقَطْ:"), /*#__PURE__*/React.createElement("div", {
+    className: "row wrapf center",
+    style: {
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => cmd('L')
+  }, "↶ يَسَارًا"), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => cmd('F')
+  }, "↑ تَقَدَّمْ"), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => cmd('R')
+  }, "↷ يَمِينًا")), /*#__PURE__*/React.createElement("div", {
+    className: "tbar"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "tb w",
+    onClick: () => cmd('X')
+  }, "✗ جُمْلَةٌ خَطَأٌ (+١)"), /*#__PURE__*/React.createElement("button", {
+    className: "tb g",
+    disabled: !adj,
+    onClick: () => finishGuide(true)
+  }, "✓ وَصَلَ، وَقَالَ ", pl[guide].name, ": ", gG(asker, 'وَصَلْتَ!', 'وَصَلْتِ!')), /*#__PURE__*/React.createElement("button", {
+    className: "tb s",
+    onClick: () => finishGuide(false)
+  }, "لَمْ ", gG(guide, 'يَدُلَّهُ', 'تَدُلَّهُ'), " (", gG(guide, 'يَخْسَرُ', 'تَخْسَرُ'), ")")));
+  if (phase === 'result') {
+    const a = res[0],
+      b = res[1];
+    const win = a !== null && (b === null || a < b) ? 0 : b !== null && (a === null || b < a) ? 1 : null;
+    side = /*#__PURE__*/React.createElement("div", {
+      className: "gcard fade"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      n: win === null ? 'hand' : 'star',
+      s: 4
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "h2 naskh"
+    }, win === null ? a === null ? 'لَمْ يَصِلْ أَحَدٌ: لَا نُقْطَةَ.' : 'تَعَادُلٌ!' : `${gG(win, 'فَازَ', 'فَازَتْ')} ${pl[win].name}!`), [0, 1].map(i => /*#__PURE__*/React.createElement("div", {
+      key: i,
+      className: "naskh",
+      style: {
+        fontSize: 19
+      }
+    }, pl[i].name, ": ", res[i] === null ? gG(i, 'لَمْ يُوصِلْهُ', 'لَمْ تُوصِلْهُ') : L1_AR(res[i]) + ' خُطُوَاتٍ')), /*#__PURE__*/React.createElement("button", {
+      className: "btn lg",
+      onClick: nextRound
+    }, "جَوْلَةٌ جَدِيدَةٌ"));
+  }
+  return /*#__PURE__*/React.createElement("div", {
+    className: "col",
+    style: {
+      gap: 10
+    }
+  }, head, /*#__PURE__*/React.createElement("div", {
+    className: "gwrap"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "col center",
+    style: {
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dg-map"
+  }, grid), phase !== 'pick' && phase !== 'result' && /*#__PURE__*/React.createElement("div", {
+    className: "small naskh",
+    style: {
+      opacity: .8
+    }
+  }, "السَّهْمُ = وَجْهُ الْمَاشِي · ", pl[asker].name, " ", gG(asker, 'يَمْشِي', 'تَمْشِي'))), /*#__PURE__*/React.createElement("div", {
+    className: "col",
+    style: {
+      gap: 10
+    }
+  }, side, msg && /*#__PURE__*/React.createElement("div", {
+    className: "warnline"
+  }, msg))));
 }
 class Boundary extends React.Component {
   constructor(p) {

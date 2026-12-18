@@ -224,9 +224,7 @@ function openCard(first){
  task.firstElementChild.innerHTML=`<span class="instr naskh">${gtext(m.text)}</span>
    <button class="btn" id="read">${G('قَرَأْتُهَا، انْطَلِقْ','قَرَأْتُهَا، انْطَلِقِي')}</button>`;
  task.querySelector('#read').onclick=()=>{shown=false;driving=true;
-   task.firstElementChild.innerHTML=`<span class="hidden naskh">${G('التَّعْلِيمَةُ فِي رَأْسِكَ الْآنَ!','التَّعْلِيمَةُ فِي رَأْسِكِ الْآنَ!')}</span>
-   <button class="btn ghost" id="again">${G('اقْرَأْهَا مَرَّةً أُخْرَى','اقْرَئِيهَا مَرَّةً أُخْرَى')} (−★)</button>`;
-   task.querySelector('#again').onclick=()=>{rereads++;openCard(false);};
+   task.querySelector('#read').remove();
    document.getElementById('pad').style.display='flex';document.getElementById('menuBtn').style.display='block';};
  if(first)showMsg(G('اقْرَأِ التَّعْلِيمَةَ بِصَوْتٍ عَالٍ لِلْمُعَلِّمِ.','اقْرَئِي التَّعْلِيمَةَ بِصَوْتٍ عَالٍ لِلْمُعَلِّمِ.'),2600);
 }
@@ -236,7 +234,7 @@ function arrive(k){
  cool=1.2;inside=k;
  if(k!==want){wrong++;S.v=0;
    showMsg(`${P[k].dem} ${P[k].n}!<br><span style="font-size:20px">${G('لَيْسَ هُوَ الْمَكَانَ الصَّحِيحَ. اقْرَأِ التَّعْلِيمَةَ مَرَّةً أُخْرَى.','لَيْسَ هُوَ الْمَكَانَ الصَّحِيحَ. اقْرَئِي التَّعْلِيمَةَ مَرَّةً أُخْرَى.')}</span>`,2600);
-   setTimeout(()=>{if(mission!==null)openCard(false)},900);return;}
+   return;}
  S.v=0;leg++;
  if(leg<m.legs.length){showMsg(`${G('أَحْسَنْتَ! وَصَلْتَ إِلَى ','أَحْسَنْتِ! وَصَلْتِ إِلَى ')}${P[k].gen}.<br><span style="font-size:20px">${G('أَكْمِلِ الْمَهَمَّةَ.','أَكْمِلِي الْمَهَمَّةَ.')}</span>`,2200);return;}
  driving=false;document.getElementById('pad').style.display='none';

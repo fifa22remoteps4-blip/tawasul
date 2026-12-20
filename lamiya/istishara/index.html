@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة الاستشارات · لامية ابن الوردي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE everyday learning: a calm counselling office where the student is the counsellor
+   IDEA a desk of case files; each file is a person with a wrong belief, answered by a verse
+   PICTURE the open case file: portrait, quoted belief, four verse cards, a stamp when solved
+   COLOUR sage office walls, deep green ink, teal accent, orange stamp
+   TYPE Amiri for verses and quotes, Tajawal for the interface
+   LAYOUT files strip on top, open file below; on wide screens files on the side */
+:root{--bg:#e9f0ec;--card:#fbfcfa;--ink:#1d2b27;--mut:#5d6f69;--line:#cfdcd5;--acc:#1f7a6b;--ok:#2e8b57;--bad:#c0473a;--stamp:#d9572b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{margin:0;font:700 clamp(28px,4vw,42px)/1.1 Amiri,serif}
+.lead{margin:6px 0 0;color:var(--mut);max-width:620px}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who input{font:16px Tajawal,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:200px}
+.btn{font:700 16px Tajawal,sans-serif;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:focus-visible,.file:focus-visible,.opt:focus-visible{outline:3px solid #f0b24a;outline-offset:2px}
+.prog{color:var(--mut);font-size:15px}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.files{display:grid;gap:8px;position:sticky;top:12px}
+.file{display:flex;gap:10px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font:500 15px Tajawal,sans-serif;color:var(--ink);min-height:56px}
+.file svg{width:40px;height:40px;flex:none}
+.file small{display:block;color:var(--mut);font-size:13px}
+.file.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.file.done{background:#eef7f1}
+.file .st{margin-inline-start:auto;font-size:13px;color:var(--ok);font-weight:700;white-space:nowrap}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);position:relative;overflow:hidden}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.top svg{width:96px;height:96px;flex:none}
+.top h2{margin:0;font:700 26px Tajawal,sans-serif}
+.top p{margin:2px 0 0;color:var(--mut)}
+.quote{position:relative;background:#f1f5f2;border-radius:14px;padding:16px 20px;font:700 clamp(20px,2.4vw,26px)/1.6 Amiri,serif;margin:0 0 20px}
+.quote::before{content:'قناعته';display:block;font:700 13px Tajawal,sans-serif;color:var(--mut);margin-bottom:4px}
+.quote.f::before{content:'قناعتها'}
+h3{margin:0 0 10px;font:700 17px Tajawal,sans-serif}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{font:700 clamp(18px,2vw,21px)/1.7 Amiri,serif;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;cursor:pointer;color:var(--ink)}
+.opt small{display:block;font:500 13px Tajawal,sans-serif;color:var(--mut)}
+.opt.ok{border-color:var(--ok);background:#e6f4ec}
+.opt.no{border-color:var(--bad);background:#fbecea;opacity:.75}
+.opt.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:16px}
+.fb.no{background:#fbecea;color:#7a2a22}
+.fb.ok{background:#e6f4ec;color:#1e4d33}
+.stamp{position:absolute;top:22px;left:22px;transform:rotate(-12deg);border:4px solid var(--stamp);color:var(--stamp);font:800 20px Tajawal,sans-serif;padding:6px 14px;border-radius:8px;opacity:0;pointer-events:none}
+.stamp.on{animation:st .5s ease-out both}
+@keyframes st{from{opacity:0;transform:rotate(-12deg) scale(1.8)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}
+.adv{margin-top:18px;display:none}
+.adv.on{display:block}
+.adv textarea{width:100%;min-height:110px;font:17px/1.7 Tajawal,sans-serif;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.saved{color:var(--ok);font-size:14px}
+dialog{border:0;border-radius:16px;max-width:760px;width:calc(100% - 32px);padding:22px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,30,27,.55)}
+dialog h2{margin:0 0 8px;font:700 24px Tajawal,sans-serif}
+.rep{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;white-space:pre-wrap;font-size:15px}
+.film{color:var(--acc);font-weight:700}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.files{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.top svg{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.stamp.on,.opt.shake{animation:none}.stamp.on{opacity:.9}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>عيادة الاستشارات التربوية</h1>
+<p class="lead">أنتِ المستشارة. افتحي ملفَّ كلِّ شخص، واقرئي قناعته، واختاري البيت من لامية ابن الوردي الذي يعالجها، ثم اكتبي له نصيحتك. <a class="film" href="../">شاهدي فيلم اللامية</a></p>
+</div>
+<div class="who"><label for="nm">اسمك:</label><input id="nm" placeholder="اكتبي اسمك هنا"><button class="btn ghost" id="repB" type="button">التقرير</button></div>
+</header>
+<p class="prog" id="prog"></p>
+<div class="layout">
+<nav class="files" id="files" aria-label="الملفات"></nav>
+<main class="case" id="case" aria-live="polite"></main>
+</div>
+</div>
+<dialog id="dlg"><h2>تقرير الاستشارات</h2><p class="prog">انسخي التقرير وأرسليه إلى معلّمك.</p><div class="rep" id="rep"></div><div class="row"><button class="btn" id="cp" type="button">نسخ التقرير</button><button class="btn ghost" id="cl" type="button">إغلاق</button><span class="saved" id="cpm"></span></div></dialog>
+
+<script>
+{
+const V={
+2:['ودَعِ الذِّكرى لأيّامِ الصِّبا','فلأيّامِ الصِّبا نَجْمٌ أفَلْ','التعلّق بالماضي'],
+3:['إنّ أهنى عيشةٍ قضّيتَها','ذهبَتْ لذّاتُها والإثمُ حَلّْ','اللذّة العابرة التي يبقى إثمها'],
+9:['ليس مَن يقطعُ طُرْقًا بطلًا','إنما مَن يتّقي اللهَ البطَلْ','معنى البطولة الحقيقية'],
+10:['صدِّقِ الشرعَ ولا تركَنْ إلى','رجلٍ يرصُدُ في الليلِ زُحَلْ','التنجيم وادّعاء معرفة الغيب'],
+12:['كُتِبَ الموتُ على الخلقِ فكم','فلَّ من جيشٍ وأفنى من دُوَلْ','أن الموت مكتوبٌ على الجميع'],
+14:['أين مَن سادوا وشادوا وبنَوا','هلكَ الكلُّ ولم تُغنِ القُلَلْ','هلاك الأقوياء وأصحاب القصور'],
+19:['اطلُبِ العلمَ ولا تكسَلْ فما','أبعدَ الخيرَ على أهلِ الكسَلْ','الجدّ في طلب العلم وترك الكسل'],
+21:['واهجُرِ النومَ وحصِّلْهُ فمَن','يعرفِ المطلوبَ يحقِرْ ما بذَلْ','السهر والتعب في التحصيل'],
+22:['لا تقُلْ قد ذهبَتْ أربابُهُ','كلُّ مَن سارَ على الدربِ وصَلْ','اليأس من الوصول إلى العلم'],
+23:['في ازديادِ العلمِ إرغامُ العِدا','وجمالُ العلمِ إصلاحُ العمَلْ','أن يظهر العلم في السلوك'],
+24:['جمِّلِ المنطقَ بالنحوِ فمَن','يُحرَمِ الإعرابَ بالنطقِ اختبَلْ','أهمية النحو في الكلام'],
+25:['انظِمِ الشعرَ ولازِمْ مذهبي','في اطّراحِ الرِّفدِ لا تبغِ النِّحَلْ','ترك التكسّب بالشعر'],
+27:['مات أهلُ الجودِ لم يبقَ سوى','مُقرِفٍ أو مَن على الأصلِ اتّكَلْ','ذمّ الاتّكال على النسب'],
+31:['مُلكُ كسرى عنه تُغني كِسرةٌ','وعنِ البحرِ اجتزاءٌ بالوَشَلْ','القناعة بالقليل'],
+33:['ليس ما يحوي الفتى من عزمِهِ','لا ولا ما فاتَ يومًا بالكسَلْ','أن الرزق بقَدَر الله مع الأخذ بالأسباب'],
+34:['اطرَحِ الدنيا فمِن عاداتِها','تخفِضُ العاليَ وتُعلي مَن سفَلْ','تقلّب الدنيا بأهلها'],
+35:['عيشةُ الراغبِ في تحصيلِها','عيشةُ الزاهدِ فيها أو أقَلّْ','أن الحريص لا يعيش أحسن من القانع']};
+const C=[
+{n:'مازن',g:'m',a:15,c:'#7fb3d5',q:'العلماء الكبار ماتوا، فمَن أنا حتى أصل إلى ما وصلوا إليه؟ سأترك القراءة.',i:'اليأس من الوصول إلى العلم',b:22,o:[22,19,12,31],w:'البيت ينهاه عن قول «ذهب أهل العلم»، ويعِده بأن كلَّ مَن سار على الدرب وصل.'},
+{n:'ريم',g:'f',a:16,c:'#d7a6c4',q:'عائلتي معروفة ومحترمة، فلا أحتاج أن أتعب لأكون شيئًا.',i:'الاتّكال على النسب',b:27,o:[27,23,35,2],w:'يذمّ الشاعر «مَن على الأصل اتّكل»، أي مَن يعتمد على شرف آبائه دون عمل.'},
+{n:'خالد',g:'m',a:14,c:'#9ccf9a',q:'ما دام الشيء ممتعًا الآن، فلا يهمّني إن كان حرامًا.',i:'اللذّة المحرّمة',b:3,o:[3,2,9,21],w:'اللذّة تذهب ويبقى الإثم: «ذهبَتْ لذّاتُها والإثمُ حلّ».'},
+{n:'لين',g:'f',a:15,c:'#f3c98b',q:'لماذا أتعلّم النحو؟ الناس يفهمونني بلا إعراب.',i:'الاستهانة بالنحو',b:24,o:[24,23,22,25],w:'النحو زينة الكلام، ومَن حُرم الإعراب اضطرب كلامه وفسد معناه.'},
+{n:'رامي',g:'m',a:17,c:'#e59a8c',q:'أنا الأقوى في الصف والجميع يخافونني، إذن أنا البطل.',i:'البطولة بالقوة والتخويف',b:9,o:[9,14,34,27],w:'البطل ليس مَن يُخيف الناس كقاطع الطريق، بل مَن يتّقي الله.'},
+{n:'سارة',g:'f',a:16,c:'#a9c4e8',q:'أقرأ برجي كلَّ صباح لأعرف ماذا سيحدث لي اليوم.',i:'التعلّق بالتنجيم',b:10,o:[10,33,12,2],w:'الشاعر يأمر بتصديق الشرع، وينهى عن الاعتماد على المنجّم الذي يرصد الكواكب ليدّعي معرفة الغيب.'},
+{n:'طارق',g:'m',a:15,c:'#c9b68a',q:'أكتب قصائد أمدح بها المشاهير، لعلّهم يعطونني متابعين وهدايا.',i:'التكسّب بالشعر والمدح',b:25,o:[25,24,31,23],w:'الشاعر يأمر بقول الشعر مع ترك التكسّب به: «لا تبغِ النِّحَل»، أي لا تطلب العطايا.'},
+{n:'منى',g:'f',a:17,c:'#b9a6e0',q:'أجمل أيامي كانت في طفولتي، وكلُّ ما بعدها لا يستحق.',i:'التعلّق بالماضي',b:2,o:[2,3,22,35],w:'«ودَعِ الذِّكرى لأيام الصِّبا»: أيام الطفولة نجمٌ غاب، فلا تعيشي فيها.'},
+{n:'أحمد',g:'m',a:16,c:'#8fc7c0',q:'لن أكون سعيدًا حتى أملك ما يملكه أغنى الناس.',i:'الطمع وقلّة القناعة',b:31,o:[31,34,25,21],w:'كسرةُ خبزٍ تغني عن مُلك كسرى، والماء القليل يغني عن البحر: القناعة غنى.'},
+{n:'هالة',g:'f',a:15,c:'#f0b3a0',q:'أحفظ معلومات كثيرة، لكن لا يهمّني أن أغيّر تصرّفاتي.',i:'علمٌ بلا عمل',b:23,o:[23,24,19,22],w:'«وجمالُ العلمِ إصلاحُ العمل»: قيمة العلم أن يظهر في السلوك.'},
+{n:'زيد',g:'m',a:16,c:'#a3c98d',q:'أنام إلى الظهر ولا أراجع، والامتحان سيكون سهلًا.',i:'الكسل عن التحصيل',b:21,o:[21,3,31,10],w:'«واهجُرِ النومَ وحصِّلْه»: مَن عرف قيمة ما يطلب هان عليه التعب.'},
+{n:'جود',g:'f',a:17,c:'#e8c27a',q:'الرزق مكتوب، فلماذا أتعب وأدرس؟ سأنتظر ما يأتيني.',i:'ترك العمل بحجّة القَدَر',b:19,o:[19,33,35,31],w:'الشاعر يأمر بالجدّ: «اطلبِ العلمَ ولا تكسَل»، فالخير بعيدٌ عن الكسالى.',t:{33:'انتبهي! البيت 33 لا يدعو إلى ترك العمل. معناه أن النتيجة بقَدَر الله بعد أن نعمل، والشاعر نفسه أمر بالجدّ. ابحثي عن البيت الذي يأمرها بالعمل.'}},
+{n:'فارس',g:'m',a:17,c:'#c7a0d9',q:'سأصعد إلى القمّة بأيّ طريقة، ومَن وصل إليها بقي فيها.',i:'الاغترار بالمنصب',b:34,o:[34,9,24,2],w:'الدنيا «تخفِضُ العاليَ وتُعلي مَن سفَل»، فلا يبقى أحدٌ في القمة.'},
+{n:'دانة',g:'f',a:15,c:'#9fd0d8',q:'صديقتي غنيّة جدًّا ولديها كلُّ شيء، فهي بالتأكيد أسعد منّي.',i:'ظنّ أن الغنى سعادة',b:35,o:[35,27,3,10],w:'«عيشةُ الراغب… عيشةُ الزاهد أو أقلّ»: الحريص لا يعيش أحسن من القانع.'},
+{n:'وسيم',g:'m',a:16,c:'#e0b68f',q:'الموت بعيدٌ عنّي، سأُصلح نفسي عندما أكبر.',i:'نسيان الموت وتأجيل الإصلاح',b:12,o:[12,22,34,25],w:'«كُتِبَ الموتُ على الخلق»: لا يعرف أحدٌ متى يأتيه، فلا يؤجّل الإصلاح.'},
+{n:'عبير',g:'f',a:16,c:'#d4a3a3',q:'أتمنّى أن يكون لي قصرٌ وسلطانٌ مثل ذلك الحاكم القويّ، ولو كان ظالمًا.',i:'الإعجاب بقوّة الظالمين',b:14,o:[14,9,31,23],w:'«هلكَ الكلُّ ولم تُغنِ القُلَل»: أصحاب القصور هلكوا ولم تنفعهم قوّتهم.'}];
+const face=(c,g,bg)=>g==='f'
+?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${bg}"/><path d="M50 18c-20 0-30 16-30 32v34h60V50c0-16-10-32-30-32z" fill="${c}"/><ellipse cx="50" cy="52" rx="15" ry="17" fill="#f2d2b6"/><circle cx="44" cy="51" r="2" fill="#2a2a2a"/><circle cx="56" cy="51" r="2" fill="#2a2a2a"/><path d="M45 60q5 3 10 0" stroke="#8a5a44" stroke-width="2" fill="none"/></svg>`
+:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${bg}"/><path d="M24 100c2-16 12-24 26-24s24 8 26 24z" fill="${c}"/><ellipse cx="50" cy="50" rx="16" ry="19" fill="#eac3a3"/><path d="M34 46c0-14 8-20 16-20s16 6 16 20c-4-6-10-8-16-8s-12 2-16 8z" fill="#3a2a20"/><circle cx="44" cy="51" r="2" fill="#2a2a2a"/><circle cx="56" cy="51" r="2" fill="#2a2a2a"/><path d="M45 61q5 3 10 0" stroke="#8a5a44" stroke-width="2" fill="none"/></svg>`;
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const K='lamiya-istishara-v1';
+let S={name:'',cur:0,r:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.r)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const order={};C.forEach((c,k)=>{let o=c.o.slice(),s=k*7+3;for(let i=o.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[o[i],o[j]]=[o[j],o[i]]}order[k]=o});
+function files(){$('files').innerHTML=C.map((c,k)=>{const r=S.r[k]||{};return `<button type="button" class="file ${k===S.cur?'cur':''} ${r.done?'done':''}" data-k="${k}">${face(c.c,c.g,'#fff')}<span>${c.n}<small>${ar(c.a)} سنة</small></span>${r.done?'<span class="st">تمّت ✓</span>':''}</button>`}).join('');
+document.querySelectorAll('.file').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.k;save();render()});
+const d=Object.values(S.r).filter(r=>r.done).length;$('prog').textContent=`أنجزتِ ${ar(d)} من ${ar(C.length)} ملفًّا`}
+function render(){files();const k=S.cur,c=C[k],r=S.r[k]||(S.r[k]={tries:[],done:false,adv:''});const f=c.g==='f';
+$('case').innerHTML=`<div class="stamp ${r.done?'on':''}" id="stp">استشارةٌ موفّقة</div>
+<div class="top">${face(c.c,c.g,'#eef3f0')}<div><h2>${c.n}</h2><p>${ar(c.a)} سنة · ملف ${ar(k+1)}</p></div></div>
+<p class="quote ${f?'f':''}">«${c.q}»</p>
+<h3>أيُّ بيتٍ تقترحين ${f?'عليها':'عليه'} ليعالج هذه القناعة؟</h3>
+<div class="opts">${order[k].map(v=>`<button type="button" class="opt ${r.tries.includes(v)?(v===c.b?'ok':'no'):''}" data-v="${v}" ${r.done||r.tries.includes(v)?'disabled':''}>${V[v][0]}<br>${V[v][1]}<small>البيت ${ar(v)}</small></button>`).join('')}</div>
+<div id="fb"></div>
+<div class="adv ${r.done?'on':''}" id="adv"><h3>اكتبي نصيحتك ${f?'لها':'له'} في جملتين أو ثلاث، واستشهدي بالبيت</h3><textarea id="ta" placeholder="مثال: يا ${c.n}، …">${r.adv||''}</textarea><div class="row"><button class="btn" id="sv" type="button">احفظي النصيحة</button><button class="btn ghost" id="nx" type="button">الملف التالي</button><span class="saved" id="svm"></span></div></div>`;
+if(r.done)showFb(true,c);
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.v,b));
+const sv=$('sv'),nx=$('nx');
+if(sv)sv.onclick=()=>{r.adv=$('ta').value.trim();save();$('svm').textContent=r.adv?'حُفظت ✓':'اكتبي النصيحة أولًا'};
+if(nx)nx.onclick=()=>{r.adv=$('ta').value.trim();save();const und=j=>!(S.r[j]&&S.r[j].done);let nxt=C.findIndex((_,j)=>j>k&&und(j));if(nxt<0)nxt=C.findIndex((_,j)=>und(j));S.cur=nxt<0?(k+1)%C.length:nxt;save();render();window.scrollTo({top:0,behavior:'smooth'})}}
+function showFb(ok,c,v){const fb=$('fb');
+if(ok)fb.innerHTML=`<p class="fb ok"><b>أحسنتِ.</b> ${c.w}</p>`;
+else fb.innerHTML=`<p class="fb no">${(c.t&&c.t[v])||`هذا البيت عن «${V[v][2]}»، أمّا مشكلة ${c.n} فهي «${c.i}». جرّبي بيتًا آخر.`}</p>`}
+function pick(v,b){const k=S.cur,c=C[k],r=S.r[k];if(r.done||r.tries.includes(v))return;r.tries.push(v);
+if(v===c.b){r.done=true;b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);showFb(true,c);$('stp').classList.add('on');$('adv').classList.add('on');files()}
+else{b.classList.add('no','shake');b.disabled=true;showFb(false,c,v)}
+save()}
+function report(){const done=C.map((c,k)=>({c,k,r:S.r[k]})).filter(x=>x.r&&x.r.done);const first=done.filter(x=>x.r.tries.length===1).length;
+let t=`تقرير عيادة الاستشارات · لامية ابن الوردي\nالطالبة: ${S.name||'—'}\nالملفات المنجزة: ${ar(done.length)} من ${ar(C.length)} · من المحاولة الأولى: ${ar(first)}\n`;
+C.forEach((c,k)=>{const r=S.r[k];t+=`\n— ${c.n} (${c.i})\n`;if(!r||!r.done){t+='لم يُنجَز بعد.\n';return}
+const wrong=r.tries.filter(v=>v!==c.b);t+=`البيت المختار: ${ar(c.b)}${wrong.length?` · محاولات خاطئة: ${wrong.map(ar).join('، ')}`:' · من المحاولة الأولى'}\nالنصيحة: ${r.adv||'لم تُكتب'}\n`});return t}
+$('nm').value=S.name||'';$('nm').oninput=e=>{S.name=e.target.value;save()};
+$('repB').onclick=()=>{$('rep').textContent=report();$('cpm').textContent='';$('dlg').showModal()};
+$('cl').onclick=()=>$('dlg').close();
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('cpm').textContent='نُسخ ✓'}catch(e){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($('rep'));s.removeAllRanges();s.addRange(rg);$('cpm').textContent='حُدِّد النص، انسخيه يدويًا'}};
+render();
+}
+</script>
+</body>
+</html>

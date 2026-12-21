@@ -7428,7 +7428,10 @@ function buildUnit(n, P, picks) {
     };
     U.tower = U.lines;
   }
-  if (!U.tower) U.tower = U.lines.slice(0, Math.min(4, U.lines.length));
+  U.tower = U.lines.map((l, i) => ({
+    ...l,
+    prev: U.other ? U.other[i - 1] : null
+  }));
   if (U.write && !U.write.words) U.write.words = [{
     word: U.write.word,
     letters: U.write.letters
@@ -8740,10 +8743,28 @@ function TowerSt({
         fontSize: 19,
         textAlign: 'center'
       }
-    }, G('انْظُرْ إِلَى الصُّورَةِ، وَقُلِ الْجُمْلَةَ بِصَوْتٍ عَالٍ. إِنْ قُلْتَهَا صَحِيحَةً، صَارَتْ طَابِقًا فِي الْبُرْجِ.', 'انْظُرِي إِلَى الصُّورَةِ، وَقُولِي الْجُمْلَةَ بِصَوْتٍ عَالٍ. إِنْ قُلْتِهَا صَحِيحَةً، صَارَتْ طَابِقًا فِي الْبُرْجِ.')), /*#__PURE__*/React.createElement(L1Dots, {
+    }, G('نَبْنِي الْمُحَادَثَةَ طَابِقًا طَابِقًا، بِتَرْتِيبِهَا. قُلْ جُمْلَتَكَ: إِنْ قُلْتَهَا صَحِيحَةً صَارَتْ طَابِقًا، وَإِنْ أَخْطَأْتَ سَقَطَ الْبُرْجُ وَبَدَأْتَ مِنْ أَوَّلِهِ.', 'نَبْنِي الْمُحَادَثَةَ طَابِقًا طَابِقًا، بِتَرْتِيبِهَا. قُولِي جُمْلَتَكِ: إِنْ قُلْتِهَا صَحِيحَةً صَارَتْ طَابِقًا، وَإِنْ أَخْطَأْتِ سَقَطَ الْبُرْجُ وَبَدَأْتِ مِنْ أَوَّلِهِ.')), /*#__PURE__*/React.createElement(L1Dots, {
       n: T.length,
       i: built
+    }), l.prev && /*#__PURE__*/React.createElement("div", {
+      className: "row center",
+      style: {
+        gap: 8,
+        alignItems: 'flex-end'
+      }
+    }, /*#__PURE__*/React.createElement(CharImg, {
+      def: U.host.char,
+      s: 2.6
     }), /*#__PURE__*/React.createElement("div", {
+      className: "bub them"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "who naskh"
+    }, U.host.name), /*#__PURE__*/React.createElement("span", {
+      className: "naskh",
+      style: {
+        fontSize: 22
+      }
+    }, plain(l.prev)))), /*#__PURE__*/React.createElement("div", {
       className: 'r3block' + (shake ? ' shake' : ''),
       key: built
     }, /*#__PURE__*/React.createElement(VView, {
@@ -8771,7 +8792,13 @@ function TowerSt({
           const nb = built + 1;
           setBuilt(nb);
           if (nb >= T.length) setPhase('whole');
-        } else bad(g);
+        } else {
+          sfx.bad();
+          setShake(true);
+          setTimeout(() => setShake(false), 450);
+          setBuilt(0);
+          setMsg(G('سَقَطَ الْبُرْجُ! ابْدَأِ الْمُحَادَثَةَ مِنْ أَوَّلِهَا، مِنَ الطَّابِقِ الْأَوَّلِ.', 'سَقَطَ الْبُرْجُ! ابْدَئِي الْمُحَادَثَةَ مِنْ أَوَّلِهَا، مِنَ الطَّابِقِ الْأَوَّلِ.'));
+        }
       }
     }), msg && /*#__PURE__*/React.createElement("div", {
       className: "warnline"
@@ -11171,11 +11198,22 @@ function R3Tower({
   D,
   onDone
 }) {
-  const order = useMemo(() => L1_SHUF(D.order), [D]);
+  const order = useMemo(() => {
+    const o = [],
+      seen = new Set();
+    D.turns.forEach(t => t.me.forEach((id, j) => {
+      if (!seen.has(id)) {
+        seen.add(id);
+        o.push(id);
+        if (j === 0 && t.n) D.S[id].prev = t.n;
+      }
+    }));
+    return o.length ? o : D.order;
+  }, [D]);
   const [floors, setFloors] = useState([]);
   const [msg, setMsg] = useState('');
   const [shake, setShake] = useState(false);
-  const left = order.filter(id => !floors.includes(id));
+  const left = order.slice(floors.length);
   const cur = left[0];
   const tower = React.createElement("div", {
     className: "r3tower"
@@ -11225,7 +11263,25 @@ function R3Tower({
       fontSize: 19,
       textAlign: 'center'
     }
-  }, G('اقْرَأِ الْجُمْلَةَ بِصَوْتٍ عَالٍ. إِنْ قَرَأْتَهَا صَحِيحَةً، صَارَتْ طَابِقًا فِي الْبُرْجِ.', 'اقْرَئِي الْجُمْلَةَ بِصَوْتٍ عَالٍ. إِنْ قَرَأْتِهَا صَحِيحَةً، صَارَتْ طَابِقًا فِي الْبُرْجِ.')), React.createElement("div", {
+  }, G('نَبْنِي الْمُحَادَثَةَ بِتَرْتِيبِهَا. اقْرَأْ جُمْلَتَكَ: إِنْ قَرَأْتَهَا صَحِيحَةً صَارَتْ طَابِقًا، وَإِنْ أَخْطَأْتَ سَقَطَ الْبُرْجُ وَبَدَأْتَ مِنْ أَوَّلِهِ.', 'نَبْنِي الْمُحَادَثَةَ بِتَرْتِيبِهَا. اقْرَئِي جُمْلَتَكِ: إِنْ قَرَأْتِهَا صَحِيحَةً صَارَتْ طَابِقًا، وَإِنْ أَخْطَأْتِ سَقَطَ الْبُرْجُ وَبَدَأْتِ مِنْ أَوَّلِهِ.')), l.prev && React.createElement("div", {
+    className: "row center",
+    style: {
+      gap: 8,
+      alignItems: 'flex-end'
+    }
+  }, React.createElement(CharImg, {
+    def: D.npcs.talk.char,
+    s: 2.6
+  }), React.createElement("div", {
+    className: "bub them"
+  }, React.createElement("div", {
+    className: "who naskh"
+  }, D.npcs.talk.name), React.createElement("span", {
+    className: "naskh",
+    style: {
+      fontSize: 22
+    }
+  }, plain(l.prev)))), React.createElement("div", {
     className: 'r3block' + (shake ? ' shake' : ''),
     key: cur
   }, React.createElement(VView, {
@@ -11244,14 +11300,12 @@ function R3Tower({
         sfx.ok();
         setMsg('');
         setFloors(f => [...f, cur]);
-      } else if (g === 'switch') {
+      } else {
         sfx.bad();
         setShake(true);
         setTimeout(() => setShake(false), 450);
-        setMsg(G('جَاءَتْ كَلِمَةٌ عَامِّيَّةٌ. اقْرَأْهَا مَرَّةً أُخْرَى بِالْفُصْحَى.', 'جَاءَتْ كَلِمَةٌ عَامِّيَّةٌ. اقْرَئِيهَا مَرَّةً أُخْرَى بِالْفُصْحَى.'));
-      } else {
-        speak(plain(l.t));
-        setMsg(G('اسْمَعْهَا، ثُمَّ اقْرَأْهَا مِثْلَهُ.', 'اسْمَعِيهَا، ثُمَّ اقْرَئِيهَا مِثْلَهُ.'));
+        setFloors([]);
+        setMsg(G('سَقَطَ الْبُرْجُ! اقْرَأِ الْمُحَادَثَةَ مِنْ أَوَّلِهَا، مِنَ الطَّابِقِ الْأَوَّلِ.', 'سَقَطَ الْبُرْجُ! اقْرَئِي الْمُحَادَثَةَ مِنْ أَوَّلِهَا، مِنَ الطَّابِقِ الْأَوَّلِ.'));
       }
     }
   }), msg && React.createElement("div", {

@@ -76,7 +76,7 @@ dialog h2{margin:0 0 8px;font:700 24px Tajawal,sans-serif}
 <header>
 <div>
 <h1>عيادة الاستشارات التربوية</h1>
-<p class="lead">أنتِ المستشارة. افتحي ملفَّ كلِّ شخص، واقرئي قناعته، واختاري البيت من لامية ابن الوردي الذي يعالجها، ثم اكتبي له نصيحتك. <a class="film" href="../">شاهدي فيلم اللامية</a></p>
+<p class="lead">أنتِ المستشارة. افتحي ملفَّ كلِّ شخص، واقرئي قناعته، واختاري البيت من لامية ابن الوردي الذي يعالجها، ثم اشرحي البيت بالكتابة واكتبي له نصيحتك. <a class="film" href="../">شاهدي فيلم اللامية</a></p>
 </div>
 <div class="who"><label for="nm">اسمك:</label><input id="nm" placeholder="اكتبي اسمك هنا"><button class="btn ghost" id="repB" type="button">التقرير</button></div>
 </header>
@@ -145,14 +145,16 @@ $('case').innerHTML=`<div class="stamp ${r.done?'on':''}" id="stp">استشار�
 <h3>أيُّ بيتٍ تقترحين ${f?'عليها':'عليه'} ليعالج هذه القناعة؟</h3>
 <div class="opts">${order[k].map(v=>`<button type="button" class="opt ${r.tries.includes(v)?(v===c.b?'ok':'no'):''}" data-v="${v}" ${r.done||r.tries.includes(v)?'disabled':''}>${V[v][0]}<br>${V[v][1]}<small>البيت ${ar(v)}</small></button>`).join('')}</div>
 <div id="fb"></div>
-<div class="adv ${r.done?'on':''}" id="adv"><h3>اكتبي نصيحتك ${f?'لها':'له'} في جملتين أو ثلاث، واستشهدي بالبيت</h3><textarea id="ta" placeholder="مثال: يا ${c.n}، …">${r.adv||''}</textarea><div class="row"><button class="btn" id="sv" type="button">احفظي النصيحة</button><button class="btn ghost" id="nx" type="button">الملف التالي</button><span class="saved" id="svm"></span></div></div>`;
-if(r.done)showFb(true,c);
+<div class="adv ${r.done?'on':''}" id="adv"><h3>١. اشرحي البيت بكلماتك: ما معناه؟</h3><textarea id="tm" placeholder="يقول الشاعر في هذا البيت إنّ…">${r.mean||''}</textarea>
+<h3 style="margin-top:14px">٢. كيف يعالج البيتُ قناعةَ ${c.n}؟ اكتبي ${f?'لها':'له'} نصيحتك</h3><textarea id="ta" placeholder="يا ${c.n}، …">${r.adv||''}</textarea><div class="row"><button class="btn" id="sv" type="button">احفظي الشرح</button><button class="btn ghost" id="nx" type="button">الملف التالي</button><span class="saved" id="svm"></span></div><div id="model"></div></div>`;
+if(r.done)showFb(true,c);if(r.mean&&r.adv)showModel(c);
 document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.v,b));
 const sv=$('sv'),nx=$('nx');
-if(sv)sv.onclick=()=>{r.adv=$('ta').value.trim();save();$('svm').textContent=r.adv?'حُفظت ✓':'اكتبي النصيحة أولًا'};
-if(nx)nx.onclick=()=>{r.adv=$('ta').value.trim();save();const und=j=>!(S.r[j]&&S.r[j].done);let nxt=C.findIndex((_,j)=>j>k&&und(j));if(nxt<0)nxt=C.findIndex((_,j)=>und(j));S.cur=nxt<0?(k+1)%C.length:nxt;save();render();window.scrollTo({top:0,behavior:'smooth'})}}
+if(sv)sv.onclick=()=>{r.mean=$('tm').value.trim();r.adv=$('ta').value.trim();save();if(r.mean.length<15||r.adv.length<15){$('svm').textContent='اكتبي جملةً كاملة في كلّ خانة';return}$('svm').textContent='حُفظ ✓';showModel(c)};
+if(nx)nx.onclick=()=>{r.mean=$('tm').value.trim();r.adv=$('ta').value.trim();save();const und=j=>!(S.r[j]&&S.r[j].done);let nxt=C.findIndex((_,j)=>j>k&&und(j));if(nxt<0)nxt=C.findIndex((_,j)=>und(j));S.cur=nxt<0?(k+1)%C.length:nxt;save();render();window.scrollTo({top:0,behavior:'smooth'})}}
+function showModel(c){$('model').innerHTML=`<p class="fb ok"><b>قارني شرحكِ بهذا:</b> ${c.w}</p>`}
 function showFb(ok,c,v){const fb=$('fb');
-if(ok)fb.innerHTML=`<p class="fb ok"><b>أحسنتِ.</b> ${c.w}</p>`;
+if(ok)fb.innerHTML=`<p class="fb ok"><b>أحسنتِ، اخترتِ البيت المناسب.</b> الآن اشرحيه بالكتابة.</p>`;
 else fb.innerHTML=`<p class="fb no">${(c.t&&c.t[v])||`هذا البيت عن «${V[v][2]}»، أمّا مشكلة ${c.n} فهي «${c.i}». جرّبي بيتًا آخر.`}</p>`}
 function pick(v,b){const k=S.cur,c=C[k],r=S.r[k];if(r.done||r.tries.includes(v))return;r.tries.push(v);
 if(v===c.b){r.done=true;b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);showFb(true,c);$('stp').classList.add('on');$('adv').classList.add('on');files()}
@@ -161,7 +163,7 @@ save()}
 function report(){const done=C.map((c,k)=>({c,k,r:S.r[k]})).filter(x=>x.r&&x.r.done);const first=done.filter(x=>x.r.tries.length===1).length;
 let t=`تقرير عيادة الاستشارات · لامية ابن الوردي\nالطالبة: ${S.name||'—'}\nالملفات المنجزة: ${ar(done.length)} من ${ar(C.length)} · من المحاولة الأولى: ${ar(first)}\n`;
 C.forEach((c,k)=>{const r=S.r[k];t+=`\n— ${c.n} (${c.i})\n`;if(!r||!r.done){t+='لم يُنجَز بعد.\n';return}
-const wrong=r.tries.filter(v=>v!==c.b);t+=`البيت المختار: ${ar(c.b)}${wrong.length?` · محاولات خاطئة: ${wrong.map(ar).join('، ')}`:' · من المحاولة الأولى'}\nالنصيحة: ${r.adv||'لم تُكتب'}\n`});return t}
+const wrong=r.tries.filter(v=>v!==c.b);t+=`البيت المختار: ${ar(c.b)}${wrong.length?` · محاولات خاطئة: ${wrong.map(ar).join('، ')}`:' · من المحاولة الأولى'}\nشرح البيت: ${r.mean||'لم يُكتب'}\nالنصيحة: ${r.adv||'لم تُكتب'}\n`});return t}
 $('nm').value=S.name||'';$('nm').oninput=e=>{S.name=e.target.value;save()};
 $('repB').onclick=()=>{$('rep').textContent=report();$('cpm').textContent='';$('dlg').showModal()};
 $('cl').onclick=()=>$('dlg').close();

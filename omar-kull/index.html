@@ -1,360 +1,338 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عُمَرُ يُعِيدُ كُلَّ شَيْءٍ · تواصل</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدينة عمر · تواصل</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#FF66C4;--pinkd:#db2777;--lime:#9EFF1F;--ink:#22152b;--card:#fffaf4;--edge:#2a1d24;--bg:#fdf2f8;--soft:#fce7f3;--muted:#6b5b73;--red:#ef4444;--amber:#f59e0b}
+:root{--pink:#FF66C4;--pinkd:#c21a72;--lime:#9EFF1F;--ink:#22152b;--card:#fffaf4;--edge:#2a1d24;--muted:#6b5b73}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
-.naskh{font-family:"Noto Naskh Arabic","Baloo Bhaijaan 2",serif}
-#app{max-width:1060px;margin:0 auto;padding:14px 16px 60px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand b{font-size:26px}.brand span{color:var(--muted);font-size:15px}
-.logo{width:46px;height:46px;border-radius:14px;background:var(--pink);border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
-.score{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--edge);border-radius:999px;background:#fff;padding:4px 14px;font-weight:800;font-size:17px}
-.pill.lime{background:var(--lime)}.pill.pink{background:var(--pink);color:#fff}
-.btn{font:inherit;font-weight:800;border:3px solid var(--edge);border-radius:14px;padding:9px 16px;background:var(--lime);color:var(--ink);box-shadow:3px 3px 0 var(--edge);cursor:pointer;font-size:17px}
+body{margin:0;background:#fdf2f8;color:var(--ink);font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.n{font-family:"Noto Naskh Arabic","Baloo Bhaijaan 2",serif}
+#app{max-width:1100px;margin:0 auto;padding:12px 14px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:25px;margin:0;line-height:1.5}.sub{color:var(--muted);font-size:16px}
+.btn{font-weight:800;border:3px solid var(--edge);border-radius:14px;padding:8px 16px;background:#fff;box-shadow:3px 3px 0 var(--edge);font-size:17px}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
-.btn.pink{background:var(--pink);color:#fff}.btn.ghost{background:#fff}.btn.red{background:#fecaca}.btn.sm{padding:5px 11px;font-size:15px}
-.btn:disabled{opacity:.4;cursor:default}
+.btn.g{background:var(--lime)}.btn.r{background:#fecaca}.btn.p{background:var(--pink)}
 .card{background:var(--card);border:3px solid var(--edge);border-radius:18px;box-shadow:4px 4px 0 var(--edge);padding:16px}
-h2{margin:0 0 6px;font-size:24px}h3{margin:0 0 6px;font-size:20px}
-.sec{margin:18px 0 8px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
-.sec:before{content:"";width:10px;height:26px;border-radius:4px;background:var(--pink);border:2px solid var(--edge)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.room{cursor:pointer;text-align:right;display:flex;flex-direction:column;gap:4px;min-height:118px;position:relative;font:inherit;color:inherit}
-.room .n{width:34px;height:34px;border-radius:10px;background:var(--soft);border:2px solid var(--edge);display:grid;place-items:center;font-weight:800}
-.room .t{font-size:20px;font-weight:800}.room .f{font-size:14px;color:var(--muted)}
-.room .dots{position:absolute;left:12px;top:14px;display:flex;gap:3px}
-.room .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--edge);background:#fff}
-.room .dots i.ok{background:var(--lime)}.room .dots i.no{background:var(--red)}
-.game{cursor:pointer;background:#fff;display:flex;gap:12px;align-items:center;font:inherit;color:inherit;text-align:right}
-.game svg{flex:0 0 auto}
-.game .t{font-size:20px;font-weight:800}.game .f{font-size:14px;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.center{justify-content:center}.between{justify-content:space-between}
-.col{display:flex;flex-direction:column;gap:12px}
-.q{font-size:30px;line-height:1.9;text-align:center;font-weight:700}
-.ans{font-size:22px;line-height:1.9;text-align:center;background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:8px 12px}
-.more{font-size:19px;line-height:1.8;text-align:center;background:#fff7ed;border:2px dashed var(--amber);border-radius:12px;padding:8px 12px}
-.timer{height:16px;border:3px solid var(--edge);border-radius:999px;background:#fff;overflow:hidden}
-.timer i{display:block;height:100%;background:var(--lime);width:100%}
-.timer.late i{background:var(--red)}
-.hes{color:var(--red);font-weight:800;text-align:center;font-size:20px;min-height:28px}
-.grade{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#fff;border:2px solid #e9d5e3;border-radius:14px;padding:8px}
-.grade .lbl{align-self:center;color:var(--muted);font-weight:800}
-.tb{font:inherit;font-weight:800;border:3px solid var(--edge);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:17px}
-.tb.g{background:#bbf7d0}.tb.w{background:#fecaca}.tb.s{background:#e9d5ff}
-.prog{display:flex;gap:5px;justify-content:center}
-.prog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--edge);background:#fff}
-.prog i.cur{background:var(--pink)}.prog i.ok{background:var(--lime)}.prog i.no{background:var(--red)}
-.hint{font-size:16px;color:var(--muted);text-align:center}
-.tag{display:inline-block;background:var(--soft);border:2px solid var(--edge);border-radius:10px;padding:2px 10px;font-weight:800}
-.word{font-size:44px;font-weight:800;text-align:center;background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 26px;align-self:center;box-shadow:3px 3px 0 var(--edge)}
-/* XO */
-.xo{display:grid;grid-template-columns:repeat(3,min(92px,24vw));gap:7px;justify-content:center}
-.xo button{height:min(92px,24vw);font-size:46px;font-weight:900;border:3px solid var(--edge);border-radius:12px;background:#fff;cursor:pointer;color:var(--pinkd)}
-.xo button.O{color:var(--amber)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-@media(max-width:760px){.two{grid-template-columns:1fr}.q{font-size:25px}}
-/* wheel */
-.wheelbox{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:0 auto}
-.wheelbox svg{width:100%;height:100%;transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
-.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--edge);z-index:2}
-/* tower */
-.towerwrap{display:grid;grid-template-columns:1fr 290px;gap:14px;align-items:end}
-@media(max-width:760px){.towerwrap{grid-template-columns:1fr}}
-.tower{display:flex;flex-direction:column-reverse;gap:4px;padding:10px;min-height:200px;border:3px solid var(--edge);border-radius:16px;background:linear-gradient(#e0f2fe,#fdf2f8)}
-.floor{border:3px solid var(--edge);border-radius:8px;padding:6px 10px;font-weight:800;display:flex;gap:8px;align-items:center;animation:drop .35s ease-out}
-.floor:nth-child(odd){background:#ffd6ec}.floor:nth-child(even){background:#e5ffc2}
-.ground{height:14px;border-radius:6px;background:#8b6b4a;border:3px solid var(--edge)}
-@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
-.shake{animation:shake .45s}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.flagtop{align-self:center;font-weight:800;color:var(--pinkd)}
-.sit{font-size:22px;line-height:1.9}
-.script{font-size:18px;line-height:1.9;background:#fff;border:2px dashed var(--muted);border-radius:12px;padding:8px 12px}
-.script b{color:var(--pinkd)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-weight:800;z-index:9;display:none}
-.counter{display:flex;gap:8px;justify-content:center}
-.counter button{width:56px;height:56px;border-radius:50%;border:3px solid var(--edge);background:#fff;font:inherit;font-size:24px;font-weight:800;cursor:pointer}
-.counter button.on{background:var(--lime)}
-.lives{display:flex;gap:4px}
-.lives i{width:20px;height:20px;border-radius:50%;background:var(--pink);border:3px solid var(--edge)}
-.lives i.off{background:#e5e7eb}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<div class="toast" id="toast"></div>
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.col{display:flex;flex-direction:column;gap:14px}
+#map{position:relative;border:4px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--edge)}
+#cv{display:block;width:100%;height:min(62vh,560px);touch-action:none;background:#8fd16b}
+#talk{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:none;white-space:nowrap;font-size:20px}
+.pad{position:absolute;bottom:10px;right:10px;display:grid;grid-template-columns:repeat(3,46px);gap:4px;opacity:.9}
+.pad button{height:46px;border:3px solid var(--edge);border-radius:12px;background:#fff;font-weight:800;font-size:20px;touch-action:none;padding:0}
+@media(pointer:fine){.pad{display:none}}
+.places{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.places button{border:2px solid var(--edge);border-radius:999px;background:#fff;padding:3px 12px;font-weight:700;font-size:16px}
+.places button.ok{background:var(--lime)}.places button.para{background:var(--pink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1 1 130px;border:3px solid var(--edge);border-radius:14px;background:#fff;padding:7px 8px;font-weight:800;font-size:17px}
+.tabs button.on{background:var(--pink)}
+.pic{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;direction:rtl}
+.pic img{image-rendering:pixelated;display:block}
+.pos{position:relative;display:inline-block}.pos img{position:absolute}
+.cue{display:flex;justify-content:center;min-height:140px;align-items:center}
+.q{font-size:29px;line-height:1.9;text-align:center;font-weight:700}
+.ans{font-size:23px;line-height:1.9;text-align:center;background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:6px 12px}
+.bubble{background:#fff;border:3px solid var(--edge);border-radius:18px;padding:8px 18px;font-size:27px;line-height:1.9;font-weight:700}
+.host{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}.host img{image-rendering:pixelated;height:100px}
+.note{color:var(--muted);font-size:16px;text-align:center}
+.bar{height:14px;border:3px solid var(--edge);border-radius:99px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime)}.bar.late i{background:#ef4444;width:100%!important}
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.el{border:3px solid var(--edge);border-radius:16px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:space-between;text-align:center;font-weight:800;font-size:18px}
+.el.ok{background:#d9ffb0}.el.no{background:#fecaca}
+.el .btn{padding:3px 14px}
+.two{display:grid;grid-template-columns:1fr 250px;gap:14px;align-items:end}
+@media(max-width:760px){.two{grid-template-columns:1fr}.q,.bubble{font-size:23px}h1{font-size:22px}}
+.tower{display:flex;flex-direction:column-reverse;gap:3px;border:3px solid var(--edge);border-radius:16px;background:linear-gradient(#cfeaff,#fff);padding:8px;min-height:170px}
+.fl{border:3px solid var(--edge);border-radius:7px;background:#ffd6ec;min-height:36px;display:flex;align-items:center;justify-content:center;padding:2px}.fl:nth-child(odd){background:#e5ffc2}
+.fl.new{animation:d .35s}@keyframes d{from{transform:translateY(-40px);opacity:0}}
+.gr{height:12px;background:#8b6b4a;border:3px solid var(--edge);border-radius:5px}
+.fall{color:#b91c1c;font-weight:800;text-align:center;font-size:20px}
+.xo{display:grid;grid-template-columns:repeat(3,84px);gap:6px;justify-content:center}.xo button{height:84px;border:3px solid var(--edge);border-radius:12px;background:#fff;font-size:44px;font-weight:800;line-height:1}
+.xo .me{color:var(--pinkd)}.xo .t{color:#b45309}
+.ptext{font-size:27px;line-height:2.2}.ptext span{border-radius:8px;padding:2px 5px;cursor:pointer}.ptext span.on{background:#ffc4e8;box-shadow:0 0 0 2px var(--edge)}
+.stage{display:flex;justify-content:center}
+</style></head><body><div id="app"></div>
 <script>
 'use strict';
-/* =========================================================
-   المحتوى: كلّ أغراض تواصل ١ من التحية إلى «حيّي»
-   q = سؤال المعلم (يظهر)، a = الجواب النموذجي (مخفي إلا للمعلم)،
-   m = سؤال التوسّع البسيط (جملة إضافية)
-   ========================================================= */
-const ROOMS = [
- {t:'السَّلَامُ', f:'أُسَلِّمُ، وَأَرُدُّ التَّحِيَّةَ', qs:[
-  {q:'السَّلَامُ عَلَيْكُمْ يَا عُمَرُ!', a:'وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ.', m:'وَالْآنَ ابْدَأْ أَنْتَ بِالسَّلَامِ عَلَيَّ.'},
-  {q:'مَسَاءُ الْخَيْرِ!', a:'مَسَاءُ النُّورِ.', m:'وَإِذَا قُلْتُ لَكَ فِي الصَّبَاحِ: صَبَاحُ الْخَيْرِ؟'},
-  {q:'كَيْفَ حَالُكَ الْيَوْمَ؟', a:'أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.', m:'اسْأَلْنِي أَنْتَ: كَيْفَ حَالِي؟'},
-  {q:'أَعْطَاكَ جَارُكَ كُرَتَكَ. مَاذَا تَقُولُ لَهُ؟', a:'شُكْرًا يَا عَمِّي.', m:'وَإِذَا قَالَ لَكَ هُوَ: شُكْرًا، بِمَ تَرُدُّ؟ (عَفْوًا)'},
-  {q:'انْتَهَى الدَّرْسُ. مَاذَا تَقُولُ لِي؟', a:'مَعَ السَّلَامَةِ يَا أُسْتَاذُ.', m:'قُلْ سَلَامَ الدُّخُولِ وَسَلَامَ الْخُرُوجِ مَعًا.'},
-  {q:'دَخَلْتَ الْبَيْتَ، وَأُمُّكَ فِي الْمَطْبَخِ. مَاذَا تَقُولُ؟', a:'السَّلَامُ عَلَيْكُمْ يَا أُمِّي. كَيْفَ حَالُكِ؟', m:'زِدْ: صَبَاحُ الْخَيْرِ، أَوْ مَسَاءُ الْخَيْرِ.'}
- ]},
- {t:'أَنَا', f:'أُعَرِّفُ بِنَفْسِي', qs:[
-  {q:'عَرِّفْنِي بِاسْمِكَ.', a:'اسْمِي عُمَرُ.', m:'قُلِ اسْمَكَ وَعُمْرَكَ فِي جُمْلَتَيْنِ.'},
-  {q:'كَمْ سَنَةً عُمْرُكَ؟', a:'عُمْرِي … سَنَوَاتٍ.', m:'وَمَا اسْمُكَ؟ قُلْهُمَا مَعًا.'},
-  {q:'مِنْ أَيِّ بَلَدٍ أَنْتَ؟', a:'أَنَا مِنْ …', m:'زِدْ: وَأُحِبُّ بَلَدِي.'},
-  {q:'مَا الشَّيْءُ الَّذِي تُحِبُّهُ كَثِيرًا؟', a:'أُحِبُّ …', m:'قُلْ شَيْئَيْنِ تُحِبُّهُمَا.'},
-  {q:'مَاذَا تُرِيدُ أَنْ تَصِيرَ حِينَ تَكْبَرُ؟', a:'أُرِيدُ أَنْ أَصِيرَ …', m:'لِمَاذَا؟ قُلْ جُمْلَةً وَاحِدَةً.'},
-  {q:'أَيُّ لُغَةٍ تَتَعَلَّمُ مَعِي؟ هَلْ تُحِبُّهَا؟', a:'أَتَعَلَّمُ الْعَرَبِيَّةَ، وَأُحِبُّ لُغَتِي الْعَرَبِيَّةَ.', m:'عَرِّفْ نَفْسَكَ كُلَّهَا: الِاسْمُ، الْعُمْرُ، الْبَلَدُ، مَا تُحِبُّ.'}
- ]},
- {t:'وَأَنْتَ؟', f:'أَسْأَلُ غَيْرِي، وَأُجِيبُ', qs:[
-  {q:'أَنَا أُسْتَاذُكَ، وَلَا تَعْرِفُ اسْمِي. اسْأَلْنِي.', a:'مَا اسْمُكَ؟', m:'وَبَعْدَ جَوَابِي، قُلْ: أَهْلًا وَسَهْلًا.'},
-  {q:'اسْأَلْنِي عَنْ عُمْرِي.', a:'كَمْ عُمْرُكَ؟', m:'اسْأَلْنِي سُؤَالَيْنِ مَعًا.'},
-  {q:'اسْأَلْنِي عَنْ بَلَدِي.', a:'مِنْ أَيْنَ أَنْتَ؟', m:'وَحِينَ أُجِيبُ، قُلْ: وَأَنَا مِنْ …'},
-  {q:'اسْأَلْنِي عَمَّا أُحِبُّ.', a:'مَاذَا تُحِبُّ؟', m:'إِذَا قُلْتُ: أُحِبُّ الْكُرَةَ، وَأَنْتَ تُحِبُّهَا، مَاذَا تَقُولُ؟ (وَأَنَا أُحِبُّ الْكُرَةَ أَيْضًا!)'},
-  {q:'اسْأَلْنِي: مَاذَا أُرِيدُ أَنْ أَصِيرَ؟', a:'مَاذَا تُرِيدُ أَنْ تَصِيرَ؟', m:'غَيِّرِ الْكَلِمَةَ: أَنَا ← أَنْتَ. (عُمْرِي ← عُمْرُكَ)'},
-  {q:'جَاءَ وَلَدٌ جَدِيدٌ إِلَى الْحَدِيقَةِ. ابْدَأْ مَعَهُ الْكَلَامَ.', a:'مَرْحَبًا! أَنَا عُمَرُ. مَا اسْمُكَ؟ مِنْ أَيْنَ أَنْتَ؟', m:'اخْتِمْ: أَنْتَ صَدِيقِي.'}
- ]},
- {t:'هَذَا وَهَذِهِ', f:'أُسَمِّي مَا حَوْلِي', word:true, qs:[
-  {q:'قَلَمٌ', a:'هَذَا قَلَمِي.', m:'وَهَذَا قَلَمُ مَنْ؟ أَشِرْ إِلَى قَلَمِ الْأُسْتَاذِ: هَذَا قَلَمُكَ.'},
-  {q:'حَقِيبَةٌ', a:'هَذِهِ حَقِيبَتِي.', m:'لِمَاذَا «هَذِهِ»؟ (لِأَنَّ آخِرَهَا «ـةٌ»)'},
-  {q:'كِتَابٌ', a:'هَذَا كِتَابِي.', m:'زِدْ: وَهَذَا قَلَمِي.'},
-  {q:'طَاوِلَةٌ', a:'هَذِهِ طَاوِلَتِي.', m:'قُلْهَا مَعَ كِتَابٍ: هَذِهِ طَاوِلَتِي، وَهَذَا كِتَابِي.'},
-  {q:'بَيْتٌ', a:'هَذَا بَيْتِي.', m:'وَالسَّيَّارَةُ؟ (هَذِهِ سَيَّارَةُ أَبِي)'},
-  {q:'وَلَدٌ · بِنْتٌ', a:'هَذَا وَلَدٌ، وَهَذِهِ بِنْتٌ.', m:'أَمْسِكْ شَيْئًا مِنْ غُرْفَتِكَ، وَسَمِّهِ: هَذَا … أَوْ هَذِهِ …'}
- ]},
- {t:'صَدِيقِي', f:'أُعَرِّفُ بِغَيْرِي', qs:[
-  {q:'حَدِّثْنِي عَنْ صَدِيقِكَ: مَا اسْمُهُ؟', a:'هَذَا صَدِيقِي. اسْمُهُ …', m:'زِدْ: هُوَ جَارِي.'},
-  {q:'مِنْ أَيْنَ صَدِيقُكَ؟', a:'هُوَ مِنْ …', m:'وَكَمْ عُمْرُهُ؟ (عُمْرُهُ …)'},
-  {q:'مَاذَا يُحِبُّ صَدِيقُكَ؟', a:'هُوَ يُحِبُّ …', m:'قُلْ: هُوَ يُحِبُّ …، وَأَنَا أُحِبُّ …'},
-  {q:'هَلْ يَلْعَبُ مَعَكَ؟', a:'نَعَمْ، هُوَ يَلْعَبُ مَعِي.', m:'وَهَلْ يُسَاعِدُكَ؟ (أُسَاعِدُهُ، وَيُسَاعِدُنِي)'},
-  {q:'صِفْ صَدِيقَكَ بِكَلِمَتَيْنِ.', a:'هُوَ لَطِيفٌ وَذَكِيٌّ.', m:'عَرِّفْنِي بِصَدِيقِكَ كُلِّهِ فِي أَرْبَعِ جُمَلٍ.'},
-  {q:'هَذِهِ بِنْتُ الْجَارِ، اسْمُهَا مَرْيَمُ، وَتُحِبُّ الْقِرَاءَةَ. عَرِّفْ أُمَّكَ بِهَا.', a:'هَذِهِ مَرْيَمُ. اسْمُهَا مَرْيَمُ، وَهِيَ تُحِبُّ الْقِرَاءَةَ.', m:'انْتَبِهْ: هُوَ ← اسْمُهُ، يُحِبُّ · هِيَ ← اسْمُهَا، تُحِبُّ.'}
- ]},
- {t:'عَائِلَتِي', f:'أُعَرِّفُ بِعَائِلَتِي', qs:[
-  {q:'مَنْ فِي عَائِلَتِكَ؟', a:'فِي عَائِلَتِي أَبِي، وَأُمِّي، وَ…', m:'زِدْ: وَأُحِبُّ عَائِلَتِي.'},
-  {q:'مَاذَا يَفْعَلُ أَبُوكَ؟', a:'أَبِي يَعْمَلُ.', m:'وَأُمُّكَ؟ (أُمِّي تَطْبُخُ)'},
-  {q:'هَلْ عِنْدَكَ أُخْتٌ؟', a:'نَعَمْ، عِنْدِي أُخْتٌ. / لَا، لَيْسَ عِنْدِي أُخْتٌ.', m:'وَهَلْ عِنْدَكَ أَخٌ؟ قُلْهُمَا مَعًا.'},
-  {q:'هَلْ جَدُّكَ كَبِيرٌ أَمْ صَغِيرٌ؟', a:'جَدِّي كَبِيرٌ.', m:'وَأَخُوكَ الصَّغِيرُ؟ (أَخِي صَغِيرٌ)'},
-  {q:'كَيْفَ تُسَاعِدُ أُمَّكَ وَأَبَاكَ؟', a:'أُسَاعِدُ أُمِّي وَأَبِي.', m:'قُلْ مَتَى: بَعْدَ الْمَدْرَسَةِ أُسَاعِدُ أُمِّي.'},
-  {q:'جَاءَ ضَيْفٌ. عَرِّفْهُ بِأَبِيكَ وَأُمِّكَ.', a:'هَذَا أَبِي، هُوَ يَعْمَلُ. وَهَذِهِ أُمِّي، هِيَ تَطْبُخُ.', m:'عَرِّفْهُ بِعَائِلَتِكَ كُلِّهَا.'}
- ]},
- {t:'أَشْعُرُ وَأُرِيدُ', f:'أُعَبِّرُ عَنْ حَاجَتِي بِأَدَبٍ', qs:[
-  {q:'رَجَعْتَ مِنَ الْمَدْرَسَةِ، وَلَمْ تَأْكُلْ شَيْئًا. بِمَاذَا تَشْعُرُ؟', a:'أَشْعُرُ بِالْجُوعِ.', m:'اطْلُبْ مِنْ أُمِّكَ بِأَدَبٍ.'},
-  {q:'اطْلُبْ مِنْ أُمِّكَ طَعَامًا بِأَدَبٍ.', a:'أُرِيدُ أَنْ آكُلَ خُبْزًا، مِنْ فَضْلِكِ.', m:'غَيِّرِ الطَّعَامَ: تُفَّاحَةً، أَرُزًّا.'},
-  {q:'لَعِبْتَ الْكُرَةَ طَوِيلًا فِي الشَّمْسِ. بِمَاذَا تَشْعُرُ؟', a:'أَشْعُرُ بِالْعَطَشِ. أُرِيدُ أَنْ أَشْرَبَ مَاءً.', m:'أَوْ عَصِيرًا، أَوْ حَلِيبًا: اطْلُبْهُ بِأَدَبٍ.'},
-  {q:'جَاءَ اللَّيْلُ، وَعَيْنَاكَ تُغْلَقَانِ. بِمَاذَا تَشْعُرُ؟', a:'أَشْعُرُ بِالتَّعَبِ، أُرِيدُ أَنْ أَنَامَ.', m:'وَقَبْلَ النَّوْمِ؟ (أُرِيدُ أَنْ أَنَامَ، ثُمَّ …)'},
-  {q:'مَاذَا تَقُولُ قَبْلَ الطَّعَامِ؟ وَبَعْدَهُ؟', a:'قَبْلَ الطَّعَامِ: بِسْمِ اللَّهِ. وَبَعْدَهُ: الْحَمْدُ لِلَّهِ.', m:'وَمَاذَا تَقُولُ لِأُمِّكَ بَعْدَ الطَّعَامِ؟ (شُكْرًا يَا أُمِّي)'},
-  {q:'«أُرِيدُ آكُلُ خُبْزًا.» صَحِّحِ الْجُمْلَةَ.', a:'أُرِيدُ أَنْ آكُلَ خُبْزًا.', m:'وَ«أَشْعُرُ الْجُوعَ»؟ (أَشْعُرُ بِالْجُوعِ)'}
- ]},
- {t:'يَوْمِي', f:'أَحْكِي يَوْمِي بِـ«ثُمَّ»', qs:[
-  {q:'مَاذَا تَفْعَلُ حِينَ تَسْتَيْقِظُ؟', a:'أُصَلِّي، ثُمَّ آكُلُ.', m:'مَتَى تَسْتَيْقِظُ؟ (فِي الصَّبَاحِ أَسْتَيْقِظُ)'},
-  {q:'إِلَى أَيْنَ تَذْهَبُ بَعْدَ الْفُطُورِ؟', a:'أَذْهَبُ إِلَى الْمَدْرَسَةِ.', m:'زِدْ: ثُمَّ أَرْجِعُ إِلَى الْبَيْتِ.'},
-  {q:'مَاذَا تَفْعَلُ بَعْدَ الْمَدْرَسَةِ؟', a:'بَعْدَ الْمَدْرَسَةِ أَلْعَبُ، ثُمَّ أُسَاعِدُ أُمِّي.', m:'مَعَ مَنْ تَلْعَبُ؟ (أَلْعَبُ مَعَ صَدِيقِي)'},
-  {q:'مَتَى تَنَامُ؟', a:'فِي اللَّيْلِ أَنَامُ.', m:'وَمَاذَا تَفْعَلُ قَبْلَ أَنْ تَنَامَ؟'},
-  {q:'رَتِّبْ بِـ«ثُمَّ»: أَنَامُ · أَسْتَيْقِظُ · أَلْعَبُ', a:'أَسْتَيْقِظُ، ثُمَّ أَلْعَبُ، ثُمَّ أَنَامُ.', m:'زِدْ فِعْلًا رَابِعًا فِي مَكَانِهِ.'},
-  {q:'احْكِ يَوْمَكَ مِنَ الصَّبَاحِ إِلَى اللَّيْلِ.', a:'فِي الصَّبَاحِ أَسْتَيْقِظُ، أُصَلِّي، ثُمَّ آكُلُ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ… وَفِي اللَّيْلِ أَنَامُ. هَذَا يَوْمِي.', m:'اخْتِمْ: هَذَا يَوْمِي.'}
- ]},
- {t:'أَيْنَ؟', f:'فِي · عَلَى · تَحْتَ · فَوْقَ', qs:[
-  {q:'ضَعِ الْقَلَمَ عَلَى الْكِتَابِ، وَقُلْ: أَيْنَ الْقَلَمُ؟', a:'الْقَلَمُ عَلَى الْكِتَابِ.', m:'انْتَبِهْ لِآخِرِ الْكَلِمَةِ: الْكِتَابِ (بِكَسْرَةٍ).'},
-  {q:'ضَعِ الْقَلَمَ تَحْتَ الْكِتَابِ. أَيْنَ هُوَ الْآنَ؟', a:'الْقَلَمُ تَحْتَ الْكِتَابِ.', m:'وَالْآنَ ضَعْهُ فِي الْحَقِيبَةِ، وَقُلْ.'},
-  {q:'أَيْنَ حَقِيبَتُكَ الْآنَ؟', a:'حَقِيبَتِي عَلَى الْكُرْسِيِّ. (أَوْ: تَحْتَ الْمَكْتَبِ…)', m:'وَمَاذَا فِي حَقِيبَتِكَ؟ (فِي حَقِيبَتِي كِتَابٌ وَقَلَمٌ)'},
-  {q:'أَيْنَ تَنَامُ؟', a:'أَنَامُ عَلَى السَّرِيرِ.', m:'وَمَا الَّذِي فَوْقَ السَّرِيرِ؟ (فَوْقَ السَّرِيرِ مِصْبَاحٌ)'},
-  {q:'ضَاعَ كِتَابُكَ. اسْأَلْ أُمَّكَ.', a:'يَا أُمِّي، أَيْنَ كِتَابِي؟ هَلْ هُوَ فِي الْحَقِيبَةِ؟', m:'وَحِينَ تَجِدُهُ: هَا هُوَ! شُكْرًا يَا أُمِّي.'},
-  {q:'اسْأَلْنِي أَنَا: أَيْنَ قَلَمِي؟', a:'أَيْنَ قَلَمُكَ؟', m:'انْتَبِهْ: قَلَمِي (لِي) ← قَلَمُكَ (لَكَ).'}
- ]},
- {t:'حَيِّي وَالِاتِّجَاهَاتُ', f:'قَرِيبٌ وَبَعِيدٌ · يَمِينٌ وَيَسَارٌ', qs:[
-  {q:'مَا الْقَرِيبُ مِنْ بَيْتِكَ؟', a:'الْمَسْجِدُ قَرِيبٌ مِنْ بَيْتِي.', m:'وَمَا الْبَعِيدُ؟'},
-  {q:'هَلِ الْمَدْرَسَةُ قَرِيبَةٌ أَمْ بَعِيدَةٌ؟', a:'الْمَدْرَسَةُ بَعِيدَةٌ. (أَوْ قَرِيبَةٌ)', m:'لِمَاذَا «قَرِيبَةٌ» لَا «قَرِيبٌ»؟ (آخِرُهَا «ـةٌ»)'},
-  {q:'كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟', a:'أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالسَّيَّارَةِ.', m:'وَإِلَى الْمَسْجِدِ؟ (أَمْشِي إِلَى الْمَسْجِدِ)'},
-  {q:'ارْفَعْ يَدَكَ الْيُمْنَى. أَيْنَ الْبَابُ: عَلَى يَمِينِكَ أَمْ عَلَى يَسَارِكَ؟', a:'الْبَابُ عَلَى يَمِينِي. (أَوْ يَسَارِي)', m:'وَالنَّافِذَةُ؟ قُلْ: النَّافِذَةُ عَلَى …'},
-  {q:'أَنَا ضَيْفٌ فِي حَيِّكُمْ. دُلَّنِي مِنْ بَيْتِكَ إِلَى الْمَسْجِدِ.', a:'تَقَدَّمْ، ثُمَّ اذْهَبْ يَمِينًا. وَصَلْتَ! الْمَسْجِدُ عَلَى يَسَارِكَ.', m:'وَالدُّكَّانُ؟ دُلَّنِي إِلَيْهِ.'},
-  {q:'عَرِّفْنِي بِحَيِّكَ.', a:'هَذَا حَيِّي، وَهَذَا بَيْتِي. الْمَسْجِدُ قَرِيبٌ، وَالْمَدْرَسَةُ بَعِيدَةٌ. حَيِّي جَمِيلٌ.', m:'اخْتِمْ: حَيِّي جَمِيلٌ.'}
- ]}
+const PICS={"ic":{"house":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAtklEQVR4AXyOIQ7CQBREhz0CGBB1KBwJjitgOAUaR0KC4AIYDI5DcAOCIVhQuGqQWJrX5Dfd3203mez/M2+yG5Q4k2z8R4lIjQLgLhsIMftSVAAAnI6GQsx4qp2qQAAAaDkzHpl5ZQGDAMACu/HIYPCCDfv8o+X9mRQZMGx45e8ey+N2UJdgYMsvsaDTdyE0m6/VdqKChygeN1shy6LCqn8R4msG+Dsq+DC1VwWe96Jwvv6EmFEBAAD//yFzQCQAAAAGSURBVAMAmktVPYf07Y8AAAAASUVORK5CYII=","ball":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAr0lEQVR4AWyRMQ7CMBRDQySOAUtggXvAIbg0CzBAhASXYKLts+r0q2olJz/2czI0p/AdNrtuSQFJrQB4+zyT9Vv/20zmkgoYgDZLKRq9k8FgZgYMh5hWrVUjGQysXsBQMi6AaDxqM6PCPBQxW8yoQGbDN+F5dobXChwMsKPoXR9vjinfv6/VcbvXId4kY1jwgC/nU4LVCwyxBGRFeOhPP84lilG+GRjpBQZEaUlkVg8AAP//2domAAAAAAZJREFUAwAFkH0ZglWM1wAAAABJRU5ErkJggg==","star":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApElEQVR4AXTPIQ4CMRCF4VLBLXAoNBfA4rgJR+EmOCwKh0YQ3N4CA/kmKZmU7iZv9+3M/zrTWgbPZrX+0KBVhgHg/bIro9BfAAQWGqkCsjLM5x4fEzSa+lNb/XxaRqs+ptdiu7/Gz9xret7K4fgu2JjAzIUy7MAIMFnClGvNR8Bl7KoINJF4Nftj+AgwBADyxNudb/oFergBfSgCitSg/qtH6l8AAAD//xbVvzgAAAAGSURBVAMAzLBiGXwHZSUAAAAASUVORK5CYII=","heart":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAo0lEQVR4AZSOMQ6CQBBFx008hp2x0MZreAwvZWFivIC9d9CGBgoCFcegAN4kA8syFJB8ZubPf5kNsvFT4Hw4dqaYN49qfmDIrzfJHy8VM0uq+sPu3Z6EGV8v0KieHyHEkqpe8puAIWy7tTD7UDTV7pJ96V39/rXc96WQI6AXGDwoDY8ATQp5YXJ6gQYZtBYmMwMwgOI348VaACyBqJ5cwAua1wMAAP//AjPg3AAAAAZJREFUAwBtJlMZthPYtQAAAABJRU5ErkJggg==","sun":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAp0lEQVR4AXTOvQ3CMBAFYGMxAT0jUFEwAzW7MAS7UDMDBRUj0DMBEuQ76SxjJVGe796fk1pmnvtl852RQ2qFpdCot8Lh/F6laXcdnjsOrYAwhRI4vUdlpmDfHU8lgfeevbqFAYLEz+thRJEOcsT4JQSetyutrLf7mDgdQpiOKEwzXoZQAg+jO/4K+WlBwLtsrK3AFKLaTTx3HFqBSRgx6q3QB8dQ7/0AAAD//3TuLWYAAAAGSURBVAMAStpmGZUZBzAAAAAASUVORK5CYII=","globe":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAtElEQVR4AWyRPQ6CQBCFx22pLU0stNHL2HgZD2DvEbyBR7EyMVqQEI5ARQF8k7xlIEvyMX/vzRSbLHyn3WEoESSWDQj395/B9nE2IAdmMrmBBoOuuhgwrLoXwWGGhiKR0KAowQJAg9YvSBi3qreOCwNDTEAuYp0NnAWJFKOYXjZQQMlEv/2+CZY+zX9T344WN61NiPvn1dD6BRKZMIKvm35RPJXzw8mEMaLNiMEvkACmEszECAAA//+6+ftwAAAABklEQVQDAImJcRmamFKnAAAAAElFTkSuQmCC","tag":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAh0lEQVR4AZSPPQ5AQBCFl84hqGhQuoBW5ybO4yBalU6tEN3eQkPeJLPZtYzsJm8zM3nf/MQq8HlAmeaXJAeAcZ1a9SUsYwA2oyiJADY33aySepT8igDbUWWFnXoxAZs+InTn3T2XVSAAOUOI36T3hcoGQMYQpj3VDycs/g2AJDkTqMXPFwzcAAAA//+X0qKaAAAABklEQVQDAIaNUBlJbf/OAAAAAElFTkSuQmCC","bag":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAh0lEQVR4AZSRKxKDMBRFX+tbX1FXRVV1FwBLhgWgUaBwCDwsAOaIZG6SZ8jMmbzPPTG528VTCNX7cyj5e4lAcFrmm8JMpSiEBbdCmJ4bokDTfl/mwS6QCAynbTeFmVIILOt+MKDOcYXu/zPIw/SFUD0fphBSCkGXXp0Izbiah4pR0M/y6iCdAAAA//+oJYCAAAAABklEQVQDAHULVBlcauSxAAAAAElFTkSuQmCC","hand":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAjElEQVR4AYyOwQmAMBAEo33482UHViLYiAX4shFLsAULEPTjSwtRRrhwXsQksCzZ29273KlXFeXF1zKawAcwzWPnvljMsA/w+QNFzJMCmGV7UgBz3Q5uPfcsCDBktWU0EAQQNY5tcdKOHg1g0vAB7qNJD2lv+um5XXQfECHGQYAtAttO2SvAWRaYNG4AAAD//xa3y1EAAAAGSURBVAMAW7lGGaKpZhEAAAAASUVORK5CYII=","bread":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAfUlEQVR4AaSOQQqAIBBFrXvUKgiiZRfrFJ2kK3SSCIJWtesSxRtUSmRIEr6jf/7TyU3i+gc0RXXF9BzC/0BwGjoTEz0HCYBBcJ138cNKjwxNATigui0pJqxi2u0FWE8tHmAMTe4VAZZjy/rxNJrIAAnAAUMTGeQBLl+UDNwAAAD//1GhMYEAAAAGSURBVAMAAb5hGdmTLTcAAAAASUVORK5CYII=","school":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAr0lEQVR4AYyOoQoCQRRFr36C3WbSYBGL1WjxFwQx2wQ/wmKxiH9g0GgTi1gMJv/BaF33PHjDILPDDhzmzp13dqepxOq2O0V/Py4SV0oKPpiSKoXn7NIAl30PAs9wuPTsOx2YQHkc9pSDGRM8TO8v5WCYWfvD47bR/PQ2chnJBEJdgrBonQWI7PCfOQdh95kIVK7tai0oo3Xecw4CXwTKGDrwzoTBaKmYw/UriDsy0g8AAP//LWHmPAAAAAZJREFUAwCEY2cR3sTi6QAAAABJRU5ErkJggg==","question":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiUlEQVR4AXzOwQ3CQAxE0YU+uMGFJmiBUmmBJrjAjUISvZUcWcookUb22v9v9jzad79cl5SGjE0APh/fkWJX0hQMgIav921UnMUOo5+CRoDq5/87qSlTAIBVSWDNpuDQQb/3DHOpy/Sb4CBHsP1OMKz0m2sWBaAU1GsUvF86WH0UaplqFDxHkrACAAD//9ODMiIAAAAGSURBVAMAi2tJwQVgeP8AAAAASUVORK5CYII=","park":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAwklEQVR4AXyRMQ4BQRiF3+4dJBoJCQ212hE01E4gKo0D6MUxJDqVI2g0NLaQaCRoXGDtN2bWZHfWZr/8b/7/vZ3dnVj26jbaqY9tl4oJYKytevKhV3JnjZgBxkzn9zN5KZrWxSxvWmF2sFoYwa1DNT7fkugxOwkmx7cgXd8FzIohswMDcEM0uLVfTcBvOM37h4gH22Hq2I1aAozN5UUw338rmodV7sBw3Jc2B9SPv4GimVhl4LroqAg/IhjgIEPwrR8AAAD//zaxnB4AAAAGSURBVAMA8Clk3f5rAGwAAAAASUVORK5CYII=","food":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApklEQVR4AaSOMQrCQBBFJ3sPBUFZ0MJGb5BCtPIQHsHreBVLDyARWa20sLG2XXmDE0xIQkICL7sz89/uOun49Rc+512E+SGNUH5A4QaC7/1V4LQcabYs5QJhTfx+JiH+z1SYDsZxsT4KrLKXGNQGGc5ybLLHTdpA1l2e92Q2nCA3QoasPokNjRCC1GGnqUCBtE03UoX3PmFOLhcoaFbBzCgI1mxavwAAAP//J/T3gQAAAAZJREFUAwAko4EZBP+x9AAAAABJRU5ErkJggg==","cake":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAkklEQVR4AYyOIQ6EMBBF/+491q3iAJwBh0SiOAIGhUJhOQDhBJyFQBAQBAKDxkJ+ExomoZQmL/PbzJvpF5ezNdF+Xk1ZCGvcn/0wZSF47aIFU1aC8/vvhN2s5C7zTQkMbZrDBgdpAYFLD7aqhToLUY8FnionasFPStgQgprMLQ8IIakm2Ojm4aO+xPAGsYGXNxwAAAD//wkXMcgAAAAGSURBVAMAhAWPGQripK0AAAAASUVORK5CYII=","bed":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiklEQVR4AZSNMRJFMBRF839pBwoqGmbsQG8NKmuwDKuwDL01UKko9BhtzL1DZmQUL5k5SV7eO7l/5bjchSSItEsIE5oyE0sUkKDvhUSAty+MYDfnItc2+MgIaRgrALFLfRwvxm1nTaHtTxbPVgyrsqmXg20KVe4pCTAoIEGCEcZl+kmggEFcJGD2AgAA///Cm6WoAAAABklEQVQDABn4bBmNh914AAAAAElFTkSuQmCC","apple":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAoElEQVR4AYSMKw6DQBRFX+u6hApcVRFsAsFe8Fg8HotmCWwEMAgSBAkSgUFAziRDMsPwSW7m3c/hLRdfUISbq3ICjOd2ce3FAP7eb0Nr2sunnIRbS9MHQFH5X7kSPZACMAwJvDjhOYmenQJ0y3jIM22drwE8jfmDARA8SQHN0L2ierzd0rNTAEsMITeyb3ryA8AQMkT2TY8MgIAhsm882gEAAP//886mSAAAAAZJREFUAwAgqlUZYRgdNwAAAABJRU5ErkJggg==","moon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAnElEQVR4AYyRMQ6DMAxFTe/RrVPnXqBrt96kp+vKxMbMgNi4BUvIs+Tog4LA0peJ/Z8x4Wa7eN4fSbVr2wbA2P/fFlJzysG5AGGmiF6f1oZ5anhGTQ6yA2dmjCEH4nCU8zYpepeAvE1ZrQrw0awZUzUXYB47rftN1SAHuI3vb7EjSEEHGK2QgqyHAiqAQryN/6BiIJ4NQIFGTfTQCgAA//9VE5DiAAAABklEQVQDAOJWYhmRhRE6AAAAAElFTkSuQmCC","water":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAeElEQVR4AZSOMQqAMBAET/9hp41f8GeClW+ztdNGQdGHKEvY4JFLJIHJwe1OSCmZxwttVT8p+K4XsFiuTSyQESUMk4gFy5hKwGLscMcJhHjVJYGAL7nIvpUwH3bpu1UCgj8pEChBJNgRJZx9IxYsY3phvfciBcrgBQAA//+INJuFAAAABklEQVQDABpxTBnkUnY7AAAAAElFTkSuQmCC","pen":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAkklEQVR4AYzQPQ5FQBSG4XN1t6JV6DSswFJEobURC9DagFZIdDqNRK+SKHQqOyDfCULMMJJTzfOaH40UP9eyV4xSAGiEBf/6MzjwMnbfwQ03MfXT8JPuIMLYQhjIsDB4w48AOK8r4gvuZwa6znkk4DaLyJxLIglGyMGBHT8hL0j5NbAoGg6wAKxr/1cMdwYqGMEGAAD//wAV150AAAAGSURBVAMAmGBP7S8bpAoAAAAASUVORK5CYII=","openbook":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAnUlEQVR4AZyOvQ2DUAyEnddHygLpUkRZIX3abJBJ0mSViAVo2QOEBBUsgMQAoO9JZ7nkR/rk85mzX7Kd37HA43pbIjoaPTR+QtRDZxE8iB4az59UtbMBWyJ4IM8Dr/vZQANVPFDvAbaABqp4oN4DbAENVPFAvQfYAhqo4oH6HHh+G/sVYwZ9+ZQG6OgTSs3Yn6b/27bAv/kCYgtcWAEAAP//xxrEEgAAAAZJREFUAwC2oooZ8YArJwAAAABJRU5ErkJggg==","mosque":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApklEQVR4AZyNPQ6CQBCFRxOPobHQRgtqe29h7TmMtXcw3sXS0kADCQTuQEOx5JuwG342QNjk7cx+897sWjyn/N+NBysaBE7bg7n8UqGqo3d1Apg2z71aqMH7amAKmssFGGBquCswZha4gAVTVQN2Q/XIxCeWWI8GAGEey5jwIBfggc67o7xugYoe1tYg0B76+uUBvkds/XxLQfQwRI/0h6hIVnNEoAYAAP//uC9iiQAAAAZJREFUAwBWG1sZdVNb3gAAAABJRU5ErkJggg==","milk":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAfklEQVR4AYyNQQ5AQBAEh39w4sITfM3R1zyBCyceQuqwm5612ZBUtJmuUVvyDE33KMnaPgKF7ToMyClO4LIWycxUigILCrokM2NHhijw8QcnTPNuOfSQE1isy2AKM+UjpH/QMtkJelkzxYATwrD0dsLY9pZDD0Rhv8+qRJBeAAAA///mx+MYAAAABklEQVQDAAq4UBnMQtE2AAAAAElFTkSuQmCC","juice":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiUlEQVR4AZSOoQ2FMBRFH1/+sAACFAqPRMMCzMMoDMACoJkBDCgQbICFXNHk0r6S0OSkt333NP3Jx/UqbFVxAX7TK6CY9GMAvEIWp5ehmg4x2StgMG2LMLhjnC+dbSgMl5EdAZf/ehCAbKMKdonPqnB2pQAumqwKZqjtjpA3kTC29BDmfQ00WLoBAAD//zSmr+4AAAAGSURBVAMArL49GXCc/rcAAAAASUVORK5CYII=","palette":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA4klEQVR4AWyPvQ4BQRSFryk0uu11Kj2dXjRUCl5A4wVEIp5BwwNQ6LYRvY5GYVUKiUS5D0CC+W4yk5uNzX4zc889Z36cmK9erX2LmLYuYwDjbtGXIuigbj9oAAGjWx4EvB5/dMCD6FggUFiS8l4gaHjw6glB/IxaAqG28/mSaRkDg9NQQFU/5K+2gF8K5skqk+vjVooBGv/ojLfSm6YlzPRjYNNYCyBawt2D5kiyC0I3PwqwttiQnhBCadJUnw1xf9CGHzTgZ30QJ71nd5k/K/pQjDwW2BRfDFAgAoYANdCHHwAAAP//spd3wgAAAAZJREFUAwCVjH9XiXs5cgAAAABJRU5ErkJggg==","friends":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAMCAYAAAC5tzfZAAAAu0lEQVR4AZyPvQnCUBRGb2wsxcbOLjY6gYgbOIFg6QyCaKUWTmEhiAOIKziBNqbLBlkg4Vz4XuBV+YHDzXfeve+nZx2+MDQdp6XQPspUOaoPIYf9wgSZRZBbpCPfFOdD/LxvFxNkBj+PXXCs4SEMEZriQ788S+brqwkyKFMHy22CY2Mf4iqT48sEmUX4bs4G5f5Zv4kGmmkQZDzNclQy3k9CtKHbEI/7n1YWg5/dDxaD95P4ieG6sSPjKwAAAP//UVe8jQAAAAZJREFUAwB0dX0Z/v9ZZQAAAABJRU5ErkJggg==","car":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAtklEQVR4AaSOIQ7CQBBFZ/cAYDAIHILAHTAcBIFFYLAIkDiOgiLB47AYQKEARRNEVZs3ybTbpmnStMnr/vnzf3a9NPzaFcaDYVJF+IjsBoKnSV/W53sBPHZW0gIGCzPLJzsy+B6BwQCz1VRC8IAMWb2htx/h1fLcHHSvheP8KpfPv5b3cpEXtt9IYBc7AXQIHtDwt9fDGUn0wxPX6eqJryL46ZNsJkAJ0PiczIAuFCzAAm0wA3MKAAD//4Dx/HkAAAAGSURBVAMAiRWAGWM2w88AAAAASUVORK5CYII=","swim":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAsklEQVR4AZSPLQ4CMRCFhzVoBBJHEByBG3APOALhBKvBIzZBIJEgCAbDDQh/jhPABUq+Jq9pywq2yZfpvDdvmhbW8PwEhr2+E3W7kgCDnfbHBH0eSgKYu6o0QZ+HQgDjvJkzk3B5PVuxUDAIDL/LtQkN4elOLWaHh8G2O7Hj8hSgR4fq6hz4wGp/t38ZLW7O/2E6Hphgi5BGleYD8QsyqHW6D2CyBbjHoIG0ENA2Gaq5/gUAAP//W4lMAgAAAAZJREFUAwBsDXOlbeTN1AAAAABJRU5ErkJggg==","chair":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAYUlEQVR4AcTQsQkAIQwFUO/2uO4q93Ap13EBp7ESLBxE+YUQE4iIhcJHCD5i8prNMwH7/W3lJ4DH0TsVCQCk5RLAHDR0GeJLPhTDg5kGEiDV/PAAoIZbABS1nIHRlneg9Q4AAP//aJcpPwAAAAZJREFUAwAuAS8ZgTpJ+QAAAABJRU5ErkJggg==","book":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAfUlEQVR4AaSNuwmAMBRFnw5gZ6koKPjZzgEsHMBJnCCDWFkELO1cQLmBSMzHKAYO5CXv3BvSxyOEJikOHzJXCBj6OKKpyp0gEHuXgOENhpCNGemoQYbAO046j4L6absbDbYl9e2fUDNGLmSLaJjXJRi2ndq0dHITMEDygb0TAAD//wE8N/4AAAAGSURBVAMA7LdPGflQhnEAAAAASUVORK5CYII=","market":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAp0lEQVR4AZSQMQ6CMBSG//YWDpKY6CKDi6ubA/EOjl7Cxc1juHgJNgePYGCRBAIDN2BhKP2btCGBAH3J19e073//y5PwDLlfb5UPxiEOV0jKP+YyhzECXpYi0yoTUVJD6Ajirz6FGMthsEOqa/0d+qM0v5sih9dZkTI6KdKvcQ7c1PHyAWkfBQhHJfyzIid4XjeYYiCwD3PZOdzfOaawjYyA61oCRR0AAAD//5Csa70AAAAGSURBVAMAib+AGbfZG3kAAAAASUVORK5CYII=","desk":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAbUlEQVR4AbyPsQmAQAxFv5buYCFYuYOjCE7jHO7iDhZiIVi5gK3yfyHhQEiaO3jcXcIjPyWCJy50dftE0IRpaOCB6SVsxwUPnzAvNzxIWM+94GPsK17g38Ki7SkSi14yClz6L5btKVK6pBXT3gsAAP//c7ip6QAAAAZJREFUAwBDo3IZnZ/MMAAAAABJRU5ErkJggg==","bulb":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAoUlEQVR4AYSOvQ2DMBCFL+kyRKQUqVJngbRJmTWYgEEo2QJaFqCgoqJAYghK4LNk63xGgHj2u/dj+yrme92fi4axJSoQbOuPaKDpUihgEMS8PX5sDmh4btiWUNi4+wnPY+X43pIUjsIcEAr9NFze3wYtAhqeF0MBAYMAHMDR4B5RwYtl9xfgZ73vFnTA8qTAE4o8EwA/LRAgCOAWyQ02YOcVAAD//xAs9kAAAAAGSURBVAMAefE8GQPLTKAAAAAASUVORK5CYII=","plane":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAi0lEQVR4AZSQsQ2AMAwESfagg4YZmIKOXSjZhY4pmIEGOgYJOUuRItsUIE7E7387IjY/HzcwtF0Cb5YbwDhtFx9D/JpknFnAKxs41OSevLXGGVECrNfQ9DQJ7HPfaAh4WjyfO2gwg9apZQPNQrkr9XIk83tNgCmYuc46BtlOXTABGoSAs8YNaFNdvwAAAP//zaS6mAAAAAZJREFUAwCxsloZ8Ul18QAAAABJRU5ErkJggg==","stethoscope":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAgElEQVR4AbSMPRJAMBCFl3tQ0XAHvRPr3YGGSg5CvsxkZ5NoFMx85u37SS0fv2IwNN1tyd9LBhS36xALnh3pgIAioZsnATQeGRp0wAGxmGtuKAbNsuIHrA6G/+lgd2c1tr23RCgCBx4ZGnTAQUDBgkcWSQaYFCx4lmJgwzf9/+ABAAD//61QzHMAAAAGSURBVAMAiKE+GWObcVAAAAAASUVORK5CYII=","pan":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAMCAYAAAC5tzfZAAAAvElEQVR4AZyPoQoCURBFZwWDdrG4YcEkJpPFPzD4A4LJT/BjTIJgNvgHFpNBxCRsWIvYNRiUM/CWNzKCuHCW9+7cM/Aq8sdnpE7afnl87i0lytVGU7Je30DGLBZVImTYSjPZrJcGMmZ0gqhSuCBwfhynApw9jOQVvMxIw9FYO7XuXEAvzk+lU3FOnrerXIpcEGPImOHyLlCJIIj5ficxCJNBXQJ0S4kLosdsdUgW27sAPSMRfCNe9rMUL3sDAAD//ybHm9cAAAAGSURBVAMARfVpGXnzCnQAAAAASUVORK5CYII=","brush":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAgElEQVR4AZSQwQ2AIAxFiy7gAnrSi7qLGziKB0dxA3cxnry5gAsY9BMhERBqk58UeI+kTehnsQT5FP6OCmCH5QSrEhTqvJSgxjalpqjQ0qcAOOtnBYq71n0TMLyCho+pIw0CRhwhBDtCDH4JHNgIXNgIaHwD4t6OGhqbQOxH3/kCAAD//wGWb+AAAAAGSURBVAMAewpDGbj0fSMAAAAASUVORK5CYII=","arrowL":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAVElEQVR4AayOSw4AEAwFsXVLB3NLazIb0fqUhORFXsxog3s8f4SSY90NniacYD4RggULQcN0HSFQbtJXiqn4UaDr8N4FCgD3KUIAtKRJsKSlgLRLAwAA//8xPmskAAAABklEQVQDAEYVJBmHc0RyAAAAAElFTkSuQmCC","gift":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAfklEQVR4AbyPMQ5AQBBFhxNoFToVZ9Dr3MDh3EDnIlQqCq0brPxJZvMJshqbvGRndt/kTywfz62w1JUzrvNUKLLcMfW4icF9yCrgkrS9MEOZnmr8AV5AEYIX9q4RBpG4tmEqTOscofEUCW/2RwU0QvlZ4CV5aY7rI2GpN0w6AAAA//8cS94LAAAABklEQVQDAIKCWxkup/ZvAAAAAElFTkSuQmCC"},"ch":{"boy":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA9UlEQVR4AYyQrQoCQRSFrxssZotgM4hvYLAZLUYNvobBYjEI6mMIWgyK0SJo0rgi2AyCCP50Wfku3GF3WRYXPubMuefMMOtJ6KsUS0ESoYi4AsHM9y5JMLOSFjAImhlfmZHB1wLiXyKF3WwsSYQPcwWCDCrNAYti2maYrsAG/EVPtv2VgsYLowX/eslU20Pn1/oNATOYkWGvBQTUl3npnGoR8JgZWuCX5VojKZTK5rsVjxkZTA+xn3bRqZAhqzekJmNDj8fwqOxxLY/5JBFmZMjqDYjneePOQoMZaDLstYCA1+0ggAY0oA1X4ITg8xZAAxrQVvgBAAD//131ITkAAAAGSURBVAMAiKebyTK1l5oAAAAASUVORK5CYII=","girl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA/ElEQVR4AYyPrYoCYRSGz07fhb2A3SQKJpMgaDFbrBoEgxdgFcQiYrOI3RuwCDaLTRCTgmAzaPPnBkaeA+cwDoMoPH7vvD/zE0jkl/1LhUmEjWloNR9QzP3eJM6u3LWunjqwsjqxv/q2LUCHSAeITwlY8hoMJuOBJEFGh64/gSJBttrnUExbhukDLmA/68iqN1fQeFF8UKgN3S/1KgJmRDMfEF5GV/lZfL+AR2b4YJZvSTrzb76feGRm6CD6URbET+voIB6+uw72p+MXH9W8H6W4XiZCRoeuPgFxPSz9xmgwA02Hax0g4HbeCKABDWjDB9whfNwF0IAGtA2eAAAA///Yb/zZAAAABklEQVQDANl4kck9PmXaAAAAAElFTkSuQmCC","father":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA/klEQVR4AaSQvwpBYRjGXwaDJJNBWWQhF2CyMrgAF2BSbsAFuAElg9kFmCjZjLIpZTMog3+LSfR76/366JRzcurX95znfZ7znr64eE85X3wF4UXEFQjGnicJgpmVtIBB0MzvkxkZfC0gwvJRmA17EoT/MVcgyKDaHnEopm2G6Qq8QCZxlkanr6DxfLSwPexj9e5Yfb7mg8mMDFoLCKitptI8Lz7AY2ZogSt7tLKSLiXNdyceMzKYWkCEJXqBVfNB++cCMmSjb+C6uLbcpiKpSSEQZmTI6gbEZbd0v4UGM9BkeNcCIiz/Fa7HtYBtQ4O9c7oN/OPrfhNAAxrQhOENAAD//0bHIJIAAAAGSURBVAMAe9iX0UYS1uQAAAAASUVORK5CYII=","mother":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA+klEQVR4AaSQrQoCQRSFr/seNpNvYBDNYrEYfAC7yWDRYDDZTSaDQYsYRTGYTIKwYBPZ6M8LrHwDd9iVG3ZR+Jgz557jHQ0k8SkXS7FFIiK+QLBXP4gFMy25AgZBNX9PZmTwXQGRlYAm30Ch3d2KBTMyZP0GggzKrTGHQ7XOMH2BC1zXAzkONw40XpLger8VpvuaLGcN71eHTQE1krPUBgYWWuT0hfBx4W7CjFfwGl8wk4aZv8B/e1r0je9KW2TI5t/AD6l0JnIKVjKPRibMyJB1GxDPcOffgAY10GS4uwIiK/8VXtFZQLehQe+cfgNvjD9vATSgAU0YvgAAAP//dJ8UnwAAAAZJREFUAwDSa53RS4YoqAAAAABJRU5ErkJggg==","brother":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA9klEQVR4AYyQrQoCQRSF7+57CAaLYrQYfADBIph8B4vFYLEYDFqNNsFkMRksgibromAzCAZ/s6x8F+6wuyyLCx9z5txzZpj1JfKVcoUwjUhEXIGg971JGsyspAUMgmYmV2Zk8LWA+JdYYbcYSxrRw1yBIINSc8iimLYZpiuwgWDZl+1gpaDxomghuJy9anvk/NqgIWAGMzLstYCA474n3mcaA4+ZoQV+2axzl2I5b75b8ZiRwfQR+3kPnQkZsnpDZjIx9HkMj+quW1KfVFJhRoas3oB4nDbuLDSYgSbDXgsIeF4PAmhAA9pwBU4I3y8BNKABbYUfAAAA//9y3Q6tAAAABklEQVQDAFVbmcloYx7oAAAAAElFTkSuQmCC","sister":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA/0lEQVR4AYyPO2oCYRSFb6ZJnQWENCnC7CCQNIFY2djaaCG4ATtBbBRcgpXiBkQQbUQQsREsFQQbsbD0sYGR78K9jMMgCp//mfOYRyCxX/j+GaURFXqR1XxA8e31KknWfzXr6qkDK6uT+PtZVAToEOkA8SwBS16DwajTkDTI6ND1J1AkCHMNDsW0ZZg+4AI2/arM60MFjRfHB9/5lvu/9ayAGfHMB4Tt7r/MlqU78MgMHxQzE/kKP8z3E4/MDB3EP8qC5GkdHSTDR9fB5rB74aMG+6a0xuVUyOjQ1ScgTtup3xgNZqDpcK0DBJyPKwE0oAFt+IA7RNeLABrQgLbBDQAA//8GlWznAAAABklEQVQDAFe2k8mZv30aAAAAAElFTkSuQmCC","grandpa":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABD0lEQVR4AaSQzapBYRSGlz0/kzM5o5MJBi5ADA3kAtyCqfswN6GYUsrAREkpI1HKSImZgZL8zf30rFpfm3Z+oh7r/d71rr2+vT3x/eL/kWsQvoi4AYK98VCCoGdDOoBB0MzHSo8MvofA4PAMMmS92WoZyiRSst0d5DKqBUKPDFm9Ek/+XbQoksyXtfJn2np4boADdAY92UVzChrPjw6wKluoqs/T/GDSI4PWAQQUSxVpNOt34NEzdIC3T8fOEv77Md9VPHpkMHUA8S6fD7CqW8q/XECG7Ocb+Fx8tmkoI+1NMhB6ZMjqBsR+3nfXQoMZaDKcdQDxLt8NHNYTAduGBjtT3QbueD0dBdCABjRhuAEAAP//d4gyTAAAAAZJREFUAwCBCrnRKsPIVQAAAABJRU5ErkJggg==","grandma":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA+0lEQVR4AaSQoQrCUBSGj7P6CjaTDyAYjDaDVh/AaFWwWBTE7CtYNdgEi2EgCGIYCGuCxk2xT74L5zLlghsOPu5/z/n/nbN5knqq5UriImURG8C4Pfjigp6GTIACRi1+n/TwUDcBRFY8kryBQClciwt6ePDaCRhpVDsTDoNq7VG0AS4QrEayH28MaGppvOAaFpq1urwqbVtvjFsCWkj3PibQcKFBThvo9YcynS+c0GMLtrEB0lnIH+Df+svBz5fjwZt/Ah9S784kjopyOt+c0MOD10xARJedXQsNWkDj4W4CiKz8F4jvRwGdhga9c9oJ7Jg8HwJoQAMaM7wBAAD//zvoXd4AAAAGSURBVAMAlcSv0XIRBgAAAAAASUVORK5CYII=","teacherM":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA/ElEQVR4AaSQrQoCURCFZw1mbRaDYLILFrMWsy9gEnwBMdtFEINP4BNoMQoiVkGwGQSDf110v4G53JUFd1H8uGfPnLOz3Ix4v0qx/I7Di4grEAxeF4mDmZW0gEHQzO+TGRl8LSCSEiksJn2Jw3+ZKxBkUOtMORTTNsN0BR4gl71KsztU0Hg+WtifjkGjN1Oft/lgMiOD1gICGvOCtLetCHjMDC3oldUHkitVzXeneuFMM6GrhfBM/E9fYNVy3Pm5gQzZ9Bu4Lq4tf1lLsBnFwowMWd2AuB1W7rPQYAaaDM9aQCTlv8L9vBOwbWiwZ063gW98Px8CaEADmjB8AAAA///pDuTEAAAABklEQVQDAH3vl9FCXXotAAAAAElFTkSuQmCC","teacherF":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA+UlEQVR4AaSQPQrCQBCFx3gAWwu1ssoNRLyBCLYewlbBxkbUU9jZCmItgoiVbUAQBSNY+oN95FuYJcqCCQY+9u3Me5lJPIk9frEcuYhZxAYwXkYbcUFPQyZAAaMWv096eKibACIpHkneQCAszcUFPTx47QSMNPzmgMOgWnsUbYALBLOerPsLA5paHC8ID5lCtyrFc8PWa/26gBbivY8JNFxokNMGXqej+PmcE3pswTY2QDoJ6QP82+208/PlePCmn8CHVFpjqawmkh22ndDDg9dMQNz2S7sWGrSAxsPdBBBJ+S9wv+4EdBoa9M5pJ7Bj9HwIoAENaMzwBgAA//+BdlAAAAAABklEQVQDAA/hn9FBLLU4AAAAAElFTkSuQmCC","neighbor":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABEUlEQVR4AaSQvY4BYRSGz065Wdtsu7OVLdCLO3ANWtG6Ax0NhUajELVWodCoNUoSoUKikfipxfCc5HwZMvETkmfO+73nPXM+40nol/TjQRShiLgBguPFTKKgZ0M6gEHQzNtKjwy+h8DgcA8yZL3Jcv6R+vuX35+YrLrVSOiRIatX4s3DdokimUJTKw/T1sNzAxyU00Yy+YoiF61e6KEDrMoWW2rztjCY9MigdQAB41pHgmbvCjx6hg7w7+v+lyS/Y+a7iqc9Px5g6gDiWV4f4Dr9RuHhAjJkX9/A5+KzlT/TkjsmIqFHhqxuQGynA3ctNJiBJsNZBxDP8t7Abj0SsG1osDPVbeCOwWEvgAY0oAnDGQAA//8B3S7LAAAABklEQVQDAHUEs9HTtowlAAAAAElFTkSuQmCC","seller":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABDklEQVR4AaSQq8oCURSF9z/8T2C3mQYMRl9AMIkgCIrVrGmewGCyilWwm2xWQTAJgmgzWMRb0+Dl27APowxecGCdvc7aa5195ngS+vx44hqFkEVcAGOnspUo0LOQBhAwmvhc6eFB9yAIbF4BD15vtlr+VbsxKbbPksw2I0EPD169EifP+i2K+PmGVhbj1kNzATaKy0b8XF0hd65aaNEAo9KlpsqcFgYiPTxwDUDAdBDI/6L2ADR6Bg3w97xCKnEy3VU0engQNQD5FN8HGDXqBW8H4MH7/QSei2cLxgXJ9MqRoIcHr06A7OZDdy04MAGOh70GIJ/it8B+PRFg0+DA9lQ3gTtejwcBcAAHcMzgBgAA//9BYbi6AAAABklEQVQDAML3q9Fmiq/WAAAAAElFTkSuQmCC","maker":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA+klEQVR4AaSQvwpBYRjGX0oGCxdAilJyAaxGm5HNVRjMBuUebG5AGWUzsSilbJLRnyIb/d56v76jU87JqV/fc573ec57+pLiPdV8+R2GFxFXIJhL3yUMZlbSAgZBM79PZmTwtYCISqAwnwwlDP9jrkCQQbU95FBM2wzTFXiBYvYprd5AQeP5aGF3PCQa3ZH6fM0HkxkZtBYQUJhtpfTIBMBjZmiBKzt1WpJq1s13Jx4zMphaQEQlfoFVq2n/5wIyZONv4Lq4ttrmJZXxMhRmZMjqBsRlv3C/hQYz0GR41wIiKv8Vrue1gG1Dg71zug384/t+E0ADGtCE4QMAAP//HVe90AAAAAZJREFUAwChFpPR8KbxVwAAAABJRU5ErkJggg==","scribe":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABAklEQVR4AaSQPa5BURSFt1u8+r32JRIFCiMwAlRKI1AJojYA0UtEoTUHFGaglUh0ComIv17w7WSfbMkVxE3WPeusn7vPPZG4J5dMX+PgIhIKBL3hufe04AUf9NwykRFvPuNko8V6lSCQuGxl0qvGAo8MWT0Sm3G/zSL56kBXXsbNQwsFNuD3Zy+lWkcBR/PQAqOKjaHqfM0DEY8MXAsQsMtW5K/QegAankEL/P1oMpVM6t/0sKLhkUHUAuRdfF5gFPf/agIZsp9P4Lq4tnqzK8VyMxbq3a+drE6AHJazcCo4MAFOhr0WIO/iu8JxMxdg0+DA9qxhAme8nk8C4AAO4ITBDQAA///MgB3hAAAABklEQVQDAHM8kdF7FyHxAAAAAElFTkSuQmCC","nurse":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAAA9klEQVR4AaSQPwtBURjGX5d8C5uJZFbMFimrfARZDRaL4nvIajFbKJNBcktZRN3Rn11Xv1Pv6dIp90b9Os95n+fxHjyJfAq5fOgiEhFbILg+7MUFnpZMgQFBHX6feGSYmwIiLh5NvoFCejcVF3hkyNoNBDEKrRGHQbV6DG2BC/jzgayGCwOaWRTPv5xS1WJJXuWOndeGDQEdRL2PDRgutMhpC+drINlMygker+A1Hq0kJC/w325m/Z9LyJBNvoEfUmlPpNsbS73Zc4JHhqzZgLgdl/ZZaNABmgx3U0DE5b/CPdgK6DY06J3TbuCN4fMhgAY0oAnDGwAA///7WDZ6AAAABklEQVQDABJ/n9EU0q+AAAAAAElFTkSuQmCC","zaid":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA9ElEQVR4AYyQrQoCQRSFr/sKCibBYFLMYvANDFp9B7OICIIaLD6G1bLZYthkkwXBZjD6UwRBV74Ld9hdlsWFjzlz7jkzzHoS++qVWpRFLCKuQLDXfEsWzKykBQyCZqZXZmTwtYD4l0RhNJ5KFvHDXIEgg3p/yaKYthmmK7CBcDuR/cxX0HhxtBBezoX2YOX8zqwrYAYzMuy1gIBg6Mt3cUyAx8zQAr9sXWxIq1w13614zMhgeohgM0LnQoas3pCbTA09HsOj5qWydD+vTJiRIas3IG6nnTsLDWagybDXAgLu14MAGtCANlyBE6LnQwANaEBb4QcAAP//Gu6vHQAAAAZJREFUAwDbxJfJDSkNowAAAABJRU5ErkJggg==","salma":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA/0lEQVR4AYyPK2tCcRjG3504xuLC2MpYmSysLmzBbLGJxe5XEMRiMPkRBINgEi/ZYhaTB0SbQZsXEOOR3wvvy/FwEIWf/+c8l3MJJPbLvH9GaUSldmQ1H1A8nLaSZJ6tWldPHVhZncTf27AsQIdIB4h7CVjyGgzCflPSIKND159AkSCTr3Mopi3D9AEXEPYqMqmNFDReHB/8Fhvu/9VyAmbEMx8Q/gxa8r/sXoFHZvjgXHiR569H8/3EIzNDB/GPsiB5WkcHyfDWdRCuVw981OvsW546H6mQ0aGrT0DsFmO/MRrMQNPhWgcI2G+mAmhAA9rwAXeIjgcBNKABbYMLAAAA//9GjTTSAAAABklEQVQDAKTam8mEeHwfAAAAAElFTkSuQmCC","visitor":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABEUlEQVR4AaSQraoCYRCG5+yBk72BhXPgJLugyajNOzAZRPAGvACxC2IQBMFgFIsWg10QgyDaBG26mmzKMzAfqyz+oPA47/fOOzvfriehX9z/v0QRiogbIBjL9yUKejakAxgEzbyv9MjgewgMDo8gQ9ZbbNZfQScnx3ZKeolBJPTIkNUr8eRho0KRZKGplT/T1sNzAxwg9rOXbKmqoPHC6ACrMuWW+jwtDCY9MmgdQECxu5La5HwDHj1DB3j7v2Rafn3ffFfx6JHB1AHEq7w/wKpRvfB0ARmy72/gc/HZgsO3zObbSOiRIasbEIfl2F0LDWagyXDWAcSrfDYQ7KYCtg0Ndqa6DdzxcjoKoAENaMJwBQAA//+Gx+ncAAAABklEQVQDAPf4rdH8eUf+AAAAAElFTkSuQmCC","newFriendM":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA9klEQVR4AYyQoQoCQRRFn5vsFg0GwaJFjAb/wGI1+hMGi8Vg8ifEKoLBIBYRk2BaEDQZtOkKJsPKefCG3WVZXDjMnfvunWHWk8hXL1fDNCIRcQWCwechaTCzkhYwCJqZXJmRwdcC4l9iBX85lTSih7kCQQb17phFMW0zTFdgA/5iKLvRSkHjRdGCf7vkWr2J89ujjoAZzMiw1wICapu1NK+nGHjMDC3wy179huQrRfPdiseMDKaHOMwH6EzIkNUbMpOJocdjeFRlX5DS7JsKMzJk9QbE87x1Z6HBDDQZ9lpAwOt+FEADGtCGK3BC+A4E0IAGtBV+AAAA//8yabmIAAAABklEQVQDAI1vo8mNSByrAAAAAElFTkSuQmCC","newFriendF":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA/0lEQVR4AYyPrYoCYRSGzw57A3sB20ym3bhhy4ZNFsGkiLcgFoMgFhEvQASjwWoRbBabIAZREG0Gm3/NNPIcOIdxGETh8Xvn/ZmfQCK/9GcqTCIs9UOr+YDi18dZ4qz+6tbVUwdWVif2V1hUBOgQ6QDxKgFLXoNBt9OSJMjo0PUnUCRIZ5scimnLMH3ABayHNZk2RgoaL4oPfvJt938bGQEzopkPCJfjqrxvyw/gkRk+6BWP8p26me8nHpkZOoh+lAXx0zo6iIfProP1fvfGR1VnOfkfFBIho0NXn4A4bSZ+YzSYgabDtQ4QcD7MBdCABrThA+4QXi8CaEAD2gZ3AAAA///qh7F4AAAABklEQVQDAHHTkclgzOaxAAAAAElFTkSuQmCC","doctor":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABE0lEQVR4AaSQPYoCQRCFaydYdjM3XRA2WA08gSdwjAw9gZGoGAtGgpgLYmAm3sExEDyAqSCYGZiIf5GZ+hVUM8rgDw58069fvZrqaU9CTyr+f4oiFBHXQPDY8CUKatakDRgEzbxdqZHB9xAYbO5Bhqw3Wy4+vuqBfNf6MonFI6FGhqweiS8POzUWSRe6uvIybTU818AGYp8byRabChovjDYwyi/31OdrYTCpkUFrAwLWybz8ZKpX4FEztIG/HwQjSfz9mu9WPGpkMLUB8SyvNzAqaBceDiBD9vUJXBfXVqq0xM9VItHa5drJ6gTEdj52x0KDGWgy7LUB8SzvNexWUwGbhgbbs7oJnPF02AugAQ1ownAGAAD//1nroC0AAAAGSURBVAMAIVqf0cjKfMQAAAAASUVORK5CYII=","builder":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAUCAYAAAC58NwRAAABEklEQVR4AaSQK6tCURCF554/cOH2Gy6YbtLmL9As2MQiVpPBYtNktYiI0Wq2mEUQTIJgEQURxFcRi49vYDZHOfhA4Tuz9po1Z7bHE9/v/zd0DsIXETdAcNjeSRD0bEgHMAiaeV/pkcH3EBgcHkGGrDeaTb7CiW/5ix1kOc8HQo8MWb0Sb+41ixSJZmtaeZi2Hp4b4KCcVhLNlBW5avV8Dx1gVTzXUJu3+cGkRwatAwiY9ivysy7dgEfP0AH+fT29lkjoaL6rePTIYOoA4lXeH2BVp5p9uoAM2fc38Ln4bIV+UmKtVCD0yJDVDYjNuOuuhQYz0GQ46wDiVT4b2C4GArYNDXamug3c8bzfCaABDWjCcAEAAP//eDd2hAAAAAZJREFUAwDm4rfRtUCreQAAAABJRU5ErkJggg=="},"walk":{"d0":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA9UlEQVR4AYyQrQoCQRSFrxssZotgM4hvYLAZLUYNvobBYjEI6mMIWgyK0SJo0rgi2AyCCP50Wfku3GF3WRYXPubMuefMMOtJ6KsUS0ESoYi4AsHM9y5JMLOSFjAImhlfmZHB1wLiXyKF3WwsSYQPcwWCDCrNAYti2maYrsAG/EVPtv2VgsYLowX/eslU20Pn1/oNATOYkWGvBQTUl3npnGoR8JgZWuCX5VojKZTK5rsVjxkZTA+xn3bRqZAhqzekJmNDj8fwqOxxLY/5JBFmZMjqDYjneePOQoMZaDLstYCA1+0ggAY0oA1X4ITg8xZAAxrQVvgBAAD//131ITkAAAAGSURBVAMAiKebyTK1l5oAAAAASUVORK5CYII=","d1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA8klEQVR4AYyQqwoCQRSGjxssZotgM4hvYLAZLUYNvobBYjEI6mMIWgyK0SJo0rgi2AyCCF66rHwHZphdhkXhY//5L7OsgTi/SrEU+XAqYgcUM9+7+CAzIx1gUDRm8klGB18HiH+JDXazsfhwL7MDigSV5oCHYrTJMO2AA4SLnmz7KwWN56KD8HrJVNtD69f6DQFjkNHhrAME1Jd56ZxqMfDIDDrgL8u1RlIolY1vn3hkdDADxH7aRadCh66+IbWZCAM+ho/KHtfymE+8kNGhq29APM8bexcajIGmw1kHCB+v20HAzWIDQqDAjdHnLYDGgx8AAAD//9D/cq8AAAAGSURBVAMAHMWQ2bWHN4gAAAAASUVORK5CYII=","u0":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAAzUlEQVR4AcyQPQrCQBCFJxEstLcQ7LYQb+BRFO9hayuIh7Cw8ACWtoKgpSDYWQgi+NPLyjcwSxLWYJnAx768eW+X3VQyX6/jfIxMREKBYPK5SQxmVtICBkEziyszMvhaQPxLVQvHyznxtdbPazAjQyB3h8ZoIW6yy4FH0NACT9YczKTtuuaHFY8ZGcwUsV2O0aWQIasnlCYLw5TL9IdTqR/Wcl/NozAjQ1ZPQDxOm7AXGsxAk+FfCwh4XvcCaEAD2ggFdvDvlwAa0IC2whcAAP//EglOrgAAAAZJREFUAwBGQX/JM1qUVQAAAABJRU5ErkJggg==","u1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAAy0lEQVR4AcyQPQrCQBSEXyJYaG8h2G0h3sCjKN7D1lYQD2Fh4QEsbQVBS0GwsxBE8KeXle/BLrthDZYJDJnMfJOwySW4eh1jUwoQ8QPA7HOTlOjcSAcEgC4s3ulgyHWA+VdVHRwv58zWWj+PQQcDEJ2hMVqImewikQE66YBf1hzMpG26Lvd3MjoYwhyzXY7xpYKB1S+UkoUy5zD94VTqh7XcV/Ok6GBg9QuYx2nj34VHLsDD8KwDTErP615Q2EUDSgTAG+37JQhPhr4AAAD//6JnDCkAAAAGSURBVAMA2lB02SdryqEAAAAASUVORK5CYII=","s0":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAABBElEQVR4AYxRvwtBURQ+j7IoJgZlM2A1GWwmZTAyKH+FwcJgUPgjDIrFQCZZFIMYSdkMCuXHrud9J/d23iN53e+ec74f93Z7LhJfPBwxnRAytzoAo/E8kRPg2fneOAASxjdnK+ChK5IDavinfg3Mey2SkAd9BGBUhniurlpdbQFphmMzqKDQolsm9Q4ObA57w3QHWZTbrDriMVloEDwYOIAGBIT0MEDFbYpRS5QIHDR4AB3Ald58k0KRKHgGenDQmLA2HbD6v9bPQCc2o0n2bDvIFvCsx3TptzUytSUBMqEDeNh1N5Ua9+Cg8WBtOmD1vG7HFUkYPr/+BzB8BMzHnZyQN7wAAAD//9oeOScAAAAGSURBVAMATrx9nRXCq1YAAAAASUVORK5CYII=","s1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAABG0lEQVR4AYyQPUuCURTHz1PQEhQNNQRtQuXa1NASTUFDYw1Bn6KhJYeGoPoAjg6CLg6Kk7iIOoiOiuDmIKjgyy6P/g7ey70q4sPzv+ec/8u93Lsnzhe9iISrcGRtbQBjMOvLKuDVuVw0AIlxyXkFHt2QGjDDLnVjoJL6ExfuRmsBjMYQff42ra1ewDXjaGY+KVJNfoi5hwaa3U4Q7p+p6C6lr5yOt68/godBAzQQCA/ZU3lr3SliN+8Ch4YH2ABHHr78ynnkCl5BD4emxGKxgUW/0781kLguSeFp4G3kBQ4aeRmm/y0eYzUBbsILGGHULkq5EA+ocCeX9/6zcqng6FjGvbpgMq9CZYZHx6cnIITTiQB6djVghgf0cwAAAP//7cIEcAAAAAZJREFUAwDp14fJA6ky8QAAAABJRU5ErkJggg=="}};
+/* الصور: "pen" شيء، "@boy" شخص، "a+b" شيئان، "a>b" ثم، "on:a,b" "under:a,b" "in:a,b" "above:a,b"،
+   "near:x" "far:x"، "no:x" ليس عندي، "R" يمين "L" يسار "U" تقدّم. q = كلام الأستاذ، a = الجواب (للمعلم فقط) */
+const T = [
+{t:'السَّلَامُ', fn:'أُسَلِّمُ، وَأَرُدُّ التَّحِيَّةَ', npc:'neighbor', who:'الْجَارُ', b:'house', els:[
+ {n:'السَّلَامُ وَرَدُّهُ', p:'hand', k:[
+  ['@neighbor','السَّلَامُ عَلَيْكُمْ!','وَعَلَيْكُمُ السَّلَامُ.'],
+  ['@grandpa+house','تَدْخُلُ بَيْتَ جَدِّكَ. ابْدَأْ أَنْتَ.','السَّلَامُ عَلَيْكُمْ يَا جَدِّي.'],
+  ['@teacherM+school','تَدْخُلُ الصَّفَّ. ابْدَأْ أَنْتَ.','السَّلَامُ عَلَيْكُمْ يَا أُسْتَاذُ.'],
+  ['@zaid','يَقُولُ لَكَ زَيْدٌ: السَّلَامُ عَلَيْكُمْ!','وَعَلَيْكُمُ السَّلَامُ يَا زَيْدُ.']]},
+ {n:'تَحِيَّةُ الصَّبَاحِ وَالْمَسَاءِ', p:'sun+moon', k:[
+  ['sun','صَبَاحُ الْخَيْرِ!','صَبَاحُ النُّورِ.'],
+  ['moon','مَسَاءُ الْخَيْرِ!','مَسَاءُ النُّورِ.'],
+  ['sun+@father','تَرَى أَبَاكَ فِي الصَّبَاحِ. ابْدَأْ أَنْتَ.','صَبَاحُ الْخَيْرِ يَا أَبِي.'],
+  ['moon+@neighbor','تَرَى جَارَكَ فِي الْمَسَاءِ. ابْدَأْ أَنْتَ.','مَسَاءُ الْخَيْرِ يَا جَارِي.']]},
+ {n:'السُّؤَالُ عَنِ الْحَالِ', p:'question', k:[
+  ['@teacherM','كَيْفَ حَالُكَ يَا عُمَرُ؟','بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.'],
+  ['@grandpa','اسْأَلْ جَدَّكَ عَنْ حَالِهِ.','كَيْفَ حَالُكَ يَا جَدِّي؟'],
+  ['@neighbor','أَنَا بِخَيْرٍ. وَأَنْتَ، كَيْفَ حَالُكَ؟','بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.'],
+  ['@zaid','اسْأَلْ زَيْدًا عَنْ حَالِهِ.','كَيْفَ حَالُكَ يَا زَيْدُ؟']]},
+ {n:'الشُّكْرُ وَالْوَدَاعُ', p:'gift', k:[
+  ['gift+@grandpa','هَذِهِ لَكَ يَا عُمَرُ!','شُكْرًا يَا جَدِّي.'],
+  ['@neighbor','شُكْرًا يَا عُمَرُ!','عَفْوًا.'],
+  ['@teacherM+house','تَذْهَبُ إِلَى الْبَيْتِ. مَاذَا تَقُولُ لِي؟','مَعَ السَّلَامَةِ يَا أُسْتَاذُ.'],
+  ['ball+@zaid','أَعْطَاكَ زَيْدٌ كُرَتَكَ.','شُكْرًا يَا زَيْدُ.']]}],
+ talk:[['السَّلَامُ عَلَيْكُمْ!','hand','وَعَلَيْكُمُ السَّلَامُ.'],['صَبَاحُ الْخَيْرِ يَا عُمَرُ!','sun','صَبَاحُ النُّورِ.'],['كَيْفَ حَالُكَ؟','heart','بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ. وَأَنْتَ، كَيْفَ حَالُكَ؟'],['أَنَا بِخَيْرٍ. هَذِهِ كُرَتُكَ!','ball','شُكْرًا يَا جَارِي.'],['عَفْوًا يَا عُمَرُ.','house','مَعَ السَّلَامَةِ.']]},
+{t:'أَنَا', fn:'أُعَرِّفُ بِنَفْسِي', npc:'teacherM', who:'الْمُعَلِّمُ', b:'school', els:[
+ {n:'اسْمِي وَعُمْرِي', p:'tag+cake', k:[
+  ['tag','مَنْ أَنْتَ؟','أَنَا عُمَرُ. / اسْمِي عُمَرُ.'],
+  ['cake','وَكَمْ عُمْرُكَ؟','عُمْرِي … سَنَوَاتٍ.'],
+  ['tag+cake','قُلِ الِاسْمَ وَالْعُمْرَ مَعًا.','اسْمِي عُمَرُ، وَعُمْرِي … سَنَوَاتٍ.'],
+  ['@teacherM+tag','هَلِ اسْمُكَ زَيْدٌ؟','لَا، اسْمِي عُمَرُ.']]},
+ {n:'بَلَدِي', p:'globe', k:[
+  ['globe','مِنْ أَيْنَ أَنْتَ؟','أَنَا مِنْ …'],
+  ['globe+heart','وَهَلْ تُحِبُّ بَلَدَكَ؟','نَعَمْ، أُحِبُّ بَلَدِي.'],
+  ['tag+globe','قُلِ الِاسْمَ وَالْبَلَدَ مَعًا.','اسْمِي عُمَرُ، وَأَنَا مِنْ …']]},
+ {n:'مَا أُحِبُّ', p:'heart', k:[
+  ['heart+ball','مَاذَا تُحِبُّ؟','أُحِبُّ الْكُرَةَ.'],
+  ['heart+swim','وَمَاذَا تُحِبُّ أَيْضًا؟','أُحِبُّ السِّبَاحَةَ أَيْضًا.'],
+  ['heart+palette','وَهَذَا؟','أُحِبُّ الرَّسْمَ.'],
+  ['heart+openbook','وَهَذَا؟','أُحِبُّ الْقِرَاءَةَ.']]},
+ {n:'مَا أُرِيدُ أَنْ أَصِيرَ', p:'star', k:[
+  ['star+@doctor','مَاذَا يَقُولُ مَنْ يُحِبُّ هَذَا الْعَمَلَ؟','أُرِيدُ أَنْ أَصِيرَ طَبِيبًا.'],
+  ['star+@builder','وَهَذَا؟','أُرِيدُ أَنْ أَصِيرَ مُهَنْدِسًا.'],
+  ['star+plane','وَهَذَا؟','أُرِيدُ أَنْ أَصِيرَ طَيَّارًا.'],
+  ['star+@boy','وَأَنْتَ يَا عُمَرُ؟','أُرِيدُ أَنْ أَصِيرَ …']]}],
+ talk:[['أَهْلًا بِكَ فِي الْمَدْرَسَةِ! مَا اسْمُكَ؟','tag','اسْمِي عُمَرُ.'],['وَكَمْ عُمْرُكَ يَا عُمَرُ؟','cake','عُمْرِي … سَنَوَاتٍ.'],['مِنْ أَيْنَ أَنْتَ؟','globe','أَنَا مِنْ …'],['مَاذَا تُحِبُّ؟','heart','أُحِبُّ … وَأُحِبُّ … أَيْضًا.'],['وَمَاذَا تُرِيدُ أَنْ تَصِيرَ؟','star','أُرِيدُ أَنْ أَصِيرَ …'],['الْآنَ قُلْهَا كُلَّهَا مَرَّةً وَاحِدَةً!','tag+cake+globe+heart+star','اسْمِي عُمَرُ، وَعُمْرِي …، وَأَنَا مِنْ … أُحِبُّ …، وَأُرِيدُ أَنْ أَصِيرَ …']]},
+{t:'وَأَنْتَ؟', fn:'أَسْأَلُ غَيْرِي', npc:'newFriendM', who:'الْوَلَدُ الْجَدِيدُ', b:'park', els:[
+ {n:'أَسْأَلُ عَنِ الِاسْمِ وَالْعُمْرِ', p:'question+tag', k:[
+  ['question+tag','اسْأَلْهُ عَنِ اسْمِهِ.','مَا اسْمُكَ؟'],
+  ['question+cake','اسْأَلْهُ عَنْ عُمْرِهِ.','كَمْ عُمْرُكَ؟'],
+  ['question+tag+cake','سُؤَالَانِ مَعًا.','مَا اسْمُكَ؟ وَكَمْ عُمْرُكَ؟'],
+  ['@boy+tag+question','قُلِ اسْمَكَ، ثُمَّ اسْأَلْهُ.','اسْمِي عُمَرُ. وَأَنْتَ، مَا اسْمُكَ؟']]},
+ {n:'أَسْأَلُ عَنِ الْبَلَدِ', p:'question+globe', k:[
+  ['question+globe','اسْأَلْهُ عَنْ بَلَدِهِ.','مِنْ أَيْنَ أَنْتَ؟'],
+  ['@boy+globe+question','قُلْ بَلَدَكَ، ثُمَّ اسْأَلْهُ.','أَنَا مِنْ … وَأَنْتَ، مِنْ أَيْنَ أَنْتَ؟'],
+  ['question+tag+globe','سُؤَالَانِ مَعًا.','مَا اسْمُكَ؟ وَمِنْ أَيْنَ أَنْتَ؟']]},
+ {n:'أَسْأَلُ عَمَّا يُحِبُّ', p:'question+heart', k:[
+  ['question+heart','اسْأَلْهُ عَمَّا يُحِبُّ.','مَاذَا تُحِبُّ؟'],
+  ['heart+ball','أَنَا أُحِبُّ الْكُرَةَ! وَأَنْتَ؟','أَنَا أُحِبُّ الْكُرَةَ أَيْضًا.'],
+  ['heart+swim+question','اسْأَلْهُ عَنْ هَذَا.','هَلْ تُحِبُّ السِّبَاحَةَ؟'],
+  ['friends','أَنَا أُحِبُّ اللَّعِبَ مَعَكَ!','أَنْتَ صَدِيقِي.']]}],
+ talk:[['(وَلَدٌ جَدِيدٌ فِي الْحَدِيقَةِ. ابْدَأْ أَنْتَ.)','hand','السَّلَامُ عَلَيْكُمْ. أَنَا عُمَرُ.'],['وَعَلَيْكُمُ السَّلَامُ يَا عُمَرُ.','question+tag','مَا اسْمُكَ؟'],['اسْمِي سَامِي.','question+cake','كَمْ عُمْرُكَ؟'],['عُمْرِي تِسْعُ سَنَوَاتٍ.','question+globe','مِنْ أَيْنَ أَنْتَ؟'],['أَنَا مِنْ سُورِيَا.','question+heart','مَاذَا تُحِبُّ؟'],['أُحِبُّ الْكُرَةَ.','heart+friends','وَأَنَا أُحِبُّ الْكُرَةَ أَيْضًا. أَنْتَ صَدِيقِي!']]},
+{t:'هَذَا وَهَذِهِ', fn:'أُسَمِّي مَا حَوْلِي', npc:'seller', who:'صَاحِبُ الدُّكَّانِ', b:'market', els:[
+ {n:'هَذَا …', p:'pen', k:[
+  ['pen','مَا هَذَا؟','هَذَا قَلَمٌ.'],['book','مَا هَذَا؟','هَذَا كِتَابٌ.'],['chair','مَا هَذَا؟','هَذَا كُرْسِيٌّ.'],['house','مَا هَذَا؟','هَذَا بَيْتٌ.']]},
+ {n:'هَذِهِ …ـةٌ', p:'bag', k:[
+  ['bag','مَا هَذِهِ؟','هَذِهِ حَقِيبَةٌ.'],['car','مَا هَذِهِ؟','هَذِهِ سَيَّارَةٌ.'],['desk','مَا هَذِهِ؟','هَذِهِ طَاوِلَةٌ.'],['ball','مَا هَذِهِ؟','هَذِهِ كُرَةٌ.']]},
+ {n:'هُوَ لِي: ـِي', p:'@boy+pen', k:[
+  ['@boy+pen','هَذَا لَكَ. مَاذَا تَقُولُ؟','هَذَا قَلَمِي.'],['@boy+bag','وَهَذِهِ لَكَ.','هَذِهِ حَقِيبَتِي.'],['@boy+book','وَهَذَا لَكَ.','هَذَا كِتَابِي.'],['@boy+ball','وَهَذِهِ لَكَ.','هَذِهِ كُرَتِي.']]},
+ {n:'مَنْ هَذَا؟ مَنْ هَذِهِ؟', p:'@zaid+@salma', k:[
+  ['@zaid','مَنْ هَذَا؟','هَذَا وَلَدٌ. / هَذَا زَيْدٌ.'],['@salma','مَنْ هَذِهِ؟','هَذِهِ بِنْتٌ. / هَذِهِ سَلْمَى.'],['@zaid+@salma','مَنْ هَذَا؟ وَمَنْ هَذِهِ؟','هَذَا وَلَدٌ، وَهَذِهِ بِنْتٌ.'],['@neighbor+question','اسْأَلْنِي عَنْهُ.','مَنْ هَذَا؟']]}],
+ talk:[['وَجَدْتُ أَشْيَاءَ فِي الدُّكَّانِ! مَا هَذَا؟','pen','هَذَا قَلَمٌ.'],['وَهَذِهِ؟','bag','هَذِهِ حَقِيبَةٌ.'],['لِمَنْ هَذِهِ الْحَقِيبَةُ؟','@boy+bag','هَذِهِ حَقِيبَتِي!'],['وَهَذَا الْكِتَابُ؟','@boy+book','هَذَا كِتَابِي.'],['وَمَنْ هَذَا الْوَلَدُ مَعَكَ؟','@zaid','هَذَا زَيْدٌ. هَذَا صَدِيقِي.'],['خُذْ أَشْيَاءَكَ يَا عُمَرُ.','hand','شُكْرًا.']]},
+{t:'صَدِيقِي', fn:'أُعَرِّفُ بِغَيْرِي', npc:'mother', who:'أُمِّي', b:'house', els:[
+ {n:'اسْمُهُ وَبَلَدُهُ', p:'@zaid+tag+globe', k:[
+  ['@zaid','مَنْ هَذَا؟','هَذَا صَدِيقِي.'],['@zaid+tag','مَا اسْمُهُ؟','اسْمُهُ زَيْدٌ.'],['@zaid+globe','مِنْ أَيْنَ هُوَ؟','هُوَ مِنْ …'],['@zaid+cake','كَمْ عُمْرُهُ؟','عُمْرُهُ … سَنَوَاتٍ.']]},
+ {n:'مَا يُحِبُّ', p:'@zaid+heart', k:[
+  ['@zaid+ball','مَاذَا يُحِبُّ؟','هُوَ يُحِبُّ الْكُرَةَ.'],['@zaid+swim','وَمَاذَا يُحِبُّ أَيْضًا؟','هُوَ يُحِبُّ السِّبَاحَةَ أَيْضًا.'],['@boy+openbook+@zaid+ball','أَنْتَ وَهُوَ: مَاذَا تُحِبُّ؟ وَمَاذَا يُحِبُّ؟','أَنَا أُحِبُّ الْقِرَاءَةَ، وَهُوَ يُحِبُّ الْكُرَةَ.'],['friends+ball','مَعَ مَنْ يَلْعَبُ؟','هُوَ يَلْعَبُ مَعِي.']]},
+ {n:'صِفَتُهُ وَمُسَاعَدَتُهُ', p:'star', k:[
+  ['@zaid+heart','كَيْفَ هُوَ؟','هُوَ لَطِيفٌ.'],['@zaid+bulb','يَعْرِفُ كُلَّ جَوَابٍ! كَيْفَ هُوَ؟','هُوَ ذَكِيٌّ.'],['friends+hand','هَلْ يُسَاعِدُكَ؟','نَعَمْ، يُسَاعِدُنِي، وَأُسَاعِدُهُ.'],['@zaid+heart+bulb','قُلِ الصِّفَتَيْنِ مَعًا.','هُوَ لَطِيفٌ وَذَكِيٌّ.']]}],
+ talk:[['أَهْلًا يَا عُمَرُ! مَنْ مَعَكَ؟','@zaid','هَذَا صَدِيقِي.'],['أَهْلًا بِهِ! مَا اسْمُهُ؟','tag','اسْمُهُ …'],['وَمِنْ أَيْنَ هُوَ؟','globe','هُوَ مِنْ …'],['مَاذَا يُحِبُّ؟','heart','هُوَ يُحِبُّ …'],['وَكَيْفَ هُوَ مَعَكَ؟','star','هُوَ لَطِيفٌ وَذَكِيٌّ. يُسَاعِدُنِي، وَأُسَاعِدُهُ.']]},
+{t:'عَائِلَتِي', fn:'أُعَرِّفُ بِعَائِلَتِي', npc:'maker', who:'جَارُنَا الْجَدِيدُ', b:'house', els:[
+ {n:'هَذَا أَبِي، هَذِهِ أُمِّي', p:'@father+@mother', k:[
+  ['@father','مَنْ هَذَا؟','هَذَا أَبِي.'],['@mother','مَنْ هَذِهِ؟','هَذِهِ أُمِّي.'],['@grandpa+@grandma','وَمَنْ هَذَا؟ وَمَنْ هَذِهِ؟','هَذَا جَدِّي، وَهَذِهِ جَدَّتِي.'],['@brother+@sister','وَهُمَا؟','هَذَا أَخِي، وَهَذِهِ أُخْتِي.']]},
+ {n:'عِنْدِي / لَيْسَ عِنْدِي', p:'@brother+question', k:[
+  ['@brother+question','هَلْ عِنْدَكَ أَخٌ؟','نَعَمْ، عِنْدِي أَخٌ. / لَا، لَيْسَ عِنْدِي أَخٌ.'],['@sister+question','هَلْ عِنْدَكَ أُخْتٌ؟','عِنْدِي أُخْتٌ. / لَيْسَ عِنْدِي أُخْتٌ.'],['no:car','هَلْ عِنْدَكَ سَيَّارَةٌ؟','لَا، لَيْسَ عِنْدِي سَيَّارَةٌ.'],['bag','هَلْ عِنْدَكَ حَقِيبَةٌ؟','نَعَمْ، عِنْدِي حَقِيبَةٌ.']]},
+ {n:'هُوَ يَعْمَلُ، هِيَ تَطْبُخُ', p:'pan', k:[
+  ['@father+car','مَاذَا يَفْعَلُ أَبُوكَ؟','هُوَ يَعْمَلُ.'],['@mother+pan','مَاذَا تَفْعَلُ أُمُّكَ؟','هِيَ تَطْبُخُ.'],['@father+@mother','قُلْهُمَا مَعًا.','أَبِي يَعْمَلُ، وَأُمِّي تَطْبُخُ.'],['@boy+hand+@mother','وَأَنْتَ، مَاذَا تَفْعَلُ لِأُمِّكَ؟','أُسَاعِدُ أُمِّي.']]},
+ {n:'كَبِيرٌ وَصَغِيرٌ', p:'@grandpa+@brother', k:[
+  ['@grandpa','كَبِيرٌ أَمْ صَغِيرٌ؟','جَدِّي كَبِيرٌ.'],['@brother','وَأَخُوكَ فِي الصُّورَةِ؟','أَخِي صَغِيرٌ.'],['@grandma','وَجَدَّتُكَ؟','جَدَّتِي كَبِيرَةٌ.'],['@sister','وَأُخْتُكَ فِي الصُّورَةِ؟','أُخْتِي صَغِيرَةٌ.']]}],
+ talk:[['أَنَا جَارُكُمُ الْجَدِيدُ. مَنْ هَذَا؟','@father','هَذَا أَبِي. هُوَ يَعْمَلُ.'],['وَمَنْ هَذِهِ؟','@mother','هَذِهِ أُمِّي. هِيَ تَطْبُخُ.'],['هَلْ عِنْدَكَ أَخٌ أَوْ أُخْتٌ؟','@brother+@sister','عِنْدِي … / لَيْسَ عِنْدِي …'],['هَلْ هُوَ كَبِيرٌ أَمْ صَغِيرٌ؟ وَجَدُّكَ؟','@grandpa','… صَغِيرٌ، وَجَدِّي كَبِيرٌ.'],['وَمَاذَا تَفْعَلُ أَنْتَ فِي الْبَيْتِ؟','hand','أُسَاعِدُ أُمِّي وَأَبِي.']]},
+{t:'أَشْعُرُ وَأُرِيدُ', fn:'أَقُولُ حَاجَتِي بِأَدَبٍ', npc:'grandma', who:'جَدَّتِي', b:'house', els:[
+ {n:'أَشْعُرُ بِـ', p:'food+water+bed', k:[
+  ['food','لَمْ تَأْكُلْ مُنْذُ الصَّبَاحِ. بِمَ تَشْعُرُ؟','أَشْعُرُ بِالْجُوعِ.'],['sun+water','لَعِبْتَ كَثِيرًا فِي الشَّمْسِ. بِمَ تَشْعُرُ؟','أَشْعُرُ بِالْعَطَشِ.'],['moon+bed','مَشَيْتَ كَثِيرًا، وَجَاءَ اللَّيْلُ.','أَشْعُرُ بِالتَّعَبِ.'],['food+water','شُعُورَانِ مَعًا!','أَشْعُرُ بِالْجُوعِ وَالْعَطَشِ.']]},
+ {n:'أُرِيدُ أَنْ …', p:'bread+juice', k:[
+  ['bread','مَاذَا تُرِيدُ؟','أُرِيدُ أَنْ آكُلَ خُبْزًا.'],['juice','وَمَاذَا تُرِيدُ أَيْضًا؟','أُرِيدُ أَنْ أَشْرَبَ عَصِيرًا.'],['apple','وَالْآنَ؟','أُرِيدُ أَنْ آكُلَ تُفَّاحَةً.'],['bed','وَالْآنَ؟','أُرِيدُ أَنْ أَنَامَ.']]},
+ {n:'مِنْ فَضْلِكَ، شُكْرًا', p:'hand', k:[
+  ['@father+water','اطْلُبْ مِنْ أَبِيكَ.','أُرِيدُ أَنْ أَشْرَبَ مَاءً، مِنْ فَضْلِكَ.'],['@mother+milk','اطْلُبْ مِنْ أُمِّكَ.','أُرِيدُ أَنْ أَشْرَبَ حَلِيبًا، مِنْ فَضْلِكِ.'],['food+hand','الطَّعَامُ أَمَامَكَ. مَاذَا تَقُولُ؟','بِسْمِ اللَّهِ.'],['food+star','أَكَلْتَ. مَاذَا تَقُولُ؟','الْحَمْدُ لِلَّهِ.']]}],
+ talk:[['أَهْلًا يَا عُمَرُ! بِمَ تَشْعُرُ؟','food','أَشْعُرُ بِالْجُوعِ.'],['مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟','bread','أُرِيدُ أَنْ آكُلَ خُبْزًا، مِنْ فَضْلِكِ.'],['وَمَاذَا تُرِيدُ أَنْ تَشْرَبَ؟','milk','أُرِيدُ أَنْ أَشْرَبَ حَلِيبًا، مِنْ فَضْلِكِ.'],['هَذَا طَعَامُكَ يَا عُمَرُ.','hand+food','شُكْرًا يَا جَدَّتِي. بِسْمِ اللَّهِ.'],['هَلْ أَكَلْتَ؟','star','نَعَمْ، الْحَمْدُ لِلَّهِ.'],['وَالْآنَ، بِمَ تَشْعُرُ؟','bed','أَشْعُرُ بِالتَّعَبِ. أُرِيدُ أَنْ أَنَامَ.']]},
+{t:'يَوْمِي', fn:'أَحْكِي يَوْمِي', npc:'grandpa', who:'جَدِّي', b:'house', els:[
+ {n:'فِي الصَّبَاحِ', p:'sun', k:[
+  ['sun+bed','مَاذَا تَفْعَلُ فِي الصَّبَاحِ؟','فِي الصَّبَاحِ أَسْتَيْقِظُ.'],['sun+mosque','وَمَاذَا أَيْضًا؟','أُصَلِّي.'],['sun+bread','وَمَاذَا أَيْضًا؟','آكُلُ.'],['sun+school','وَأَيْنَ تَذْهَبُ؟','أَذْهَبُ إِلَى الْمَدْرَسَةِ.']]},
+ {n:'أَرْبِطُ بِـ«ثُمَّ»', p:'bed>bread', k:[
+  ['bed>mosque','ارْبِطْهُمَا.','أَسْتَيْقِظُ، ثُمَّ أُصَلِّي.'],['bread>school','ارْبِطْهُمَا.','آكُلُ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ.'],['ball>bed','ارْبِطْهُمَا.','أَلْعَبُ، ثُمَّ أَنَامُ.'],['bed>mosque>bread','ثَلَاثَةٌ مَعًا!','أَسْتَيْقِظُ، ثُمَّ أُصَلِّي، ثُمَّ آكُلُ.']]},
+ {n:'بَعْدَ الْمَدْرَسَةِ وَفِي اللَّيْلِ', p:'moon', k:[
+  ['school>ball','مَاذَا تَفْعَلُ بَعْدَ الْمَدْرَسَةِ؟','بَعْدَ الْمَدْرَسَةِ أَلْعَبُ.'],['school>@mother','وَمَاذَا أَيْضًا؟','بَعْدَ الْمَدْرَسَةِ أُسَاعِدُ أُمِّي.'],['moon+bed','وَفِي اللَّيْلِ؟','فِي اللَّيْلِ أَنَامُ.'],['school>ball>bed','ثَلَاثَةٌ مَعًا!','بَعْدَ الْمَدْرَسَةِ أَلْعَبُ، ثُمَّ أَنَامُ.']]}],
+ talk:[['احْكِ لِي يَوْمَكَ يَا عُمَرُ. مَاذَا تَفْعَلُ فِي الصَّبَاحِ؟','sun>mosque','فِي الصَّبَاحِ أَسْتَيْقِظُ، ثُمَّ أُصَلِّي.'],['وَبَعْدَ ذَلِكَ؟','bread>school','آكُلُ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ.'],['وَبَعْدَ الْمَدْرَسَةِ؟','ball','بَعْدَ الْمَدْرَسَةِ أَلْعَبُ.'],['وَفِي اللَّيْلِ؟','moon+bed','فِي اللَّيْلِ أَنَامُ.'],['مَا أَجْمَلَ يَوْمَكَ! احْكِهِ كُلَّهُ.','sun>mosque>bread>school>ball>bed','فِي الصَّبَاحِ أَسْتَيْقِظُ، ثُمَّ أُصَلِّي، ثُمَّ آكُلُ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ. بَعْدَ الْمَدْرَسَةِ أَلْعَبُ، وَفِي اللَّيْلِ أَنَامُ.']]},
+{t:'أَيْنَ؟', fn:'أَسْأَلُ عَنِ الْمَكَانِ، وَأَصِفُهُ', npc:'brother', who:'أَخُو زَيْدٍ', b:'house', els:[
+ {n:'عَلَى وَتَحْتَ', p:'on:pen,desk', k:[
+  ['on:pen,desk','أَيْنَ الْقَلَمُ؟','الْقَلَمُ عَلَى الْمَكْتَبِ.'],['under:ball,bed','أَيْنَ الْكُرَةُ؟','الْكُرَةُ تَحْتَ السَّرِيرِ.'],['on:book,chair','أَيْنَ الْكِتَابُ؟','الْكِتَابُ عَلَى الْكُرْسِيِّ.'],['under:bag,desk','أَيْنَ الْحَقِيبَةُ؟','الْحَقِيبَةُ تَحْتَ الْمَكْتَبِ.']]},
+ {n:'فِي وَفَوْقَ', p:'in:pen,bag', k:[
+  ['in:pen,bag','أَيْنَ الْقَلَمُ؟','الْقَلَمُ فِي الْحَقِيبَةِ.'],['above:ball,house','أَيْنَ الْكُرَةُ؟','الْكُرَةُ فَوْقَ الْبَيْتِ.'],['in:book,bag','أَيْنَ الْكِتَابُ؟','الْكِتَابُ فِي الْحَقِيبَةِ.'],['above:ball,car','وَأَيْنَ الْكُرَةُ الْآنَ؟','الْكُرَةُ فَوْقَ السَّيَّارَةِ.']]},
+ {n:'أَسْأَلُ وَأَبْحَثُ', p:'question', k:[
+  ['question+book','لَا تَجِدُ كِتَابَكَ. اسْأَلْ.','أَيْنَ كِتَابِي؟'],['question+bag','لَا تَجِدُ حَقِيبَتَكَ. اسْأَلْ.','أَيْنَ حَقِيبَتِي؟'],['question+in:pen,bag','اسْأَلْ: هَلْ هُوَ هُنَا؟','هَلْ هُوَ فِي الْحَقِيبَةِ؟'],['question+ball','عَنْ مَاذَا تَبْحَثُ؟','أَبْحَثُ عَنْ كُرَتِي.']]}],
+ talk:[['عَنْ مَاذَا تَبْحَثُ يَا عُمَرُ؟','book','أَبْحَثُ عَنْ كِتَابِي.'],['لَا أَرَاهُ! اسْأَلْنِي.','question+on:book,desk','هَلْ هُوَ عَلَى الْمَكْتَبِ؟'],['لَا، لَيْسَ عَلَى الْمَكْتَبِ.','question+in:book,bag','هَلْ هُوَ فِي الْحَقِيبَةِ؟'],['لَا. انْظُرْ إِلَى السَّرِيرِ!','under:book,bed','الْكِتَابُ تَحْتَ السَّرِيرِ!'],['وَأَيْنَ تَضَعُهُ الْآنَ؟','in:book,bag','فِي الْحَقِيبَةِ. شُكْرًا!']]},
+{t:'حَيِّي', fn:'أَصِفُ حَيِّي، وَأَدُلُّ غَيْرِي', npc:'visitor', who:'زَائِرُ الْحَيِّ', b:'mosque', els:[
+ {n:'قَرِيبٌ وَبَعِيدٌ', p:'near:house', k:[
+  ['near:mosque','أَيْنَ الْمَسْجِدُ مِنْكَ؟','الْمَسْجِدُ قَرِيبٌ.'],['far:school','وَالْمَدْرَسَةُ؟','الْمَدْرَسَةُ بَعِيدَةٌ.'],['near:park','وَالْحَدِيقَةُ؟','الْحَدِيقَةُ قَرِيبَةٌ.'],['far:market','وَالدُّكَّانُ؟','الدُّكَّانُ بَعِيدٌ.']]},
+ {n:'أَمْشِي، أَذْهَبُ بِالسَّيَّارَةِ', p:'car', k:[
+  ['near:mosque','هُوَ قَرِيبٌ. كَيْفَ تَذْهَبُ إِلَيْهِ؟','أَمْشِي إِلَى الْمَسْجِدِ.'],['car+school','كَيْفَ تَذْهَبُ إِلَى الْمَدْرَسَةِ؟','أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالسَّيَّارَةِ.'],['near:park','وَإِلَى الْحَدِيقَةِ؟','أَمْشِي إِلَى الْحَدِيقَةِ.'],['car+market','وَإِلَى الدُّكَّانِ؟','أَذْهَبُ إِلَى الدُّكَّانِ بِالسَّيَّارَةِ.']]},
+ {n:'يَمِينٌ وَيَسَارٌ', p:'R+L', k:[
+  ['R','دُلَّنِي!','اذْهَبْ يَمِينًا.'],['L','وَالْآنَ؟','اذْهَبْ يَسَارًا.'],['U','وَالْآنَ؟','تَقَدَّمْ.'],['U>R','خُطْوَتَانِ!','تَقَدَّمْ، ثُمَّ اذْهَبْ يَمِينًا.'],['U>L','خُطْوَتَانِ!','تَقَدَّمْ، ثُمَّ اذْهَبْ يَسَارًا.']]}],
+ talk:[['السَّلَامُ عَلَيْكُمْ. أَنَا زَائِرٌ. أَيْنَ الْمَسْجِدُ؟','near:mosque','وَعَلَيْكُمُ السَّلَامُ. الْمَسْجِدُ قَرِيبٌ.'],['كَيْفَ أَذْهَبُ إِلَيْهِ؟','U>R','تَقَدَّمْ، ثُمَّ اذْهَبْ يَمِينًا.'],['وَهَلِ الْمَدْرَسَةُ قَرِيبَةٌ؟','far:school','لَا، الْمَدْرَسَةُ بَعِيدَةٌ.'],['كَيْفَ تَذْهَبُ إِلَيْهَا؟','car+school','أَذْهَبُ إِلَى الْمَدْرَسَةِ بِالسَّيَّارَةِ.'],['شُكْرًا يَا عُمَرُ!','hand','عَفْوًا. مَعَ السَّلَامَةِ.']]}
 ];
-const SITUATIONS = [
- {t:'الْجَارُ الْجَدِيدُ', rooms:'السَّلَامُ · أَنَا · وَأَنْتَ؟', sit:'طَرَقَ الْبَابَ جَارٌ جَدِيدٌ. أَنْتَ تَفْتَحُ الْبَابَ.', script:[['الْمُعَلِّمُ (الْجَارُ)','السَّلَامُ عَلَيْكُمْ! أَنَا جَارُكُمُ الْجَدِيدُ.'],['عُمَرُ','يَرُدُّ السَّلَامَ، وَيُرَحِّبُ.'],['الْمُعَلِّمُ','مَا اسْمُكَ يَا بُنَيَّ؟ وَكَمْ عُمْرُكَ؟'],['عُمَرُ','يُعَرِّفُ بِنَفْسِهِ: اسْمُهُ، عُمْرُهُ، بَلَدُهُ.'],['عُمَرُ','يَسْأَلُ الْجَارَ: مَا اسْمُكَ؟ مِنْ أَيْنَ أَنْتَ؟'],['الْمُعَلِّمُ','شُكْرًا لَكَ! مَعَ السَّلَامَةِ.'],['عُمَرُ','عَفْوًا. مَعَ السَّلَامَةِ.']]},
- {t:'ضَيْفٌ فِي بَيْتِنَا', rooms:'هَذَا وَهَذِهِ · عَائِلَتِي', sit:'جَاءَ ضَيْفٌ إِلَى بَيْتِكُمْ لِأَوَّلِ مَرَّةٍ. عَرِّفْهُ بِالْبَيْتِ وَبِالْعَائِلَةِ.', script:[['الْمُعَلِّمُ (الضَّيْفُ)','مَا أَجْمَلَ بَيْتَكُمْ! مَا هَذَا؟'],['عُمَرُ','هَذَا بَيْتِي. هَذِهِ طَاوِلَتِي، وَهَذَا كِتَابِي…'],['الْمُعَلِّمُ','وَمَنْ هَذَا؟ وَمَنْ هَذِهِ؟'],['عُمَرُ','هَذَا أَبِي، هُوَ يَعْمَلُ. هَذِهِ أُمِّي، هِيَ تَطْبُخُ.'],['الْمُعَلِّمُ','هَلْ عِنْدَكَ إِخْوَةٌ؟'],['عُمَرُ','عِنْدِي … / لَيْسَ عِنْدِي … وَأُحِبُّ عَائِلَتِي.']]},
- {t:'صَدِيقِي وَأُمِّي', rooms:'صَدِيقِي', sit:'جَاءَ صَدِيقُكَ لِيَلْعَبَ مَعَكَ. عَرِّفْ أُمَّكَ بِهِ.', script:[['الْمُعَلِّمُ (الْأُمُّ)','أَهْلًا! مَنْ هَذَا يَا عُمَرُ؟'],['عُمَرُ','هَذَا صَدِيقِي. اسْمُهُ …'],['الْمُعَلِّمُ','مِنْ أَيْنَ هُوَ؟ وَمَاذَا يُحِبُّ؟'],['عُمَرُ','هُوَ مِنْ … هُوَ يُحِبُّ …'],['الْمُعَلِّمُ','هَلْ هُوَ صَدِيقٌ جَيِّدٌ؟'],['عُمَرُ','نَعَمْ، هُوَ لَطِيفٌ وَذَكِيٌّ. هُوَ يَلْعَبُ مَعِي، وَيُسَاعِدُنِي.']]},
- {t:'عِنْدَ جَدَّتِي', rooms:'أَشْعُرُ وَأُرِيدُ', sit:'زُرْتَ جَدَّتَكَ بَعْدَ يَوْمٍ طَوِيلٍ. أَنْتَ جَائِعٌ وَعَطْشَانُ وَمُتْعَبٌ.', script:[['الْمُعَلِّمُ (الْجَدَّةُ)','أَهْلًا يَا حَبِيبِي! كَيْفَ حَالُكَ؟'],['عُمَرُ','يُسَلِّمُ، ثُمَّ: أَشْعُرُ بِالْجُوعِ.'],['الْمُعَلِّمُ','مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟'],['عُمَرُ','أُرِيدُ أَنْ آكُلَ …، مِنْ فَضْلِكِ يَا جَدَّتِي.'],['الْمُعَلِّمُ','تَفَضَّلْ.'],['عُمَرُ','بِسْمِ اللَّهِ… الْحَمْدُ لِلَّهِ. شُكْرًا يَا جَدَّتِي.'],['عُمَرُ','أَشْعُرُ بِالتَّعَبِ، أُرِيدُ أَنْ أَنَامَ.']]},
- {t:'جَدِّي عَلَى الْهَاتِفِ', rooms:'يَوْمِي', sit:'جَدُّكَ يَتَّصِلُ مِنْ بَلَدٍ بَعِيدٍ، وَيُرِيدُ أَنْ يَعْرِفَ يَوْمَكَ.', script:[['الْمُعَلِّمُ (الْجَدُّ)','السَّلَامُ عَلَيْكُمْ يَا عُمَرُ! كَيْفَ يَوْمُكَ؟'],['عُمَرُ','يَرُدُّ السَّلَامَ: أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.'],['الْمُعَلِّمُ','مَاذَا تَفْعَلُ فِي الصَّبَاحِ؟'],['عُمَرُ','فِي الصَّبَاحِ أَسْتَيْقِظُ، أُصَلِّي، ثُمَّ آكُلُ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ.'],['الْمُعَلِّمُ','وَبَعْدَ الْمَدْرَسَةِ؟'],['عُمَرُ','بَعْدَ الْمَدْرَسَةِ أَلْعَبُ، ثُمَّ أُسَاعِدُ أُمِّي. وَفِي اللَّيْلِ أَنَامُ.']]},
- {t:'أَيْنَ كِتَابِي؟', rooms:'أَيْنَ؟', sit:'غَدًا عِنْدَكَ دَرْسٌ، وَكِتَابُكَ لَيْسَ فِي الْحَقِيبَةِ!', script:[['عُمَرُ','يَا أُمِّي، أَيْنَ كِتَابِي؟'],['الْمُعَلِّمُ (الْأُمُّ)','لَا أَعْرِفُ. ابْحَثْ.'],['عُمَرُ','هَلْ هُوَ عَلَى الْمَكْتَبِ؟ هَلْ هُوَ تَحْتَ السَّرِيرِ؟'],['الْمُعَلِّمُ','انْظُرْ تَحْتَ الْكُرْسِيِّ.'],['عُمَرُ','الْكِتَابُ تَحْتَ الْكُرْسِيِّ! هَا هُوَ! شُكْرًا يَا أُمِّي.'],['عُمَرُ','الْآنَ الْكِتَابُ فِي الْحَقِيبَةِ.']]},
- {t:'ضَيْفٌ يَبْحَثُ عَنِ الْمَسْجِدِ', rooms:'حَيِّي وَالِاتِّجَاهَاتُ', sit:'رَجُلٌ لَا يَعْرِفُ حَيَّكُمْ يَسْأَلُكَ فِي الشَّارِعِ.', script:[['الْمُعَلِّمُ (الرَّجُلُ)','السَّلَامُ عَلَيْكُمْ. أَيْنَ الْمَسْجِدُ؟ هَلْ هُوَ قَرِيبٌ؟'],['عُمَرُ','وَعَلَيْكُمُ السَّلَامُ. نَعَمْ، الْمَسْجِدُ قَرِيبٌ.'],['الْمُعَلِّمُ','كَيْفَ أَذْهَبُ إِلَيْهِ؟'],['عُمَرُ','تَقَدَّمْ، ثُمَّ اذْهَبْ يَمِينًا. الْمَسْجِدُ عَلَى يَسَارِكَ.'],['الْمُعَلِّمُ','وَالْمَدْرَسَةُ؟'],['عُمَرُ','الْمَدْرَسَةُ بَعِيدَةٌ. اذْهَبْ إِلَيْهَا بِالسَّيَّارَةِ.'],['الْمُعَلِّمُ','شُكْرًا يَا بُنَيَّ!'],['عُمَرُ','عَفْوًا. مَعَ السَّلَامَةِ.']]}
+/* الفقرة الجامعة: [رقم الوظيفة، النص، قالب عمر، الصور]. الترتيب ترتيب الحكاية لا ترتيب الدروس */
+const PARA = [
+ [0,'السَّلَامُ عَلَيْكُمْ، وَصَبَاحُ الْخَيْرِ.','السَّلَامُ عَلَيْكُمْ، وَ … الْخَيْرِ.','hand+sun'],
+ [1,'اسْمِي زَيْدٌ، وَعُمْرِي تِسْعُ سَنَوَاتٍ، وَأَنَا مِنْ سُورِيَا. أُحِبُّ الْكُرَةَ، وَأُرِيدُ أَنْ أَصِيرَ مُهَنْدِسًا.','اسْمِي …، وَعُمْرِي …، وَأَنَا مِنْ … أُحِبُّ …، وَأُرِيدُ أَنْ أَصِيرَ …','tag+cake+globe+heart+star'],
+ [3,'هَذَا بَيْتِي، وَهَذِهِ حَقِيبَتِي.','هَذَا …ـِي، وَهَذِهِ …ـتِي.','house+bag'],
+ [5,'وَفِي بَيْتِي أَبِي وَأُمِّي: أَبِي يَعْمَلُ، وَأُمِّي تَطْبُخُ. وَعِنْدِي أُخْتٌ صَغِيرَةٌ.','وَفِي بَيْتِي … وَ …: أَبِي …، وَأُمِّي … وَعِنْدِي …','@father+@mother+@sister'],
+ [4,'وَعِنْدِي صَدِيقٌ، اسْمُهُ سَامِي. هُوَ يُحِبُّ السِّبَاحَةَ، وَهُوَ لَطِيفٌ وَذَكِيٌّ.','وَعِنْدِي صَدِيقٌ، اسْمُهُ … هُوَ يُحِبُّ …، وَهُوَ … وَ …','@newFriendM+heart+star'],
+ [7,'فِي الصَّبَاحِ أَسْتَيْقِظُ، ثُمَّ أُصَلِّي، ثُمَّ آكُلُ، ثُمَّ أَذْهَبُ إِلَى الْمَدْرَسَةِ.','فِي الصَّبَاحِ …، ثُمَّ …، ثُمَّ …، ثُمَّ أَذْهَبُ إِلَى …','sun>mosque>bread>school'],
+ [6,'وَبَعْدَ الْمَدْرَسَةِ أَشْعُرُ بِالْجُوعِ، وَأَقُولُ لِأُمِّي: أُرِيدُ أَنْ آكُلَ خُبْزًا، مِنْ فَضْلِكِ.','وَبَعْدَ الْمَدْرَسَةِ أَشْعُرُ بِـ …، وَأَقُولُ لِأُمِّي: أُرِيدُ أَنْ …، مِنْ فَضْلِكِ.','school>food+bread'],
+ [8,'ثُمَّ أَبْحَثُ عَنْ كُرَتِي. أَيْنَ كُرَتِي؟ هِيَ تَحْتَ السَّرِيرِ!','ثُمَّ أَبْحَثُ عَنْ … أَيْنَ …؟ … السَّرِيرِ!','question+under:ball,bed'],
+ [9,'ثُمَّ أَمْشِي إِلَى الْحَدِيقَةِ، وَأَلْعَبُ مَعَ صَدِيقِي. الْحَدِيقَةُ قَرِيبَةٌ، وَالْمَدْرَسَةُ بَعِيدَةٌ.','ثُمَّ أَمْشِي إِلَى …، وَأَلْعَبُ مَعَ … الْحَدِيقَةُ …، وَالْمَدْرَسَةُ …','near:park+far:school'],
+ [2,'هَذَا أَنَا. وَأَنْتَ، مَا اسْمُكَ؟ وَمَاذَا تُحِبُّ؟','هَذَا أَنَا. وَأَنْتَ، مَا …؟ وَمَاذَا …؟','question+tag+heart']
 ];
-const TOWER = [
- {t:'التَّحِيَّةُ', h:'السَّلَامُ عَلَيْكُمْ…'},
- {t:'اسْمِي وَعُمْرِي وَبَلَدِي', h:'اسْمِي…'},
- {t:'مَا أُحِبُّ وَمَا أُرِيدُ أَنْ أَصِيرَ', h:'أُحِبُّ…'},
- {t:'أَشْيَائِي: هَذَا وَهَذِهِ', h:'هَذَا… هَذِهِ…'},
- {t:'صَدِيقِي', h:'اسْمُهُ…'},
- {t:'عَائِلَتِي', h:'عِنْدِي…'},
- {t:'أَشْعُرُ وَأُرِيدُ', h:'أَشْعُرُ بِـ…'},
- {t:'يَوْمِي', h:'ثُمَّ…'},
- {t:'أَيْنَ أَغْرَاضِي؟', h:'عَلَى · تَحْتَ…'},
- {t:'حَيِّي', h:'قَرِيبٌ · بَعِيدٌ'}
-];
-/* ================= الحالة ================= */
-const S = {view:'home', room:0, qi:0, res:{}, score:0};
-const LS='omar-kull-v1';
-try{const d=JSON.parse(localStorage.getItem(LS)||'{}');if(d.res)S.res=d.res;if(d.score)S.score=d.score;}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify({res:S.res,score:S.score}))}catch(e){}};
+
+/* ===== أدوات ===== */
+const $=s=>document.querySelector(s),app=$('#app');
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const $=s=>document.querySelector(s);
-const app=$('#app');
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800);}
-let AC;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?740:200;o.type=ok?'triangle':'sawtooth';g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(ok?.18:.3));}catch(e){}}
-const POOL=()=>{const p=[];ROOMS.forEach((r,ri)=>r.qs.forEach((q,qi)=>p.push({...q,ri,qi,word:r.word})));return p;};
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-let timerId=null;function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-/* شريط «بلا تردد»: يحمرّ عند انتهاء الوقت، والمعلم هو الذي يحكم */
-function startTimer(sec){stopTimer();const bar=$('#tbar'),wrap=$('#twrap'),hes=$('#hes');if(!bar)return;let t0=Date.now();
- timerId=setInterval(()=>{const left=Math.max(0,1-(Date.now()-t0)/(sec*1000));bar.style.width=(left*100)+'%';if(left<=0){wrap.classList.add('late');hes.textContent='تَرَدَّدَ! (الْحُكْمُ لِلْمُعَلِّمِ)';stopTimer();}},100);}
-const qText=(q)=>q.word?`<div class="hint">قُلْ: هَذَا أَوْ هَذِهِ، مَعَ «ـِي»</div><div class="word naskh">${q.q}</div>`:`<div class="q naskh">${q.q}</div>`;
-function header(title,sub){return `<div class="top"><div class="brand"><div class="logo">ع</div><div><b>${title}</b><br><span>${sub||'تَوَاصُلٌ ١ · مُرَاجَعَةُ كُلِّ شَيْءٍ'}</span></div></div>
- <div class="score"><span class="pill lime">النِّقَاطُ: ${AR(S.score)}</span>${S.view!=='home'?'<button class="btn ghost sm" onclick="go(\'home\')">الرَّئِيسِيَّةُ</button>':''}</div></div>`;}
-function go(v,extra){stopTimer();S.view=v;Object.assign(S,extra||{});render();window.scrollTo(0,0);}
-/* ================= الشاشة الرئيسية ================= */
-const ICONS={
- speed:'<svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="31" r="22" fill="#fff" stroke="#2a1d24" stroke-width="3"/><path d="M29 31 L40 20" stroke="#FF66C4" stroke-width="5" stroke-linecap="round"/><rect x="24" y="3" width="10" height="6" rx="2" fill="#2a1d24"/></svg>',
- xo:'<svg width="58" height="58" viewBox="0 0 58 58"><rect x="3" y="3" width="52" height="52" rx="10" fill="#fff" stroke="#2a1d24" stroke-width="3"/><path d="M12 12l14 14M26 12L12 26" stroke="#db2777" stroke-width="4"/><circle cx="39" cy="39" r="8" fill="none" stroke="#f59e0b" stroke-width="4"/></svg>',
- wheel:'<svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="#9EFF1F" stroke="#2a1d24" stroke-width="3"/><path d="M29 4v50M4 29h50M11 11l36 36M47 11L11 47" stroke="#2a1d24" stroke-width="2"/><circle cx="29" cy="29" r="6" fill="#FF66C4" stroke="#2a1d24" stroke-width="2"/></svg>',
- sit:'<svg width="58" height="58" viewBox="0 0 58 58"><rect x="3" y="8" width="34" height="24" rx="8" fill="#fff" stroke="#2a1d24" stroke-width="3"/><rect x="21" y="26" width="34" height="24" rx="8" fill="#FF66C4" stroke="#2a1d24" stroke-width="3"/></svg>',
- tower:'<svg width="58" height="58" viewBox="0 0 58 58"><rect x="14" y="40" width="30" height="12" fill="#ffd6ec" stroke="#2a1d24" stroke-width="3"/><rect x="14" y="27" width="30" height="12" fill="#e5ffc2" stroke="#2a1d24" stroke-width="3"/><rect x="14" y="14" width="30" height="12" fill="#ffd6ec" stroke="#2a1d24" stroke-width="3"/><path d="M29 14V3l10 4-10 4" fill="#FF66C4" stroke="#2a1d24" stroke-width="2"/></svg>'};
-function home(){
- const rooms=ROOMS.map((r,i)=>{const dots=r.qs.map((_,qi)=>{const v=S.res[i+'-'+qi];return `<i class="${v===1?'ok':v===0?'no':''}"></i>`}).join('');
-  return `<button class="card room" onclick="go('room',{room:${i},qi:0})"><div class="dots">${dots}</div><div class="n">${AR(i+1)}</div><div class="t naskh">${r.t}</div><div class="f naskh">${r.f}</div></button>`}).join('');
- const games=[['speed','بِلَا تَرَدُّدٍ','أَسْئِلَةٌ مِنْ كُلِّ الْأَغْرَاضِ، وَالْوَقْتُ قَصِيرٌ'],['xo','إِكْس أُو ضِدَّ الْأُسْتَاذِ','أَجِبْ صَحِيحًا لِتَلْعَبَ'],['wheel','عَجَلَةُ الْأَغْرَاضِ','تَقِفُ الْعَجَلَةُ عَلَى غَرَضٍ: ثَلَاثُ جُمَلٍ بِلَا تَوَقُّفٍ'],['sit','مَوَاقِفُ الْحَيَاةِ','مُحَادَثَةٌ كَامِلَةٌ مَعَ الْأُسْتَاذِ'],['tower','الْبُرْجُ الْكَبِيرُ','حِكَايَةُ عُمَرَ كُلُّهَا: إِنْ أَخْطَأَ بَدَأَ مِنْ أَوَّلِهَا']]
-  .map(([k,t,f])=>`<button class="card game" onclick="go('${k}')">${ICONS[k]}<div><div class="t naskh">${t}</div><div class="f naskh">${f}</div></div></button>`).join('');
- app.innerHTML=header('عُمَرُ يُعِيدُ كُلَّ شَيْءٍ')+
- `<div class="card naskh" style="font-size:18px;line-height:1.9">يَا عُمَرُ، الْيَوْمَ تُعِيدُ كُلَّ مَا تَعَلَّمْتَهُ: مِنَ السَّلَامِ إِلَى حَيِّكَ. الْأُسْتَاذُ يَسْأَلُ، وَأَنْتَ تُجِيبُ بِسُرْعَةٍ، وَبِجُمَلٍ كَامِلَةٍ، وَبِلَا تَرَدُّدٍ.
- <div class="hint" style="text-align:right;margin-top:4px">لِلْمُعَلِّمِ: اخْتَرْ أَيَّ غُرْفَةٍ أَوْ لُعْبَةٍ بِالتَّرْتِيبِ الَّذِي تُرِيدُ. الْجَوَابُ النَّمُوذَجِيُّ مَخْفِيٌّ، وَيَظْهَرُ بِزِرِّ «لِلْمُعَلِّمِ».</div></div>
- <div class="sec">الْغُرَفُ الْعَشْرُ: كُلُّ غَرَضٍ دَرَسْتَهُ</div><div class="grid">${rooms}</div>
- <div class="sec">الْأَلْعَابُ وَالتَّحَدِّيَاتُ</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${games}</div>
- <div class="row" style="margin-top:14px"><button class="btn ghost sm" onclick="if(confirm('مسح النتائج والبدء من جديد؟')){S.res={};S.score=0;save();render();}">بِدَايَةٌ جَدِيدَةٌ</button></div>`;
+const KEY='omar-madina-1';let S={m:{},tw:{},para:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let AC;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=ok?760:190;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.18)}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const src=k=>k[0]==='@'?PICS.ch[k.slice(1)]:PICS.ic[k];
+const im=(k,h)=>`<img src="${src(k)}" alt="" style="height:${h}px">`;
+const arrow=(r,h,c)=>`<svg width="${h}" height="${h}" viewBox="0 0 40 40" style="transform:rotate(${r}deg)"><path d="M4 14h18V5l15 15-15 15v-9H4z" fill="${c}" stroke="#2a1d24" stroke-width="3" stroke-linejoin="round"/></svg>`;
+function one(x,h){
+ if(x==='R')return arrow(0,h,'#9EFF1F');if(x==='L')return arrow(180,h,'#FF66C4');if(x==='U')return arrow(-90,h,'#fde047');
+ const m=x.match(/^(on|under|in|above|near|far|no):(.+)$/);if(!m)return im(x,h);
+ const[a,b]=m[2].split(',');const H=h*1.75,W=h*1.35;
+ if(m[1]==='near')return `<span class="pic" style="gap:4px">${im('@boy',h*.7)}${im(a,h)}</span>`;
+ if(m[1]==='far')return `<span class="pic" style="gap:8px">${im('@boy',h*.7)}<svg width="${h*1.3}" height="12"><path d="M4 6H${h*1.3}" stroke="#2a1d24" stroke-width="5" stroke-dasharray="6 9" stroke-linecap="round"/></svg>${im(a,h*.55)}</span>`;
+ if(m[1]==='no')return `<span class="pos" style="width:${h}px;height:${h}px">${im(a,h)}<svg style="position:absolute;inset:0" width="${h}" height="${h}" viewBox="0 0 40 40"><path d="M5 5l30 30M35 5L5 35" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/></svg></span>`;
+ const P=(k,sz,t,z)=>`<img src="${src(k)}" alt="" style="height:${sz}px;top:${t}px;left:50%;transform:translateX(-50%);z-index:${z}">`;
+ const s=h*.55;
+ if(m[1]==='on')return `<span class="pos" style="width:${W}px;height:${h*1.45}px">${P(b,h,h*.45,1)}${P(a,s,b==='chair'?h*.42:h*.04,2)}</span>`;
+ if(m[1]==='above')return `<span class="pos" style="width:${W}px;height:${H}px">${P(b,h,h*.75,1)}${P(a,s*.9,0,2)}</span>`;
+ if(m[1]==='under')return `<span class="pos" style="width:${W}px;height:${h*1.4}px">${P(b,h,0,1)}${P(a,s,h*.84,2)}</span>`;
+ return `<span class="pos" style="width:${W}px;height:${h*1.35}px">${P(a,s,0,1)}${P(b,h,h*.33,2)}</span>`;
 }
-/* ================= الغرفة ================= */
-function room(){
- const r=ROOMS[S.room],q=r.qs[S.qi];
- const prog=r.qs.map((_,i)=>{const v=S.res[S.room+'-'+i];return `<i class="${i===S.qi?'cur':v===1?'ok':v===0?'no':''}"></i>`}).join('');
- app.innerHTML=header(`${AR(S.room+1)}. ${r.t}`,r.f)+`<div class="card col">
-  <div class="prog">${prog}</div>
-  ${qText(q)}
-  <div class="timer" id="twrap"><i id="tbar"></i></div><div class="hes" id="hes"></div>
-  <div id="extra"></div>
-  <div class="row center"><button class="btn ghost sm" onclick="showAns()">لِلْمُعَلِّمِ: الْجَوَابُ</button><button class="btn ghost sm" onclick="showMore()">تَوَسَّعْ: جُمْلَةٌ زَائِدَةٌ</button><button class="btn ghost sm" onclick="startTimer(7)">أَعِدِ الْوَقْتَ</button></div>
-  <div class="grade"><span class="lbl">رَأْيُ الْمُعَلِّمِ:</span><button class="tb g" onclick="grade(1)">✓ صَحِيحٌ وَبِلَا تَرَدُّدٍ</button><button class="tb s" onclick="grade(.5)">صَحِيحٌ بَعْدَ تَرَدُّدٍ</button><button class="tb w" onclick="grade(0)">✗ أَخْطَأَ</button></div>
-  <div class="row between"><button class="btn ghost sm" ${S.qi===0?'disabled':''} onclick="go('room',{qi:S.qi-1})">السَّابِقُ</button><button class="btn ghost sm" ${S.qi===r.qs.length-1?'disabled':''} onclick="go('room',{qi:S.qi+1})">التَّالِي</button></div>
- </div>`;
- startTimer(7);
+function pic(p,h=96){return `<span class="pic" style="gap:${Math.round(h*.15)}px">`+p.split('>').map(g=>g.split('+').map(x=>one(x,h)).join('')).join(arrow(180,h*.38,'#fff'))+'</span>';}
+/* طائر الورق: كل ثلاثة أجوبة متتالية تُتِمّ طيّه */
+const paper=['<path d="M20 20h80v80H20z"/>','<path d="M15 95L60 25l45 70z"/><path d="M60 25v70"/>','<path d="M60 12L95 60 60 108 25 60z"/><path d="M60 12v96M25 60h70"/>','<path d="M52 74L6 96l34-34z"/><path d="M70 74l30-44 14 10-12 2-20 40z"/><path d="M40 62l42 0-6 30-20 8z"/><path d="M46 64L30 8l46 54z"/><path d="M58 64L70 14l14 48z" fill-opacity=".75"/>'];
+const crane=(n,s=110,c='#FF8AD2')=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="${c}" stroke="#2a1d24" stroke-width="3.5" stroke-linejoin="round">${paper[n]}</svg>`;
+/* شريط الوقت: يحمرّ ولا يحكم، الحكم للمعلم */
+let tid;function timer(s){clearInterval(tid);const b=$('.bar');if(!b)return;b.classList.remove('late');const t0=Date.now();tid=setInterval(()=>{const l=1-(Date.now()-t0)/(s*1000);if(l<=0){b.classList.add('late');clearInterval(tid)}else b.firstChild.style.width=l*100+'%'},80);}
+const judge=(ok,no,a='✓ صَحِيحٌ',b='✗ يُعِيدُ')=>`<div class="row"><button class="btn g" id="yes" onclick="${ok}">${a}</button><button class="btn r" id="no" onclick="${no}">${b}</button></div>`;
+const reveal=a=>`<div id="rv"><div class="row"><button class="btn" id="show" style="font-size:15px;padding:3px 12px" onclick="this.parentNode.parentNode.innerHTML='<div class=&quot;ans n&quot;>'+decodeURIComponent('${encodeURIComponent(a)}')+'</div>'">الْجَوَابُ لِلْمُعَلِّمِ</button></div></div>`;
+const done=i=>T[i].els.every((_,e)=>S.m[i+'-'+e]===1)&&S.tw[i];
+/* ===== المدينة ===== */
+const W=2100,H=1330;
+const X=[1830,1440,1050,660,270];
+const ST=T.map((t,i)=>({x:i<5?X[i]:X[9-i],y:i<5?330:1030}));
+const PLAZA={x:1050,y:690};
+let P={x:1960,y:480,d:'s',flip:true},keys={},goal=null,near=-1,raf=0,IM={},step=0;
+function loadImgs(){for(const g of['ic','ch','walk'])for(const k in PICS[g]){const i=new Image;i.src=PICS[g][k];IM[g+k]=i}}
+loadImgs();
+const spot=i=>i===10?{x:PLAZA.x+75,y:PLAZA.y+70}:{x:ST[i].x-65,y:ST[i].y+100};
+function city(){
+ clearInterval(tid);cancelAnimationFrame(raf);
+ const n=T.filter((_,i)=>done(i)).length;
+ app.innerHTML=`<div class="top"><div><h1 class="n">مَدِينَةُ عُمَرَ</h1><div class="sub n">امْشِ فِي الْمَدِينَةِ، وَتَكَلَّمْ مَعَ أَهْلِهَا. ثُمَّ احْكِ حِكَايَتَكَ فِي السَّاحَةِ.</div></div><div class="row">${crane(3,50)}<b style="font-size:22px">${AR(n)} / ${AR(10)}</b></div></div>
+ <div id="map"><canvas id="cv"></canvas><button class="btn g n" id="talk"></button>
+ <div class="pad"><i></i><button data-k="u" aria-label="فوق">▲</button><i></i><button data-k="r" aria-label="يمين">▶</button><button data-k="d" aria-label="تحت">▼</button><button data-k="l" aria-label="يسار">◀</button></div></div>
+ <div class="places n">${T.map((t,i)=>`<button class="${done(i)?'ok':''}" onclick="open_(${i})">${AR(i+1)}. ${t.t}</button>`).join('')}<button class="para" onclick="para(0)">الْفِقْرَةُ</button></div>
+ <div class="note" style="margin-top:8px">لِلْمُعَلِّمِ: الْمَشْيُ بِالْأَسْهُمِ أَوْ بِالنَّقْرِ عَلَى الْمَكَانِ، وَالْحَدِيثُ بِـ Enter. وَمِنَ الْأَزْرَارِ تَفْتَحُ أَيَّ وَظِيفَةٍ مُبَاشَرَةً.</div>`;
+ VIEW='city';near=-1;keys={};goal=null;
+ document.querySelectorAll('.pad button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();keys[b.dataset.k]=1;goal=null};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>keys[b.dataset.k]=0});
+ const cv=$('#cv');cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();const wx=cam.x+(e.clientX-r.left)/cam.s,wy=cam.y+(e.clientY-r.top)/cam.s;goal={x:wx,y:wy};
+  for(let i=0;i<11;i++){const c=i===10?PLAZA:ST[i];if(Math.abs(wx-c.x)<130&&wy>c.y-150&&wy<c.y+110)goal=spot(i)}};
+ $('#talk').onclick=()=>near===10?para(0):near>=0&&open_(near);
+ let last=performance.now();const loop=t=>{if(VIEW!=='city')return;const dt=Math.min(50,t-last)/1000;last=t;move(dt);draw();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
 }
-function showAns(){const q=ROOMS[S.room].qs[S.qi];$('#extra').innerHTML=`<div class="ans naskh">${q.a}</div>`+($('#extra').dataset.m?`<div class="more naskh">${q.m}</div>`:'');$('#extra').dataset.a=1;}
-function showMore(){const q=ROOMS[S.room].qs[S.qi];$('#extra').dataset.m=1;$('#extra').innerHTML=($('#extra').dataset.a?`<div class="ans naskh">${q.a}</div>`:'')+`<div class="more naskh">${q.m}</div>`;stopTimer();}
-function grade(v){const k=S.room+'-'+S.qi;S.res[k]=v>=.5?1:0;if(v>0)S.score+=v===1?2:1;beep(v>0);save();
- const r=ROOMS[S.room];if(S.qi<r.qs.length-1)go('room',{qi:S.qi+1});else{toast('أَنْهَيْتَ غُرْفَةَ «'+r.t.replace(/[\u064B-\u0652]/g,'')+'»');go('home');}}
-/* ================= بلا تردد ================= */
-let SP=null;
-function speed(){
- if(!SP)SP={pool:shuf(POOL()),i:0,lives:3,pts:0,streak:0,best:0};
- if(SP.lives<=0||SP.i>=SP.pool.length){
-  app.innerHTML=header('بِلَا تَرَدُّدٍ')+`<div class="card col" style="text-align:center"><h2 class="naskh">انْتَهَتِ الْجَوْلَةُ!</h2><div class="q naskh">أَجَبْتَ ${AR(SP.pts)} سُؤَالًا صَحِيحًا · أَطْوَلُ سِلْسِلَةٍ: ${AR(SP.best)}</div><div class="row center"><button class="btn" onclick="SP=null;go('speed')">جَوْلَةٌ جَدِيدَةٌ</button><button class="btn ghost" onclick="SP=null;go('home')">الرَّئِيسِيَّةُ</button></div></div>`;return;}
- const q=SP.pool[SP.i];
- app.innerHTML=header('بِلَا تَرَدُّدٍ','خَمْسُ ثَوَانٍ لِكُلِّ سُؤَالٍ · ثَلَاثُ فُرَصٍ')+`<div class="card col">
-  <div class="row between"><span class="pill">الصَّحِيحُ: ${AR(SP.pts)}</span><span class="pill pink">السِّلْسِلَةُ: ${AR(SP.streak)}</span><div class="lives">${[0,1,2].map(i=>`<i class="${i<SP.lives?'':'off'}"></i>`).join('')}</div></div>
-  <div class="hint"><span class="tag naskh">${ROOMS[q.ri].t}</span></div>
-  ${qText(q)}
-  <div class="timer" id="twrap"><i id="tbar"></i></div><div class="hes" id="hes"></div>
-  <div id="extra"></div>
-  <div class="row center"><button class="btn ghost sm" onclick="$('#extra').innerHTML='<div class=&quot;ans naskh&quot;>'+SP.pool[SP.i].a+'</div>'">لِلْمُعَلِّمِ: الْجَوَابُ</button></div>
-  <div class="grade"><span class="lbl">رَأْيُ الْمُعَلِّمِ:</span><button class="tb g" onclick="spGrade(1)">✓ صَحِيحٌ فِي الْوَقْتِ</button><button class="tb w" onclick="spGrade(0)">✗ أَخْطَأَ أَوْ تَرَدَّدَ</button></div>
- </div>`;
- startTimer(5);
+let cam={x:0,y:0,s:1},VIEW='city';
+const blocked=(x,y)=>ST.some(s=>Math.abs(x-s.x)<78&&y>s.y-95&&y<s.y+22);
+function move(dt){
+ let dx=(keys.r?1:0)-(keys.l?1:0),dy=(keys.d?1:0)-(keys.u?1:0);const v=300*dt;
+ if(dx||dy)goal=null;else if(goal){const a=goal.x-P.x,b=goal.y-P.y,l=Math.hypot(a,b);if(l<8)goal=null;else{dx=a/l;dy=b/l}}
+ if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;const nx=Math.max(40,Math.min(W-40,P.x+dx*v)),ny=Math.max(110,Math.min(H-30,P.y+dy*v));const free=goal||blocked(P.x,P.y);
+  if(free||!blocked(nx,P.y))P.x=nx;if(free||!blocked(P.x,ny))P.y=ny;
+  step+=dt*7;if(Math.abs(dx)>=Math.abs(dy)){P.d='s';P.flip=dx<0}else P.d=dy<0?'u':'d'}else step=0;
+ let n=-1;for(let i=0;i<11;i++){const s=spot(i);if(Math.hypot(P.x-s.x,P.y-s.y)<105)n=i}
+ if(n!==near){near=n;const b=$('#talk');b.style.display=n<0?'none':'block';if(n>=0)b.textContent=n===10?'افْتَحِ الْفِقْرَةَ':'تَكَلَّمْ مَعَ: '+T[n].who}
 }
-function spGrade(ok){beep(ok);if(ok){SP.pts++;SP.streak++;SP.best=Math.max(SP.best,SP.streak);S.score+=1;save();}else{SP.lives--;SP.streak=0;}SP.i++;go('speed');}
-/* ================= XO ================= */
-let XO=null;
-function xo(){
- if(!XO)XO={b:Array(9).fill(''),turn:'me',phase:'q',pool:shuf(POOL()),pi:0,win:null,sc:{me:0,t:0},msg:''};
- const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
- const q=XO.pool[XO.pi%XO.pool.length];
- let side='';
- if(XO.win){side=`<div class="card col" style="text-align:center"><h2 class="naskh">${XO.win==='me'?'فَازَ عُمَرُ!':XO.win==='t'?'فَازَ الْأُسْتَاذُ هَذِهِ الْمَرَّةَ!':'تَعَادُلٌ!'}</h2><button class="btn" onclick="XO.b=Array(9).fill('');XO.win=null;XO.turn='me';XO.phase='q';XO.msg='';go('xo')">جَوْلَةٌ جَدِيدَةٌ</button></div>`;}
- else if(XO.turn==='me'&&XO.phase==='q'){side=`<div class="card col"><div class="hint"><span class="tag naskh">${ROOMS[q.ri].t}</span> أَجِبْ لِتَلْعَبَ</div>${qText(q)}<div class="timer" id="twrap"><i id="tbar"></i></div><div class="hes" id="hes"></div><div id="extra"></div>
-  <div class="row center"><button class="btn ghost sm" onclick="$('#extra').innerHTML='<div class=&quot;ans naskh&quot;>'+XO.pool[XO.pi%XO.pool.length].a+'</div>'">لِلْمُعَلِّمِ: الْجَوَابُ</button></div>
-  <div class="grade"><span class="lbl">رَأْيُ الْمُعَلِّمِ:</span><button class="tb g" onclick="XO.phase='move';XO.pi++;XO.msg='أَحْسَنْتَ! اخْتَرْ مُرَبَّعًا.';beep(1);go('xo')">✓ صَحِيحٌ</button><button class="tb w" onclick="XO.turn='t';XO.pi++;XO.msg='أَخْطَأْتَ: الدَّوْرُ لِلْأُسْتَاذِ.';beep(0);go('xo')">✗ أَخْطَأَ</button></div></div>`;}
- else side=`<div class="card col" style="text-align:center"><h3 class="naskh">${XO.turn==='me'?'دَوْرُ عُمَرَ: يَنْقُرُ مُرَبَّعًا':'دَوْرُ الْأُسْتَاذِ: يَنْقُرُ مُرَبَّعًا'}</h3><div class="naskh hint">${XO.msg}</div></div>`;
- app.innerHTML=header('إِكْس أُو ضِدَّ الْأُسْتَاذِ')+`<div class="row center" style="margin-bottom:10px"><span class="pill">عُمَرُ ✕ ${AR(XO.sc.me)}</span><span class="pill">${AR(XO.sc.t)} ◯ الْأُسْتَاذُ</span></div>
- <div class="two"><div class="col"><div class="xo">${XO.b.map((v,i)=>`<button class="${v==='t'?'O':''}" onclick="xoPlace(${i})">${v==='me'?'✕':v==='t'?'◯':''}</button>`).join('')}</div></div>${side}</div>`;
- if(!XO.win&&XO.turn==='me'&&XO.phase==='q')startTimer(7);
- window.xoPlace=i=>{if(XO.win||XO.b[i]||(XO.turn==='me'&&XO.phase!=='move'))return;XO.b[i]=XO.turn;
-  const w=L.find(([a,b,c])=>XO.b[a]&&XO.b[a]===XO.b[b]&&XO.b[a]===XO.b[c]);
-  if(w){XO.win=XO.turn;XO.sc[XO.turn==='me'?'me':'t']++;if(XO.win==='me'){S.score+=3;save();}beep(XO.win==='me');}
-  else if(XO.b.every(Boolean))XO.win='draw';
-  else if(XO.turn==='me'){XO.turn='t';XO.msg='';}else{XO.turn='me';XO.phase='q';XO.msg='';}
-  go('xo');};
+const TREES=[];for(let i=0;i<70;i++){const x=(i*397)%W,y=(i*251)%H;if(ST.every(s=>Math.abs(x-s.x)>170||y<s.y-230||y>s.y+170)&&Math.abs(y-480)>75&&Math.abs(y-1180)>75&&Math.hypot(x-PLAZA.x,y-PLAZA.y)>230&&Math.abs(x-110)>90&&Math.abs(x-1050)>90&&Math.abs(x-1960)>90)TREES.push([x,y])}
+function draw(){
+ const cv=$('#cv');if(!cv)return;const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+ const s=w<600?.72:.8;cam.s=s;const vw=w/s,vh=h/s;cam.x=Math.max(0,Math.min(W-vw,P.x-vw/2));cam.y=Math.max(0,Math.min(H-vh,P.y-vh*.62));
+ const c=cv.getContext('2d');c.setTransform(r*s,0,0,r*s,-cam.x*r*s,-cam.y*r*s);c.imageSmoothingEnabled=false;
+ c.fillStyle='#93d56f';c.fillRect(0,0,W,H);c.fillStyle='#7fc65c';for(let i=0;i<260;i++)c.fillRect((i*173)%W,(i*311)%H,10,5);
+ const road=(x,y,a,b)=>{c.fillStyle='#d9c39a';c.fillRect(x-6,y-6,a+12,b+12);c.fillStyle='#f0dfbb';c.fillRect(x,y,a,b)};
+ road(70,435,1935,90);road(70,1135,1935,90);road(70,435,90,790);road(1915,435,90,790);road(1005,435,90,790);
+ c.fillStyle='#d9c39a';c.beginPath();c.ellipse(PLAZA.x,PLAZA.y+40,208,138,0,0,7);c.fill();c.fillStyle='#ffd9ef';c.beginPath();c.ellipse(PLAZA.x,PLAZA.y+40,198,128,0,0,7);c.fill();
+ for(const x of[115,1050,1960])for(let y=460;y<1200;y+=60)if(!(x===1050&&y>540&&y<870)){c.fillStyle='#fff8e6';c.fillRect(x-4,y,8,26)}
+ for(const y of[480,1180])for(let x=100;x<1990;x+=60){c.fillStyle='#fff8e6';c.fillRect(x,y-4,26,8)}
+ for(const[x,y]of TREES){c.fillStyle='#6b4a2b';c.fillRect(x-6,y-24,12,26);c.fillStyle='#2f7d3b';c.fillRect(x-30,y-66,60,42);c.fillRect(x-20,y-84,40,20);c.fillStyle='#46a052';c.fillRect(x-24,y-62,20,14)}
+ const I=(k,x,y,h,fl)=>{const i=IM[k];if(!i||!i.width)return;const ww=h*i.width/i.height;c.save();c.translate(x,y);if(fl)c.scale(-1,1);c.drawImage(i,-ww/2,-h,ww,h);c.restore()};
+ const label=(t,x,y,ok)=>{c.font='800 25px "Noto Naskh Arabic","Baloo Bhaijaan 2",serif';c.textAlign='center';c.textBaseline='middle';c.direction='rtl';const m=c.measureText(t).width+30;c.fillStyle='#2a1d24';c.fillRect(x-m/2-3,y-24,m+6,48);c.fillStyle=ok?'#9EFF1F':'#fffaf4';c.fillRect(x-m/2,y-21,m,42);c.fillStyle='#22152b';c.fillText(t,x,y+1)};
+ const L=[];
+ T.forEach((t,i)=>{const q=ST[i];L.push([q.y+20,()=>{I('ic'+t.b,q.x,q.y+20,168);label(AR(i+1)+'. '+t.t,q.x,q.y-178,done(i))}]);L.push([q.y+88,()=>{I('ch'+t.npc,q.x,q.y+88,80);if(!done(i)){c.fillStyle='#FF66C4';c.strokeStyle='#2a1d24';c.lineWidth=3;c.beginPath();c.arc(q.x+42,q.y+6,13,0,7);c.fill();c.stroke()}}])});
+ L.push([PLAZA.y+30,()=>{I('icopenbook',PLAZA.x,PLAZA.y+20,115);label('سَاحَةُ الْفِقْرَةِ',PLAZA.x,PLAZA.y-122,S.para)}]);L.push([PLAZA.y+80,()=>I('chzaid',PLAZA.x,PLAZA.y+84,72)]);
+ L.push([P.y,()=>{c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(P.x,P.y,24,8,0,0,7);c.fill();I('walk'+P.d+(Math.floor(step)%2),P.x,P.y,76,P.d==='s'&&P.flip)}]);
+ L.sort((a,b)=>a[0]-b[0]).forEach(z=>z[1]());
 }
-/* ================= العجلة ================= */
-let WH={rot:0,pick:null,cnt:0};
-function wheel(){
- const n=ROOMS.length,cols=['#FF66C4','#9EFF1F','#fde68a','#bae6fd','#ffd6ec','#e5ffc2','#fed7aa','#ddd6fe','#fecdd3','#bbf7d0'];
- let seg='';for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,r=100;
-  const x0=110+r*Math.cos(a0),y0=110+r*Math.sin(a0),x1=110+r*Math.cos(a1),y1=110+r*Math.sin(a1);const am=(a0+a1)/2;
-  seg+=`<path d="M110 110 L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${cols[i]}" stroke="#2a1d24" stroke-width="2"/><text x="${110+62*Math.cos(am)}" y="${110+62*Math.sin(am)}" font-size="17" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Baloo Bhaijaan 2">${AR(i+1)}</text>`;}
- const P=WH.pick!==null?ROOMS[WH.pick]:null;
- app.innerHTML=header('عَجَلَةُ الْأَغْرَاضِ','تَقِفُ عَلَى غَرَضٍ: يَقُولُ عُمَرُ ثَلَاثَ جُمَلٍ عَنْهُ بِلَا تَوَقُّفٍ')+`<div class="two">
-  <div class="col"><div class="wheelbox"><div class="pointer"></div><svg id="wh" viewBox="0 0 220 220" style="transform:rotate(${WH.rot}deg)">${seg}<circle cx="110" cy="110" r="14" fill="#fff" stroke="#2a1d24" stroke-width="3"/></svg></div>
-  <div class="row center"><button class="btn pink" id="spin">أَدِرِ الْعَجَلَةَ</button></div></div>
-  <div class="card col" style="text-align:center">${P?`<div class="hint">وَقَفَتِ الْعَجَلَةُ عَلَى</div><h2 class="naskh">${AR(WH.pick+1)}. ${P.t}</h2><div class="naskh" style="font-size:19px">${P.f}</div>
-   <div class="naskh" style="font-size:20px">قُلْ ثَلَاثَ جُمَلٍ عَنْ هَذَا الْغَرَضِ، بِلَا تَوَقُّفٍ.</div>
-   <div class="counter">${[1,2,3].map(i=>`<button class="${WH.cnt>=i?'on':''}" onclick="WH.cnt=${i};beep(1);if(${i}===3){S.score+=3;save();toast('ثَلَاثُ جُمَلٍ! أَحْسَنْتَ');}go('wheel')">${AR(i)}</button>`).join('')}</div>
-   <div class="hint">الْمُعَلِّمُ يَنْقُرُ رَقْمًا مَعَ كُلِّ جُمْلَةٍ صَحِيحَةٍ</div>
-   <details class="naskh" style="text-align:right"><summary class="hint">لِلْمُعَلِّمِ: أَمْثِلَةٌ</summary>${P.qs.slice(0,4).map(q=>`<div class="ans" style="margin-top:6px">${q.a}</div>`).join('')}</details>`:'<h3 class="naskh">أَدِرِ الْعَجَلَةَ لِتَعْرِفَ الْغَرَضَ</h3>'}</div></div>`;
- $('#spin').onclick=()=>{const k=Math.floor(Math.random()*n);const segDeg=360/n;const target=360-(k*segDeg+segDeg/2);WH.rot=WH.rot-(WH.rot%360)+360*5+target;WH.cnt=0;
-  $('#wh').style.transform=`rotate(${WH.rot}deg)`;$('#spin').disabled=true;setTimeout(()=>{WH.pick=k;go('wheel')},3300);};
-}
-/* ================= المواقف ================= */
-function sit(){
- if(S.si==null){app.innerHTML=header('مَوَاقِفُ الْحَيَاةِ','الْأُسْتَاذُ يَلْعَبُ دَوْرًا، وَعُمَرُ يُكْمِلُ الْمُحَادَثَةَ كُلَّهَا')+`<div class="grid">${SITUATIONS.map((s,i)=>`<button class="card room" onclick="go('sit',{si:${i},show:false})"><div class="n">${AR(i+1)}</div><div class="t naskh">${s.t}</div><div class="f naskh">${s.rooms}</div></button>`).join('')}</div>`;return;}
- const s=SITUATIONS[S.si];
- app.innerHTML=header('مَوَاقِفُ الْحَيَاةِ',s.rooms)+`<div class="card col">
-  <h2 class="naskh">${AR(S.si+1)}. ${s.t}</h2><div class="sit naskh">${s.sit}</div>
-  <div class="hint">الْأُسْتَاذُ يَبْدَأُ، وَعُمَرُ يُكْمِلُ الْمُحَادَثَةَ بِلَا وَرَقَةٍ.</div>
-  <button class="btn ghost sm" style="align-self:center" onclick="go('sit',{show:!S.show})">${S.show?'أَخْفِ':'أَظْهِرْ'} سَيْرَ الْمُحَادَثَةِ (لِلْمُعَلِّمِ)</button>
-  ${S.show?`<div class="script naskh">${s.script.map(([w,t])=>`<div><b>${w}:</b> ${t}</div>`).join('')}</div>`:''}
-  <div class="grade"><span class="lbl">رَأْيُ الْمُعَلِّمِ:</span><button class="tb g" onclick="S.score+=4;save();beep(1);toast('مُحَادَثَةٌ كَامِلَةٌ!');go('sit',{si:null})">✓ أَكْمَلَهَا بِلَا تَرَدُّدٍ</button><button class="tb s" onclick="S.score+=2;save();beep(1);go('sit',{si:null})">أَكْمَلَهَا بِمُسَاعَدَةٍ</button><button class="tb w" onclick="beep(0);go('sit',{show:false})">أَعِدِ الْمَوْقِفَ</button></div>
-  <button class="btn ghost sm" style="align-self:flex-start" onclick="go('sit',{si:null})">كُلُّ الْمَوَاقِفِ</button>
- </div>`;
-}
-/* ================= البرج الكبير ================= */
-let TW={built:0,phase:'build',msg:''};
-function tower(){
- const fl=TOWER.slice(0,TW.built).map((f,i)=>`<div class="floor naskh"><span class="tag">${AR(i+1)}</span>${f.t}</div>`).join('');
- const tw=`<div class="tower" id="tw"><div class="ground"></div>${fl}${TW.phase==='done'?'<div class="flagtop">قِمَّةُ الْبُرْجِ!</div>':''}</div>`;
- let side;
- if(TW.phase==='build'){const f=TOWER[TW.built];side=`<div class="card col"><div class="prog">${TOWER.map((_,i)=>`<i class="${i<TW.built?'ok':i===TW.built?'cur':''}"></i>`).join('')}</div>
-  <div class="hint">الطَّابِقُ ${AR(TW.built+1)} مِنْ ${AR(TOWER.length)}</div><h2 class="naskh" style="text-align:center">${f.t}</h2>
-  <div class="naskh" style="text-align:center;font-size:19px">قُلْ جُمْلَتَيْنِ أَوْ ثَلَاثًا عَنْ هَذَا، ثُمَّ نَصْعَدُ.</div><div style="text-align:center"><span class="tag naskh" style="font-size:22px">${f.h}</span></div>
-  ${TW.msg?`<div class="hes naskh">${TW.msg}</div>`:''}
-  <div class="grade"><span class="lbl">رَأْيُ الْمُعَلِّمِ:</span><button class="tb g" onclick="twGrade(1)">✓ صَحِيحٌ</button><button class="tb w" onclick="twGrade(0)">✗ أَخْطَأَ أَوْ تَوَقَّفَ</button></div></div>`;}
- else if(TW.phase==='all')side=`<div class="card col" style="text-align:center"><h2 class="naskh">اكْتَمَلَ الْبُرْجُ!</h2><div class="naskh" style="font-size:20px">الْآنَ قُلْ حِكَايَتَكَ كُلَّهَا دَفْعَةً وَاحِدَةً، مِنَ السَّلَامِ إِلَى حَيِّكَ، بِلَا تَوَقُّفٍ.</div>
-  ${TW.msg?`<div class="hes naskh">${TW.msg}</div>`:''}
-  <div class="grade"><span class="lbl">رَأْيُ الْمُعَلِّمِ:</span><button class="tb g" onclick="TW.phase='done';TW.msg='';S.score+=10;save();beep(1);go('tower')">✓ قَالَهَا كُلَّهَا</button><button class="tb w" onclick="TW.msg='تَوَقَّفَ: ابْدَأِ الْحِكَايَةَ مِنْ أَوَّلِهَا.';beep(0);go('tower')">✗ تَوَقَّفَ</button></div></div>`;
- else side=`<div class="card col" style="text-align:center"><h2 class="naskh">أَحْسَنْتَ يَا عُمَرُ!</h2><div class="q naskh">أَعَدْتَ كُلَّ مَا تَعَلَّمْتَهُ.</div><button class="btn" onclick="TW={built:0,phase:'build',msg:''};go('tower')">بُرْجٌ جَدِيدٌ</button></div>`;
- app.innerHTML=header('الْبُرْجُ الْكَبِيرُ','حِكَايَةُ عُمَرَ: عَشَرَةُ طَوَابِقَ بِتَرْتِيبِ الدُّرُوسِ')+`<div class="towerwrap">${side}${tw}</div>`;
-}
-function twGrade(ok){beep(ok);if(ok){TW.msg='';TW.built++;if(TW.built>=TOWER.length)TW.phase='all';go('tower');}
- else{TW.built=0;TW.msg='سَقَطَ الْبُرْجُ! ابْدَأْ مِنَ الطَّابِقِ الْأَوَّلِ: السَّلَامِ.';go('tower');setTimeout(()=>{const t=$('#tw');if(t){t.classList.add('shake');}},20);}}
-/* ================= العرض ================= */
-function render(){({home,room,speed,xo,wheel,sit,tower})[S.view]();}
-render();
-</script>
-</body>
-</html>
+const KM={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',KeyW:'u',KeyS:'d',KeyA:'l',KeyD:'r'};
+addEventListener('keydown',e=>{if(VIEW==='city'){if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}else if(e.code==='Enter'&&near>=0&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('#talk').click()}}
+ else if(!e.repeat){if(e.code==='Digit1')$('#yes')&&$('#yes').click();if(e.code==='Digit2')$('#no')&&$('#no').click();if(e.code==='Escape')city()}});
+addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=0});addEventListener('blur',()=>keys={});
+/* ===== الوظيفة ===== */
+let c={};
+function open_(i){VIEW='fn';c={i,tab:0,el:null};fn();scrollTo(0,0)}
+function fn(){clearInterval(tid);const t=T[c.i];
+ app.innerHTML=`<div class="top"><div><h1 class="n">${AR(c.i+1)}. ${t.t}</h1><div class="sub n">الْوَظِيفَةُ: ${t.fn}</div></div><button class="btn" onclick="city()">الْمَدِينَةُ</button></div>
+ <div class="tabs n">${['أَقُولُ وَحْدِي','أُثَبِّتُ','أُحَادِثُ','أَلْعَبُ'].map((x,k)=>`<button class="${c.tab===k?'on':''}" onclick="c.tab=${k};c.el=null;c.d=null;c.w=null;c.g=null;fn()">${x}</button>`).join('')}</div><div id="b"></div>`;
+ [solo,drill,talk,xo][c.tab]();}
+function solo(){const t=T[c.i];
+ $('#b').innerHTML=`<div class="card col"><div class="note n" style="font-size:19px">انْظُرْ إِلَى الصُّوَرِ، وَتَكَلَّمْ عَنْهَا كُلِّهَا. الْأُسْتَاذُ يَسْمَعُ.</div><div class="els">${t.els.map((e,k)=>{const v=S.m[c.i+'-'+k];return `<div class="el n ${v===1?'ok':v===0?'no':''}"><div>${pic(e.p,e.p.split('+').length>2?48:64)}</div><div>${e.n}</div><div class="row"><button class="btn g" onclick="mk(${k},1)">✓</button><button class="btn r" onclick="mk(${k},0)">✗</button></div></div>`}).join('')}</div>
+ <div class="note">لِلْمُعَلِّمِ: ✓ إِنْ قَالَهَا بِلَا تَرَدُّدٍ، وَ ✗ إِنْ تَرَدَّدَ. مَا أَخَذَ ✗ يَظْهَرُ أَوَّلًا فِي «أُثَبِّتُ».</div></div>`;}
+function mk(k,v){S.m[c.i+'-'+k]=v;save();beep(v);solo()}
+function drill(){const t=T[c.i];
+ if(c.el==null){const o=t.els.map((e,k)=>k).sort((a,b)=>(S.m[c.i+'-'+a]??.5)-(S.m[c.i+'-'+b]??.5));
+  $('#b').innerHTML=`<div class="card col"><div class="note n" style="font-size:19px">ثَلَاثَةُ أَجْوِبَةٍ صَحِيحَةٍ مُتَتَالِيَةٍ تَطْوِي طَائِرَ الْوَرَقِ. إِنْ أَخْطَأْتَ عَادَتِ الْوَرَقَةُ كَمَا كَانَتْ.</div><div class="els">${o.map(k=>{const v=S.m[c.i+'-'+k];return `<button class="el n ${v===1?'ok':v===0?'no':''}" onclick="c.el=${k};c.d=null;fn()">${crane(v===1?3:0,74)}<div>${t.els[k].n}</div></button>`}).join('')}</div></div>`;return}
+ const e=t.els[c.el];if(!c.d)c.d={o:shuf(e.k),i:0,s:0,m:''};const d=c.d;
+ if(d.s>=3){$('#b').innerHTML=`<div class="card col" style="text-align:center"><div>${crane(3,190)}</div><div class="q n">طَارَ الطَّائِرُ! أَتْقَنْتَ: ${e.n}</div><div class="row"><button class="btn g" onclick="c.el=null;fn()">وَرَقَةٌ أُخْرَى</button><button class="btn" onclick="c.d=null;fn()">أَعِدْهَا</button></div></div>`;return}
+ const k=d.o[d.i%d.o.length];
+ $('#b').innerHTML=`<div class="card col"><div class="row" style="justify-content:space-between"><b class="n">${e.n}</b>${crane(d.s,84)}</div><div class="cue">${pic(k[0],k[0].split(/[+>]/).length>3?64:96)}</div><div class="q n">${k[1]}</div>${d.m?`<div class="fall n">${d.m}</div>`:''}<div class="bar"><i></i></div>${reveal(k[2])}${judge('dr(1)','dr(0)')}</div>`;timer(6);}
+function dr(ok){const d=c.d;beep(ok);d.i++;if(ok){d.s++;d.m='';if(d.s>=3){S.m[c.i+'-'+c.el]=1;save()}}else{d.s=0;d.m='عَادَتِ الْوَرَقَةُ. نَبْدَأُ الطَّيَّ مِنْ جَدِيدٍ.'}fn()}
+function tower(n,ps){return `<div class="tower"><div class="gr"></div>${ps.slice(0,n).map((p,i)=>`<div class="fl ${i===n-1?'new':''}">${pic(p,p.split(/[+>]/).length>3?20:30)}</div>`).join('')}</div>`}
+function talk(){const t=T[c.i];if(!c.w)c.w={n:0,m:''};const w=c.w,K=t.talk;let s;
+ if(w.n>=K.length)s=`<div class="card col" style="text-align:center"><div class="q n">اكْتَمَلَ الْبُرْجُ! تَكَلَّمْتَ مَعَ ${t.who} كَلَامًا كَامِلًا.</div><div class="row"><button class="btn g" onclick="city()">إِلَى الْمَدِينَةِ</button><button class="btn" onclick="c.w=null;fn()">أَعِدِ الْمُحَادَثَةَ</button></div></div>`;
+ else{const k=K[w.n];s=`<div class="card col"><div class="host"><img src="${PICS.ch[t.npc]}" alt=""><div class="bubble n">${k[0]}</div></div><div class="cue" style="min-height:90px">${pic(k[1],k[1].split(/[+>]/).length>3?46:72)}</div>${w.m?`<div class="fall n">${w.m}</div>`:''}${reveal(k[2])}${judge('tk(1)','tk(0)')}</div>`}
+ $('#b').innerHTML=`<div class="two">${s}${tower(w.n,K.map(k=>k[1]))}</div>`;}
+function tk(ok){const w=c.w;beep(ok);if(ok){w.n++;w.m='';if(w.n>=T[c.i].talk.length){S.tw[c.i]=1;save()}}else{w.n=0;w.m='سَقَطَ الْبُرْجُ! نَبْدَأُ الْمُحَادَثَةَ مِنْ أَوَّلِهَا.'}fn()}
+const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function xo(){if(!c.g)c.g={b:Array(9).fill(''),t:'q',o:shuf(T[c.i].els.flatMap(e=>e.k)),i:0,w:''};const g=c.g,k=g.o[g.i%g.o.length];let s;
+ if(g.w)s=`<div class="card col" style="text-align:center"><div class="q n">${g.w==='me'?'فَازَ عُمَرُ!':g.w==='t'?'فَازَ الْأُسْتَاذُ!':'تَعَادُلٌ!'}</div><div class="row"><button class="btn g" onclick="c.g=null;fn()">جَوْلَةٌ جَدِيدَةٌ</button></div></div>`;
+ else if(g.t==='q')s=`<div class="card col"><div class="cue">${pic(k[0],k[0].split(/[+>]/).length>3?50:84)}</div><div class="q n">${k[1]}</div><div class="bar"><i></i></div>${reveal(k[2])}${judge("gx('me')","gx('t')",'✓ يَلْعَبُ عُمَرُ','✗ يَلْعَبُ الْأُسْتَاذُ')}</div>`;
+ else s=`<div class="card"><div class="q n">${g.t==='me'?'عُمَرُ، اخْتَرْ مَكَانًا.':'الْأُسْتَاذُ يَخْتَارُ مَكَانًا.'}</div></div>`;
+ $('#b').innerHTML=`<div class="two">${s}<div class="xo">${g.b.map((v,i)=>`<button class="${v}" onclick="gp(${i})">${v==='me'?'✕':v?'◯':''}</button>`).join('')}</div></div>`;if(g.t==='q'&&!g.w)timer(7);}
+function gx(w){beep(w==='me');c.g.t=w;c.g.i++;fn()}
+function gp(i){const g=c.g;if(g.w||g.t==='q'||g.b[i])return;g.b[i]=g.t;if(LN.some(l=>l.every(x=>g.b[x]===g.t)))g.w=g.t;else if(g.b.every(Boolean))g.w='d';else g.t=g.t==='me'?'t':'q';fn()}
+/* ===== الفقرة الجامعة ===== */
+let q={};
+function para(s){VIEW='para';clearInterval(tid);cancelAnimationFrame(raf);if(q.s!==s)q={s,n:0,m:'',on:-1};
+ app.innerHTML=`<div class="top"><div><h1 class="n">سَاحَةُ الْفِقْرَةِ</h1><div class="sub n">فِقْرَةٌ وَاحِدَةٌ تَرْبِطُ كُلَّ مَا تَعَلَّمْتَهُ</div></div><button class="btn" onclick="city()">الْمَدِينَةُ</button></div>
+ <div class="tabs n">${['١. أَقْرَأُ فِقْرَةَ زَيْدٍ','٢. أَقُولُ مِثْلَهَا عَنِّي','٣. أَحْكِيهَا بِالصُّوَرِ'].map((x,k)=>`<button class="${s===k?'on':''}" onclick="para(${k})">${x}</button>`).join('')}</div><div id="b"></div>`;
+ if(s===0){const o=q.on;$('#b').innerHTML=`<div class="card col"><div class="stage" style="min-height:84px;align-items:center">${o<0?`<div class="host"><img src="${PICS.ch.zaid}" alt=""></div>`:pic(PARA[o][3],PARA[o][3].split(/[+>]/).length>3?52:72)}</div><div class="ptext n">${PARA.map((p,i)=>`<span class="${o===i?'on':''}" onclick="q.on=${i};para(0)">${p[1]}</span> `).join('')}</div>
+  <div class="row"><button class="btn" ${o<=0?'disabled':''} onclick="q.on--;para(0)">السَّابِقَةُ</button><button class="btn g" ${o>=PARA.length-1?'disabled':''} onclick="q.on++;para(0)">${o<0?'ابْدَأِ الْقِرَاءَةَ':'الْجُمْلَةُ التَّالِيَةُ'}</button>${o>=0?`<span class="note n">الْوَظِيفَةُ: ${T[PARA[o][0]].fn}</span>`:''}</div></div>`;return}
+ const P_=PARA,done_=q.n>=P_.length,p=P_[q.n];let x;
+ if(done_)x=`<div class="card col" style="text-align:center"><div class="row">${crane(3,120)}${crane(3,120,'#9EFF1F')}${crane(3,120,'#8fd3ff')}</div><div class="q n">${s===1?'قُلْتَ فِقْرَتَكَ كُلَّهَا! الْآنَ احْكِهَا بِالصُّوَرِ، بِلَا كَلَامٍ مَكْتُوبٍ.':'هَذِهِ حِكَايَتُكَ يَا عُمَرُ، حَكَيْتَهَا كُلَّهَا بِالْفُصْحَى!'}</div><div class="row"><button class="btn g" onclick="${s===1?'para(2)':'city()'}">${s===1?'بِالصُّوَرِ':'إِلَى الْمَدِينَةِ'}</button><button class="btn" onclick="q.s=-1;para(${s})">أَعِدْهَا</button></div></div>`;
+ else if(s===1)x=`<div class="card col"><div class="note n" style="font-size:19px">هَكَذَا قَالَ زَيْدٌ:</div><div class="ptext n" style="text-align:center;font-size:21px;color:var(--muted)">${p[1]}</div><div class="cue" style="min-height:80px">${pic(p[3],p[3].split(/[+>]/).length>3?50:64)}</div><div class="note n" style="font-size:19px">وَأَنْتَ يَا عُمَرُ؟</div><div class="q n">${p[2]}</div>${judge('pg(1)','pg(0)')}</div>`;
+ else x=`<div class="card col"><div class="note n" style="font-size:19px">احْكِ عَنْ نَفْسِكَ. كُلُّ جُزْءٍ صَحِيحٍ طَابِقٌ فِي الْبُرْجِ.</div><div class="cue">${pic(p[3],p[3].split(/[+>]/).length>3?60:88)}</div>${q.m?`<div class="fall n">${q.m}</div>`:''}${reveal(p[2])}${judge('pg(1)','pg(0)')}</div>`;
+ $('#b').innerHTML=`<div class="two">${x}${tower(q.n,P_.map(z=>z[3]))}</div>`;}
+function pg(ok){beep(ok);if(ok){q.n++;q.m='';if(q.s===2&&q.n>=PARA.length){S.para=1;save()}}else if(q.s===2){q.n=0;q.m='سَقَطَ الْبُرْجُ! نَبْدَأُ الْحِكَايَةَ مِنْ أَوَّلِهَا.'}para(q.s)}
+city();
+</script></body></html>

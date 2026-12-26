@@ -1,5 +1,5 @@
 /* ===================== الحالة ===================== */
-let S = { car:"gle", from:null, to:null, ex:{}, name:"", phone:"", note:"",
+let S = { car:null, view:"garage", from:null, to:null, ex:{}, name:"", phone:"", note:"",
           cur:{y:today.getFullYear(), m:today.getMonth()} };
 
 /* ===================== الأسطول ===================== */
@@ -10,17 +10,24 @@ function renderFleet(){
       <b>${esc(c.name)}</b><i class="num">${c.rate} $</i>
       <small>${c.year}، ${c.tags.map(esc).join("، ")}</small><small class="${st.k==="free"?"":"no"}">${esc(st.t)}</small></button>`;
   }).join("");
-  const c = carOf(S.car);
-  document.getElementById("st-name").textContent = c.name;
-  document.getElementById("st-meta").textContent = `${c.year}، ${carStatus(c.id).t}`;
-  document.getElementById("st-rate").innerHTML = `${c.rate}$<span style="font-size:.32em;font-weight:600"> / يوم</span>`;
+  const c = S.view==="car" && carOf(S.car), $ = id => document.getElementById(id);
+  $("split").classList.toggle("focus", !!c);
+  $("st-name").textContent = c ? c.name : "كراج المنير";
+  $("st-name").dir = c ? "ltr" : "rtl";
+  $("st-meta").textContent = c ? `${c.year}، ${carStatus(c.id).t}` : "اضغط سيارة لتخرج إليك";
+  $("st-rate").innerHTML = c ? `${c.rate}$<span style="font-size:.32em;font-weight:600"> / يوم</span>` : "";
+  Stage.labels(FLEET.map(x => ({id:x.id, name:x.name, rate:x.rate, busy:carStatus(x.id).k!=="free"})));
 }
 function pickCar(id){
-  if(S.car===id) return;
-  S.car = id; Stage.show(carOf(id));
-  if(S.from && !carRangeFree(id,S.from,S.to||S.from)){ S.from = S.to = null; toast("هذه السيارة محجوزة في المدة التي اخترتها. اختر تواريخ أخرى."); }
+  if(inMaint(id)){ toast("هذه السيارة في الصيانة."); return; }
+  Stage.show(id); S.view = "car";
+  if(S.car!==id){
+    S.car = id;
+    if(S.from && !carRangeFree(id,S.from,S.to||S.from)){ S.from = S.to = null; toast("هذه السيارة محجوزة في المدة التي اخترتها. اختر تواريخ أخرى."); }
+  }
   renderFleet(); renderCal(); renderSummary();
 }
+function garage(){ S.view = "garage"; Stage.back(); renderFleet(); }
 function turn(k){
   const ok = FLEET.filter(c => !inMaint(c.id)); if(!ok.length) return;
   pickCar(ok[(ok.findIndex(c=>c.id===S.car)+k+ok.length)%ok.length].id);
@@ -52,7 +59,6 @@ function renderCal(){
   document.getElementById("mo").innerHTML = `${MONTHS[m]} <span class="num">${y}</span>`;
   const n = S.from&&S.to ? daysBetween(S.from,S.to) : 0, tr = document.getElementById("trip");
   tr.classList.toggle("off", !n); document.body.classList.toggle("ready", !!n); if(n) tr.textContent = `${n===1?"يوم واحد":n===2?"يومان":n<11?n+" أيام":n+" يومًا"}: حتى ${(n*150).toLocaleString("en-US")} كم`;
-  Stage.drive(!!n);
   document.getElementById("lbl-from").textContent = fmtAr(S.from);
   document.getElementById("lbl-to").textContent = fmtAr(S.to);
   document.getElementById("lbl-days").textContent = (S.from&&S.to) ? daysBetween(S.from,S.to) : "—";
@@ -100,7 +106,7 @@ function renderSummary(){
   const ready = !!(S.car && S.from && S.to && S.name.trim() && S.phone.trim());
   const btn = document.getElementById("wa-btn");
   btn.setAttribute("aria-disabled", ready ? "false" : "true");
-  btn.textContent = ready ? "افتح الطلب في واتساب" : !(S.from&&S.to) ? "حدّد المدة" : !S.name.trim() ? "اكتب اسمك" : "اكتب رقم جوالك";
+  btn.textContent = ready ? "افتح الطلب في واتساب" : !S.car ? "اختر سيارة" : !(S.from&&S.to) ? "حدّد المدة" : !S.name.trim() ? "اكتب اسمك" : "اكتب رقم جوالك";
   btn.href = ready ? `https://wa.me/${WA}?text=${encodeURIComponent(orderText())}` : "#";
 }
 function orderText(){
@@ -127,12 +133,14 @@ document.getElementById("copy-btn").addEventListener("click", async e => {
 document.getElementById("wa-btn").addEventListener("click", e => {
   if(e.currentTarget.getAttribute("aria-disabled")==="true"){
     e.preventDefault();
-    const el = !(S.from&&S.to) ? document.getElementById("cal") : document.getElementById(S.name.trim()?"c-phone":"c-name");
+    const el = !S.car ? document.getElementById("fleet") : !(S.from&&S.to) ? document.getElementById("cal") : document.getElementById(S.name.trim()?"c-phone":"c-name");
     el.scrollIntoView({block:"center",behavior:"smooth"}); if(el.focus) el.focus({preventScroll:true});
-  } else Stage.depart();
+  } else { Stage.depart(); setTimeout(garage, 2600); }
 });
 
 /* ===================== الإقلاع ===================== */
-if(!Stage.boot(document.getElementById("stage"), carOf(S.car))) document.getElementById("split").classList.add("flat");
+if(!Stage.boot(document.getElementById("stage"), FLEET, pickCar)) document.getElementById("split").classList.add("flat");
 const paint = () => { renderFleet(); renderCal(); renderSummary(); };
 renderExtras(); Store.sub = paint; Store.init();
+/* لافتات الخانات تُرسم بخط الموقع بعد وصوله */
+if(document.fonts) Promise.all([document.fonts.load("800 48px Alexandria","Kia ﺍ"), document.fonts.load("600 38px Alexandria","مؤجرة")]).then(renderFleet, ()=>{});

@@ -34,7 +34,6 @@ h1,h2,h3{font-family:var(--d);line-height:1.25;text-wrap:balance}button,input,se
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);align-items:start}
 .stage{grid-column:1;grid-row:1;position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:480px;overflow:hidden;background:var(--sun)}
 .sheet{grid-column:2;grid-row:1}
-.word{position:absolute;inset-inline:0;top:3%;text-align:center;font:900 clamp(96px,19vw,300px)/1.25 var(--d);color:#fff;user-select:none;pointer-events:none;white-space:nowrap}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.stage canvas:active{cursor:grabbing}
 .info{position:absolute;inset-inline:28px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
 .info h1{font-weight:800;font-size:clamp(22px,3.1vw,44px);direction:ltr;text-align:right}
@@ -44,17 +43,19 @@ h1,h2,h3{font-family:var(--d);line-height:1.25;text-wrap:balance}button,input,se
 .arrows button{width:54px;height:48px;background:var(--ink);color:#fff;border:0;cursor:pointer;font-size:20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .arrows button:hover{background:#fff;color:var(--ink)}
 .trip{position:absolute;top:20px;inset-inline-start:24px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:8px 22px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.all{position:absolute;top:20px;inset-inline-end:24px;min-height:44px;background:#fff;color:var(--ink);border:0;font-weight:700;font-size:14px;padding:0 24px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);opacity:0;visibility:hidden;transition:opacity .3s .5s}
+.focus .all{opacity:1;visibility:visible}.split:not(.focus) .arrows{visibility:hidden}.split:not(.focus) .trip{opacity:0}
 .trip.off{opacity:0;transform:translateX(40px)}
-.flat .stage canvas{display:none}.flat .stage::after{content:"";position:absolute;inset:16% 0 20%;background:url(logo-black.png) center/contain no-repeat}.flat .word{opacity:0}
+.flat .stage canvas{display:none}.flat .stage::after{content:"";position:absolute;inset:16% 0 20%;background:url(logo-black.png) center/contain no-repeat}
 @media(max-width:900px){
  .split{display:block}.stage{height:42vh;height:42svh;min-height:300px;z-index:10}
- .word{top:0;font-size:32vw}.info{inset-inline:14px;bottom:10px}.info p{font-size:12px}.arrows button{width:46px;height:44px}.trip{top:10px;inset-inline-start:8px;font-size:12px;padding:6px 18px}
+.info{inset-inline:14px;bottom:10px}.info p{font-size:12px}.arrows button{width:46px;height:44px}.trip{top:10px;inset-inline-start:8px;font-size:12px;padding:6px 18px}
 }
 </style>
 <div class="split" id="split">
 <section class="stage" aria-label="السيارة المختارة">
-  <div class="word" aria-hidden="true">المنير</div>
-  <canvas id="stage" role="img" aria-label="سيارة ثلاثية الأبعاد، اسحب لتدويرها"></canvas>
+  <canvas id="stage" role="img" aria-label="كراج ثلاثي الأبعاد فيه سيارات الشركة. القائمة نفسها مكتوبة تحت المشهد."></canvas>
+  <button class="all" onclick="garage()">كل السيارات</button>
   <div class="trip num off" id="trip" aria-live="polite"></div>
   <div class="info"><div><h1 id="st-name"></h1><p id="st-meta"></p></div>
     <div style="display:grid;gap:10px;justify-items:end"><div class="rate num" id="st-rate"></div>
@@ -109,14 +110,13 @@ h1,h2,h3{font-family:var(--d);line-height:1.25;text-wrap:balance}button,input,se
 @media(max-width:900px){
  .top{position:static;height:auto;padding:calc(4px + env(safe-area-inset-top)) 20px 4px}.top img{width:44px;height:44px}
  .stage{position:relative;top:0;height:auto;min-height:0;overflow:visible;background:none;display:flex;flex-direction:column}
- .stage::before{content:"";position:absolute;inset:0 0 auto;height:min(74vw,46svh);background:var(--sun)}
- .word{height:min(74vw,46svh);overflow:hidden;font-size:27vw;top:0}
- .stage canvas{position:relative;inset:auto;height:min(74vw,46svh);flex:none}
- .trip{display:none}
+ .stage::before{content:"";position:absolute;inset:0 0 auto;height:min(96vw,56svh);background:var(--sun)}
+ .stage canvas{position:relative;inset:auto;height:min(96vw,56svh);flex:none}
+ .trip{display:none}.all{top:12px;inset-inline-end:10px}
  .info{position:static;display:grid;grid-template-columns:1fr auto;gap:18px;padding:20px 20px 0;align-items:center}
  .info h1{font-size:25px}.info p{font-size:14px;color:var(--muted);margin-top:2px}.info .rate{font-size:32px}
  .info>div:last-child{display:contents!important}.info .rate{grid-column:2;grid-row:1}
- .arrows{position:absolute;inset-inline:10px;top:calc(min(74vw,46svh) - 58px);justify-content:space-between}.arrows button{width:52px;height:48px}
+ .arrows{position:absolute;inset-inline:10px;top:calc(min(96vw,56svh) - 58px);justify-content:space-between}.arrows button{width:52px;height:48px}
  .sheet{padding:26px 20px 0}.blk{padding-bottom:44px}.blk h2{font-size:22px;margin-bottom:8px}.hint{font-size:14px;margin-bottom:16px}
  #fleet{display:flex;gap:10px;overflow-x:auto;margin-inline:-20px;padding:2px 20px 10px;scroll-snap-type:x proximity;scrollbar-width:none}#fleet::-webkit-scrollbar{display:none}
  .row,.row[aria-pressed=true]{flex:0 0 152px;width:auto;scroll-snap-align:center;grid-template-columns:1fr;gap:4px;padding:14px;border:1.5px solid var(--line);clip-path:none;align-content:start}
@@ -130,7 +130,7 @@ h1,h2,h3{font-family:var(--d);line-height:1.25;text-wrap:balance}button,input,se
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="scene.js"></script>
-<script src="common.js"></script>
-<script src="book.js"></script>
+<script src="scene.js?v=2"></script>
+<script src="common.js?v=2"></script>
+<script src="book.js?v=2"></script>
 </body></html>

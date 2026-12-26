@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوابة صاحب العمل، المنير</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../mounir/icon.png"><link rel="apple-touch-icon" href="../mounir/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* الفكرة: الشعار مشهد حيّ. مسرح برتقالي ثابت فيه السيارة والحلقة، وبجانبه لوح أبيض للحجز. الشرطة المائلة من الشعار. */
+:root{--paper:#fff;--cream:#F4F4F2;--line:#D9D9D5;--ink:#0B0B0C;--muted:#5C5C60;--brand:#FF6B00;--brand-d:#B94700;--brand-soft:#FFE6D1;--night:#0B0B0C;
+--ok:#0B7A45;--warn:#8F5E00;--bad:#C0281A;--d:'Alexandria',system-ui,sans-serif;--b:var(--d);--sun:linear-gradient(160deg,#FFA41F 0%,#FF7A0A 48%,#FF5200 100%);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--b)}
+h1,h2,h3{font-family:var(--d);line-height:1.25;text-wrap:balance}button,input,select,textarea{font:inherit;color:inherit}a{color:var(--brand-d)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.num{font-variant-numeric:tabular-nums}.ltr{direction:ltr;display:inline-block;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}.ex input{width:20px;height:20px;accent-color:var(--brand);flex:none}.ex .t{flex:1}.ex .t b{display:block;font-weight:600;font-size:14.5px}.ex .t span{font-size:12.5px;color:var(--muted)}.ex .p{font-weight:700;white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.f label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.f input,.f textarea,.f select{width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--cream);padding:11px 12px;font-size:16px;border-radius:0}
+#view-owner{max-width:1180px;margin:auto;padding-inline:16px;padding-top:26px;padding-bottom:44px}
+.gate{max-width:470px;margin:60px auto;padding:30px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;text-align:center;box-shadow:none}
+.gate img{width:76px;height:76px;border-radius:50%;margin-bottom:14px}
+.gate h2{font-size:21px;font-weight:900;margin-bottom:7px}
+.gate p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.gate input{width:100%;text-align:center;letter-spacing:7px;font-size:21px;font-weight:800;padding:12px;
+            border:1.5px solid var(--line);border-radius:4px;background:var(--cream)}
+.gate .btn{width:100%;margin-top:10px}
+.gate .err{color:var(--bad);font-size:13px;margin-top:9px;min-height:19px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:780px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:15px;box-shadow:none}
+.tile b{display:block;font-family:var(--d);font-weight:900;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile.out b{color:var(--brand-d)} .tile.free b{color:var(--ok)}
+.tile.due b{color:var(--warn)} .tile.alert{border-color:var(--bad)} .tile.alert b{color:var(--bad)}
+.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input,.bar select{background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:10px 13px;font-size:13.5px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:4px;padding:10px 17px;font-weight:800;font-family:var(--d);font-size:14px;cursor:pointer}
+.btn:hover{background:var(--brand-d)}
+.btn.sec{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sec:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:4px}
+.tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);box-shadow:none}
+table{width:100%;border-collapse:collapse;min-width:840px}
+th{text-align:right;font-size:11.5px;color:var(--muted);font-weight:700;padding:12px;border-bottom:1.5px solid var(--line);white-space:nowrap;background:var(--cream)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:3px;padding:3px 11px;white-space:nowrap}
+.p-soon{background:var(--brand-soft);color:var(--brand-d)} .p-out{background:#E4F6EC;color:var(--ok)}
+.p-late{background:#FDE6E1;color:var(--bad)} .p-done{background:var(--cream);color:var(--muted)}
+.p-fix{background:#FBEFD3;color:var(--warn)}
+.empty{padding:38px;text-align:center;color:var(--muted)}
+.ow-sec{margin-bottom:26px}
+.ow-sec h3{font-family:var(--d);font-size:19px;font-weight:900;margin-bottom:11px}
+.banner{display:flex;gap:11px;align-items:flex-start;background:var(--cream);border:1.5px solid var(--line);
+        border-inline-start:4px solid var(--brand);border-radius:4px;padding:12px 15px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.banner b{color:var(--ink)}
+dialog{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:4px;padding:0;max-width:640px;width:94vw}
+dialog::backdrop{background:rgba(23,20,15,.55)}
+.dlg-hd{display:flex;justify-content:space-between;align-items:center;padding:15px 19px;border-bottom:1.5px solid var(--line)}
+.dlg-hd h3{font-family:var(--d);font-size:18px;font-weight:800}
+.dlg-bd{padding:19px;max-height:68vh;overflow:auto}
+.dlg-ft{display:flex;gap:9px;padding:14px 19px;border-top:1.5px solid var(--line);flex-wrap:wrap}
+.x{background:none;border:0;color:var(--muted);font-size:21px;cursor:pointer;line-height:1}
+.inv{border:1.5px solid var(--line);border-radius:4px;padding:19px}
+.inv .ih{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:9px;margin-bottom:11px}
+.inv .ih img{height:44px;border-radius:50%}
+.inv .ir{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.inv .it{display:flex;justify-content:space-between;background:var(--night);color:#fff;padding:10px 14px;border-radius:4px;margin-top:11px;font-weight:800}
+.tiles{gap:0;border:2px solid var(--ink)}.tile{border:0;border-inline-end:2px solid var(--ink)}.tile:last-child{border:0}.tile b{font-size:44px;font-weight:800}
+@media(max-width:780px){.tile:nth-child(2){border-inline-end:0}.tile:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+.bar input,.bar select,.btn,.f input,.f select,.f textarea{min-height:44px}.btn.sm{min-height:36px}td.num{white-space:nowrap}table{min-width:980px}
+
+.top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;font-weight:700}.top img{width:46px;height:46px}
+@media(max-width:780px){
+ #view-owner{padding-top:18px}.gate{margin:28px auto;padding:24px 18px}.tile b{font-size:34px}.bar input{flex-basis:100%!important}.bar select,.bar .btn{flex:1 1 40%}
+ .tblwrap{border:0;overflow:visible}.tblwrap table{min-width:0!important;display:block}.tblwrap thead{display:none}.tblwrap tbody{display:block}
+ .tblwrap tr{display:block;border:1.5px solid var(--line);padding:12px 14px;margin-bottom:12px}
+ .tblwrap td{display:flex;justify-content:space-between;gap:14px;border:0;padding:5px 0;text-align:left}.tblwrap td[data-l]::before{content:attr(data-l);color:var(--muted);font-weight:400}
+ .tblwrap td:first-child{font-size:17px}.tblwrap td:first-child::before{content:none}.tblwrap td.empty{display:block;text-align:center}
+}
+</style></head><body>
+<header class="top"><img src="../mounir/logo-orange.png" alt=""><span>بوابة صاحب العمل</span></header>
+<main id="view-owner"></main><dialog id="dlg"></dialog><dialog id="dlg2"></dialog>
+<script src="../mounir/common.js"></script><script src="office.js"></script></body></html>

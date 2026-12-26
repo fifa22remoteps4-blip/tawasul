@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجز سيارات المنير</title>
+<meta name="description" content="احجز سيارتك من المنير لتأجير السيارات في ريف دمشق: اختر السيارة والمدة وأرسل الطلب بواتساب.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF7A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* الفكرة: الشعار مشهد حيّ. مسرح برتقالي ثابت فيه السيارة والحلقة، وبجانبه لوح أبيض للحجز. الشرطة المائلة من الشعار. */
+:root{--paper:#fff;--cream:#F4F4F2;--line:#D9D9D5;--ink:#0B0B0C;--muted:#5C5C60;--brand:#FF6B00;--brand-d:#B94700;--brand-soft:#FFE6D1;--night:#0B0B0C;
+--ok:#0B7A45;--warn:#8F5E00;--bad:#C0281A;--d:'Alexandria',system-ui,sans-serif;--b:var(--d);--sun:linear-gradient(160deg,#FFA41F 0%,#FF7A0A 48%,#FF5200 100%);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--b)}
+h1,h2,h3{font-family:var(--d);line-height:1.25;text-wrap:balance}button,input,select,textarea{font:inherit;color:inherit}a{color:var(--brand-d)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.num{font-variant-numeric:tabular-nums}.ltr{direction:ltr;display:inline-block;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:30;height:60px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top img{height:52px;width:52px;display:block}
+.call{color:#fff;font-weight:600;font-size:14px;text-decoration:none;padding:12px 4px}
+</style>
+<header class="top"><img src="logo-orange.png" alt="المنير لتأجير السيارات">
+<a class="call" href="https://wa.me/963995493694" target="_blank" rel="noopener">واتساب</a></header>
+
+<main id="view-book">
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);align-items:start}
+.stage{grid-column:1;grid-row:1;position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:480px;overflow:hidden;background:var(--sun)}
+.sheet{grid-column:2;grid-row:1}
+.word{position:absolute;inset-inline:0;top:3%;text-align:center;font:900 clamp(96px,19vw,300px)/1.25 var(--d);color:#fff;user-select:none;pointer-events:none;white-space:nowrap}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.stage canvas:active{cursor:grabbing}
+.info{position:absolute;inset-inline:28px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.info h1{font-weight:800;font-size:clamp(22px,3.1vw,44px);direction:ltr;text-align:right}
+.info p{font-weight:600;font-size:14px}
+.info .rate{font:800 clamp(30px,4.4vw,62px)/1 var(--d);direction:ltr;white-space:nowrap}
+.arrows{display:flex;gap:2px;pointer-events:auto}
+.arrows button{width:54px;height:48px;background:var(--ink);color:#fff;border:0;cursor:pointer;font-size:20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.arrows button:hover{background:#fff;color:var(--ink)}
+.trip{position:absolute;top:20px;inset-inline-start:24px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:8px 22px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.trip.off{opacity:0;transform:translateX(40px)}
+.flat .stage canvas{display:none}.flat .stage::after{content:"";position:absolute;inset:16% 0 20%;background:url(logo-black.png) center/contain no-repeat}.flat .word{opacity:0}
+@media(max-width:900px){
+ .split{display:block}.stage{height:42vh;height:42svh;min-height:300px;z-index:10}
+ .word{top:0;font-size:32vw}.info{inset-inline:14px;bottom:10px}.info p{font-size:12px}.arrows button{width:46px;height:44px}.trip{top:10px;inset-inline-start:8px;font-size:12px;padding:6px 18px}
+}
+</style>
+<div class="split" id="split">
+<section class="stage" aria-label="السيارة المختارة">
+  <div class="word" aria-hidden="true">المنير</div>
+  <canvas id="stage" role="img" aria-label="سيارة ثلاثية الأبعاد، اسحب لتدويرها"></canvas>
+  <div class="trip num off" id="trip" aria-live="polite"></div>
+  <div class="info"><div><h1 id="st-name"></h1><p id="st-meta"></p></div>
+    <div style="display:grid;gap:10px;justify-items:end"><div class="rate num" id="st-rate"></div>
+    <div class="arrows"><button onclick="turn(-1)" aria-label="السيارة السابقة">→</button><button onclick="turn(1)" aria-label="السيارة التالية">←</button></div></div></div>
+</section>
+
+<style>
+.sheet{padding:30px 28px 0;background:var(--paper);position:relative}
+.blk{padding-bottom:34px}.blk h2{font-size:21px;font-weight:800;margin-bottom:4px}.blk h2::after{content:"";display:inline-block;width:34px;height:9px;margin-inline-start:12px;background:linear-gradient(115deg,var(--brand) 0 38%,#0000 38% 48%,var(--brand) 48% 66%,#0000 66% 76%,var(--brand) 76%)}
+.hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+.row{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 4px;cursor:pointer;transition:padding .2s,background .2s}
+.row b{font-weight:700;font-size:16px;direction:ltr;text-align:right}.row i{font-style:normal;font-weight:700;direction:ltr}.row small{font-size:12.5px;color:var(--muted)}
+.row:hover:not(:disabled){background:var(--cream)}.row[aria-pressed=true]{background:var(--ink);color:#fff;padding-inline:20px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}.row[aria-pressed=true] small{color:#C9C9CC}.row[aria-pressed=true] i{color:#FF8A2B}
+.row:disabled{cursor:not-allowed}.row:disabled b,.row:disabled i{color:#77777B;text-decoration:line-through}.row .no{color:var(--bad)}
+.dates{display:grid;grid-template-columns:1fr 1fr auto;border:2px solid var(--ink);margin-bottom:14px}.dates div{padding:8px 12px;border-inline-end:2px solid var(--ink)}.dates div:last-child{border:0;min-width:74px}
+.dates span{display:block;font-size:12px;color:var(--muted)}.dates b{font-size:14px}.dates .on{background:var(--brand-soft)}
+.calnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.navb{width:44px;height:44px;border:0;background:var(--cream);cursor:pointer;font-size:18px}.navb:hover{background:var(--ink);color:#fff}
+.mo{font-weight:700;text-align:center}.grid7{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px}.dow{font-size:11px;color:var(--muted);text-align:center}
+.day{height:42px;border:0;background:none;cursor:pointer;font-variant-numeric:tabular-nums;font-weight:500}.day:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--ink)}.day:disabled{color:#A9A9AD;cursor:default}
+.day.taken{text-decoration:line-through;background:var(--cream)}.day.mid{background:var(--brand-soft)}.day.edge{background:var(--brand);color:var(--ink);font-weight:800}
+.day.start{clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}.day.end{clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}.ex input{width:20px;height:20px;accent-color:var(--brand);flex:none}.ex .t{flex:1}.ex .t b{display:block;font-weight:600;font-size:14.5px}.ex .t span{font-size:12.5px;color:var(--muted)}.ex .p{font-weight:700;white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.f label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.f input,.f textarea,.f select{width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--cream);padding:11px 12px;font-size:16px;border-radius:0}
+.sum .line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.sum .line span:last-child{font-weight:600}
+.pay{position:sticky;bottom:0;z-index:5;margin:0 -28px;background:var(--ink);color:#fff;display:flex;align-items:stretch;min-height:76px}
+.pay>div{padding:10px 24px;flex:1}.pay small{display:block;color:#C9C9CC;font-size:12.5px}.pay b{font:800 28px/1.2 var(--d);direction:ltr;display:inline-block}
+.wa{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px 0 40px;background:var(--sun);color:var(--ink);font-weight:800;font-size:15.5px;text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);min-width:56%}
+.wa[aria-disabled=true]{background:#2B2B2E;color:#D5D5D8}.copy{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:14px;padding:12px 0;cursor:pointer}
+@media(max-width:900px){.sheet{padding:22px 16px 0}.pay{margin:0 -16px;z-index:12}.pay>div{padding:10px 16px}.pay b{font-size:23px}}
+</style>
+<div class="sheet">
+  <div class="blk"><h2>السيارة</h2><p class="hint">سيارات وأسعار تجريبية، تُستبدل بأسطول الشركة.</p><div id="fleet"></div></div>
+  <div class="blk"><h2>المدة</h2><p class="hint">اضغط يوم الاستلام، ثم يوم التسليم.</p>
+    <div class="dates"><div id="box-from"><span>الاستلام</span><b id="lbl-from">—</b></div><div id="box-to"><span>التسليم</span><b id="lbl-to">—</b></div><div><span>الأيام</span><b class="num" id="lbl-days">—</b></div></div>
+    <div class="calnav"><button class="navb" onclick="shiftMonth(-1)" aria-label="الشهر السابق">→</button><div class="mo" id="mo"></div><button class="navb" onclick="shiftMonth(1)" aria-label="الشهر التالي">←</button></div>
+    <div id="cal"></div></div>
+  <div class="blk"><h2>إضافات</h2><div id="extras"></div></div>
+  <div class="blk"><h2>بياناتك</h2><div class="fields" style="margin-top:10px">
+    <div class="f full"><label for="c-name">الاسم الكامل</label><input id="c-name" autocomplete="name"></div>
+    <div class="f full"><label for="c-phone">رقم الجوال</label><input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></div>
+    <div class="f full"><label for="c-note">ملاحظات (اختياري)</label><textarea id="c-note" rows="2"></textarea></div></div></div>
+  <div class="blk sum"><h2>طلبك</h2><div id="sum-lines"></div><button class="copy" id="copy-btn" type="button">نسخ نص الطلب</button>
+    <p class="hint">تأمين مستردّ 250 $ عند الاستلام. المسموح 150 كم يوميًّا. السفر خارج المحافظة بإبلاغ مسبق.</p>
+    <p class="hint">شركة البريق المنير لتأجير السيارات المحدودة المسؤولية، سجل تجاري <span class="num">0311016502</span>، ريف دمشق، يلدا. واتساب <a class="ltr num" href="https://wa.me/963995493694" target="_blank" rel="noopener">+963 995 493 694</a></p></div>
+  <div class="pay"><div><small>الإجمالي</small><b class="num" id="sum-total">0 $</b></div><a class="wa" id="wa-btn" href="#" target="_blank" rel="noopener"></a></div>
+</div></div>
+</main>
+
+<style>
+/* الهاتف: المشهد للسيارة وحدها، والمعلومات تحته في سطرين، ولا شيء ثابت فوق المحتوى إلا شريط الطلب بعد اختيار المدة */
+@media(max-width:900px){
+ .top{position:static;height:auto;padding:calc(4px + env(safe-area-inset-top)) 20px 4px}.top img{width:44px;height:44px}
+ .stage{position:relative;top:0;height:auto;min-height:0;overflow:visible;background:none;display:flex;flex-direction:column}
+ .stage::before{content:"";position:absolute;inset:0 0 auto;height:min(74vw,46svh);background:var(--sun)}
+ .word{height:min(74vw,46svh);overflow:hidden;font-size:27vw;top:0}
+ .stage canvas{position:relative;inset:auto;height:min(74vw,46svh);flex:none}
+ .trip{display:none}
+ .info{position:static;display:grid;grid-template-columns:1fr auto;gap:18px;padding:20px 20px 0;align-items:center}
+ .info h1{font-size:25px}.info p{font-size:14px;color:var(--muted);margin-top:2px}.info .rate{font-size:32px}
+ .info>div:last-child{display:contents!important}.info .rate{grid-column:2;grid-row:1}
+ .arrows{position:absolute;inset-inline:10px;top:calc(min(74vw,46svh) - 58px);justify-content:space-between}.arrows button{width:52px;height:48px}
+ .sheet{padding:26px 20px 0}.blk{padding-bottom:44px}.blk h2{font-size:22px;margin-bottom:8px}.hint{font-size:14px;margin-bottom:16px}
+ #fleet{display:flex;gap:10px;overflow-x:auto;margin-inline:-20px;padding:2px 20px 10px;scroll-snap-type:x proximity;scrollbar-width:none}#fleet::-webkit-scrollbar{display:none}
+ .row,.row[aria-pressed=true]{flex:0 0 152px;width:auto;scroll-snap-align:center;grid-template-columns:1fr;gap:4px;padding:14px;border:1.5px solid var(--line);clip-path:none;align-content:start}
+ .row[aria-pressed=true]{border-color:var(--ink)}.row small:nth-of-type(1){display:none}.row i{text-align:right}
+ .dates{grid-template-columns:1fr 1fr;margin-bottom:20px}.dates div{padding:12px 14px}.dates div:nth-child(2){border:0}.dates div:last-child{display:none}.dates b{font-size:15px}
+ .day{height:48px;font-size:16px}.dow{font-size:12px;padding-bottom:6px}.mo{font-size:17px}
+ .ex{padding:16px 2px}.ex input{width:24px;height:24px}.fields{gap:18px}.f input,.f textarea{padding:14px}
+ .sum .line{padding:11px 0;font-size:15px}
+ .pay{margin:0 -20px;min-height:68px;transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1);padding-bottom:env(safe-area-inset-bottom)}
+ .ready .pay{transform:none;visibility:visible}.pay>div{padding:10px 20px}.pay b{font-size:24px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="common.js"></script>
+<script src="book.js"></script>
+</body></html>

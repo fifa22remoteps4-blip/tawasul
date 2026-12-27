@@ -2,7 +2,7 @@
 export const SR=self.SpeechRecognition||self.webkitSpeechRecognition;
 export const phone=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 const chromeV=+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||0);
-export const canCall=!phone&&!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
+export const canCall=!phone&&chromeV>=105&&!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
 export const WHY={NotAllowedError:'لم يُسمح باستعمال الميكروفون. اسمح به من شريط العنوان ثم اضغط مرة أخرى، أو اكتب الدرس.',NotFoundError:'لا يوجد ميكروفون على هذا الجهاز. اكتب الدرس.',NoMic:'هذا المتصفح لا يتيح الميكروفون هنا. افتح الرابط في Chrome أو Safari، أو اكتب الدرس.',NoCallAudio:'وصلت المشاركة بلا صوت. اضغط «صوت المكالمة» مرة أخرى، وفعّل خيار مشاركة الصوت في أسفل نافذة الاختيار.',CallFail:'تعذّر التقاط صوت هذا المصدر. اختر تبويب Meet.',callEnded:'توقفت مشاركة صوت المكالمة. اضغط «صوت المكالمة» لتعيدها.',CallClosed:'أُغلقت نافذة الاختيار دون مشاركة.',NotReadableError:'الميكروفون مشغول ببرنامج آخر. أغلقه ثم اضغط مرة أخرى.',
  sr:'هذا المتصفح لا يحوّل الكلام إلى كتابة. التسجيل يعمل، فاكتب بعده ما قلته، أو افتح الرابط في Chrome.',srNo:'لم يُسمح بتحويل الكلام إلى كتابة. يمكنك أن تكتب الدرس.',srNet:'تعذّر الوصول إلى خدمة تحويل الكلام إلى كتابة. يمكنك أن تكتب الدرس.',srLang:'الخدمة لا تعرف هذه اللهجة. اختر لهجة أخرى.',callOld:'كتابة صوت المكالمة تحتاج Chrome 135 أو أحدث على الكمبيوتر. التسجيل يعمل.',quiet:'لا يصل صوت. اقترب من الميكروفون، أو اختر مصدرًا آخر.',none:'لم يصل كلام مفهوم. تكلّم مرة أخرى بصوت أعلى، أو اكتب الدرس.'};
 let CALL=null;export const callOn=()=>!!CALL;

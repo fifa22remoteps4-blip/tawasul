@@ -1,0 +1,28 @@
+export {PX} from './px-mod.js';import {PX} from './px-mod.js';
+export const R=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+export const rnd=(a,b,s=0)=>{const x=Math.sin(a*127.1+b*311.7+s*74.7)*43758.5453;return x-Math.floor(x)};
+export const shade=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,v+k));return'#'+((1<<24)|(f(n>>16)<<16)|(f(n>>8&255)<<8)|f(n&255)).toString(16).slice(1)};
+const cc=new Map;export const char=(g,def,dir,fr,x,y,cut)=>{const k=JSON.stringify(def)+dir+fr;let c=cc.get(k);if(!c){c=document.createElement('canvas');const rows=PX.charRows(def,dir==='l'||dir==='r'?'s':dir,fr);c.width=12;c.height=rows.length;const q=c.getContext('2d'),pal=PX.charPal(def);rows.forEach((row,r)=>{for(let i=0;i<row.length;i++){const col=pal[row[i]];if(col){q.fillStyle=col;q.fillRect(dir==='l'?11-i:i,r,1,1)}}});cc.set(k,c)}g.drawImage(c,0,0,12,cut||c.height,Math.round(x),Math.round(y),12,cut||c.height)};
+const SK=['#f1c39b','#e2ab7c','#c98d5e','#a86f45'],CL=[['#f4f1ea','#d5cfc2'],['#7fb7e6','#4f8fc4'],['#e9e4d8','#c9c1ae'],['#5fa98a','#3f8066'],['#c9b79a','#a5926f'],['#8a86c9','#6460a5']],HJ=['#f3e9f0','#c9a7e8','#7fc4b8','#f2b6c8','#8fb3e8','#e8d7a8'];
+export const hero=f=>f?{style:'hijab',pal:{h:'#FF66C4',t:'#7a4fc0',T:'#5a3799',p:'#5a3799',s:SK[0]}}:{style:'cap',pal:{c:'#9EFF1F',t:'#f7f4ff',T:'#cfc8ea',p:'#f7f4ff',f:'#7a4a2a',s:SK[0]}};
+export const TEAM=(f,c,i)=>{const s=SK[(i+(c.sk||0))%4],[t,T]=CL[(i*2+1)%6];return f?{style:'hijab',pal:{h:HJ[i%6],t,T,p:T,s}}:{style:i%3===2?'short':'cap',pal:{c:i%2?'#ffffff':c.acc,t,T,p:t,s,h:['#2b1a12','#4a2c18','#1d1512'][i%3]}}};
+export const adult=(f,i)=>{const s=SK[i%4],[t,T]=CL[i%6];return f?{style:'hijab',adult:'f',pal:{h:HJ[(i+2)%6],t,T,p:T,s}}:{style:i%4===3?'short':'cap',adult:'m',pal:{c:i%3?'#ffffff':'#d9d2c2',t,T,p:t,s,h:i%5===4?'#c9c6c4':['#2b1a12','#3b2416','#8c8680'][i%3]}}};
+export const lantern=(g,x,y)=>{R(g,x+2,y,2,1,'#2a1d24');R(g,x+1,y+1,4,1,'#b9782a');R(g,x,y+2,6,6,'#2a1d24');R(g,x+1,y+2,4,6,'#ffd35a');R(g,x+2,y+3,2,4,'#fff6c8');R(g,x+1,y+8,4,1,'#b9782a')};
+export const bike=(g,x,y)=>{R(g,x+2,y-2,2,20,'#2a1d24');R(g,x+2,y+1,2,14,'#e8483f');R(g,x-3,y+2,12,2,'#2a1d24');R(g,x+1,y-4,4,5,'#1b1420');R(g,x+1,y+13,4,6,'#1b1420');R(g,x,y+10,6,3,'#5a3a20')};
+export const palm=(g,x,y)=>{R(g,x-4,y-1,10,3,'rgba(0,0,0,.2)');for(let i=0;i<7;i++)R(g,x+(i%2),y-i*4-4,4,4,i%2?'#8d5f35':'#a5733f');const t=y-34;for(const[a,b,w]of[[-14,2,12],[-12,-3,12],[4,2,12],[4,-3,12],[-3,-8,9],[-8,6,7],[7,6,7]])R(g,x+a,t+b,w,3,'#3e9a4b');for(const[a,b]of[[-15,5],[14,5],[-13,-1],[13,-1],[1,-10]])R(g,x+a,t+b,3,3,'#2c7a3a');R(g,x,t+2,4,4,'#c9782f')};
+export const cypress=(g,x,y,sn)=>{R(g,x-4,y-1,10,3,'rgba(0,0,0,.2)');R(g,x,y-6,3,6,'#6b4526');for(let i=0;i<8;i++){const w=12-Math.abs(i-1.5)*1.6;R(g,x+1.5-w/2,y-10-i*4,w,4,i%2?'#2f7a4a':'#3b8f58')}if(sn){R(g,x-3,y-24,6,2,'#f2f8fd');R(g,x,y-39,3,3,'#f2f8fd')}};
+export const crate=(g,x,y)=>{R(g,x-10,y-1,21,3,'rgba(0,0,0,.28)');R(g,x-10,y-14,20,14,'#2a1d24');R(g,x-9,y-13,18,12,'#b07a43');R(g,x-9,y-9,18,1,'#7d5228');R(g,x-9,y-5,18,1,'#7d5228');for(let i=0;i<5;i++)R(g,x-8+i*3.5,y-16+(i%2),3,3,i%2?'#e85a3a':'#f2a03a')};
+export const cart=(g,x,y)=>{R(g,x-12,y-1,25,3,'rgba(0,0,0,.3)');R(g,x-12,y-24,24,20,'#2a1d24');R(g,x-11,y-23,22,18,'#8f5b30');for(let i=0;i<4;i++)R(g,x-11+i*6,y-30,6,8,i%2?'#ffffff':'#d8434e');R(g,x-12,y-31,24,1,'#2a1d24');for(let i=0;i<5;i++)R(g,x-9+i*4,y-20,3,3,i%2?'#7fc24a':'#f2c33a');R(g,x-10,y-6,6,7,'#1b1420');R(g,x+5,y-6,6,7,'#1b1420')};
+export const cat=(g,x,y,d,f)=>{R(g,x-5,y,11,2,'rgba(0,0,0,.28)');R(g,x-5,y-6,10,4,'#e39a4a');R(g,x+(d>0?4:-7),y-9,4,5,'#e39a4a');R(g,x+(d>0?4:-7),y-10,1,1,'#b9702a');R(g,x+(d>0?7:-4),y-10,1,1,'#b9702a');R(g,x+(d>0?-7:6),y-9,2,4,'#b9702a');R(g,x-4+f,y-2,1,2,'#b9702a');R(g,x+3-f,y-2,1,2,'#b9702a')};
+export const puddle=(g,x,y)=>{R(g,x-14,y-4,29,6,'#3d6ea8');R(g,x-11,y-6,22,10,'#3d6ea8');R(g,x-10,y-4,18,5,'#6fa8dc');R(g,x-6,y-3,6,1,'#cfe8fb')};
+// جامع خالد بن الوليد: مئذنتان نحيلتان، قبة وسطى عالية حولها قباب، وحجر بصفوف فاتحة وداكنة
+const L1='#e9e4d8',L2='#6d6a6c',DM='#cdd6dc',O='#2a1d24';
+const dome=(g,x,y,r)=>{for(let i=0;i<=r;i++){const w=Math.round(Math.sqrt(Math.max(0,r*r-i*i)));R(g,x-w,y-i,w*2,1,i>r*.55?'#e3eaee':DM);R(g,x+Math.round(w*.35),y-i,Math.max(1,w*.65),1,i>r*.5?'#bfcad2':'#a9b6bf');R(g,x-w,y-i,1,1,O);R(g,x+w,y-i,1,1,O)}R(g,x-1,y-r-6,2,6,'#e0b84a');R(g,x-2,y-r-8,4,2,'#e0b84a')};
+const band=(g,x,y,w,h,s=5)=>{R(g,x-1,y-1,w+2,h+1,O);for(let i=0;i<h;i+=s)R(g,x,y+i,w,Math.min(s,h-i),(i/s)%2?L2:L1)};
+const arch=(g,x,y,w,h,c)=>{R(g,x,y-h+w/2,w,h-w/2,c);for(let i=0;i<w/2;i++){const k=Math.round(Math.sqrt(w*w/4-i*i));R(g,x+w/2-k,y-h+w/2-i,k*2,1,c)}};
+export const mosque=(g,x,y,lit=1)=>{const mn=mx=>{band(g,mx-5,y-128,10,128,4);R(g,mx-8,y-104,16,4,O);R(g,mx-7,y-104,14,3,L1);R(g,mx-8,y-72,16,3,L1);band(g,mx-4,y-142,8,14,4);for(let i=0;i<16;i++)R(g,mx-4+i/4,y-143-i,8-i/2,1,'#b7c3ca');R(g,mx-1,y-166,2,8,'#e0b84a');R(g,mx-1,y-120,2,8,lit?'#ffcf6a':O);R(g,mx-1,y-90,2,8,lit?'#ffcf6a':O)};
+  mn(x-62);mn(x+62);dome(g,x,y-58,24);R(g,x-25,y-60,50,8,L1);for(let i=0;i<6;i++)R(g,x-21+i*8,y-58,4,5,lit?'#ffcf6a':O);
+  for(const q of[-40,40])dome(g,x+q,y-48,13);for(const q of[-22,22])dome(g,x+q,y-46,9);
+  band(g,x-56,y-46,112,46);R(g,x-57,y-48,114,3,L1);
+  for(const q of[-44,-26,26,44]){arch(g,x+q-7,y,14,32,O);arch(g,x+q-6,y,12,30,lit?'#a8713a':'#3a3140');R(g,x+q-1,y-24,2,5,'#ffe27a')}
+  arch(g,x-14,y,28,42,L1);arch(g,x-11,y,22,37,O);arch(g,x-10,y,20,35,lit?'#ffd27a':'#6a4a30');R(g,x-1,y-26,2,26,'#8a5a2e');R(g,x-60,y,120,3,'#b9b0a0')};

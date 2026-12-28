@@ -52,7 +52,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(G.red){S.v*=Math.pow(.02,dt);if(Math.abs(S.v)<.2)S.v=0}
   else if(f)S.v=Math.min(20,S.v+16*dt);else if(bk)S.v=Math.max(-7,S.v-(S.v>0?30:10)*dt);else S.v*=Math.pow(.2,dt);
   if(Math.abs(S.v)<.05&&!f&&!bk)S.v=0;
-  S.h+=((l?1:0)-(r?1:0))*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
+  S.h+=steer(l,r)*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
   const nx=S.x-Math.sin(S.h)*S.v*dt,nz=S.z-Math.cos(S.h)*S.v*dt;if(!hit(nx,nz)){S.x=nx;S.z=nz}else S.v=0;
   cool=Math.max(0,cool-dt);
   if(G.task&&G.task.n!==seenT){seenT=G.task.n;if(inside===G.task.legs[G.leg])inside=null}
@@ -102,9 +102,9 @@ function reset(){LOG={};put('log',LOG);Object.assign(G,{task:null,leg:0,q:null,c
 function lobby(){const p=$('#pv');p.style.display='flex';p.innerHTML=`<div><h1 class="naskh">تَاكْسِي عُمَرَ</h1><p>أنت الزبون، وعمر السائق. أرسل له هذا الرابط، وابقَ أنت في هذه الصفحة:</p><div class="lnk" id="lnk">${LINK}</div><div class="row c" style="margin-top:12px"><button class="btn y" id="cp">انسخ رابط عمر</button><button class="btn g" id="in">اركب معه</button></div><p style="font-size:16px;color:var(--mut)">إن لم يعمل الاتصال، شارك شاشتك والعب من جهاز واحد:</p><button class="btn" id="one">شاشة واحدة</button></div>`;
  $('#cp').onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(LINK);ok=1}catch(e){const r=document.createRange();r.selectNodeContents($('#lnk'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}$('#cp').textContent=ok?'نُسخ الرابط':'حدّد الرابط وانسخه'};
  $('#in').onclick=()=>{p.style.display='none'};
- $('#one').onclick=()=>{ONE=true;started=true;inside=here()||null;document.body.classList.add('one');$('#pad').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none';
+ $('#one').onclick=()=>{ONE=true;started=true;inside=here()||null;document.body.classList.add('one');$('#pad').style.display=TOUCH?'flex':'none';
   if(!$('#op')){const b=document.createElement('button');b.id='op';b.className='btn';b.textContent='اللوحة';b.style.cssText='position:absolute;bottom:14px;left:12px;z-index:6';b.onclick=()=>document.body.classList.toggle('shut');$('#view').append(b)}p.style.display='none';panel();show()}}
 if(DRIVER){const p=$('#pv');p.style.display='flex';p.innerHTML=`<div><h1 class="naskh">تَاكْسِي عُمَرَ</h1><p class="naskh" style="font-size:24px">أَهْلًا يَا عُمَرُ! أَنْتَ السَّائِقُ. اقْرَأْ كَلَامَ الزَّبُونِ، وَاذْهَبْ إِلَى الْمَكَانِ الصَّحِيحِ، وَأَجِبْ عَنْ أَسْئِلَتِهِ.</p><p class="naskh">قُدِ السَّيَّارَةَ بِالْأَسْهُمِ، أَوْ بِالْأَزْرَارِ عَلَى الشَّاشَةِ.</p><button class="btn g" id="st" style="font-size:24px">ابْدَأْ</button></div>`;
- $('#st').onclick=()=>{started=true;p.style.display='none';$('#pad').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none'}}
+ $('#st').onclick=()=>{started=true;p.style.display='none';$('#pad').style.display=TOUCH?'flex':'none'}}
 else{document.body.classList.add('host');panel();lobby()}
 show();connect();requestAnimationFrame(loop);

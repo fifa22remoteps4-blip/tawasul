@@ -40,6 +40,7 @@ body.one.shut #panel{display:none}body.one.shut #view{right:0}
 .rep{width:100%;border-collapse:collapse;font-size:17px}.rep td{border-bottom:1px solid #e3cfdc;padding:3px 6px}
 textarea{width:100%;border:2px solid var(--edge);border-radius:10px;padding:6px 10px;font-size:18px;resize:vertical}
 @media(max-width:820px){#panel{top:40%;width:auto;left:0;border-left:0;border-top:4px solid var(--edge)}body.host #view{right:0;bottom:60%}body.one.shut #view{bottom:0}.cd{font-size:19px;padding:3px 12px}.cd.cmd{font-size:23px}body.host .cd{font-size:15px}body.host #cards{gap:4px}#note{font-size:21px}#coins{font-size:18px}}
+@media(max-height:480px){.cd{font-size:17px;padding:1px 12px;line-height:1.6}.cd small{display:none}.cd.cmd{font-size:20px}#cards{gap:4px;top:5px}body.host #panel{width:46vw;top:0;border-top:0;border-left:4px solid var(--edge);left:auto}body.host #view{right:46vw;bottom:0}body.one.shut #view{right:0}#pad{bottom:48px}#coins{font-size:17px;bottom:8px}#net{bottom:8px}}
 </style></head><body>
 <div id="view"><canvas id="c"></canvas><div id="cards" class="naskh"></div><div id="note" class="naskh"></div><div id="coins" class="naskh"></div><div id="net"></div>
 <div id="pad"><div><button id="bL" aria-label="يسار">◀</button><button id="bR" aria-label="يمين">▶</button></div><div><button id="bB" aria-label="رجوع">▼</button><button id="bF" aria-label="تقدم">▲</button></div></div></div>
@@ -284,6 +285,42 @@ const pad={L:0,R:0,F:0,B:0};
  const on=e=>{e.preventDefault();pad[k]=1;el.classList.add('on')},off=e=>{e.preventDefault();pad[k]=0;el.classList.remove('on')};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);});
 const hit=(x,z)=>x<BX0||x>BX1||z<BZ0||z>BZ1||SOLID.some(s=>x>s.x0-1.8&&x<s.x1+1.8&&z>s.z0-1.8&&z<s.z1+1.8);
+/* ===== القيادة باللمس (الهاتف والآيباد): أزرار، مقود، عصا. pad.X توجيه متدرّج من -1 يسارًا إلى 1 يمينًا ===== */
+const TOUCH=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;pad.X=0;
+const steer=(l,r)=>pad.X?-pad.X:(l?1:0)-(r?1:0);
+(()=>{const st=document.createElement('style');st.textContent=`
+html,body{overscroll-behavior:none}#c,canvas,#pad,#pad *{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}button{touch-action:manipulation}
+#pad{align-items:flex-end;padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important;margin-bottom:env(safe-area-inset-bottom)}
+#pad>.tw,#pad>.ts{display:none;pointer-events:auto;cursor:grab}
+#pad.wheel .g1,#pad.stick .g1,#pad.stick .g2{display:none!important}#pad.wheel>.tw,#pad.stick>.ts{display:block}
+#pad .ts{width:156px;height:156px;border-radius:50%;border:4px solid #2a1d24;background:#ffffffa0;position:relative}
+#pad .ts i{position:absolute;left:46px;top:46px;width:56px;height:56px;border-radius:50%;border:4px solid #2a1d24;background:#9EFF1F;pointer-events:none}
+#pad .tw svg{display:block;width:150px;height:150px;pointer-events:none}
+#pad .tc{pointer-events:auto;align-self:flex-end;width:50px!important;height:50px!important;padding:0;display:grid;place-items:center;border:3px solid #2a1d24!important;flex:none}
+#tm{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:19;display:none;gap:8px;background:#fffaf4;border:4px solid #2a1d24;border-radius:18px;padding:12px;width:max-content;max-width:96vw}
+#tm button{font:inherit;font-weight:800;font-size:18px;border:3px solid #2a1d24;border-radius:14px;background:#fff;color:#1d1424;padding:8px 6px;width:96px;display:flex;flex-direction:column;align-items:center;gap:4px}#tm button.on{background:#9EFF1F}
+@media(min-width:700px) and (min-height:560px){#pad>div:not(.tw):not(.ts) button{width:88px;height:88px}#pad .tw svg{width:190px;height:190px}#pad .ts{width:190px;height:190px}#pad .ts i{left:63px;top:63px}}
+@media(max-height:480px){#pad>div:not(.tw):not(.ts) button{width:60px;height:60px}#pad .tw svg{width:120px;height:120px}#pad .ts{width:124px;height:124px}#pad .ts i{left:30px;top:30px}#tm{bottom:90px}}`;document.head.append(st);
+const P0=document.getElementById('pad'),W='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="#2a1d24" stroke-width="16"/><circle cx="50" cy="50" r="41" fill="none" stroke="#FF66C4" stroke-width="9"/><path d="M12 50h76M50 50v38" stroke="#2a1d24" stroke-width="10"/><circle cx="50" cy="50" r="13" fill="#9EFF1F" stroke="#2a1d24" stroke-width="4"/></svg>';
+const el=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
+const tw=el('tw',W),ts=el('ts','<i></i>');const [g1,g2]=P0.querySelectorAll(':scope>div');g1.classList.add('g1');P0.prepend(ts);P0.append(tw);
+/* المقود يسار الشاشة والدواسات يمينها */
+tw.style.order=-1;
+const tc=document.createElement('button');tc.className='tc';tc.type='button';tc.setAttribute('aria-label','طريقة القيادة');tc.innerHTML='<svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"><path d="M12 12h16c7 0 9 8 9 13s-6 5-9 0H12c-3 5-9 5-9 0s2-13 9-13zM12 15v7M8.500 18.500h7M27 18.500h.1"/></svg>';
+g2.classList.add('g2');P0.insertBefore(tc,g2);
+const zero=()=>{pad.X=pad.F=pad.B=pad.L=pad.R=0;tw.firstChild.style.transform='';ts.firstChild.style.transform='';P0.querySelectorAll('.on').forEach(b=>b.classList.remove('on'))};
+const drag=(e,mv,up)=>{let id=null,x0=0;e.onpointerdown=v=>{v.preventDefault();if(id!==null)return;id=v.pointerId;x0=v.clientX;try{e.setPointerCapture(id)}catch(_){}mv(v,x0)};e.onpointermove=v=>{if(v.pointerId===id)mv(v,x0)};e.onpointerup=e.onpointercancel=e.onlostpointercapture=v=>{if(v.pointerId===id){id=null;up()}}};
+const cl=v=>Math.max(-1,Math.min(1,v));
+drag(tw,(v,x0)=>{const x=cl((v.clientX-x0)/60);pad.X=Math.abs(x)<.08?0:x;tw.firstChild.style.transform=`rotate(${x*100}deg)`},()=>{pad.X=0;tw.firstChild.style.transform=''});
+drag(ts,v=>{const r=ts.getBoundingClientRect(),R=r.width*.32;let x=(v.clientX-r.left-r.width/2)/R,y=(v.clientY-r.top-r.height/2)/R;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}
+ pad.X=Math.abs(x)<.18?0:x;pad.B=y>.45?1:0;pad.F=!pad.B&&m>.3?1:0;ts.firstChild.style.transform=`translate(${x*R}px,${y*R}px)`},()=>{pad.X=pad.F=pad.B=0;ts.firstChild.style.transform=''});
+const tm=el('','');tm.id='tm';document.body.append(tm);
+const IC={btn:'<svg width="54" height="40" viewBox="0 0 54 40" fill="#FF66C4" stroke="#2a1d24" stroke-width="3"><circle cx="14" cy="20" r="11"/><circle cx="40" cy="20" r="11"/><path d="M17 14l-7 6 7 6zM37 14l7 6-7 6z" fill="#fff" stroke-width="1.500"/></svg>',wheel:W.replace('<svg','<svg width="40" height="40"'),stick:'<svg width="40" height="40" viewBox="0 0 40 40" stroke="#2a1d24" stroke-width="3"><circle cx="20" cy="20" r="17" fill="#fff"/><circle cx="25" cy="14" r="8" fill="#9EFF1F"/></svg>'},NMS={btn:'أَزْرَارٌ',wheel:'مِقْوَدٌ',stick:'عَصًا'};
+let mode='btn';try{mode=localStorage.getItem('drive-mode')||'btn'}catch(e){}if(!NMS[mode])mode='btn';
+const set=m=>{mode=m;zero();P0.classList.remove('wheel','stick');if(m!=='btn')P0.classList.add(m);try{localStorage.setItem('drive-mode',m)}catch(e){}tm.innerHTML=Object.keys(NMS).map(k=>`<button type="button" data-m="${k}" class="${k===m?'on':''}">${IC[k]}${NMS[k]}</button>`).join('');tm.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.m);tm.style.display='none'})};set(mode);
+tc.onclick=()=>{zero();tm.style.display=tm.style.display==='flex'?'none':'flex'};
+addEventListener('blur',zero);document.addEventListener('visibilitychange',zero);document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#pad,canvas'))e.preventDefault()});
+})();
 
 
 /* ===== الاتصال: وسيطان عامّان معًا، والرسائل مشفّرة بمفتاح لا يوجد إلا في الرابط ===== */
@@ -340,7 +377,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(G.red){S.v*=Math.pow(.02,dt);if(Math.abs(S.v)<.2)S.v=0}
   else if(f)S.v=Math.min(20,S.v+16*dt);else if(bk)S.v=Math.max(-7,S.v-(S.v>0?30:10)*dt);else S.v*=Math.pow(.2,dt);
   if(Math.abs(S.v)<.05&&!f&&!bk)S.v=0;
-  S.h+=((l?1:0)-(r?1:0))*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
+  S.h+=steer(l,r)*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
   const nx=S.x-Math.sin(S.h)*S.v*dt,nz=S.z-Math.cos(S.h)*S.v*dt;if(!hit(nx,nz)){S.x=nx;S.z=nz}else S.v=0;
   cool=Math.max(0,cool-dt);
   if(G.task&&G.task.n!==seenT){seenT=G.task.n;if(inside===G.task.legs[G.leg])inside=null}
@@ -390,10 +427,10 @@ function reset(){LOG={};put('log',LOG);Object.assign(G,{task:null,leg:0,q:null,c
 function lobby(){const p=$('#pv');p.style.display='flex';p.innerHTML=`<div><h1 class="naskh">تَاكْسِي عُمَرَ</h1><p>أنت الزبون، وعمر السائق. أرسل له هذا الرابط، وابقَ أنت في هذه الصفحة:</p><div class="lnk" id="lnk">${LINK}</div><div class="row c" style="margin-top:12px"><button class="btn y" id="cp">انسخ رابط عمر</button><button class="btn g" id="in">اركب معه</button></div><p style="font-size:16px;color:var(--mut)">إن لم يعمل الاتصال، شارك شاشتك والعب من جهاز واحد:</p><button class="btn" id="one">شاشة واحدة</button></div>`;
  $('#cp').onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(LINK);ok=1}catch(e){const r=document.createRange();r.selectNodeContents($('#lnk'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}$('#cp').textContent=ok?'نُسخ الرابط':'حدّد الرابط وانسخه'};
  $('#in').onclick=()=>{p.style.display='none'};
- $('#one').onclick=()=>{ONE=true;started=true;inside=here()||null;document.body.classList.add('one');$('#pad').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none';
+ $('#one').onclick=()=>{ONE=true;started=true;inside=here()||null;document.body.classList.add('one');$('#pad').style.display=TOUCH?'flex':'none';
   if(!$('#op')){const b=document.createElement('button');b.id='op';b.className='btn';b.textContent='اللوحة';b.style.cssText='position:absolute;bottom:14px;left:12px;z-index:6';b.onclick=()=>document.body.classList.toggle('shut');$('#view').append(b)}p.style.display='none';panel();show()}}
 if(DRIVER){const p=$('#pv');p.style.display='flex';p.innerHTML=`<div><h1 class="naskh">تَاكْسِي عُمَرَ</h1><p class="naskh" style="font-size:24px">أَهْلًا يَا عُمَرُ! أَنْتَ السَّائِقُ. اقْرَأْ كَلَامَ الزَّبُونِ، وَاذْهَبْ إِلَى الْمَكَانِ الصَّحِيحِ، وَأَجِبْ عَنْ أَسْئِلَتِهِ.</p><p class="naskh">قُدِ السَّيَّارَةَ بِالْأَسْهُمِ، أَوْ بِالْأَزْرَارِ عَلَى الشَّاشَةِ.</p><button class="btn g" id="st" style="font-size:24px">ابْدَأْ</button></div>`;
- $('#st').onclick=()=>{started=true;p.style.display='none';$('#pad').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none'}}
+ $('#st').onclick=()=>{started=true;p.style.display='none';$('#pad').style.display=TOUCH?'flex':'none'}}
 else{document.body.classList.add('host');panel();lobby()}
 show();connect();requestAnimationFrame(loop);
 </script></body></html>

@@ -15,6 +15,7 @@ rep("const bodyM=M(0xff66c4)","const bodyM=M(0xffd43b)")
 rep("[24,-75],","")
 rep("label('الدُّكَّانُ',-16,9.6,-26","label('الدُّكَّانُ',-16,13.6,-27")
 rep("sp.position.set(x,y,z);scene.add(sp);","sp.position.set(x,y,z);scene.add(sp);LABS.push(sp);");rep('const SOLID=[];','const SOLID=[],LABS=[];')
+s=s.replace('/*TOUCH*/',r(d+'/../../touch.js'))
 props='''
 /* أشياء الزبون: كرة فوق الدكان، حقيبة تحت الطاولة، كتاب على الكرسي */
 {const b=new THREE.Mesh(new THREE.SphereGeometry(2,20,14),M(0xff66c4));b.position.set(-13,8,-22);b.castShadow=true;scene.add(b);

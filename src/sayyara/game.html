@@ -42,7 +42,7 @@ input.name{font:inherit;font-size:22px;padding:8px 12px;border:3px solid var(--e
 .read-note{font-size:16px;opacity:.8;margin-top:6px}
 .big{font-size:28px;line-height:1.8}
 .stars-big{font-size:40px;color:#f59e0b;letter-spacing:4px}
-@media (max-width:640px){#task{top:8px;right:8px;left:8px}#task .box{width:100%}#hud{top:auto;bottom:104px;left:12px}#task .instr{font-size:19px}#pad button{width:64px;height:64px;font-size:26px}h1{font-size:24px}}
+@media (max-width:640px){#task{top:8px;right:8px;left:8px}#task .box{width:100%}#hud{top:auto;bottom:190px;left:12px}#task .instr{font-size:19px}#pad button{width:64px;height:64px;font-size:26px}h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -182,7 +182,7 @@ const pad={L:0,R:0,F:0,B:0};
  const on=e=>{e.preventDefault();pad[k]=1;el.classList.add('on')},off=e=>{e.preventDefault();pad[k]=0;el.classList.remove('on')};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);});
 const hit=(x,z)=>x<BX0||x>BX1||z<BZ0||z>BZ1||SOLID.some(s=>x>s.x0-1.8&&x<s.x1+1.8&&z>s.z0-1.8&&z<s.z1+1.8);
-
+/*TOUCH*/
 /* ---------- game flow ---------- */
 let mission=null,leg=0,driving=false,shown=true,rereads=0,wrong=0,leftStart=false,cool=0,inside=null;
 const ov=document.getElementById('ov'),pv=document.getElementById('pv'),task=document.getElementById('task'),msgEl=document.getElementById('msg');
@@ -252,8 +252,7 @@ function tick(now){
   const l=keys.ArrowLeft||keys.a||keys.A||pad.L,r=keys.ArrowRight||keys.d||keys.D||pad.R;
   if(f)S.v=Math.min(20,S.v+16*dt);else if(bk)S.v=Math.max(-7,S.v-(S.v>0?30:10)*dt);else S.v*=Math.pow(.25,dt);
   if(Math.abs(S.v)<.05&&!f&&!bk)S.v=0;
-  const steer=(l?1:0)-(r?1:0);
-  S.h+=steer*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
+  S.h+=steer(l,r)*1.9*dt*Math.max(-1,Math.min(1,S.v/6));
   const nx=S.x-Math.sin(S.h)*S.v*dt,nz=S.z-Math.cos(S.h)*S.v*dt;
   if(!hit(nx,nz)){S.x=nx;S.z=nz;}else S.v=0;
   wheels.forEach(w=>w.rotation.x-=S.v*dt/.6);
